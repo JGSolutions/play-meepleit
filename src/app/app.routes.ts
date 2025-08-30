@@ -2,13 +2,13 @@ import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 import { NgxsModule } from '@ngxs/store';
 
-const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/plays']);
+const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
 export const routes: Routes = [
     {
       path: 'login',
       loadComponent: () => import('./login/features/login.page').then(mod => mod.LoginPage),
-      // data: {animation: 'LoginPage' }
+      // data: { animation: 'LoginPage' }
     },
     {
       path: 'plays',
@@ -19,5 +19,5 @@ export const routes: Routes = [
         // importProvidersFrom(NgxsModule.forFeature([HomeState]))
       ],
     },
-    { path: '', redirectTo: '', pathMatch: 'full' },
+    { path: '', redirectTo: 'plays', pathMatch: 'full' },
 ];
