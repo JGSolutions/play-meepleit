@@ -3,7 +3,6 @@ export interface IProfile {
   displayName: string;
   username?: string;
   uid?: string;
-  loginType?: 'google.com' | 'facebook.com';
 }
 
 export interface IUserType {
@@ -11,10 +10,8 @@ export interface IUserType {
     displayName: string;
     photoURL: string;
     email?: string;
-    loginType?: 'google.com' | 'facebook.com';
 }
 
 export interface UserStateModel {
     user: IUserType | null | undefined;
-    profile: IProfile | undefined;
 }

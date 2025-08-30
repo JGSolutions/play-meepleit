@@ -12,8 +12,7 @@ import { isUndefined as _isUndefined } from 'lodash'
 @State<UserStateModel>({
     name: 'user',
     defaults: {
-        user: undefined,
-        profile: undefined
+        user: undefined
     },
 })
 @Injectable()
@@ -52,11 +51,6 @@ export class UserState {
         return state.user;
     }
 
-    @Selector()
-    static profile(state: UserStateModel) {
-        return state?.profile;
-    }
-
     @Action(UsersActions.LoginWithGoogle)
     async _loginWithGoogle() {
         const provider = new GoogleAuthProvider();
@@ -65,7 +59,6 @@ export class UserState {
         const userCred = await signInWithPopup(this._auth, provider);
 
         if (userCred && userCred.user) {
-
             await this._router.navigate(['plays']);
         }
     }
@@ -98,8 +91,7 @@ export class UserState {
             uid: payload.uid,
             email: payload.email || payload.providerData[0].email,
             displayName: payload.displayName,
-            photoURL: payload.photoURL,
-            loginType: payload.providerData[0].providerId
+            photoURL: payload.photoURL
         }
 
         return this._userService.updateAccount(userPayload);
