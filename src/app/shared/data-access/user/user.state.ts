@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { IUserType, UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
 import { UserService } from './user.service';
-import { isUndefined as _isUndefined } from 'lodash'
+import { isUndefined as _isUndefined } from 'lodash-es'
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
