@@ -1,7 +1,7 @@
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { Auth, FacebookAuthProvider, GoogleAuthProvider, User, fetchSignInMethodsForEmail, signInWithPopup, user } from '@angular/fire/auth';
-import { map, Observable, startWith, Subscription } from 'rxjs';
+import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/fire/auth';
+import { Observable, startWith, Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { IUserType, UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
@@ -34,11 +34,11 @@ export class UserState {
         this._authStateSubscription = this._authState$.pipe(
             startWith(undefined),
         ).subscribe((authUser: User | null | undefined) => {
-            this._store.dispatch(new UsersActions.GetUserAuth(authUser ? authUser : authUser));
+            // this._store.dispatch(new UsersActions.GetUserAuth(authUser ? authUser : authUser));
 
             if (authUser !== null && !_isUndefined(authUser)) {
-                this._store.dispatch(new UsersActions.UpdateAccount(authUser));
-                this._router.navigate(['/', 'home']);
+                // this._store.dispatch(new UsersActions.UpdateAccount(authUser));
+                this._router.navigate(['/', 'plays']);
             }
         });
     }
@@ -65,13 +65,8 @@ export class UserState {
         const userCred = await signInWithPopup(this._auth, provider);
 
         if (userCred && userCred.user) {
-          const url = sessionStorage.getItem('redirectLoginUrl');
-          sessionStorage.clear();
-          if (url) {
-              await this._router.navigate([url]);
-          } else {
-              await this._router.navigate(['home']);
-          }
+
+            await this._router.navigate(['plays']);
         }
     }
 
@@ -82,19 +77,19 @@ export class UserState {
 
     @Action(UsersActions.FetchUserProfile)
     fetchUserProfile(ctx: StateContext<UserStateModel>, { uid }: UsersActions.FetchUserProfile) {
-      return this._userService.getUser(uid as string).pipe(
-          map((payload) => {
-            const p = payload as IUserType;
-            return ctx.patchState({
-                profile: {
-                    photoURL: p?.photoURL,
-                    displayName: p.displayName,
-                    uid: p.uid,
-                    loginType: p.loginType
-                }
-            });
-          })
-      );
+      // return this._userService.getUser(uid as string).pipe(
+      //     map((payload) => {
+      //       const p = payload as IUserType;
+      //       return ctx.patchState({
+      //           profile: {
+      //               photoURL: p?.photoURL,
+      //               displayName: p.displayName,
+      //               uid: p.uid,
+      //               loginType: p.loginType
+      //           }
+      //       });
+      //     })
+      // );
     }
 
     @Action(UsersActions.UpdateAccount)

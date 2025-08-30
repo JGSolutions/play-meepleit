@@ -8,6 +8,8 @@ import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getAnalytics, provideAnalytics, ScreenTrackingService, UserTrackingService } from '@angular/fire/analytics';
 import { environment } from '../environments/environment';
+import { UserState } from './shared/data-access/user/user.state';
+import { UserService } from './shared/data-access/user/user.service';
 // import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 // import { getAuth, provideAuth } from '@angular/fire/auth';
 // import { getFirestore, provideFirestore } from '@angular/fire/firestore';
@@ -15,11 +17,10 @@ import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+      UserService,
       provideBrowserGlobalErrorListeners(),
       provideZonelessChangeDetection(),
-      provideRouter(routes), provideStore(
-      [],
-      withNgxsFormPlugin()),
+      provideRouter(routes), provideStore([UserState],withNgxsFormPlugin()),
       provideFirebaseApp(() => initializeApp(environment.firebase)),
       provideAuth(() => getAuth()),
       provideAnalytics(() => getAnalytics()),
