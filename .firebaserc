@@ -1,7 +1,7 @@
 {
   "projects": {
     "main": "tracker-meepleit",
-    "default": "meepleit-challenge"
+    "default": "tracker-meepleit"
   },
   "targets": {},
   "etags": {}
