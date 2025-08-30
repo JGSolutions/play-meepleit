@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 import { NgxsModule } from '@ngxs/store';
+import { PlaysListPage } from './plays/features/plays-list/plays-list.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -12,11 +13,12 @@ export const routes: Routes = [
     },
     {
       path: 'plays',
-      loadComponent: () => import('./plays/features/plays-list/plays-list.page').then(mod => mod.PlaysListPage),
+      loadComponent: () => import('./plays/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
       canActivate: [AuthGuard],
       data: { authGuardPipe: redirectUnauthorizedToLogin },
-      providers: [
-        // importProvidersFrom(NgxsModule.forFeature([HomeState]))
+      children: [
+          { path: 'list', component: PlaysListPage },
+          { path: '', redirectTo: 'list', pathMatch: 'full' },
       ],
     },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },
