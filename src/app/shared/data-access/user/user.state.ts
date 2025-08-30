@@ -75,32 +75,6 @@ export class UserState {
         }
     }
 
-    @Action(UsersActions.LoginWithFacebook)
-    async _loginWithFacebook() {
-        const provider = new FacebookAuthProvider();
-        provider.addScope('email');
-        // provider.setCustomParameters({
-        //     'display': 'popup'
-        // });
-
-        signInWithPopup(this._auth, provider).then((userCred) => {
-            if (userCred && userCred.user) {
-                const url = sessionStorage.getItem('redirectLoginUrl');
-                sessionStorage.clear();
-                if (url) {
-                    this._router.navigate([url]);
-                } else {
-                    this._router.navigate(['home']);
-                }
-            }
-        }).catch(async (error) => {
-          if (error.code === 'auth/popup-closed-by-user') {
-              console.log('User closed the popup before finishing the sign-in.');
-            return;
-          }
-        });
-    }
-
     @Action(UsersActions.SignOut)
     async _signOut() {
         return await this._auth.signOut();
