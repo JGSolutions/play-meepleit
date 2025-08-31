@@ -1,0 +1,5 @@
+type User
+  @table {
+  id: String!  @default(expr: "auth.uid")
+  name: String! @col(dataType: "varchar(50)")
+}

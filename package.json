@@ -32,6 +32,7 @@
     "@angular/material": "^20.2.1",
     "@angular/platform-browser": "^20.2.3",
     "@angular/router": "^20.2.3",
+    "@dataconnect/generated": "file:src/dataconnect-generated",
     "@ngxs/form-plugin": "20.1.0",
     "@ngxs/hmr-plugin": "20.1.0",
     "@ngxs/store": "^20.1.0",

@@ -1,0 +1,19 @@
+connector:
+  name: "example"
+  type: "database" # Or 'api', 'firestore', etc.
+
+  # Configure your data source here.
+  # For a database, this might include a schema file.
+  # For an API, this might define the base URL.
+  service:
+    schema: "./schema.graphql"
+
+  # queries:
+  #   # This is where you put your query.
+  #   # The SDK will generate a function based on this key (e.g., `getUsers()`).
+  #   getUsers:
+  #     sql: "SELECT * FROM users WHERE status = 'active';"
+
+  #   # You can define multiple queries in the same file.
+  #   getUserById:
+  #     sql: "SELECT * FROM users WHERE id = :id;"

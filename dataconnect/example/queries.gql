@@ -1,0 +1,6 @@
+query ListUsers @auth(level: PUBLIC) {
+  users{
+    id
+    name
+  }
+}
