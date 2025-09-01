@@ -12,6 +12,7 @@ query ListUsers @auth(level: USER) {
     id
     displayName
     email
+    photoURL
   }
 }
 

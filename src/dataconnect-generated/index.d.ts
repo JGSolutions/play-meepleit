@@ -28,6 +28,7 @@ export interface ListUsersData {
     id: string;
     displayName: string;
     email: string;
+    photoURL: string;
   } & User_Key)[];
 }
 
