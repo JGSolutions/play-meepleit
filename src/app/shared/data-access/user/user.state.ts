@@ -7,6 +7,7 @@ import { IUserType, UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
 import { UserService } from './user.service';
 import { isUndefined as _isUndefined } from 'lodash-es'
+import { upsertAccount, getCurrentUser } from '@dataconnect/generated';
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
@@ -32,11 +33,20 @@ export class UserState {
     ngxsOnInit(ctx: StateContext<UserStateModel>) {
         this._authStateSubscription = this._authState$.pipe(
             startWith(undefined),
-        ).subscribe((authUser: User | null | undefined) => {
+        ).subscribe(async (authUser: User | null | undefined) => {
             // this._store.dispatch(new UsersActions.GetUserAuth(authUser ? authUser : authUser));
 
             if (authUser !== null && !_isUndefined(authUser)) {
                 // this._store.dispatch(new UsersActions.UpdateAccount(authUser));
+                await upsertAccount({
+                  id: authUser.uid,
+                  displayName: authUser.displayName as string,
+                  email: authUser.email as string,
+                  photoURL: authUser.photoURL as string,
+                });
+
+                const gg = await getCurrentUser();
+                console.log(gg);
                 this._router.navigate(['/', 'plays']);
             }
         });

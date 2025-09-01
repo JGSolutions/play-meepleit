@@ -1,7 +1,19 @@
-import { listUsersRef } from '../../';
+import { getCurrentUserRef, listUsersRef, clearAllUserRef, upsertAccountRef } from '../../';
 import { DataConnect, CallerSdkTypeEnum } from '@angular/fire/data-connect';
-import { injectDataConnectQuery } from '@tanstack-query-firebase/angular/data-connect';
+import { injectDataConnectQuery, injectDataConnectMutation } from '@tanstack-query-firebase/angular/data-connect';
 import { inject, EnvironmentInjector } from '@angular/core';
+export function injectGetCurrentUser(options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getCurrentUserRef(dc),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
 export function injectListUsers(options, injector) {
   const finalInjector = injector || inject(EnvironmentInjector);
   const dc = finalInjector.get(DataConnect);
@@ -12,5 +24,13 @@ export function injectListUsers(options, injector) {
       ...addOpn
     };
   }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+export function injectClearAllUser(args, injector) {
+  return injectDataConnectMutation(clearAllUserRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+export function injectUpsertAccount(args, injector) {
+  return injectDataConnectMutation(upsertAccountRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 

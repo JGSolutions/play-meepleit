@@ -1,5 +1,6 @@
-type User
-  @table {
-  id: String!  @default(expr: "auth.uid")
-  name: String! @col(dataType: "varchar(50)")
+type User @table {
+  id: String! @default(expr: "auth.uid")
+  displayName: String! @col(dataType: "varchar(250)")
+  email: String! @col(dataType: "text"),
+  photoURL: String! @col(dataType: "text")
 }

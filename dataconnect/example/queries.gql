@@ -1,6 +1,32 @@
-query ListUsers @auth(level: PUBLIC) {
-  users{
+query GetCurrentUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
     id
-    name
+    displayName
+    email
+    photoURL
   }
+}
+
+query ListUsers @auth(level: USER) {
+  users {
+    id
+    displayName
+    email
+  }
+}
+
+mutation ClearAllUser @auth(level: USER){
+  user_deleteMany(all: true) # An empty 'where' clause typically matches all records
+}
+
+
+mutation UpsertAccount($id: String!, $displayName: String, $email: String, $photoURL: String) @auth(level: USER) {
+  user_upsert(
+    data: {
+      id: $id,
+      displayName: $displayName,
+      email: $email,
+      photoURL: $photoURL
+    }
+  )
 }

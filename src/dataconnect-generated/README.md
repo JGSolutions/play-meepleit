@@ -10,8 +10,11 @@ This README will guide you through the process of using the generated JavaScript
 - [**Accessing the connector**](#accessing-the-connector)
   - [*Connecting to the local Emulator*](#connecting-to-the-local-emulator)
 - [**Queries**](#queries)
+  - [*GetCurrentUser*](#getcurrentuser)
   - [*ListUsers*](#listusers)
 - [**Mutations**](#mutations)
+  - [*ClearAllUser*](#clearalluser)
+  - [*UpsertAccount*](#upsertaccount)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `example`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -58,6 +61,102 @@ The following is true for both the action shortcut function and the `QueryRef` f
 
 Below are examples of how to use the `example` connector's generated functions to execute each query. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-queries).
 
+## GetCurrentUser
+You can execute the `GetCurrentUser` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getCurrentUser(): QueryPromise<GetCurrentUserData, undefined>;
+
+interface GetCurrentUserRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetCurrentUserData, undefined>;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getCurrentUser(dc: DataConnect): QueryPromise<GetCurrentUserData, undefined>;
+
+interface GetCurrentUserRef {
+  ...
+  (dc: DataConnect): QueryRef<GetCurrentUserData, undefined>;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getCurrentUserRef:
+```typescript
+const name = getCurrentUserRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetCurrentUser` query has no variables.
+### Return Type
+Recall that executing the `GetCurrentUser` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetCurrentUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetCurrentUserData {
+  user?: {
+    id: string;
+    displayName: string;
+    email: string;
+    photoURL: string;
+  } & User_Key;
+}
+```
+### Using `GetCurrentUser`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getCurrentUser } from '@dataconnect/generated';
+
+
+// Call the `getCurrentUser()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getCurrentUser();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getCurrentUser(dataConnect);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+getCurrentUser().then((response) => {
+  const data = response.data;
+  console.log(data.user);
+});
+```
+
+### Using `GetCurrentUser`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getCurrentUserRef } from '@dataconnect/generated';
+
+
+// Call the `getCurrentUserRef()` function to get a reference to the query.
+const ref = getCurrentUserRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getCurrentUserRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user);
+});
+```
+
 ## ListUsers
 You can execute the `ListUsers` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
 ```typescript
@@ -97,7 +196,8 @@ The `data` property is an object of type `ListUsersData`, which is defined in [d
 export interface ListUsersData {
   users: ({
     id: string;
-    name: string;
+    displayName: string;
+    email: string;
   } & User_Key)[];
 }
 ```
@@ -154,7 +254,225 @@ executeQuery(ref).then((response) => {
 
 # Mutations
 
-No mutations were generated for the `example` connector.
+There are two ways to execute a Data Connect Mutation using the generated Web SDK:
+- Using a Mutation Reference function, which returns a `MutationRef`
+  - The `MutationRef` can be used as an argument to `executeMutation()`, which will execute the Mutation and return a `MutationPromise`
+- Using an action shortcut function, which returns a `MutationPromise`
+  - Calling the action shortcut function will execute the Mutation and return a `MutationPromise`
 
-If you want to learn more about how to use mutations in Data Connect, you can follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-mutations).
+The following is true for both the action shortcut function and the `MutationRef` function:
+- The `MutationPromise` returned will resolve to the result of the Mutation once it has finished executing
+- If the Mutation accepts arguments, both the action shortcut function and the `MutationRef` function accept a single argument: an object that contains all the required variables (and the optional variables) for the Mutation
+- Both functions can be called with or without passing in a `DataConnect` instance as an argument. If no `DataConnect` argument is passed in, then the generated SDK will call `getDataConnect(connectorConfig)` behind the scenes for you.
+
+Below are examples of how to use the `example` connector's generated functions to execute each mutation. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-mutations).
+
+## ClearAllUser
+You can execute the `ClearAllUser` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+clearAllUser(): MutationPromise<ClearAllUserData, undefined>;
+
+interface ClearAllUserRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<ClearAllUserData, undefined>;
+}
+export const clearAllUserRef: ClearAllUserRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+clearAllUser(dc: DataConnect): MutationPromise<ClearAllUserData, undefined>;
+
+interface ClearAllUserRef {
+  ...
+  (dc: DataConnect): MutationRef<ClearAllUserData, undefined>;
+}
+export const clearAllUserRef: ClearAllUserRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the clearAllUserRef:
+```typescript
+const name = clearAllUserRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `ClearAllUser` mutation has no variables.
+### Return Type
+Recall that executing the `ClearAllUser` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `ClearAllUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface ClearAllUserData {
+  user_deleteMany: number;
+}
+```
+### Using `ClearAllUser`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, clearAllUser } from '@dataconnect/generated';
+
+
+// Call the `clearAllUser()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await clearAllUser();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await clearAllUser(dataConnect);
+
+console.log(data.user_deleteMany);
+
+// Or, you can use the `Promise` API.
+clearAllUser().then((response) => {
+  const data = response.data;
+  console.log(data.user_deleteMany);
+});
+```
+
+### Using `ClearAllUser`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, clearAllUserRef } from '@dataconnect/generated';
+
+
+// Call the `clearAllUserRef()` function to get a reference to the mutation.
+const ref = clearAllUserRef();
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = clearAllUserRef(dataConnect);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.user_deleteMany);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user_deleteMany);
+});
+```
+
+## UpsertAccount
+You can execute the `UpsertAccount` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+upsertAccount(vars: UpsertAccountVariables): MutationPromise<UpsertAccountData, UpsertAccountVariables>;
+
+interface UpsertAccountRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpsertAccountVariables): MutationRef<UpsertAccountData, UpsertAccountVariables>;
+}
+export const upsertAccountRef: UpsertAccountRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+upsertAccount(dc: DataConnect, vars: UpsertAccountVariables): MutationPromise<UpsertAccountData, UpsertAccountVariables>;
+
+interface UpsertAccountRef {
+  ...
+  (dc: DataConnect, vars: UpsertAccountVariables): MutationRef<UpsertAccountData, UpsertAccountVariables>;
+}
+export const upsertAccountRef: UpsertAccountRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the upsertAccountRef:
+```typescript
+const name = upsertAccountRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `UpsertAccount` mutation requires an argument of type `UpsertAccountVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface UpsertAccountVariables {
+  id: string;
+  displayName?: string | null;
+  email?: string | null;
+  photoURL?: string | null;
+}
+```
+### Return Type
+Recall that executing the `UpsertAccount` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `UpsertAccountData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface UpsertAccountData {
+  user_upsert: User_Key;
+}
+```
+### Using `UpsertAccount`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, upsertAccount, UpsertAccountVariables } from '@dataconnect/generated';
+
+// The `UpsertAccount` mutation requires an argument of type `UpsertAccountVariables`:
+const upsertAccountVars: UpsertAccountVariables = {
+  id: ..., 
+  displayName: ..., // optional
+  email: ..., // optional
+  photoURL: ..., // optional
+};
+
+// Call the `upsertAccount()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await upsertAccount(upsertAccountVars);
+// Variables can be defined inline as well.
+const { data } = await upsertAccount({ id: ..., displayName: ..., email: ..., photoURL: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await upsertAccount(dataConnect, upsertAccountVars);
+
+console.log(data.user_upsert);
+
+// Or, you can use the `Promise` API.
+upsertAccount(upsertAccountVars).then((response) => {
+  const data = response.data;
+  console.log(data.user_upsert);
+});
+```
+
+### Using `UpsertAccount`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, upsertAccountRef, UpsertAccountVariables } from '@dataconnect/generated';
+
+// The `UpsertAccount` mutation requires an argument of type `UpsertAccountVariables`:
+const upsertAccountVars: UpsertAccountVariables = {
+  id: ..., 
+  displayName: ..., // optional
+  email: ..., // optional
+  photoURL: ..., // optional
+};
+
+// Call the `upsertAccountRef()` function to get a reference to the mutation.
+const ref = upsertAccountRef(upsertAccountVars);
+// Variables can be defined inline as well.
+const ref = upsertAccountRef({ id: ..., displayName: ..., email: ..., photoURL: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = upsertAccountRef(dataConnect, upsertAccountVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.user_upsert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user_upsert);
+});
+```
 

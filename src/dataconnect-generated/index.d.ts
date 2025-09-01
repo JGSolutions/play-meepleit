@@ -1,4 +1,4 @@
-import { ConnectorConfig, DataConnect, QueryRef, QueryPromise } from 'firebase/data-connect';
+import { ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise } from 'firebase/data-connect';
 
 export const connectorConfig: ConnectorConfig;
 
@@ -10,17 +10,54 @@ export type DateString = string;
 
 
 
+export interface ClearAllUserData {
+  user_deleteMany: number;
+}
+
+export interface GetCurrentUserData {
+  user?: {
+    id: string;
+    displayName: string;
+    email: string;
+    photoURL: string;
+  } & User_Key;
+}
+
 export interface ListUsersData {
   users: ({
     id: string;
-    name: string;
+    displayName: string;
+    email: string;
   } & User_Key)[];
+}
+
+export interface UpsertAccountData {
+  user_upsert: User_Key;
+}
+
+export interface UpsertAccountVariables {
+  id: string;
+  displayName?: string | null;
+  email?: string | null;
+  photoURL?: string | null;
 }
 
 export interface User_Key {
   id: string;
   __typename?: 'User_Key';
 }
+
+interface GetCurrentUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetCurrentUserData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetCurrentUserData, undefined>;
+  operationName: string;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+
+export function getCurrentUser(): QueryPromise<GetCurrentUserData, undefined>;
+export function getCurrentUser(dc: DataConnect): QueryPromise<GetCurrentUserData, undefined>;
 
 interface ListUsersRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -33,4 +70,28 @@ export const listUsersRef: ListUsersRef;
 
 export function listUsers(): QueryPromise<ListUsersData, undefined>;
 export function listUsers(dc: DataConnect): QueryPromise<ListUsersData, undefined>;
+
+interface ClearAllUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): MutationRef<ClearAllUserData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): MutationRef<ClearAllUserData, undefined>;
+  operationName: string;
+}
+export const clearAllUserRef: ClearAllUserRef;
+
+export function clearAllUser(): MutationPromise<ClearAllUserData, undefined>;
+export function clearAllUser(dc: DataConnect): MutationPromise<ClearAllUserData, undefined>;
+
+interface UpsertAccountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpsertAccountVariables): MutationRef<UpsertAccountData, UpsertAccountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: UpsertAccountVariables): MutationRef<UpsertAccountData, UpsertAccountVariables>;
+  operationName: string;
+}
+export const upsertAccountRef: UpsertAccountRef;
+
+export function upsertAccount(vars: UpsertAccountVariables): MutationPromise<UpsertAccountData, UpsertAccountVariables>;
+export function upsertAccount(dc: DataConnect, vars: UpsertAccountVariables): MutationPromise<UpsertAccountData, UpsertAccountVariables>;
 
