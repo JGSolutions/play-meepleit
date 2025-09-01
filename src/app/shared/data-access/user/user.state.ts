@@ -3,11 +3,10 @@ import { inject, Injectable } from '@angular/core';
 import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/fire/auth';
 import { Observable, startWith, Subscription } from 'rxjs';
 import { Router } from '@angular/router';
-import { IUserType, UserStateModel } from './user.types';
+import { UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
-import { UserService } from './user.service';
 import { isUndefined as _isUndefined } from 'lodash-es'
-import { upsertAccount, getCurrentUser } from '@dataconnect/generated';
+import { upsertAccount } from '@dataconnect/generated';
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
@@ -24,7 +23,6 @@ export class UserState {
 
     constructor(
         private _router: Router,
-        private _userService: UserService,
         private _store: Store
     ) {
         this._authState$ = user(this._auth);
@@ -34,7 +32,7 @@ export class UserState {
         this._authStateSubscription = this._authState$.pipe(
             startWith(undefined),
         ).subscribe(async (authUser: User | null | undefined) => {
-            // this._store.dispatch(new UsersActions.GetUserAuth(authUser ? authUser : authUser));
+            this._store.dispatch(new UsersActions.GetUserAuth(authUser));
 
             if (authUser !== null && !_isUndefined(authUser)) {
                 this._store.dispatch(new UsersActions.UpdateAccount(authUser));

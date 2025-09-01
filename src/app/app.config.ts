@@ -9,7 +9,6 @@ import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getAnalytics, provideAnalytics, ScreenTrackingService, UserTrackingService } from '@angular/fire/analytics';
 import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
-import { UserService } from './shared/data-access/user/user.service';
 import { connectDataConnectEmulator, getDataConnect, provideDataConnect } from '@angular/fire/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
 
@@ -18,7 +17,7 @@ export function dataConnectFactory() {
     const dc = getDataConnect(app, connectorConfig);
 
     if (environment.useEmulators) {
-        connectDataConnectEmulator(dc, 'localhost', 9399);
+        // connectDataConnectEmulator(dc, 'localhost', 9399);
     }
 
     return dc;
@@ -26,7 +25,6 @@ export function dataConnectFactory() {
 
 export const appConfig: ApplicationConfig = {
   providers: [
-      UserService,
       provideBrowserGlobalErrorListeners(),
       provideZonelessChangeDetection(),
       provideRouter(routes), provideStore([UserState],withNgxsFormPlugin()),

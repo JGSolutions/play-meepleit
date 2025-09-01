@@ -5,6 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
+import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
     selector: 'app-plays-list',
@@ -22,7 +23,11 @@ export class PlaysListPage implements OnInit {
         private _store: Store,
         private titleService: Title,
         private _router: Router,
-    ){}
+    ){
+        this._store.select(UserState.userState).subscribe((user) => {
+            console.log(user);
+        });
+    }
 
     ngOnInit(): void {
         this.titleService.setTitle('Board tracker');
@@ -30,7 +35,7 @@ export class PlaysListPage implements OnInit {
 
     protected onSignOut() {
         this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {
-            this._router.navigate(['/', 'login'])
+            this._router.navigate(['/', 'login']);
         });
     }
 }
