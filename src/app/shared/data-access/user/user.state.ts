@@ -27,7 +27,7 @@ export class UserState {
         private _userService: UserService,
         private _store: Store
     ) {
-      this._authState$ = user(this._auth);
+        this._authState$ = user(this._auth);
     }
 
     ngxsOnInit(ctx: StateContext<UserStateModel>) {
@@ -37,16 +37,8 @@ export class UserState {
             // this._store.dispatch(new UsersActions.GetUserAuth(authUser ? authUser : authUser));
 
             if (authUser !== null && !_isUndefined(authUser)) {
-                // this._store.dispatch(new UsersActions.UpdateAccount(authUser));
-                await upsertAccount({
-                  id: authUser.uid,
-                  displayName: authUser.displayName as string,
-                  email: authUser.email as string,
-                  photoURL: authUser.photoURL as string,
-                });
+                this._store.dispatch(new UsersActions.UpdateAccount(authUser));
 
-                const gg = await getCurrentUser();
-                console.log(gg);
                 this._router.navigate(['/', 'plays']);
             }
         });
@@ -96,15 +88,13 @@ export class UserState {
     }
 
     @Action(UsersActions.UpdateAccount)
-    _updateAccount({}: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
-        const userPayload: IUserType = {
-            uid: payload.uid,
-            email: payload.email || payload.providerData[0].email,
-            displayName: payload.displayName,
-            photoURL: payload.photoURL
-        }
-
-        return this._userService.updateAccount(userPayload);
+    async _updateAccount({}: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
+        return await upsertAccount({
+            id: payload.uid,
+            displayName: payload.displayName as string,
+            email: payload.email as string,
+            photoURL: payload.photoURL as string,
+        });
     }
 
     @Action(UsersActions.GetUserAuth)
