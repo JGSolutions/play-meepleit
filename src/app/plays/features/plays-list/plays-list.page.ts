@@ -4,17 +4,17 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-
 @Component({
     selector: 'app-plays-list',
     templateUrl: './plays-list.page.html',
     styleUrls: ['./plays-list.page.scss'],
     imports: [
-        MatButtonModule,
-        MatToolbarModule
-    ],
+    MatButtonModule,
+    MatToolbarModule,
+    RouterModule
+],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -26,14 +26,14 @@ export function dataConnectFactory() {
 
 export const appConfig: ApplicationConfig = {
   providers: [
+      ScreenTrackingService,
+      UserTrackingService,
       provideBrowserGlobalErrorListeners(),
       provideZonelessChangeDetection(),
       provideRouter(routes), provideStore([UserState],withNgxsFormPlugin()),
       provideFirebaseApp(() => initializeApp(environment.firebase)),
       provideAuth(() => getAuth()),
       provideAnalytics(() => getAnalytics()),
-      ScreenTrackingService,
-      UserTrackingService,
       provideDataConnect(dataConnectFactory),
       provideVertexAI(() => getAI()),
   ]
