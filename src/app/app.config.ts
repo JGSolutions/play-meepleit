@@ -11,7 +11,8 @@ import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
 import { connectDataConnectEmulator, getDataConnect, provideDataConnect } from '@angular/fire/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
-import { getAI, provideVertexAI } from '@angular/fire/vertexai';
+import { getAI, GoogleAIBackend } from '@angular/fire/vertexai';
+import { provideAI } from '@angular/fire/ai';
 
 export function dataConnectFactory() {
     const app = getApp(); // Firebase app initialized via provideFirebaseApp
@@ -35,6 +36,6 @@ export const appConfig: ApplicationConfig = {
       provideAuth(() => getAuth()),
       provideAnalytics(() => getAnalytics()),
       provideDataConnect(dataConnectFactory),
-      provideVertexAI(() => getAI()),
+      provideAI(() => getAI(getApp(), { backend: new GoogleAIBackend() })),
   ]
 };
