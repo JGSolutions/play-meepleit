@@ -11,6 +11,7 @@ import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
 import { connectDataConnectEmulator, getDataConnect, provideDataConnect } from '@angular/fire/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
+import { getAI, provideVertexAI } from '@angular/fire/vertexai';
 
 export function dataConnectFactory() {
     const app = getApp(); // Firebase app initialized via provideFirebaseApp
@@ -34,5 +35,6 @@ export const appConfig: ApplicationConfig = {
       ScreenTrackingService,
       UserTrackingService,
       provideDataConnect(dataConnectFactory),
+      provideVertexAI(() => getAI()),
   ]
 };
