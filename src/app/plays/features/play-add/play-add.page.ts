@@ -72,7 +72,7 @@ export class PlayAddPage implements OnInit {
         const promptFactionNoExpansions = `
           You are an assistant that extracts structured data about board games.
 
-          Task: Given the name of a board game, return its factionsv andscenarios (if any).
+          Task: Given the name of a board game, return its factions and scenarios (if any).
           Output must be valid JSON only.
 
           Game: "Imperium Legends"
