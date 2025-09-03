@@ -15,7 +15,7 @@ import { getAI, GoogleAIBackend } from '@angular/fire/vertexai';
 import { provideAI } from '@angular/fire/ai';
 
 export function dataConnectFactory() {
-    const app = getApp(); // Firebase app initialized via provideFirebaseApp
+    const app = getApp();
     const dc = getDataConnect(app, connectorConfig);
 
     if (environment.useEmulators) {
