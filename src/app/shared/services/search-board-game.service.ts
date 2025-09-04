@@ -1,8 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
-// import { environment } from '../../../../environments/environment';
-// import { IGameBoardDetails } from '../../types/game.types';
 import { Observable } from 'rxjs';
 
 @Injectable()

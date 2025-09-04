@@ -32,7 +32,7 @@ export class PlaysListPage implements OnInit {
     }
 
     ngOnInit(): void {
-        this.titleService.setTitle('Board tracker');
+        this.titleService.setTitle('Play Log List');
     }
 
     protected onSignOut() {
