@@ -2,8 +2,9 @@ import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 // import { NgxsModule } from '@ngxs/store';
 import { PlaysListPage } from './plays/features/plays-list/plays-list.page';
-import { PlayAddPage } from './plays/features/play-add/play-add.page';
+// import { PlayAddPage } from './plays/features/play-add/play-add.page';
 import { SearchBoardGamesService } from './shared/services/search-board-game.service';
+import { PlaySearchPage } from './plays/features/play-search/play-search.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -20,7 +21,7 @@ export const routes: Routes = [
       providers: [SearchBoardGamesService],
       children: [
           { path: 'list', component: PlaysListPage },
-          { path: 'add', component: PlayAddPage },
+          { path: 'search', component: PlaySearchPage },
           { path: '', redirectTo: 'list', pathMatch: 'full' },
       ],
     },
