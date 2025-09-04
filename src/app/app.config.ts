@@ -13,6 +13,7 @@ import { connectDataConnectEmulator, getDataConnect, provideDataConnect } from '
 import { connectorConfig } from '@dataconnect/generated';
 import { getAI, GoogleAIBackend } from '@angular/fire/vertexai';
 import { provideAI } from '@angular/fire/ai';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 export function dataConnectFactory() {
     const app = getApp();
@@ -31,7 +32,9 @@ export const appConfig: ApplicationConfig = {
       UserTrackingService,
       provideBrowserGlobalErrorListeners(),
       provideZonelessChangeDetection(),
-      provideRouter(routes), provideStore([UserState],withNgxsFormPlugin()),
+      provideHttpClient(withFetch()),
+      provideRouter(routes),
+      provideStore([UserState],withNgxsFormPlugin()),
       provideFirebaseApp(() => initializeApp(environment.firebase)),
       provideAuth(() => getAuth()),
       provideAnalytics(() => getAnalytics()),
