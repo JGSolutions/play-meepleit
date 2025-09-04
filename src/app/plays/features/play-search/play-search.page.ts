@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
 import { AI, getGenerativeModel } from '@angular/fire/ai';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
     selector: 'app-play-search',
@@ -13,6 +14,7 @@ import { AI, getGenerativeModel } from '@angular/fire/ai';
     styleUrls: ['./play-search.page.scss'],
     imports: [
         MatButtonModule,
+        MatInputModule,
         MatToolbarModule
     ],
     standalone: true,
@@ -28,65 +30,65 @@ export class PlaySearchPage implements OnInit {
     ){}
 
     ngOnInit() {
-        this.titleService.setTitle('Add Play Log');
+        this.titleService.setTitle('Add Play Log | Search Game');
 
-        this.run();
+        // this.run();
     }
 
-    async run() {
-        const model = getGenerativeModel(this.vertexAI,
-          {
-            model: "gemini-2.5-pro",
-            tools: [{ googleSearch: {} } as any]
-          });
+    // async run() {
+    //     const model = getGenerativeModel(this.vertexAI,
+    //       {
+    //         model: "gemini-2.5-pro",
+    //         tools: [{ googleSearch: {} } as any]
+    //       });
 
-        const promptFaction = `
-          You are an assistant that extracts structured data about board games.
+    //     const promptFaction = `
+    //       You are an assistant that extracts structured data about board games.
 
-          Task: Given the name of a board game, return its factions, scenarios, and expansions (if any).
-          Output must be valid JSON only.
+    //       Task: Given the name of a board game, return its factions, scenarios, and expansions (if any).
+    //       Output must be valid JSON only.
 
-          Game: "Imperium Legends"
+    //       Game: "Imperium Legends"
 
-          Rules:
-          - If the game has no factions, return an empty array for factions.
-          - If the game has no scenarios, return an empty array for scenarios.
-          - Always use the most common or official names.
-          - Include expansions only if they are officially released.
+    //       Rules:
+    //       - If the game has no factions, return an empty array for factions.
+    //       - If the game has no scenarios, return an empty array for scenarios.
+    //       - Always use the most common or official names.
+    //       - Include expansions only if they are officially released.
 
-          JSON format:
-          {
-            "factions": [],
-            "scenarios": [],
-            "expansions": []
-          }
-        `;
+    //       JSON format:
+    //       {
+    //         "factions": [],
+    //         "scenarios": [],
+    //         "expansions": []
+    //       }
+    //     `;
 
-        const promptFactionNoExpansions = `
-          You are an assistant that extracts structured data about board games.
+    //     const promptFactionNoExpansions = `
+    //       You are an assistant that extracts structured data about board games.
 
-          Task: Given the name of a board game, return its factions and scenarios (if any).
-          Output must be valid JSON only.
+    //       Task: Given the name of a board game, return its factions and scenarios (if any).
+    //       Output must be valid JSON only.
 
-          Game: "Imperium Legends"
+    //       Game: "Imperium Legends"
 
-          Rules:
-          - If the game has no factions, return an empty array for factions.
-          - If the game has no scenarios, return an empty array for scenarios.
-          - Always use the most common or official names.
+    //       Rules:
+    //       - If the game has no factions, return an empty array for factions.
+    //       - If the game has no scenarios, return an empty array for scenarios.
+    //       - Always use the most common or official names.
 
-          JSON format:
-          {
-            "factions": [],
-            "scenarios": []
-          }
-        `;
+    //       JSON format:
+    //       {
+    //         "factions": [],
+    //         "scenarios": []
+    //       }
+    //     `;
 
-        // const result = await model.generateContent(promptFactionNoExpansions);
-        // const response = result.response;
-        // const text = response.text();
-        // console.log(text);
-    }
+    //     // const result = await model.generateContent(promptFactionNoExpansions);
+    //     // const response = result.response;
+    //     // const text = response.text();
+    //     // console.log(text);
+    // }
 
     protected onSignOut() {
         this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {

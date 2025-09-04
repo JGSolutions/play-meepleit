@@ -1,2 +1,15 @@
-add play
-<button matButton="filled" (click)="onSignOut()">Sign out</button>
+<mat-toolbar class="app-toolbar">
+    <!-- <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+    </button> -->
+
+    <span>Search</span>
+    <span class="toolbar-spacer"></span>
+
+    <button matButton="filled" (click)="onSignOut()">Sign out</button>
+</mat-toolbar>
+
+  <mat-form-field>
+    <mat-label>Search Game</mat-label>
+    <input matInput placeholder="Ex. Terraforming Mars">
+  </mat-form-field>
