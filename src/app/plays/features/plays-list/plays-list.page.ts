@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router, RouterModule } from '@angular/router';
@@ -13,6 +14,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
     imports: [
     MatButtonModule,
     MatToolbarModule,
+    MatIconModule,
     RouterModule
 ],
     standalone: true,

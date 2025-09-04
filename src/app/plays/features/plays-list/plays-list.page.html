@@ -1,3 +1,14 @@
-list of plays
-<button matButton="filled" (click)="onSignOut()">Sign out</button>
-<a [routerLink]="['/plays', 'add']">Add Play</a>
+<mat-toolbar class="app-toolbar">
+    <!-- <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+    </button> -->
+
+    <span>Plays</span>
+    <span class="toolbar-spacer"></span>
+
+    <button matButton="filled" (click)="onSignOut()">Sign out</button>
+    <a matIconButton [routerLink]="['/plays', 'add']">
+      <mat-icon>add</mat-icon>
+    </a>
+</mat-toolbar>
+
