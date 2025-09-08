@@ -1,4 +1,4 @@
-import { GetCurrentUserData, ListUsersData, ClearAllUserData, UpsertAccountData, UpsertAccountVariables } from '../';
+import { GetCurrentUserData, ListUsersData, ClearAllUserData, ListPlaysData, AddPlayData, AddPlayVariables, UpsertAccountData, UpsertAccountVariables } from '../';
 import { ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise} from '@angular/fire/data-connect';
 import { CreateQueryResult, CreateMutationResult} from '@tanstack/angular-query-experimental';
 import { CreateDataConnectQueryResult, CreateDataConnectQueryOptions, CreateDataConnectMutationResult, DataConnectMutationOptionsUndefinedMutationFn } from '@tanstack-query-firebase/angular/data-connect';
@@ -13,6 +13,12 @@ export function injectListUsers(options?: ListUsersOptions, injector?: Injector)
 
 type ClearAllUserOptions = DataConnectMutationOptionsUndefinedMutationFn<ClearAllUserData, FirebaseError, undefined>;
 export function injectClearAllUser(options?: ClearAllUserOptions, injector?: Injector): CreateDataConnectMutationResult<ClearAllUserData, undefined, >;
+
+export type ListPlaysOptions = () => Omit<CreateDataConnectQueryOptions<ListPlaysData, undefined>, 'queryFn'>;
+export function injectListPlays(options?: ListPlaysOptions, injector?: Injector): CreateDataConnectQueryResult<ListPlaysData, undefined>;
+
+type AddPlayOptions = DataConnectMutationOptionsUndefinedMutationFn<AddPlayData, FirebaseError, AddPlayVariables | void>;
+export function injectAddPlay(options?: AddPlayOptions, injector?: Injector): CreateDataConnectMutationResult<AddPlayData, AddPlayVariables, AddPlayVariables | void>;
 
 type UpsertAccountOptions = DataConnectMutationOptionsUndefinedMutationFn<UpsertAccountData, FirebaseError, UpsertAccountVariables>;
 export function injectUpsertAccount(options?: UpsertAccountOptions, injector?: Injector): CreateDataConnectMutationResult<UpsertAccountData, UpsertAccountVariables, UpsertAccountVariables>;

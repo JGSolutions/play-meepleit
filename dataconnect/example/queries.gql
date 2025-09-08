@@ -16,10 +16,26 @@ query ListUsers @auth(level: USER) {
   }
 }
 
-mutation ClearAllUser @auth(level: USER){
+mutation ClearAllUser @auth(level: USER) {
   user_deleteMany(all: true) # An empty 'where' clause typically matches all records
 }
 
+query ListPlays @auth(level: USER) {
+  plays {
+    score
+    id
+  }
+}
+
+mutation AddPlay($score: Int, $notes: String) @auth(level: USER) {
+  play_upsert(data: {
+    # userId_expr: "auth.uid",
+    id_expr: "uuidV4()",
+    score: $score,
+    notes: $notes
+    }
+  )
+}
 
 mutation UpsertAccount($id: String!, $displayName: String, $email: String, $photoURL: String) @auth(level: USER) {
   user_upsert(

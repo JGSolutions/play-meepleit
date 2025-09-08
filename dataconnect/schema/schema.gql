@@ -4,3 +4,20 @@ type User @table {
   email: String! @col(dataType: "text"),
   photoURL: String! @col(dataType: "text")
 }
+
+type Game @table {
+  id: UUID! @default(expr: "uuidV4()")
+  title: String!
+  imageUrl: String!
+  publishedYear: Int
+  rating: Float
+  description: String
+}
+
+type Play @table {
+  id: String! @default(expr: "uuidV4()")
+  score: Int!
+  notes: String! @col(dataType: "text")
+  loggedDate: Date! @default(expr: "request.time")
+}
+

@@ -18,8 +18,10 @@ You can also follow the instructions from the [Data Connect documentation](https
 - [**Queries**](#queries)
   - [*GetCurrentUser*](#getcurrentuser)
   - [*ListUsers*](#listusers)
+  - [*ListPlays*](#listplays)
 - [**Mutations**](#mutations)
   - [*ClearAllUser*](#clearalluser)
+  - [*AddPlay*](#addplay)
   - [*UpsertAccount*](#upsertaccount)
 
 # TanStack Query Firebase & TanStack Angular Query
@@ -247,6 +249,74 @@ export class MyComponent {
 }
 ```
 
+## ListPlays
+You can execute the `ListPlays` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectListPlays(options?: ListPlaysOptions, injector?: Injector): CreateDataConnectQueryResult<ListPlaysData, undefined>;
+```
+
+### Variables
+The `ListPlays` Query has no variables.
+### Return Type
+Recall that calling the `ListPlays` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `ListPlays` Query is of type `ListPlaysData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface ListPlaysData {
+  plays: ({
+    score: number;
+    id: string;
+  } & Play_Key)[];
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `ListPlays`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig } from '@dataconnect/generated';
+import { injectListPlays, ListPlaysOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectListPlays();
+
+  // You can also pass in an options function (not object) of type `ListPlaysOptions` to the Query injector function.
+  options: ListPlaysOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectListPlays(this.options);
+}
+```
+
 # Mutations
 
 The Angular generated SDK provides Mutations injectors that call [`injectDataConnectMutation`](https://react-query-firebase.invertase.dev/angular/data-connect/mutations) from TanStack Query Firebase.
@@ -354,6 +424,109 @@ export class MyComponent {
     // You can also pass in a `ClearAllUserOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
     // Since this Mutation accepts no variables, you must pass `undefined` where you would normally pass the variables.
     this.mutation.mutate(undefined, this.options());
+  }
+}
+```
+
+## AddPlay
+You can execute the `AddPlay` Mutation using the `CreateDataConnectMutationResult` object returned by the following Mutation injector (which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts)):
+```javascript
+injectAddPlay(options?: AddPlayOptions, injector?: Injector): CreateDataConnectMutationResult<AddPlayData, AddPlayVariables, AddPlayVariables | void>;
+```
+
+### Variables
+The `AddPlay` Mutation has an optional argument of type `AddPlayVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface AddPlayVariables {
+  score?: number | null;
+  notes?: string | null;
+}
+```
+### Return Type
+Recall that calling the `AddPlay` Mutation injector returns a `CreateDataConnectMutationResult` object. This object holds the state of your Mutation, including whether the Mutation is loading, has completed, or has succeeded/failed, among other things.
+
+To check the status of a Mutation, use the `CreateDataConnectMutationResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectMutationResult.isPending()`, `CreateDataConnectMutationResult.isSuccess()`, and `CreateDataConnectMutationResult.isError()` functions.
+
+To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This function executes the Mutation, but does not return the data from the Mutation. 
+
+To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `AddPlay` Mutation is of type `AddPlayData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface AddPlayData {
+  play_upsert: Play_Key;
+}
+```
+
+You can also call `CreateDataConnectMutationResult.mutateAsync()`, which executes the Mutation and returns a promise with the data returned from the Mutation. To learn more, see the [TanStack Angular Query documentation](https://tanstack.com/query/latest/docs/framework/angular/guides/mutations#promises).
+
+To learn more about the `CreateDataConnectMutationResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectMutation) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectmutation).
+
+### Using `AddPlay`'s Mutation injector
+
+```javascript
+... // other imports
+import { connectorConfig, AddPlayVariables } from '@dataconnect/generated';
+import { injectAddPlay, AddPlayOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Mutation. -->
+    @if (mutation.isPending()) {
+      Loading...
+    }
+    @if (mutation.error()) {
+      An error has occurred: {{ mutation.error() }}
+    }
+    <!-- If the Mutation is successful, you can access the data returned using
+      the CreateDataConnectMutationResult.data() function. -->
+    @if (mutation.data(); as data) {
+      <!-- Use your data to display something -->
+      <div>Mutation successful!</div>
+    }
+    <!-- Let's create a button that executes our mutation when clicked. -->
+    <button
+      (disabled)="mutation.isPending()"
+      (click)="executeMutation()"
+    >
+      {{ mutation.isPending() ? 'Pending...' : 'Mutate!' }}
+    </button>
+  `,
+})
+export class MyComponent {
+  // Call the Mutation injector function to get a `CreateDataConnectMutationResult` object which holds the state of your Mutation.
+  mutation = injectAddPlay();
+
+  // You can also pass in a `AddPlayOptions` function (not object) to the Mutation injector function.
+  options: AddPlayOptions = () => {
+    return {
+      onSuccess: () => { console.log('Mutation succeeded!'); }
+    };
+  };
+  mutation = injectAddPlay(this.options);
+
+  // After calling the Mutation injector function, you must call `CreateDataConnectMutationResult.mutate()` to execute the Mutation.
+  executeMutation() {
+    // The `AddPlay` Mutation has an optional argument of type `AddPlayVariables`:
+    const addPlayVars: AddPlayVariables = {
+      score: ..., // optional
+      notes: ..., // optional
+    };
+    this.mutation.mutate(addPlayVars);
+    // Variables can be defined inline as well.
+    this.mutation.mutate({ score: ..., notes: ..., });
+    // Since all variables are optional for this Mutation, you can omit the `AddPlayVariables` argument.
+    this.mutation.mutate();
+
+    // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
+    this.mutation.mutateAsync(addPlayVars);
+
+    // You can also pass in a `AddPlayOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
+    // Since all variables are optional for this Mutation, you can provide options without providing any variables.
+    // To do so, you must pass `undefined` where you would normally pass the variables.
+    this.mutation.mutate(addPlayVars /** or undefined */, this.options());
   }
 }
 ```

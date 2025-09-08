@@ -10,8 +10,22 @@ export type DateString = string;
 
 
 
+export interface AddPlayData {
+  play_upsert: Play_Key;
+}
+
+export interface AddPlayVariables {
+  score?: number | null;
+  notes?: string | null;
+}
+
 export interface ClearAllUserData {
   user_deleteMany: number;
+}
+
+export interface Game_Key {
+  id: UUIDString;
+  __typename?: 'Game_Key';
 }
 
 export interface GetCurrentUserData {
@@ -23,6 +37,13 @@ export interface GetCurrentUserData {
   } & User_Key;
 }
 
+export interface ListPlaysData {
+  plays: ({
+    score: number;
+    id: string;
+  } & Play_Key)[];
+}
+
 export interface ListUsersData {
   users: ({
     id: string;
@@ -30,6 +51,11 @@ export interface ListUsersData {
     email: string;
     photoURL: string;
   } & User_Key)[];
+}
+
+export interface Play_Key {
+  id: string;
+  __typename?: 'Play_Key';
 }
 
 export interface UpsertAccountData {
@@ -83,6 +109,30 @@ export const clearAllUserRef: ClearAllUserRef;
 
 export function clearAllUser(): MutationPromise<ClearAllUserData, undefined>;
 export function clearAllUser(dc: DataConnect): MutationPromise<ClearAllUserData, undefined>;
+
+interface ListPlaysRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<ListPlaysData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<ListPlaysData, undefined>;
+  operationName: string;
+}
+export const listPlaysRef: ListPlaysRef;
+
+export function listPlays(): QueryPromise<ListPlaysData, undefined>;
+export function listPlays(dc: DataConnect): QueryPromise<ListPlaysData, undefined>;
+
+interface AddPlayRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars?: AddPlayVariables): MutationRef<AddPlayData, AddPlayVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars?: AddPlayVariables): MutationRef<AddPlayData, AddPlayVariables>;
+  operationName: string;
+}
+export const addPlayRef: AddPlayRef;
+
+export function addPlay(vars?: AddPlayVariables): MutationPromise<AddPlayData, AddPlayVariables>;
+export function addPlay(dc: DataConnect, vars?: AddPlayVariables): MutationPromise<AddPlayData, AddPlayVariables>;
 
 interface UpsertAccountRef {
   /* Allow users to create refs without passing in DataConnect */

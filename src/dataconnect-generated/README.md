@@ -12,8 +12,10 @@ This README will guide you through the process of using the generated JavaScript
 - [**Queries**](#queries)
   - [*GetCurrentUser*](#getcurrentuser)
   - [*ListUsers*](#listusers)
+  - [*ListPlays*](#listplays)
 - [**Mutations**](#mutations)
   - [*ClearAllUser*](#clearalluser)
+  - [*AddPlay*](#addplay)
   - [*UpsertAccount*](#upsertaccount)
 
 # Accessing the connector
@@ -253,6 +255,100 @@ executeQuery(ref).then((response) => {
 });
 ```
 
+## ListPlays
+You can execute the `ListPlays` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+listPlays(): QueryPromise<ListPlaysData, undefined>;
+
+interface ListPlaysRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<ListPlaysData, undefined>;
+}
+export const listPlaysRef: ListPlaysRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+listPlays(dc: DataConnect): QueryPromise<ListPlaysData, undefined>;
+
+interface ListPlaysRef {
+  ...
+  (dc: DataConnect): QueryRef<ListPlaysData, undefined>;
+}
+export const listPlaysRef: ListPlaysRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the listPlaysRef:
+```typescript
+const name = listPlaysRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `ListPlays` query has no variables.
+### Return Type
+Recall that executing the `ListPlays` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `ListPlaysData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface ListPlaysData {
+  plays: ({
+    score: number;
+    id: string;
+  } & Play_Key)[];
+}
+```
+### Using `ListPlays`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, listPlays } from '@dataconnect/generated';
+
+
+// Call the `listPlays()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await listPlays();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await listPlays(dataConnect);
+
+console.log(data.plays);
+
+// Or, you can use the `Promise` API.
+listPlays().then((response) => {
+  const data = response.data;
+  console.log(data.plays);
+});
+```
+
+### Using `ListPlays`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, listPlaysRef } from '@dataconnect/generated';
+
+
+// Call the `listPlaysRef()` function to get a reference to the query.
+const ref = listPlaysRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = listPlaysRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.plays);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.plays);
+});
+```
+
 # Mutations
 
 There are two ways to execute a Data Connect Mutation using the generated Web SDK:
@@ -356,6 +452,122 @@ console.log(data.user_deleteMany);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.user_deleteMany);
+});
+```
+
+## AddPlay
+You can execute the `AddPlay` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+addPlay(vars?: AddPlayVariables): MutationPromise<AddPlayData, AddPlayVariables>;
+
+interface AddPlayRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars?: AddPlayVariables): MutationRef<AddPlayData, AddPlayVariables>;
+}
+export const addPlayRef: AddPlayRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+addPlay(dc: DataConnect, vars?: AddPlayVariables): MutationPromise<AddPlayData, AddPlayVariables>;
+
+interface AddPlayRef {
+  ...
+  (dc: DataConnect, vars?: AddPlayVariables): MutationRef<AddPlayData, AddPlayVariables>;
+}
+export const addPlayRef: AddPlayRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the addPlayRef:
+```typescript
+const name = addPlayRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AddPlay` mutation has an optional argument of type `AddPlayVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AddPlayVariables {
+  score?: number | null;
+  notes?: string | null;
+}
+```
+### Return Type
+Recall that executing the `AddPlay` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AddPlayData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AddPlayData {
+  play_upsert: Play_Key;
+}
+```
+### Using `AddPlay`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, addPlay, AddPlayVariables } from '@dataconnect/generated';
+
+// The `AddPlay` mutation has an optional argument of type `AddPlayVariables`:
+const addPlayVars: AddPlayVariables = {
+  score: ..., // optional
+  notes: ..., // optional
+};
+
+// Call the `addPlay()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await addPlay(addPlayVars);
+// Variables can be defined inline as well.
+const { data } = await addPlay({ score: ..., notes: ..., });
+// Since all variables are optional for this mutation, you can omit the `AddPlayVariables` argument.
+const { data } = await addPlay();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await addPlay(dataConnect, addPlayVars);
+
+console.log(data.play_upsert);
+
+// Or, you can use the `Promise` API.
+addPlay(addPlayVars).then((response) => {
+  const data = response.data;
+  console.log(data.play_upsert);
+});
+```
+
+### Using `AddPlay`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, addPlayRef, AddPlayVariables } from '@dataconnect/generated';
+
+// The `AddPlay` mutation has an optional argument of type `AddPlayVariables`:
+const addPlayVars: AddPlayVariables = {
+  score: ..., // optional
+  notes: ..., // optional
+};
+
+// Call the `addPlayRef()` function to get a reference to the mutation.
+const ref = addPlayRef(addPlayVars);
+// Variables can be defined inline as well.
+const ref = addPlayRef({ score: ..., notes: ..., });
+// Since all variables are optional for this mutation, you can omit the `AddPlayVariables` argument.
+const ref = addPlayRef();
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = addPlayRef(dataConnect, addPlayVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.play_upsert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.play_upsert);
 });
 ```
 

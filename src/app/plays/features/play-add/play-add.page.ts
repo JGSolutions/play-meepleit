@@ -5,7 +5,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
-
 @Component({
     selector: 'app-play-add',
     templateUrl: './play-add.page.html',
