@@ -22,20 +22,38 @@ mutation ClearAllUser @auth(level: USER) {
 
 query ListPlays @auth(level: USER) {
   plays {
-    score
     id
+    score
+    notes
+    user {
+      id
+      email
+    }
   }
 }
 
 mutation AddPlay($score: Int, $notes: String) @auth(level: USER) {
-  play_upsert(data: {
-    # userId_expr: "auth.uid",
+  play_insert(data: {
     id_expr: "uuidV4()",
+    userId_expr: "auth.uid",
     score: $score,
     notes: $notes
     }
   )
 }
+
+# mutation AddReview($movieId: UUID!, $rating: Int!, $reviewText: String!)
+# @auth(level: USER) {
+#   review_insert(
+#     data: {
+#       userId_expr: "auth.uid"
+#       movieId: $movieId
+#       rating: $rating
+#       reviewText: $reviewText
+#       reviewDate_date: { today: true }
+#     }
+#   )
+# }
 
 mutation UpsertAccount($id: String!, $displayName: String, $email: String, $photoURL: String) @auth(level: USER) {
   user_upsert(

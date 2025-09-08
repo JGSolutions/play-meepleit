@@ -267,8 +267,13 @@ To access the data returned by a Query, use the `CreateDataConnectQueryResult.da
 ```javascript
 export interface ListPlaysData {
   plays: ({
-    score: number;
     id: string;
+    score: number;
+    notes: string;
+    user: {
+      id: string;
+      email: string;
+    } & User_Key;
   } & Play_Key)[];
 }
 ```
@@ -453,7 +458,7 @@ To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This f
 To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `AddPlay` Mutation is of type `AddPlayData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
 ```javascript
 export interface AddPlayData {
-  play_upsert: Play_Key;
+  play_insert: Play_Key;
 }
 ```
 

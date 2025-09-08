@@ -11,7 +11,7 @@ export type DateString = string;
 
 
 export interface AddPlayData {
-  play_upsert: Play_Key;
+  play_insert: Play_Key;
 }
 
 export interface AddPlayVariables {
@@ -39,8 +39,13 @@ export interface GetCurrentUserData {
 
 export interface ListPlaysData {
   plays: ({
-    score: number;
     id: string;
+    score: number;
+    notes: string;
+    user: {
+      id: string;
+      email: string;
+    } & User_Key;
   } & Play_Key)[];
 }
 

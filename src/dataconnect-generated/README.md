@@ -293,8 +293,13 @@ The `data` property is an object of type `ListPlaysData`, which is defined in [d
 ```typescript
 export interface ListPlaysData {
   plays: ({
-    score: number;
     id: string;
+    score: number;
+    notes: string;
+    user: {
+      id: string;
+      email: string;
+    } & User_Key;
   } & Play_Key)[];
 }
 ```
@@ -499,7 +504,7 @@ Recall that executing the `AddPlay` mutation returns a `MutationPromise` that re
 The `data` property is an object of type `AddPlayData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
 ```typescript
 export interface AddPlayData {
-  play_upsert: Play_Key;
+  play_insert: Play_Key;
 }
 ```
 ### Using `AddPlay`'s action shortcut function
@@ -526,12 +531,12 @@ const { data } = await addPlay();
 const dataConnect = getDataConnect(connectorConfig);
 const { data } = await addPlay(dataConnect, addPlayVars);
 
-console.log(data.play_upsert);
+console.log(data.play_insert);
 
 // Or, you can use the `Promise` API.
 addPlay(addPlayVars).then((response) => {
   const data = response.data;
-  console.log(data.play_upsert);
+  console.log(data.play_insert);
 });
 ```
 
@@ -562,12 +567,12 @@ const ref = addPlayRef(dataConnect, addPlayVars);
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await executeMutation(ref);
 
-console.log(data.play_upsert);
+console.log(data.play_insert);
 
 // Or, you can use the `Promise` API.
 executeMutation(ref).then((response) => {
   const data = response.data;
-  console.log(data.play_upsert);
+  console.log(data.play_insert);
 });
 ```
 
