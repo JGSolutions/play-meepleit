@@ -1,7 +1,6 @@
 {
   "projects": {
-    "main": "tracker-meepleit",
-    "default": "tracker-meepleit"
+    "default": "board-games-315b9"
   },
   "targets": {},
   "etags": {}

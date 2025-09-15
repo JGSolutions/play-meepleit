@@ -7,13 +7,21 @@
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBoHUgyy0ND0MqKLAxlnXDuJizVEpxZYS4",
-  authDomain: "tracker-meepleit.firebaseapp.com",
-  projectId: "tracker-meepleit",
-  storageBucket: "tracker-meepleit.firebasestorage.app",
-  messagingSenderId: "930890973611",
-  appId: "1:930890973611:web:806de273d2f06ef5ad12ee",
-  measurementId: "G-4GPW3RYBBC"
+  // apiKey: "AIzaSyBoHUgyy0ND0MqKLAxlnXDuJizVEpxZYS4",
+  // authDomain: "tracker-meepleit.firebaseapp.com",
+  // projectId: "tracker-meepleit",
+  // storageBucket: "tracker-meepleit.firebasestorage.app",
+  // messagingSenderId: "930890973611",
+  // appId: "1:930890973611:web:806de273d2f06ef5ad12ee",
+  // measurementId: "G-4GPW3RYBBC"
+
+    projectId: 'board-games-315b9',
+    appId: '1:190900151328:web:e220b7d7e842357fab0845',
+    storageBucket: 'board-games-315b9.appspot.com',
+    apiKey: 'AIzaSyBq6jnkHLS7aOvMFRiiezr5LH0p7BmmUw8',
+    authDomain: 'board-games-315b9.firebaseapp.com',
+    messagingSenderId: '190900151328',
+    measurementId: 'G-ZG46LP55WK',
 };
 
 // const analytics = getAnalytics(app);

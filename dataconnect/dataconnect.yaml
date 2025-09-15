@@ -1,13 +1,13 @@
 specVersion: "v1"
-serviceId: "tracker-meepleit-service"
+serviceId: "plays-meepleit-service"
 location: "northamerica-northeast1"
 schema:
   source: "./schema"
   datasource:
     postgresql:
-      database: "tracker-meepleit-database"
+      database: "plays-meepleit-database"
       cloudSql:
-        instanceId: "tracker-meepleit-instance"
+        instanceId: "plays-meepleit-instance"
         # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
         # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
 connectorDirs: ["./example"]

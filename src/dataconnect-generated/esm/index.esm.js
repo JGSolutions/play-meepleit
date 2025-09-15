@@ -2,7 +2,7 @@ import { queryRef, executeQuery, mutationRef, executeMutation, validateArgs } fr
 
 export const connectorConfig = {
   connector: 'example',
-  service: 'tracker-meepleit-service',
+  service: 'plays-meepleit-service',
   location: 'northamerica-northeast1'
 };
 

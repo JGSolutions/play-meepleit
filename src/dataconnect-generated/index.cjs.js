@@ -2,7 +2,7 @@ const { queryRef, executeQuery, mutationRef, executeMutation, validateArgs } = r
 
 const connectorConfig = {
   connector: 'example',
-  service: 'tracker-meepleit-service',
+  service: 'plays-meepleit-service',
   location: 'northamerica-northeast1'
 };
 exports.connectorConfig = connectorConfig;
