@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
+import { UserService } from '../../services/user.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
@@ -17,6 +18,7 @@ import { UsersActions } from './user.actions';
 export class UserState {
     private _auth: Auth = inject(Auth);
     private _router: Router = inject(Router);
+    private _userService = inject(UserService);
 
     @Selector()
     static userState(state: UserStateModel) {
@@ -54,7 +56,6 @@ export class UserState {
         const userCred = await signInWithPopup(this._auth, provider);
 
         if (userCred?.user) {
-            // Auth state listener will handle state update
             await this._router.navigate(['/plays']);
         }
     }
@@ -67,7 +68,12 @@ export class UserState {
 
     @Action(UsersActions.UpdateAccount)
     async updateAccount(ctx: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
-        // return await upsertAccount({...});
+        this._userService.updateAccount({
+            uid: payload.uid,
+            displayName: payload.displayName as string,
+            photoURL: payload.photoURL as string,
+            email: payload.email as string
+        });
     }
 
     @Action(UsersActions.GetUserAuth)
