@@ -6,13 +6,20 @@
     <span>Search</span>
     <span class="toolbar-spacer"></span>
 
-    <button matButton="filled" (click)="onSignOut()">Sign out</button>
+    <button matButton="filled"
+        (click)="onSignOut()">Sign out</button>
 </mat-toolbar>
 
-  <mat-form-field>
+<mat-form-field>
     <mat-label>Search Game</mat-label>
-    <input matInput placeholder="Ex. Terraforming Mars">
-  </mat-form-field>
+    <input matInput
+        [formControl]="searchControl"
+        placeholder="Ex. Terraforming Mars">
+</mat-form-field>
 
-  <button matButton="filled" (click)="onAddPlay()">Add Play</button>
+<button mat-icon-button>
+    <mat-icon>search</mat-icon>
+</button>
 
+<!-- <button matButton="filled"
+    (click)="onAddPlay()">Add Play</button> -->

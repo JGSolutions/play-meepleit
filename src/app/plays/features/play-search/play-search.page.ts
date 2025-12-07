@@ -7,20 +7,26 @@ import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
 import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
     selector: 'app-play-search',
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
     imports: [
-        MatButtonModule,
-        MatInputModule,
-        MatToolbarModule
-    ],
+    MatButtonModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    MatToolbarModule,
+    MatIcon
+],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {
+    protected searchControl = new FormControl<string>('');
+
     private vertexAI = inject(AI);
 
     constructor(
@@ -94,9 +100,5 @@ export class PlaySearchPage implements OnInit {
         this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {
             this._router.navigate(['/', 'login'])
         });
-    }
-
-    protected async onAddPlay() {
-        // await addPlay({ score: 56, notes: 'dldlldldldldld' });
     }
 }

@@ -10,20 +10,32 @@ const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
 export const routes: Routes = [
     {
-      path: 'login',
-      loadComponent: () => import('./login/features/login.page').then(mod => mod.LoginPage)
+        path: 'login',
+        loadComponent: () => import('./login/features/login.page').then(mod => mod.LoginPage)
     },
     {
-      path: 'plays',
-      loadComponent: () => import('./plays/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
-      canActivate: [AuthGuard],
-      data: { authGuardPipe: redirectUnauthorizedToLogin },
-      providers: [SearchBoardGamesService],
-      children: [
-          { path: 'list', component: PlaysListPage },
-          { path: 'search', component: PlaySearchPage },
-          { path: '', redirectTo: 'list', pathMatch: 'full' },
-      ],
+        path: 'plays',
+        loadComponent: () => import('./plays/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [SearchBoardGamesService],
+        children: [
+            { path: 'list', component: PlaysListPage },
+            { path: 'search', component: PlaySearchPage },
+            // { path: 'expansion', component: ExpansionSelectStepComponent },
+            { path: '', redirectTo: 'list', pathMatch: 'full' },
+        ],
     },
+    // {
+    //     path: 'play-log/add',
+    //     component: AddPlayLogComponent,
+    //     children: [
+    //         { path: '', redirectTo: 'search', pathMatch: 'full' },
+    //         { path: 'search', component: GameSearchStepComponent },
+    //         { path: 'expansion', component: ExpansionSelectStepComponent },
+    //         { path: 'faction', component: FactionSelectStepComponent },
+    //         { path: 'details', component: PlayDetailsStepComponent }
+    //     ]
+    // },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },
 ];
