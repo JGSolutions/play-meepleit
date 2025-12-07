@@ -27,18 +27,21 @@
     "@angular/common": "^21.0.3",
     "@angular/compiler": "^21.0.3",
     "@angular/core": "^21.0.3",
-    "@angular/fire": "^20.0.1",
+    "@angular/fire": "^21.0.0-rc.0",
     "@angular/forms": "^21.0.3",
     "@angular/material": "^21.0.2",
     "@angular/platform-browser": "^21.0.3",
     "@angular/router": "^21.0.3",
-    "@ngxs/form-plugin": "20.1.0",
-    "@ngxs/hmr-plugin": "20.1.0",
     "@ngxs/store": "^20.1.0",
     "algoliasearch": "^5.46.0",
     "lodash-es": "^4.17.21",
     "rxjs": "~7.8.2",
     "tslib": "^2.8.1"
+  },
+"overrides": {
+    "@ngxs/store": {
+      "@angular/core": "$@angular/core"
+    }
   },
   "devDependencies": {
     "@angular/build": "^21.0.2",
