@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
-import { Observable } from 'rxjs';
 
 @Injectable()
 export class SearchBoardGamesService {
@@ -21,7 +20,7 @@ export class SearchBoardGamesService {
         // filterQuery = `yearPublished > 2000 AND rating > 4 AND rank > 0 AND type:"boardgame"`;
         filterQuery = `yearPublished > 2004 AND rating > 4`;
         const { results }: any = await this._clientAlgoliasearch.search({
-          requests: [
+            requests: [
             {
                 indexName: "bggGames",
                 typoTolerance: true,
@@ -33,7 +32,7 @@ export class SearchBoardGamesService {
                 hitsPerPage: 60,
                 query,
             },
-          ],
+            ],
         });
 
         return results[0].hits?.map((d: any) => {
