@@ -5,7 +5,7 @@ export interface IProfile {
   uid?: string;
 }
 
-export interface IUserType {
+export interface IUser {
     uid: string;
     displayName: string;
     photoURL: string;
@@ -13,5 +13,5 @@ export interface IUserType {
 }
 
 export interface UserStateModel {
-    user: IUserType | null | undefined;
+    user: IUser | null | undefined;
 }
