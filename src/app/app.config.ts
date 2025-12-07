@@ -13,17 +13,6 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 
-// export function dataConnectFactory() {
-//     const app = getApp();
-//     const dc = getDataConnect(app, connectorConfig);
-
-//     if (environment.useEmulators) {
-//         connectDataConnectEmulator(dc, 'localhost', 9399);
-//     }
-
-//     return dc;
-// }
-
 export const appConfig: ApplicationConfig = {
     providers: [
         ScreenTrackingService,
