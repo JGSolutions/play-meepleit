@@ -39,22 +39,22 @@ export class SearchBoardGamesService {
             const highlightName = d._highlightResult.name.value;
 
             return {
-              id: d.objectID,
-              image: d.image,
-              categories: d.categories,
-              mechanics: d.mechanics,
-              name: highlightName,
-              rawName: d.name,
-              yearPublished: d.yearPublished,
-              rank: d.rank,
-              rating: d.rating,
-              publisher: d.publisher[0],
-              minPlayers: d.minPlayers,
-              maxPlayers: d.maxPlayers,
-              minPlayTime: d.minPlayTime,
-              maxPlayTime: d.maxPlayTime,
-              weight: d.weight,
-              type: d.type,
+                id: d.objectID,
+                image: d.image,
+                categories: d.categories,
+                mechanics: d.mechanics,
+                name: highlightName,
+                rawName: d.name,
+                yearPublished: d.yearPublished,
+                rank: d.rank,
+                rating: d.rating,
+                publisher: d.publisher[0],
+                minPlayers: d.minPlayers,
+                maxPlayers: d.maxPlayers,
+                minPlayTime: d.minPlayTime,
+                maxPlayTime: d.maxPlayTime,
+                weight: d.weight,
+                type: d.type,
             }
         });
     }

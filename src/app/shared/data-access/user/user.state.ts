@@ -1,11 +1,10 @@
-import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/fire/auth';
-import { Observable, startWith, Subscription } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
-import { isUndefined as _isUndefined } from 'lodash-es'
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
@@ -17,97 +16,64 @@ import { isUndefined as _isUndefined } from 'lodash-es'
 @Injectable()
 export class UserState {
     private _auth: Auth = inject(Auth);
-    private _authState$:  Observable<User | null>;
-    private _authStateSubscription: Subscription | undefined;
-
-    constructor(
-        private _router: Router,
-        private _store: Store
-    ) {
-        this._authState$ = user(this._auth);
-    }
-
-    ngxsOnInit(ctx: StateContext<UserStateModel>) {
-        this._authStateSubscription = this._authState$.pipe(
-            startWith(undefined),
-        ).subscribe(async (authUser: User | null | undefined) => {
-            this._store.dispatch(new UsersActions.GetUserAuth(authUser));
-
-            if (authUser !== null && !_isUndefined(authUser)) {
-                this._store.dispatch(new UsersActions.UpdateAccount(authUser));
-
-                this._router.navigate(['/', 'plays']);
-            }
-        });
-    }
-
-    ngxsOnDestroy() {
-        this._authStateSubscription?.unsubscribe();
-    }
+    private _router: Router = inject(Router);
 
     @Selector()
     static userState(state: UserStateModel) {
         return state.user;
     }
 
+    @Selector()
+    static isAuthenticated(state: UserStateModel) {
+        return state.user !== null && state.user !== undefined;
+    }
+
+    @Selector()
+    static isLoading(state: UserStateModel) {
+        return state.user === undefined;
+    }
+
+    @Action(UsersActions.InitializeAuth)
+    initializeAuth(ctx: StateContext<UserStateModel>) {
+        return user(this._auth).pipe(
+            tap(async (authUser: User | null) => {
+                ctx.dispatch(new UsersActions.GetUserAuth(authUser));
+
+                if (authUser) {
+                    ctx.dispatch(new UsersActions.UpdateAccount(authUser));
+                }
+            })
+        );
+    }
+
     @Action(UsersActions.LoginWithGoogle)
-    async _loginWithGoogle() {
+    async loginWithGoogle(ctx: StateContext<UserStateModel>) {
         const provider = new GoogleAuthProvider();
         provider.addScope('email');
 
         const userCred = await signInWithPopup(this._auth, provider);
 
-        if (userCred && userCred.user) {
-            await this._router.navigate(['plays']);
+        if (userCred?.user) {
+            // Auth state listener will handle state update
+            await this._router.navigate(['/plays']);
         }
     }
 
     @Action(UsersActions.SignOut)
-    async _signOut() {
-        return await this._auth.signOut();
-    }
-
-    @Action(UsersActions.FetchUserProfile)
-    fetchUserProfile(ctx: StateContext<UserStateModel>, { uid }: UsersActions.FetchUserProfile) {
-      // return this._userService.getUser(uid as string).pipe(
-      //     map((payload) => {
-      //       const p = payload as IUserType;
-      //       return ctx.patchState({
-      //           profile: {
-      //               photoURL: p?.photoURL,
-      //               displayName: p.displayName,
-      //               uid: p.uid,
-      //               loginType: p.loginType
-      //           }
-      //       });
-      //     })
-      // );
+    async signOut(ctx: StateContext<UserStateModel>) {
+        await this._auth.signOut();
+        await this._router.navigate(['/login']); // or wherever you want
     }
 
     @Action(UsersActions.UpdateAccount)
-    async _updateAccount({}: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
-        // return await upsertAccount({
-        //     id: payload.uid,
-        //     displayName: payload.displayName as string,
-        //     email: payload.email as string,
-        //     photoURL: payload.photoURL as string,
-        // });
+    async updateAccount(ctx: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
+        // return await upsertAccount({...});
     }
 
     @Action(UsersActions.GetUserAuth)
-    private _getUserAuth(ctx: StateContext<UserStateModel>, { authUser }: UsersActions.GetUserAuth) {
-        // Auth is loading...
-        if (_isUndefined(authUser)) {
-            return ctx.patchState({
-                user: undefined,
-            });
-        }
-
-        // Auth is not authenticated after loaded...
+    getUserAuth(ctx: StateContext<UserStateModel>, { authUser }: UsersActions.GetUserAuth) {
         if (authUser === null) {
-            return ctx.patchState({
-                user: null,
-            });
+            return ctx.patchState({ user: null });
         }
 
         return ctx.patchState({
