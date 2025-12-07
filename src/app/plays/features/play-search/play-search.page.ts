@@ -7,7 +7,6 @@ import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
 import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
-import { addPlay } from '@dataconnect/generated';
 
 @Component({
     selector: 'app-play-search',
@@ -98,6 +97,6 @@ export class PlaySearchPage implements OnInit {
     }
 
     protected async onAddPlay() {
-        await addPlay({ score: 56, notes: 'dldlldldldldld' });
+        // await addPlay({ score: 56, notes: 'dldlldldldldld' });
     }
 }

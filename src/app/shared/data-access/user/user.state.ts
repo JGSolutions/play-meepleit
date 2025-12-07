@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { UserStateModel } from './user.types';
 import { UsersActions } from './user.actions';
 import { isUndefined as _isUndefined } from 'lodash-es'
-import { upsertAccount } from '@dataconnect/generated';
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
@@ -87,12 +86,12 @@ export class UserState {
 
     @Action(UsersActions.UpdateAccount)
     async _updateAccount({}: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
-        return await upsertAccount({
-            id: payload.uid,
-            displayName: payload.displayName as string,
-            email: payload.email as string,
-            photoURL: payload.photoURL as string,
-        });
+        // return await upsertAccount({
+        //     id: payload.uid,
+        //     displayName: payload.displayName as string,
+        //     email: payload.email as string,
+        //     photoURL: payload.photoURL as string,
+        // });
     }
 
     @Action(UsersActions.GetUserAuth)
