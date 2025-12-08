@@ -5,13 +5,9 @@
 
 .search-result-list {
     list-style: none;
-    padding: 0;
+    padding: 0 16px;
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
-
-.search-result-image {
-    border-radius: 12px;
 }
