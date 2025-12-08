@@ -11,12 +11,13 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { AddPlayActions } from '../../data-access/add-play/add-play.actions';
 import { AddPlayState } from '../../data-access/add-play/add-play.state';
+import { GameItem } from '../../../shared/ui/game-item/game-item';
 
 @Component({
     selector: 'app-play-search',
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
-    imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon],
+    imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon, GameItem],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {

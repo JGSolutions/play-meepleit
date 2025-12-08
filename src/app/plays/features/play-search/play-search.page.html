@@ -25,12 +25,7 @@
 <ul class="search-result-list">
     @for (game of searchedGameResults(); track game.id) {
     <li>
-        <img src="{{game.image}}"
-            alt="{{game.rawName}}"
-            class="search-result-image"
-            width="100"
-            height="100">
-        {{game.rawName}}
+        <app-game-item [data]="game"></app-game-item>
     </li>
     }
 </ul>
