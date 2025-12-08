@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { MatButtonModule } from '@angular/material/button'
+import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
@@ -8,33 +8,27 @@ import { Router } from '@angular/router';
 import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MatIcon } from "@angular/material/icon";
+import { MatIcon } from '@angular/material/icon';
 import { AddPlayActions } from '../../data-access/add-play/add-play.actions';
+import { AddPlayState } from '../../data-access/add-play/add-play.state';
 
 @Component({
     selector: 'app-play-search',
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
-    imports: [
-    MatButtonModule,
-    MatInputModule,
-    ReactiveFormsModule,
-    MatToolbarModule,
-    MatIcon
-],
+    imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {
-    protected searchControl = new FormControl<string | null>(null);
+    // private _vertexAI = inject(AI);
+    private titleService = inject(Title);
+    private _store = inject(Store);
 
-    private vertexAI = inject(AI);
+    protected searchControl = new FormControl<string>('', { nonNullable: true });
+    protected searchedGameResults = this._store.selectSignal(AddPlayState.searchedGameResults);
 
-    constructor(
-        private _store: Store,
-        private titleService: Title,
-        private _router: Router,
-    ){}
+    constructor(private _router: Router) {}
 
     ngOnInit() {
         this.titleService.setTitle('Add Play Log | Search Game');
@@ -99,13 +93,13 @@ export class PlaySearchPage implements OnInit {
 
     protected onSignOut() {
         this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {
-            this._router.navigate(['/', 'login'])
+            this._router.navigate(['/', 'login']);
         });
     }
 
     protected searchHander() {
         const searchValue = this.searchControl.value ?? '';
 
-        this._store.dispatch(new AddPlayActions.SearchGame(searchValue))
+        this._store.dispatch(new AddPlayActions.SearchGame(searchValue));
     }
 }
