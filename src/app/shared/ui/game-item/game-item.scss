@@ -2,7 +2,12 @@
     padding: 6px 0;
 }
 
-a.item-link {
+.item-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
     padding: 6px 0;
     justify-content: space-between;
     display: flex;
