@@ -18,7 +18,7 @@ export class SearchBoardGamesService {
         let filterQuery = '';
 
         // filterQuery = `yearPublished > 2000 AND rating > 4 AND rank > 0 AND type:"boardgame"`;
-        filterQuery = `yearPublished > 2004 AND rating > 4`;
+        filterQuery = `type:"boardgame"`;
         const { results }: any = await this._clientAlgoliasearch.search({
             requests: [
             {
@@ -29,7 +29,7 @@ export class SearchBoardGamesService {
                 ignorePlurals: true,
                 advancedSyntax: true,
                 filters: filterQuery,
-                hitsPerPage: 60,
+                hitsPerPage: 20,
                 query,
             },
             ],

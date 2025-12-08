@@ -5,7 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
-import { AI, getGenerativeModel } from '@angular/fire/ai';
+// import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
@@ -17,7 +17,6 @@ import { AddPlayState } from '../../data-access/add-play/add-play.state';
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
     imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon],
-    standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {

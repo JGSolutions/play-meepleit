@@ -17,9 +17,23 @@
         placeholder="Ex. Terraforming Mars">
 </mat-form-field>
 
-<button mat-icon-button (click)="searchHander()">
+<button mat-icon-button
+    (click)="searchHander()">
     <mat-icon>search</mat-icon>
 </button>
+
+<ul class="search-result-list">
+    @for (game of searchedGameResults(); track game.id) {
+    <li>
+        <img src="{{game.image}}"
+            alt="{{game.rawName}}"
+            class="search-result-image"
+            width="100"
+            height="100">
+        {{game.rawName}}
+    </li>
+    }
+</ul>
 
 <!-- <button matButton="filled"
     (click)="onAddPlay()">Add Play</button> -->
