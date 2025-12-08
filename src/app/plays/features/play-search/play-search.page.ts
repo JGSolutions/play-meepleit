@@ -9,6 +9,7 @@ import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from "@angular/material/icon";
+import { AddPlayActions } from '../../data-access/add-play/add-play.actions';
 
 @Component({
     selector: 'app-play-search',
@@ -25,7 +26,7 @@ import { MatIcon } from "@angular/material/icon";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {
-    protected searchControl = new FormControl<string>('');
+    protected searchControl = new FormControl<string | null>(null);
 
     private vertexAI = inject(AI);
 
@@ -100,5 +101,11 @@ export class PlaySearchPage implements OnInit {
         this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {
             this._router.navigate(['/', 'login'])
         });
+    }
+
+    protected searchHander() {
+        const searchValue = this.searchControl.value ?? '';
+
+        this._store.dispatch(new AddPlayActions.SearchGame(searchValue))
     }
 }
