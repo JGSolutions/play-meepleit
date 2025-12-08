@@ -1,6 +1,4 @@
-// import { NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, input, Output } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, EventEmitter, input, Output } from '@angular/core';
 import { GameImage } from '../game-image/game-image';
 
 @Component({
@@ -8,10 +6,8 @@ import { GameImage } from '../game-image/game-image';
     templateUrl: './game-item.html',
     styleUrls: ['./game-item.scss'],
     imports: [
-        MatIconModule,
         GameImage
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    ]
 })
 export class GameItem {
     public data = input<any>();

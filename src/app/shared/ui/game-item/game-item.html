@@ -1,19 +1,14 @@
 <a class="item-link"
     (click)="itemClick(data().id)">
-    <div class="cover">
+    <div>
         <app-game-image [image]="data().image"
-            [width]="50"
-            [height]="50"></app-game-image>
+            [width]="60"
+            [height]="75">
+        </app-game-image>
     </div>
     <div class="info">
         <div class="label"
-            [innerHTML]="data().label"></div>
-        <!-- <div class="secondary-label"
-            *ngIf="data.secondaryLabel">{{ data.secondaryLabel }}</div> -->
-    </div>
-    <div style="display: flex; align-items: center; flex-direction: column;">
-        <!-- <div class="value">{{ data.value !== null ? data.value : 'N/A' }}</div> -->
-        <div class="value-label"
-            *ngIf="data().name">{{ data().name }}</div>
+            [innerHTML]="data().rawName"></div>
+        <div class="secondary-label">{{ data().yearPublished }}</div>
     </div>
 </a>
