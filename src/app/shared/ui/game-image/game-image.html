@@ -1,4 +1,8 @@
-<img [src]="image()"
+@if (image()) {
+<img [ngSrc]="image()!"
     [width]="width()"
     [height]="height()"
-    priority>
+    priority="high">
+} @else {
+<div class="placeholder">No image available</div>
+}
