@@ -36,6 +36,10 @@ export class PlaySearchPage implements OnInit {
         // this.run();
     }
 
+    onItemClickHandler(id: string) {
+        console.log(id);
+        // this._router.navigate(['/', 'plays', 'add', id]);
+    }
     // async run() {
     //     const model = getGenerativeModel(this.vertexAI,
     //       {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, input, Output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { GameImage } from '../game-image/game-image';
 
 @Component({
@@ -12,7 +12,7 @@ import { GameImage } from '../game-image/game-image';
 export class GameItem {
     public data = input<any>();
 
-    @Output() onItemClickHandler = new EventEmitter<string>();
+    onItemClickHandler = output<string>();
 
     protected itemClick(id: string) {
         this.onItemClickHandler.emit(id);
