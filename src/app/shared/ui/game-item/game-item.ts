@@ -10,11 +10,12 @@ import { GameImage } from '../game-image/game-image';
     ]
 })
 export class GameItem {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     public data = input<any>();
 
-    onItemClickHandler = output<string>();
+    itemClickHandler = output<string>();
 
     protected itemClick(id: string) {
-        this.onItemClickHandler.emit(id);
+        this.itemClickHandler.emit(id);
     }
 }

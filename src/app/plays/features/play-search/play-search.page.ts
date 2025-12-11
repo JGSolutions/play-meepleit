@@ -3,15 +3,15 @@ import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { UsersActions } from '../../../shared/data-access/user/user.actions';
 import { Router } from '@angular/router';
 // import { AI, getGenerativeModel } from '@angular/fire/ai';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
-import { AddPlayActions } from '../../data-access/add-play/add-play.actions';
 import { AddPlayState } from '../../data-access/add-play/add-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
+import { SearchGame } from '../../data-access/add-play/add-play.actions';
+import { SignOut } from '../../../shared/data-access/user/user.actions';
 
 @Component({
     selector: 'app-play-search',
@@ -24,14 +24,13 @@ export class PlaySearchPage implements OnInit {
     // private _vertexAI = inject(AI);
     private titleService = inject(Title);
     private _store = inject(Store);
+    private _router = inject(Router);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected searchedGameResults = this._store.selectSignal(AddPlayState.searchedGameResults);
 
-    constructor(private _router: Router) {}
-
     ngOnInit() {
-        this.titleService.setTitle('Add Play Log | Search Game');
+        this.titleService.setTitle('Add Play');
 
         // this.run();
     }
@@ -50,7 +49,7 @@ export class PlaySearchPage implements OnInit {
     //     const promptFaction = `
     //       You are an assistant that extracts structured data about board games.
 
-    //       Task: Given the name of a board game, return its factions, scenarios, and expansions (if any).
+    //       Task: Given the name of a board game, return its factions, scenarios.
     //       Output must be valid JSON only.
 
     //       Game: "Imperium Legends"
@@ -65,7 +64,6 @@ export class PlaySearchPage implements OnInit {
     //       {
     //         "factions": [],
     //         "scenarios": [],
-    //         "expansions": []
     //       }
     //     `;
 
@@ -96,7 +94,7 @@ export class PlaySearchPage implements OnInit {
     // }
 
     protected onSignOut() {
-        this._store.dispatch(new UsersActions.SignOut()).subscribe(() => {
+        this._store.dispatch(new SignOut()).subscribe(() => {
             this._router.navigate(['/', 'login']);
         });
     }
@@ -104,6 +102,6 @@ export class PlaySearchPage implements OnInit {
     protected searchHander() {
         const searchValue = this.searchControl.value ?? '';
 
-        this._store.dispatch(new AddPlayActions.SearchGame(searchValue));
+        this._store.dispatch(new SearchGame(searchValue));
     }
 }

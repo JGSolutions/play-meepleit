@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { UsersActions } from '../../shared/data-access/user/user.actions';
+import { LoginWithGoogle } from '../../shared/data-access/user/user.actions';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
@@ -17,11 +17,8 @@ import { Title } from '@angular/platform-browser';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage implements OnInit {
-
-    constructor(
-        private _store: Store,
-        private titleService: Title,
-        ){}
+    private _store = inject(Store);
+    private titleService = inject(Title);
 
     ngOnInit(): void {
         const title = `Board Game Tracker - Stats & Score Logger`;
@@ -30,6 +27,6 @@ export class LoginPage implements OnInit {
     }
 
     protected onLogin() {
-        this._store.dispatch(new UsersActions.LoginWithGoogle());
+        this._store.dispatch(new LoginWithGoogle());
     }
 }

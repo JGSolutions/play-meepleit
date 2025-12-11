@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 
@@ -10,9 +10,7 @@ import { RouterOutlet } from '@angular/router';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaysListShellPage implements OnInit {
-    constructor(
-        private titleService: Title
-    ){}
+    private titleService = inject(Title);
 
     ngOnInit(): void {
         this.titleService.setTitle('Board tracker');

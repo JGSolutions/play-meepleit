@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
 
 @Injectable()
 export class SearchBoardGamesService {
+    private _http = inject(HttpClient);
     private _clientAlgoliasearch!: SearchClient;
 
-    constructor(private _http: HttpClient) {
+    constructor() {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
     }
 
@@ -14,11 +15,13 @@ export class SearchBoardGamesService {
     //     return this._http.get<IGameBoardDetails>(`${environment.cloudServerApi}/game-profile?id=${ id }`);
     // }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async fullTextSearch(query: string): Promise<any[]> {
         let filterQuery = '';
 
         // filterQuery = `yearPublished > 2000 AND rating > 4 AND rank > 0 AND type:"boardgame"`;
         filterQuery = `type:"boardgame"`;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { results }: any = await this._clientAlgoliasearch.search({
             requests: [
             {
@@ -35,6 +38,7 @@ export class SearchBoardGamesService {
             ],
         });
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return results[0].hits?.map((d: any) => {
             const highlightName = d._highlightResult.name.value;
 

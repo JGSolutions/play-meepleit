@@ -4,7 +4,7 @@ import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/
 import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { UserStateModel } from './user.types';
-import { UsersActions } from './user.actions';
+import { LoginWithGoogle, SignOut, UpdateAccount, GetUserAuth, InitializeAuth } from './user.actions';
 import { UserService } from '../../services/user.service';
 
 @SelectorOptions({ injectContainerState: false })
@@ -35,21 +35,21 @@ export class UserState {
         return state.user === undefined;
     }
 
-    @Action(UsersActions.InitializeAuth)
+    @Action(InitializeAuth)
     initializeAuth(ctx: StateContext<UserStateModel>) {
         return user(this._auth).pipe(
             tap(async (authUser: User | null) => {
-                ctx.dispatch(new UsersActions.GetUserAuth(authUser));
+                ctx.dispatch(new GetUserAuth(authUser));
 
                 if (authUser) {
-                    ctx.dispatch(new UsersActions.UpdateAccount(authUser));
+                    ctx.dispatch(new UpdateAccount(authUser));
                 }
             })
         );
     }
 
-    @Action(UsersActions.LoginWithGoogle)
-    async loginWithGoogle(ctx: StateContext<UserStateModel>) {
+    @Action(LoginWithGoogle)
+    async loginWithGoogle() {
         const provider = new GoogleAuthProvider();
         provider.addScope('email');
 
@@ -60,14 +60,14 @@ export class UserState {
         }
     }
 
-    @Action(UsersActions.SignOut)
-    async signOut(ctx: StateContext<UserStateModel>) {
+    @Action(SignOut)
+    async signOut() {
         await this._auth.signOut();
         await this._router.navigate(['/login']); // or wherever you want
     }
 
-    @Action(UsersActions.UpdateAccount)
-    async updateAccount(ctx: StateContext<UserStateModel>, { payload }: UsersActions.UpdateAccount) {
+    @Action(UpdateAccount)
+    async updateAccount(ctx: StateContext<UserStateModel>, { payload }: UpdateAccount) {
         this._userService.updateAccount({
             uid: payload.uid,
             displayName: payload.displayName as string,
@@ -76,8 +76,8 @@ export class UserState {
         });
     }
 
-    @Action(UsersActions.GetUserAuth)
-    getUserAuth(ctx: StateContext<UserStateModel>, { authUser }: UsersActions.GetUserAuth) {
+    @Action(GetUserAuth)
+    getUserAuth(ctx: StateContext<UserStateModel>, { authUser }: GetUserAuth) {
         if (authUser === null) {
             return ctx.patchState({ user: null });
         }
