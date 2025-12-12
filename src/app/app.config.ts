@@ -2,13 +2,12 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessC
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
-import { getApp, initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getAnalytics, provideAnalytics, ScreenTrackingService, UserTrackingService } from '@angular/fire/analytics';
 import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
-import { getAI, GoogleAIBackend } from '@angular/fire/ai';
-import { provideAI } from '@angular/fire/ai';
+// import { getAI, provideAI, GoogleAIBackend } from '@angular/fire/ai';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
@@ -36,6 +35,6 @@ export const appConfig: ApplicationConfig = {
         }),
         provideAuth(() => getAuth()),
         provideAnalytics(() => getAnalytics()),
-        provideAI(() => getAI(getApp(), { backend: new GoogleAIBackend() })),
+        // provideAI(() => getAI(getApp(), { backend: new GoogleAIBackend() })),
     ]
 };
