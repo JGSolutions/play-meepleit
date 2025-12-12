@@ -1,12 +1,11 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
-// import { NgxsModule } from '@ngxs/store';
-import { PlaysListPage } from './plays/features/plays-list/plays-list.page';
 import { SearchBoardGamesService } from './shared/services/search-board-game.service';
-import { PlaySearchPage } from './plays/features/play-search/play-search.page';
+import { PlaySearchPage } from './log-play/features/play-search/play-search.page';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
-import { AddPlayState } from './plays/data-access/add-play/add-play.state';
+import { AddPlayState } from './log-play/data-access/add-play/add-play.state';
+import { PlayExpansionsPage } from './log-play/features/play-expanions/play-expansions.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -17,7 +16,13 @@ export const routes: Routes = [
     },
     {
         path: 'plays',
-        loadComponent: () => import('./plays/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
+        loadComponent: () => import('./lists/features/list-plays-page/list-plays.page').then(mod => mod.ListPlaysPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+    },
+    {
+        path: 'log-play',
+        loadComponent: () => import('./log-play/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
@@ -25,9 +30,8 @@ export const routes: Routes = [
             importProvidersFrom(NgxsModule.forFeature([AddPlayState]))
         ],
         children: [
-            { path: 'list', component: PlaysListPage },
             { path: 'search', component: PlaySearchPage },
-            // { path: 'expansion', component: ExpansionSelectStepComponent },
+            { path: 'expansion', component: PlayExpansionsPage },
             { path: '', redirectTo: 'list', pathMatch: 'full' },
         ],
     },

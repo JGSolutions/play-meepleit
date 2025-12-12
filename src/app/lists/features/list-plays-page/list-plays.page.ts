@@ -7,9 +7,9 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterModule } from '@angular/router';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 @Component({
-    selector: 'app-plays-list',
-    templateUrl: './plays-list.page.html',
-    styleUrls: ['./plays-list.page.scss'],
+    selector: 'app-list-plays',
+    templateUrl: './list-plays.page.html',
+    styleUrls: ['./list-plays.page.scss'],
     imports: [
     MatButtonModule,
     MatToolbarModule,
@@ -19,7 +19,7 @@ import { SignOut } from '../../../shared/data-access/user/user.actions';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PlaysListPage implements OnInit {
+export class ListPlaysPage implements OnInit {
     private _store = inject(Store);
     private titleService = inject(Title);
     private _router = inject(Router);
