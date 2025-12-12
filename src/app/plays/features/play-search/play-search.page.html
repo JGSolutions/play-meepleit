@@ -26,7 +26,8 @@
     @for (game of searchedGameResults(); track game.id) {
     <li>
         <app-game-item [data]="game"
-            (itemClickHandler)="onItemClickHandler($event)"></app-game-item>
+            (itemClickHandler)="onItemClickHandler($event)">
+        </app-game-item>
     </li>
     }
 </ul>

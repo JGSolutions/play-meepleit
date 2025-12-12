@@ -12,6 +12,7 @@ import { AddPlayState } from '../../data-access/add-play/add-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { SearchGame } from '../../data-access/add-play/add-play.actions';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
+import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 
 @Component({
     selector: 'app-play-search',
@@ -35,10 +36,11 @@ export class PlaySearchPage implements OnInit {
         // this.run();
     }
 
-    onItemClickHandler(id: string) {
-        console.log(id);
+    onItemClickHandler(evt: IGameItemData) {
+        console.log(evt);
         // this._router.navigate(['/', 'plays', 'add', id]);
     }
+
     // async run() {
     //     const model = getGenerativeModel(this.vertexAI,
     //       {
