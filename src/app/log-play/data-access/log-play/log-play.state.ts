@@ -1,14 +1,16 @@
 import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayStateModel } from './log-play.types';
-import { SearchGame } from './log-play.actions';
+import { FetchExpansionsForGame, SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
+import { tap } from 'rxjs';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
     name: 'logPlay',
     defaults: {
-        searchedGameResults: undefined
+        searchedGameResults: undefined,
+        expansionsApi: undefined,
     },
 })
 @Injectable()
@@ -20,6 +22,11 @@ export class LogPlayState {
         return state.searchedGameResults;
     }
 
+    @Selector()
+    static expansionsApi(state: LogPlayStateModel) {
+        return state.expansionsApi;
+    }
+
     @Action(SearchGame)
     async searchGame(ctx: StateContext<LogPlayStateModel>, { query }: SearchGame) {
         const res = await this._boardGameService.fullTextSearch(query as string);
@@ -27,5 +34,16 @@ export class LogPlayState {
         return ctx.patchState({
             searchedGameResults: res,
         });
+    }
+
+    @Action(FetchExpansionsForGame)
+    fetchExpansionsForGame(ctx: StateContext<LogPlayStateModel>, { id }: FetchExpansionsForGame) {
+        return this._boardGameService.getExpansionsForGame(id).pipe(
+            tap((res) => {
+                return ctx.patchState({
+                    expansionsApi: res,
+                });
+            })
+        );
     }
 }
