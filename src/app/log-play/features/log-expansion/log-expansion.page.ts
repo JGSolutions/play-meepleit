@@ -7,15 +7,15 @@ import { Router } from '@angular/router';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 
 @Component({
-    selector: 'app-play-expansions',
-    templateUrl: './play-expansions.page.html',
-    styleUrls: ['./play-expansions.page.scss'],
+    selector: 'app-log-expansion',
+    templateUrl: './log-expansion.page.html',
+    styleUrls: ['./log-expansion.page.scss'],
     imports: [
         MatButtonModule,
         MatToolbarModule
     ]
 })
-export class PlayExpansionsPage implements OnInit {
+export class LogExpansionPage implements OnInit {
     private _store = inject(Store);
     private titleService = inject(Title);
     private _router = inject(Router);

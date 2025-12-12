@@ -5,7 +5,7 @@ import { PlaySearchPage } from './log-play/features/play-search/play-search.page
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
 import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
-import { PlayExpansionsPage } from './log-play/features/play-expanions/play-expansions.page';
+import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -31,7 +31,7 @@ export const routes: Routes = [
         ],
         children: [
             { path: 'search', component: PlaySearchPage },
-            { path: 'expansion', component: PlayExpansionsPage },
+            { path: 'expansion', component: LogExpansionPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },

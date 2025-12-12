@@ -37,7 +37,7 @@ export class PlaySearchPage implements OnInit {
     onItemClickHandler(evt: IGameItemData) {
         // this.run(evt.name);
 
-        // this._router.navigate(['/', 'plays', 'add', id]);
+        this._router.navigate(['/', 'log-play', 'expansion']);
         this._store.dispatch(new FetchExpansionsForGame(evt.id));
         // console.log(evt);
     }
