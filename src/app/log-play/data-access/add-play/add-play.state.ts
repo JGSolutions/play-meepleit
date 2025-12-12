@@ -2,7 +2,7 @@ import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/st
 import { inject, Injectable } from '@angular/core';
 import { AddPlayStateModel } from './add-play.types';
 import { SearchGame } from './add-play.actions';
-import { SearchBoardGamesService } from '../../../shared/services/search-board-game.service';
+import { BoardGameService } from '../../../shared/services/board-game.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<AddPlayStateModel>({
@@ -13,7 +13,7 @@ import { SearchBoardGamesService } from '../../../shared/services/search-board-g
 })
 @Injectable()
 export class AddPlayState {
-    private _searchBoardGameService = inject(SearchBoardGamesService);
+    private _searchBoardGameService = inject(BoardGameService);
 
     @Selector()
     static searchedGameResults(state: AddPlayStateModel) {

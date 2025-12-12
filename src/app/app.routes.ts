@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
-import { SearchBoardGamesService } from './shared/services/search-board-game.service';
+import { BoardGameService } from './shared/services/board-game.service';
 import { PlaySearchPage } from './log-play/features/play-search/play-search.page';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
@@ -26,7 +26,7 @@ export const routes: Routes = [
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-            SearchBoardGamesService,
+            BoardGameService,
             importProvidersFrom(NgxsModule.forFeature([AddPlayState]))
         ],
         children: [

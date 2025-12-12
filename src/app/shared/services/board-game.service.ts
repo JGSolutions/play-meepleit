@@ -1,9 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { IGameBoardExpansion } from '../types/board-game.types';
 
 @Injectable()
-export class SearchBoardGamesService {
+export class BoardGameService {
     private _http = inject(HttpClient);
     private _clientAlgoliasearch!: SearchClient;
 
@@ -14,6 +17,10 @@ export class SearchBoardGamesService {
     // public getGameDetails(id: string): Observable<IGameBoardDetails> {
     //     return this._http.get<IGameBoardDetails>(`${environment.cloudServerApi}/game-profile?id=${ id }`);
     // }
+
+    public getExpansionForGame(id: string): Observable<IGameBoardExpansion> {
+        return this._http.get<IGameBoardExpansion>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
+    }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async fullTextSearch(query: string): Promise<any[]> {
