@@ -35,16 +35,5 @@ export const routes: Routes = [
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
-    // {
-    //     path: 'play-log/add',
-    //     component: AddPlayLogComponent,
-    //     children: [
-    //         { path: '', redirectTo: 'search', pathMatch: 'full' },
-    //         { path: 'search', component: GameSearchStepComponent },
-    //         { path: 'expansion', component: ExpansionSelectStepComponent },
-    //         { path: 'faction', component: FactionSelectStepComponent },
-    //         { path: 'details', component: PlayDetailsStepComponent }
-    //     ]
-    // },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },
 ];
