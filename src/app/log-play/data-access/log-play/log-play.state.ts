@@ -1,28 +1,28 @@
 import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { AddPlayStateModel } from './add-play.types';
-import { SearchGame } from './add-play.actions';
+import { LogPlayStateModel } from './log-play.types';
+import { SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 
 @SelectorOptions({ injectContainerState: false })
-@State<AddPlayStateModel>({
-    name: 'addPlay',
+@State<LogPlayStateModel>({
+    name: 'logPlay',
     defaults: {
         searchedGameResults: undefined
     },
 })
 @Injectable()
-export class AddPlayState {
-    private _searchBoardGameService = inject(BoardGameService);
+export class LogPlayState {
+    private _boardGameService = inject(BoardGameService);
 
     @Selector()
-    static searchedGameResults(state: AddPlayStateModel) {
+    static searchedGameResults(state: LogPlayStateModel) {
         return state.searchedGameResults;
     }
 
     @Action(SearchGame)
-    async searchGame(ctx: StateContext<AddPlayStateModel>, { query }: SearchGame) {
-        const res = await this._searchBoardGameService.fullTextSearch(query as string);
+    async searchGame(ctx: StateContext<LogPlayStateModel>, { query }: SearchGame) {
+        const res = await this._boardGameService.fullTextSearch(query as string);
 
         return ctx.patchState({
             searchedGameResults: res,

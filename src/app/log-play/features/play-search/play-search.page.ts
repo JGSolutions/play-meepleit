@@ -7,9 +7,9 @@ import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
-import { AddPlayState } from '../../data-access/add-play/add-play.state';
+import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { SearchGame } from '../../data-access/add-play/add-play.actions';
+import { SearchGame } from '../../data-access/log-play/log-play.actions';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 // import { AI, getGenerativeModel } from '@angular/fire/ai';
@@ -28,7 +28,7 @@ export class PlaySearchPage implements OnInit {
     private _router = inject(Router);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected searchedGameResults = this._store.selectSignal(AddPlayState.searchedGameResults);
+    protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
 
     ngOnInit() {
         this._titleService.setTitle('Add Play');

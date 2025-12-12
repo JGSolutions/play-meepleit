@@ -4,7 +4,7 @@ import { BoardGameService } from './shared/services/board-game.service';
 import { PlaySearchPage } from './log-play/features/play-search/play-search.page';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
-import { AddPlayState } from './log-play/data-access/add-play/add-play.state';
+import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
 import { PlayExpansionsPage } from './log-play/features/play-expanions/play-expansions.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
@@ -27,7 +27,7 @@ export const routes: Routes = [
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
             BoardGameService,
-            importProvidersFrom(NgxsModule.forFeature([AddPlayState]))
+            importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],
         children: [
             { path: 'search', component: PlaySearchPage },
