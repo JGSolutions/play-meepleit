@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -10,7 +10,6 @@ import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, SearchGame } from '../../data-access/log-play/log-play.actions';
-import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 // import { AI, getGenerativeModel } from '@angular/fire/ai';
 
@@ -19,7 +18,6 @@ import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
     imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon, GameItem],
-    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {
     // private _ai = inject(AI);
@@ -35,11 +33,8 @@ export class PlaySearchPage implements OnInit {
     }
 
     onItemClickHandler(evt: IGameItemData) {
-        // this.run(evt.name);
-
         this._router.navigate(['/', 'log-play', 'expansion']);
         this._store.dispatch(new FetchExpansionsForGame(evt.id));
-        // console.log(evt);
     }
 
     // async run(game: string) {
@@ -100,10 +95,8 @@ export class PlaySearchPage implements OnInit {
     //     console.log(text);
     // }
 
-    protected onSignOut() {
-        this._store.dispatch(new SignOut()).subscribe(() => {
-            this._router.navigate(['/', 'login']);
-        });
+    protected goBack() {
+        this._router.navigate(['/', 'plays']);
     }
 
     protected searchHander(): void {
