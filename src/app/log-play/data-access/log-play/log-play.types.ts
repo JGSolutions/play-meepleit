@@ -1,7 +1,7 @@
-import { IGameBoardExpansion } from "../../../shared/types/board-game.types";
+import { IGameBoardDetail } from "../../../shared/types/board-game.types";
 
 export interface LogPlayStateModel {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     searchedGameResults: any[] | undefined;
-    expansionsApi: IGameBoardExpansion[] | undefined;
+    expansionsApi: IGameBoardDetail[] | undefined;
 }

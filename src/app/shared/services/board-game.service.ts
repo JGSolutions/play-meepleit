@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { IGameBoardDetails, IGameBoardExpansion } from '../types/board-game.types';
+import { IGameBoardDetail } from '../types/board-game.types';
 
 @Injectable()
 export class BoardGameService {
@@ -14,12 +14,12 @@ export class BoardGameService {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
     }
 
-    public getGameDetails(id: string): Observable<IGameBoardDetails> {
-        return this._http.get<IGameBoardDetails>(`${environment.cloudServerApi}/game-profile?id=${ id }`);
+    public getGameDetails(id: string): Observable<IGameBoardDetail> {
+        return this._http.get<IGameBoardDetail>(`${environment.cloudServerApi}/game-profile?id=${ id }`);
     }
 
-    public getExpansionsForGame(id: string): Observable<IGameBoardExpansion[]> {
-        return this._http.get<IGameBoardExpansion[]>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
+    public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
+        return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

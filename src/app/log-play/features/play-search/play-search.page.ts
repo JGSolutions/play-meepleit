@@ -9,7 +9,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { SearchGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, SearchGame } from '../../data-access/log-play/log-play.actions';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 // import { AI, getGenerativeModel } from '@angular/fire/ai';
@@ -31,15 +31,15 @@ export class PlaySearchPage implements OnInit {
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
 
     ngOnInit() {
-        this._titleService.setTitle('Add Play');
+        this._titleService.setTitle('Log Play');
     }
 
     onItemClickHandler(evt: IGameItemData) {
         // this.run(evt.name);
 
         // this._router.navigate(['/', 'plays', 'add', id]);
-
-        console.log(evt);
+        this._store.dispatch(new FetchExpansionsForGame(evt.id));
+        // console.log(evt);
     }
 
     // async run(game: string) {

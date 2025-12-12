@@ -41,7 +41,7 @@ export class LogPlayState {
         return this._boardGameService.getExpansionsForGame(id).pipe(
             tap((res) => {
                 return ctx.patchState({
-                    expansionsApi: res,
+                    expansionsApi: res.results,
                 });
             })
         );
