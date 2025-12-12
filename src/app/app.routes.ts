@@ -22,7 +22,7 @@ export const routes: Routes = [
     },
     {
         path: 'log-play',
-        loadComponent: () => import('./log-play/features/play-list-shell/plays-list-shell.page').then(mod => mod.PlaysListShellPage),
+        loadComponent: () => import('./log-play/features/log-play-shell/log-play-shell.page').then(mod => mod.LogPlayShellPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
@@ -32,7 +32,7 @@ export const routes: Routes = [
         children: [
             { path: 'search', component: PlaySearchPage },
             { path: 'expansion', component: PlayExpansionsPage },
-            { path: '', redirectTo: 'list', pathMatch: 'full' },
+            { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
     // {
