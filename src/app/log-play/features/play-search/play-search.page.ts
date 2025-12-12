@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -19,7 +19,7 @@ import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
     styleUrls: ['./play-search.page.scss'],
     imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon, GameItem],
 })
-export class PlaySearchPage implements OnInit {
+export class PlaySearchPage {
     // private _ai = inject(AI);
     private _titleService = inject(Title);
     private _store = inject(Store);
@@ -28,13 +28,21 @@ export class PlaySearchPage implements OnInit {
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
 
-    ngOnInit() {
+    constructor() {
         this._titleService.setTitle('Log Play');
     }
 
     onItemClickHandler(evt: IGameItemData) {
-        this._router.navigate(['/', 'log-play', 'expansion']);
+        // this._router.navigate(['/', 'log-play', 'expansion']);
         this._store.dispatch(new FetchExpansionsForGame(evt.id));
+
+        /**
+         * 1. fetch expansions for game
+         * 2. check if fractions and senarios exist for game.
+         * 3. if yes, make a firestore request, if no make a request for AI to get details and populate firestore
+         * 4. Once data is populated, navigate to proper page. Starting with expansion page.
+         * then navigate to faction page then scenario page.
+         */
     }
 
     // async run(game: string) {
