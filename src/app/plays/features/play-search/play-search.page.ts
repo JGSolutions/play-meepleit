@@ -22,7 +22,7 @@ import { AI, getGenerativeModel } from '@angular/fire/ai';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaySearchPage implements OnInit {
-    private _vertexAI = inject(AI);
+    private _ai = inject(AI);
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -35,37 +35,43 @@ export class PlaySearchPage implements OnInit {
     }
 
     onItemClickHandler(evt: IGameItemData) {
-        this.run(evt.name);
+        // this.run(evt.name);
 
         // this._router.navigate(['/', 'plays', 'add', id]);
+
+        console.log(evt);
     }
 
     async run(game: string) {
-        const model = getGenerativeModel(this._vertexAI,{
-            model: "gemini-2.5-pro",
+        const model = getGenerativeModel(this._ai, {
+            model: "gemini-3-pro-preview",
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             tools: [{ googleSearch: {} } as any]
         });
 
         const promptFaction = `
-          You are an assistant that extracts structured data about board games.
+        You are an assistant that extracts structured data about board games.
 
-          Task: Given the name of a board game, return its factions, scenarios.
-          Output must be valid JSON only.
+        Task: Given the name of a board game, return its factions and scenarios only for base game.
 
-          Game: ${game}
+        Definitions:
+        - "Factions": Any distinct playable groups, corporations, civilizations, investigators, spirits, houses, clans, or asymmetric roles available to players.
 
-          Rules:
-          - If the game has no factions, return an empty array for factions.
-          - If the game has no scenarios, return an empty array for scenarios.
-          - Always use the most common or official names.
+        Game: ${game}
 
-          JSON format:
-          {
+        Rules:
+        - If the game has no asymmetric player roles, return an empty array for factions.
+        - If the game has no scenarios, return an empty array for scenarios.
+        - Always use the most common or official names.
+
+        Output must be valid JSON only.
+
+        JSON format:
+        {
             "factions": [],
             "scenarios": [],
-          }
-        `;
+        }
+    `;
 
         // const promptFactionNoExpansions = `
         //   You are an assistant that extracts structured data about board games.
@@ -100,9 +106,7 @@ export class PlaySearchPage implements OnInit {
         });
     }
 
-    protected searchHander() {
-        const searchValue = this.searchControl.value ?? '';
-
-        this._store.dispatch(new SearchGame(searchValue));
+    protected searchHander(): void {
+        this._store.dispatch(new SearchGame(this.searchControl.value ?? ''));
     }
 }
