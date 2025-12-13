@@ -1,7 +1,7 @@
 import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
+import { FetchExpansionsForGame, FetchExsitingGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -61,6 +61,18 @@ export class LogPlayState {
                 return ctx.patchState({
                     featureGameDetails: res,
                 });
+            })
+        );
+    }
+
+    @Action(FetchExsitingGameFeatureDetailsFromFirestore)
+    fetchExsitingGameFeatureDetailsFromFirestore(ctx: StateContext<LogPlayStateModel>, { id }: FetchExsitingGameFeatureDetailsFromFirestore) {
+        return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
+            tap((res) => {
+                console.log(res);
+                // return ctx.patchState({
+                //     featureGameDetails: res,
+                // });
             })
         );
     }

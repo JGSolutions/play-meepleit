@@ -9,7 +9,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, FetchExsitingGameFeatureDetailsFromFirestore, SearchGame } from '../../data-access/log-play/log-play.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -40,12 +40,13 @@ export class PlaySearchPage {
     protected onItemClickHandler(evt: IGameItemData): void {
         this._store.dispatch([
             new FetchExpansionsForGame(evt.id),
-            new FetchFeatureGameDetails(evt.id)
+            // new FetchFeatureGameDetails(evt.id),
+            new FetchExsitingGameFeatureDetailsFromFirestore(evt.id)
         ]);
 
         /**
          * 1. fetch expansions for game
-         * 2. check if fractions and senarios exist for game.
+         * 2. check if fractions and senarios exist for game in firestore.
          * 3. if yes, make a firestore request, if no make a request for AI to get details and populate firestore
          * 4. Once data is populated, navigate to proper page. Starting with expansion page.
          * then navigate to faction page then scenario page.
@@ -72,6 +73,15 @@ export class PlaySearchPage {
                 details as IGameFeatureDetails,
                 expansions as IGameBoardDetail[]
             );
+
+        //     if (details.factions.length > 0) {
+        //         this._navigateToStep('faction');
+        //     }
+
+        //     if (details.scenarios.length > 0) {
+        //         this._navigateToStep('scenario');
+        // }
+
             this._navigateToStep(nextStep);
         });
     }
