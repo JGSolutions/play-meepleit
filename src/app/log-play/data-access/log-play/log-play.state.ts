@@ -1,7 +1,7 @@
 import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, SearchGame } from './log-play.actions';
+import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { tap } from 'rxjs';
 
@@ -11,6 +11,7 @@ import { tap } from 'rxjs';
     defaults: {
         searchedGameResults: undefined,
         expansionsApi: undefined,
+        featureGameDetails: undefined,
     },
 })
 @Injectable()
@@ -42,6 +43,17 @@ export class LogPlayState {
             tap((res) => {
                 return ctx.patchState({
                     expansionsApi: res.results,
+                });
+            })
+        );
+    }
+
+    @Action(FetchFeatureGameDetails)
+    fetchFeatureGameDetails(ctx: StateContext<LogPlayStateModel>, { id }: FetchFeatureGameDetails) {
+        return this._boardGameService.getFeatureGameDetails(id).pipe(
+            tap((res) => {
+                return ctx.patchState({
+                    featureGameDetails: res,
                 });
             })
         );

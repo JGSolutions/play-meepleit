@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { IGameBoardDetail } from '../types/board-game.types';
+import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
 
 @Injectable()
 export class BoardGameService {
@@ -20,6 +20,10 @@ export class BoardGameService {
 
     public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
         return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
+    }
+
+    public getFeatureGameDetails(id: string): Observable<IGameFeatureDetails> {
+        return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

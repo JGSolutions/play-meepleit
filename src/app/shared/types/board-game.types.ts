@@ -19,3 +19,8 @@ export interface IGameBoardDetail {
     weight: number;
     type: string;
 }
+
+export interface IGameFeatureDetails {
+    factions: string[];
+    scenarios: string[];
+}

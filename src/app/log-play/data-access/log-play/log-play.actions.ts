@@ -10,3 +10,8 @@ export class FetchExpansionsForGame {
     static readonly type = '[LogPlay] FetchExpansionsForGame';
     constructor(public id: string) {}
 }
+
+export class FetchFeatureGameDetails {
+    static readonly type = '[LogPlay] FetchFeatureGameDetails';
+    constructor(public id: string) {}
+}
