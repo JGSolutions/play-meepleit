@@ -4,6 +4,7 @@ import { LogPlayStateModel } from './log-play.types';
 import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { tap } from 'rxjs';
+import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -26,6 +27,11 @@ export class LogPlayState {
     @Selector()
     static expansionsApi(state: LogPlayStateModel) {
         return state.expansionsApi;
+    }
+
+    @Selector()
+    static featureGameDetails(state: LogPlayStateModel): IGameFeatureDetails | undefined {
+        return state?.featureGameDetails;
     }
 
     @Action(SearchGame)
