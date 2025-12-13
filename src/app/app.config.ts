@@ -4,10 +4,9 @@ import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
-import { getAnalytics, provideAnalytics, ScreenTrackingService, UserTrackingService } from '@angular/fire/analytics';
+import { ScreenTrackingService, UserTrackingService } from '@angular/fire/analytics';
 import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
-// import { getAI, provideAI, GoogleAIBackend } from '@angular/fire/ai';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
@@ -34,7 +33,6 @@ export const appConfig: ApplicationConfig = {
             return firestore;
         }),
         provideAuth(() => getAuth()),
-        provideAnalytics(() => getAnalytics()),
-        // provideAI(() => getAI(getApp(), { backend: new GoogleAIBackend() })),
+        // provideAnalytics(() => getAnalytics()),
     ]
 };
