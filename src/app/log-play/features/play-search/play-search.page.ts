@@ -11,7 +11,9 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from '../../data-access/log-play/log-play.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
-import { filter } from 'rxjs';
+import { combineLatest, filter, take } from 'rxjs';
+import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 
 @Component({
     selector: 'app-play-search',
@@ -32,24 +34,10 @@ export class PlaySearchPage {
     constructor() {
         this._titleService.setTitle('Search Game');
 
-        this.featureGameDetails$.pipe(
-            filter((res) => !!res)
-        ).subscribe((res) => {
-            console.log('featureGameDetails', res);
-        });
-
-        this.expansionsApi$.pipe(
-            filter((res) => !!res)
-        ).subscribe((res) => {
-            console.log('expansionsApi', res);
-
-            if (res.length > 0) {
-                this._router.navigate(['/', 'plays', 'expansion']);
-            }
-        });
+        this._setupFlowListener();
     }
 
-    onItemClickHandler(evt: IGameItemData) {
+    protected onItemClickHandler(evt: IGameItemData): void {
         this._store.dispatch([
             new FetchExpansionsForGame(evt.id),
             new FetchFeatureGameDetails(evt.id)
@@ -70,5 +58,53 @@ export class PlaySearchPage {
 
     protected searchHander(): void {
         this._store.dispatch(new SearchGame(this.searchControl.value ?? ''));
+    }
+
+    private _setupFlowListener() {
+        combineLatest([
+            this.featureGameDetails$,
+            this.expansionsApi$
+        ]).pipe(
+            filter(([details, expansions]) => !!details && !!expansions),
+            take(1)
+        ).subscribe(([details, expansions]) => {
+            const nextStep = this._resolveNextStep(
+                details as IGameFeatureDetails,
+                expansions as IGameBoardDetail[]
+            );
+            this._navigateToStep(nextStep);
+        });
+    }
+
+    private _resolveNextStep(details: IGameFeatureDetails, expansions: IGameBoardDetail[]) {
+        if (expansions.length > 0) {
+            return 'expansion';
+        }
+
+        if (details.factions.length > 0) {
+            return 'faction';
+        }
+
+        if (details.scenarios.length > 0) {
+            return 'scenario';
+        }
+
+        return 'summary';
+    }
+
+    private _navigateToStep(step: PlayFlowStep) {
+        switch (step) {
+            case 'expansion':
+                this._router.navigate(['/', 'log-play', 'expansion']);
+                break;
+            case 'faction':
+                this._router.navigate(['/', 'log-play', 'faction']);
+                break;
+            case 'scenario':
+                this._router.navigate(['/', 'log-play', 'scenario']);
+                break;
+            default:
+                this._router.navigate(['/', 'log-play', 'summary']);
+        }
     }
 }

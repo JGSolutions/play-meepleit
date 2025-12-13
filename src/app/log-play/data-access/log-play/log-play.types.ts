@@ -6,3 +6,9 @@ export interface LogPlayStateModel {
     expansionsApi: IGameBoardDetail[] | undefined;
     featureGameDetails: IGameFeatureDetails | undefined;
 }
+
+export type PlayFlowStep =
+    | 'expansion'
+    | 'faction'
+    | 'scenario'
+    | 'summary';
