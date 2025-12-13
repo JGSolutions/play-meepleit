@@ -1,10 +1,12 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
+import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
-import { SignOut } from '../../../shared/data-access/user/user.actions';
+import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
+import { GameItem } from '../../../shared/ui/game-item/game-item';
 
 @Component({
     selector: 'app-log-expansion',
@@ -12,21 +14,22 @@ import { SignOut } from '../../../shared/data-access/user/user.actions';
     styleUrls: ['./log-expansion.page.scss'],
     imports: [
         MatButtonModule,
+        MatIconModule,
+        GameItem,
         MatToolbarModule
     ]
 })
-export class LogExpansionPage implements OnInit {
+export class LogExpansionPage {
     private _store = inject(Store);
-    private titleService = inject(Title);
-    private _router = inject(Router);
+    private _titleService = inject(Title);
 
-    ngOnInit() {
-        this.titleService.setTitle('Play Expansions');
+    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
+
+    constructor() {
+        this._titleService.setTitle('Select Expansion');
     }
 
-    protected onSignOut() {
-        this._store.dispatch(new SignOut()).subscribe(() => {
-            this._router.navigate(['/', 'login'])
-        });
+    protected onItemClickHandler(evt: IGameItemData): void {
+        console.log(evt);
     }
 }

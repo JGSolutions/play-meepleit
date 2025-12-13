@@ -49,3 +49,12 @@ body {
 .toolbar-spacer {
     flex: 1 1 auto;
 }
+
+.search-result-list {
+    list-style: none;
+    padding: 0 16px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

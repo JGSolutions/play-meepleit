@@ -1,1 +1,18 @@
-<h2>Select Expansion</h2>
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button>
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <span>Select Expansions</span>
+    <span class="toolbar-spacer"></span>
+</mat-toolbar>
+
+<ul class="search-result-list">
+    @for (game of $expansionsApi(); track game.id) {
+    <li>
+        <app-game-item [data]="game"
+            (itemClickHandler)="onItemClickHandler($event)">
+        </app-game-item>
+    </li>
+    }
+</ul>
