@@ -9,8 +9,9 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchExpansionsForGame, SearchGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, FetchFeatureGameDetails, SearchGame } from '../../data-access/log-play/log-play.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
+import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-play-search',
@@ -25,13 +26,34 @@ export class PlaySearchPage {
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
+    protected featureGameDetails$ = this._store.select(LogPlayState.featureGameDetails);
+    protected expansionsApi$ = this._store.select(LogPlayState.expansionsApi);
 
     constructor() {
-        this._titleService.setTitle('Log Play');
+        this._titleService.setTitle('Search Game');
+
+        this.featureGameDetails$.pipe(
+            filter((res) => !!res)
+        ).subscribe((res) => {
+            console.log('featureGameDetails', res);
+        });
+
+        this.expansionsApi$.pipe(
+            filter((res) => !!res)
+        ).subscribe((res) => {
+            console.log('expansionsApi', res);
+
+            if (res.length > 0) {
+                this._router.navigate(['/', 'plays', 'expansion']);
+            }
+        });
     }
 
     onItemClickHandler(evt: IGameItemData) {
-        this._store.dispatch(new FetchExpansionsForGame(evt.id));
+        this._store.dispatch([
+            new FetchExpansionsForGame(evt.id),
+            new FetchFeatureGameDetails(evt.id)
+        ]);
 
         /**
          * 1. fetch expansions for game
