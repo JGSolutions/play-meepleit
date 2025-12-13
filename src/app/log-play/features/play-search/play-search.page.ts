@@ -9,7 +9,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchExpansionsForGame, FetchExsitingGameFeatureDetailsFromFirestore, SearchGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame } from '../../data-access/log-play/log-play.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -41,7 +41,7 @@ export class PlaySearchPage {
         this._store.dispatch([
             new FetchExpansionsForGame(evt.id),
             // new FetchFeatureGameDetails(evt.id),
-            new FetchExsitingGameFeatureDetailsFromFirestore(evt.id)
+            new FetchGameFeatureDetailsFromFirestore(evt.id)
         ]);
 
         /**

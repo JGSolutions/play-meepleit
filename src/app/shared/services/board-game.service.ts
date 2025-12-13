@@ -4,7 +4,7 @@ import { algoliasearch, SearchClient } from 'algoliasearch';
 import { from, map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
-import { doc, Firestore, getDoc } from '@angular/fire/firestore';
+import { doc, Firestore, getDoc, setDoc } from '@angular/fire/firestore';
 
 @Injectable()
 export class BoardGameService {
@@ -38,6 +38,11 @@ export class BoardGameService {
                     : null
             )
         );
+    }
+
+    public saveFeatureGameDetailsToFirestore(id: string, details: IGameFeatureDetails): Observable<void> {
+        const docRef = doc(this.firestore, this._path, id);
+        return from(setDoc(docRef, details));
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

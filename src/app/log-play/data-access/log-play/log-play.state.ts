@@ -1,9 +1,9 @@
-import { Action, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, FetchExsitingGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { tap } from 'rxjs';
+import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
@@ -18,6 +18,7 @@ import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 @Injectable()
 export class LogPlayState {
     private _boardGameService = inject(BoardGameService);
+    private _store = inject(Store);
 
     @Selector()
     static searchedGameResults(state: LogPlayStateModel) {
@@ -36,10 +37,10 @@ export class LogPlayState {
 
     @Action(SearchGame)
     async searchGame(ctx: StateContext<LogPlayStateModel>, { query }: SearchGame) {
-        const res = await this._boardGameService.fullTextSearch(query as string);
+        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);
 
         return ctx.patchState({
-            searchedGameResults: res,
+            searchedGameResults,
         });
     }
 
@@ -58,21 +59,32 @@ export class LogPlayState {
     fetchFeatureGameDetails(ctx: StateContext<LogPlayStateModel>, { id }: FetchFeatureGameDetails) {
         return this._boardGameService.getFeatureGameDetails(id).pipe(
             tap((res) => {
-                return ctx.patchState({
+                ctx.patchState({
                     featureGameDetails: res,
                 });
+
+                // Save to Firestore for caching (fire-and-forget)
+                this._boardGameService.saveFeatureGameDetailsToFirestore(id, res)
+                    .subscribe({
+                        error: (err) => console.error('Failed to cache to Firestore:', err)
+                    });
             })
         );
     }
 
-    @Action(FetchExsitingGameFeatureDetailsFromFirestore)
-    fetchExsitingGameFeatureDetailsFromFirestore(ctx: StateContext<LogPlayStateModel>, { id }: FetchExsitingGameFeatureDetailsFromFirestore) {
+    @Action(FetchGameFeatureDetailsFromFirestore)
+    fetchGameFeatureDetailsFromFirestore(ctx: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
         return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
-            tap((res) => {
-                console.log(res);
-                // return ctx.patchState({
-                //     featureGameDetails: res,
-                // });
+            switchMap((res) => {
+                if (res === null) {
+                    return this._store.dispatch(new FetchFeatureGameDetails(id));
+                }
+
+                ctx.patchState({
+                    featureGameDetails: res,
+                });
+
+                return of(null);
             })
         );
     }
