@@ -40,17 +40,8 @@ export class PlaySearchPage {
     protected onItemClickHandler(evt: IGameItemData): void {
         this._store.dispatch([
             new FetchExpansionsForGame(evt.id),
-            // new FetchFeatureGameDetails(evt.id),
             new FetchGameFeatureDetailsFromFirestore(evt.id)
         ]);
-
-        /**
-         * 1. fetch expansions for game
-         * 2. check if fractions and senarios exist for game in firestore.
-         * 3. if yes, make a firestore request, if no make a request for AI to get details and populate firestore
-         * 4. Once data is populated, navigate to proper page. Starting with expansion page.
-         * then navigate to faction page then scenario page.
-         */
     }
 
     protected goBack() {

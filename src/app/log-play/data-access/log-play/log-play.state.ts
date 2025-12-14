@@ -63,24 +63,20 @@ export class LogPlayState {
                     featureGameDetails: res,
                 });
 
-                // Save to Firestore for caching (fire-and-forget)
-                this._boardGameService.saveFeatureGameDetailsToFirestore(id, res)
-                    .subscribe({
-                        error: (err) => console.error('Failed to cache to Firestore:', err)
-                    });
+                this._boardGameService.saveFeatureGameDetailsToFirestore(id, res).subscribe();
             })
         );
     }
 
     @Action(FetchGameFeatureDetailsFromFirestore)
-    fetchGameFeatureDetailsFromFirestore(ctx: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
+    fetchGameFeatureDetailsFromFirestore({ patchState }: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
         return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
             switchMap((res) => {
                 if (res === null) {
                     return this._store.dispatch(new FetchFeatureGameDetails(id));
                 }
 
-                ctx.patchState({
+                patchState({
                     featureGameDetails: res,
                 });
 
