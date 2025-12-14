@@ -2,7 +2,8 @@ import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-
+import { Store } from '@ngxs/store';
+import { LogPlayState } from '../../data-access/log-play/log-play.state';
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -14,8 +15,13 @@ import { Title } from '@angular/platform-browser';
 })
 export class LogFactionPage {
     private titleService = inject(Title);
+    private _store = inject(Store);
+
+    private $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
 
     constructor() {
         this.titleService.setTitle('Log Faction');
+
+        console.log(this.$gameFeatureDetails());
     }
 }
