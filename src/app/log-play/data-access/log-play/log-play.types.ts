@@ -6,11 +6,11 @@ export interface LogPlayStateModel {
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
     selectedLogPlay: {
-        game: ISelectedGame;
-        expansion: ISelectedGame;
-        faction: string;
-        scenario: string;
-    } | undefined;
+        game: ISelectedGame | undefined;
+        expansion: ISelectedGame | undefined;
+        faction: string | undefined;
+        scenario: string | undefined;
+    };
 }
 
 export interface ISelectedGame {

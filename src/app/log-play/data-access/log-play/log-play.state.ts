@@ -14,7 +14,12 @@ import { patch } from '@ngxs/store/operators';
         searchedGameResults: undefined,
         expansionsApi: undefined,
         gameFeatureDetails: undefined,
-        selectedLogPlay: undefined,
+        selectedLogPlay: {
+            game: undefined,
+            expansion: undefined,
+            faction: undefined,
+            scenario: undefined,
+        }
     },
 })
 @Injectable()
@@ -38,8 +43,13 @@ export class LogPlayState {
     }
 
     @Selector()
-    static selectedLogPlayGame(state: LogPlayStateModel) {
+    static selectedLogPlayGame(state: LogPlayStateModel): ISelectedGame | undefined {
         return state?.selectedLogPlay?.game;
+    }
+
+    @Selector()
+    static selectedLogPlayExpansion(state: LogPlayStateModel): ISelectedGame | undefined {
+        return state?.selectedLogPlay?.expansion;
     }
 
     @Selector([
