@@ -4,7 +4,19 @@ export interface LogPlayStateModel {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     searchedGameResults: any[] | undefined;
     expansionsApi: IGameBoardDetail[] | undefined;
-    featureGameDetails: Record<string, IGameFeatureDetails> | undefined;
+    gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
+    selectedLogPlay: {
+        game: ISelectedGame;
+        expansion: ISelectedGame;
+        faction: string;
+        scenario: string;
+    } | undefined;
+}
+
+export interface ISelectedGame {
+    id: string;
+    name: string;
+    image: string
 }
 
 export type PlayFlowStep =

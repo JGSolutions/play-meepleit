@@ -1,7 +1,7 @@
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame } from './log-play.actions';
+import { ISelectedGame, LogPlayStateModel } from './log-play.types';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame, SetSelectedGame } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -13,7 +13,8 @@ import { patch } from '@ngxs/store/operators';
     defaults: {
         searchedGameResults: undefined,
         expansionsApi: undefined,
-        featureGameDetails: undefined,
+        gameFeatureDetails: undefined,
+        selectedLogPlay: undefined,
     },
 })
 @Injectable()
@@ -32,8 +33,28 @@ export class LogPlayState {
     }
 
     @Selector()
-    static featureGameDetails(state: LogPlayStateModel): Record<string, IGameFeatureDetails> | undefined {
-        return state?.featureGameDetails;
+    static gameFeatureDetails(state: LogPlayStateModel): Record<string, IGameFeatureDetails> | undefined {
+        return state?.gameFeatureDetails;
+    }
+
+    @Selector()
+    static selectedLogPlayGame(state: LogPlayStateModel) {
+        return state?.selectedLogPlay?.game;
+    }
+
+    @Selector([
+        LogPlayState.selectedLogPlayGame,
+        LogPlayState.gameFeatureDetails
+    ])
+    static gameFeatureDetailsForGame(
+        game: ISelectedGame | undefined,
+        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined
+    ) {
+        if (!game || !gameFeatureDetails) {
+            return;
+        }
+
+        return gameFeatureDetails?.[game.id];
     }
 
     @Action(SearchGame)
@@ -62,7 +83,7 @@ export class LogPlayState {
             tap((res) => {
                 setState(
                     patch<LogPlayStateModel>({
-                        featureGameDetails: patch({
+                        gameFeatureDetails: patch({
                             [id]: res,
                         }),
                     })
@@ -83,13 +104,28 @@ export class LogPlayState {
 
                 setState(
                     patch<LogPlayStateModel>({
-                        featureGameDetails: patch({
+                        gameFeatureDetails: patch({
                             [id]: res,
                         }),
                     })
                 );
 
                 return of(null);
+            })
+        );
+    }
+
+    @Action(SetSelectedGame)
+    setSelectedGame({ setState }: StateContext<LogPlayStateModel>, { id, name, image }: SetSelectedGame) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    game: {
+                        id,
+                        name,
+                        image,
+                    },
+                }),
             })
         );
     }

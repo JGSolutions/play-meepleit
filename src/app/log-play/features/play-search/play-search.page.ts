@@ -9,7 +9,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -19,7 +19,14 @@ import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
     selector: 'app-play-search',
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
-    imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, MatToolbarModule, MatIcon, GameItem],
+    imports: [
+        MatButtonModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        MatToolbarModule,
+        MatIcon,
+        GameItem
+    ],
 })
 export class PlaySearchPage {
     private _titleService = inject(Title);
@@ -28,17 +35,17 @@ export class PlaySearchPage {
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
-    protected featureGameDetails$ = this._store.select(LogPlayState.featureGameDetails);
     protected expansionsApi$ = this._store.select(LogPlayState.expansionsApi);
+    protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
 
     constructor() {
         this._titleService.setTitle('Search Game');
-
         this._setupFlowListener();
     }
 
     protected onItemClickHandler(evt: IGameItemData): void {
         this._store.dispatch([
+            new SetSelectedGame(evt.id, evt.name, 'jdjdj'),
             new FetchExpansionsForGame(evt.id),
             new FetchGameFeatureDetailsFromFirestore(evt.id)
         ]);
@@ -54,26 +61,18 @@ export class PlaySearchPage {
 
     private _setupFlowListener() {
         combineLatest([
-            this.featureGameDetails$,
-            this.expansionsApi$
+            this.expansionsApi$,
+            this.gameFeatureDetailsForGame$
         ]).pipe(
-            filter(([details, expansions]) => !!details && !!expansions),
+            filter(([expansions, gameFeatureDetailsForGame]) => !!expansions && !!gameFeatureDetailsForGame),
             take(1)
-        ).subscribe(([details, expansions]) => {
-            // const nextStep = this._resolveNextStep(
-            //     details as IGameFeatureDetails,
-            //     expansions as IGameBoardDetail[]
-            // );
+        ).subscribe(([expansions, gameFeatureDetailsForGame]) => {
+            const nextStep = this._resolveNextStep(
+                gameFeatureDetailsForGame as IGameFeatureDetails,
+                expansions as IGameBoardDetail[]
+            );
 
-        //     if (details.factions.length > 0) {
-        //         this._navigateToStep('faction');
-        //     }
-
-        //     if (details.scenarios.length > 0) {
-        //         this._navigateToStep('scenario');
-        // }
-
-            // this._navigateToStep(nextStep);
+            this._navigateToStep(nextStep);
         });
     }
 

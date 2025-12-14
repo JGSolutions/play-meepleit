@@ -20,3 +20,8 @@ export class FetchGameFeatureDetailsFromFirestore {
     static readonly type = '[LogPlay] FetchGameFeatureDetailsFromFirestore';
     constructor(public id: string) {}
 }
+
+export class SetSelectedGame {
+    static readonly type = '[LogPlay] SetSelectedGame';
+    constructor(public id: string, public name: string, public image: string) {}
+}
