@@ -25,3 +25,8 @@ export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(public id: string, public name: string, public image: string) {}
 }
+
+export class SetSelectedExpansion {
+    static readonly type = '[LogPlay] SetSelectedExpansion';
+    constructor(public id: string, public name: string, public image: string) {}
+}

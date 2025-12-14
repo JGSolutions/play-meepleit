@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchGameFeatureDetailsFromFirestore } from '../../data-access/log-play/log-play.actions';
+import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
 
 @Component({
     selector: 'app-log-expansion',
@@ -31,6 +31,9 @@ export class LogExpansionPage {
     }
 
     protected onItemClickHandler(evt: IGameItemData): void {
-        this._store.dispatch(new FetchGameFeatureDetailsFromFirestore(evt.id));
+        this._store.dispatch([
+            new SetSelectedExpansion(evt.id, evt.name, 'https://via.placeholder.com/150'),
+            new FetchGameFeatureDetailsFromFirestore(evt.id),
+        ]);
     }
 }
