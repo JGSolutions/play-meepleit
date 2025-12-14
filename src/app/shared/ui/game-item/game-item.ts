@@ -11,15 +11,17 @@ import { IGameItemData } from './game-item.types';
     ]
 })
 export class GameItem {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    public data = input<any>();
+    public id = input<string>();
+    public name = input<string>();
+    public image = input<string>();
+    public yearPublished = input<number>();
 
     itemClickHandler = output<IGameItemData>();
 
-    protected itemClick(id: string, name: string) {
+    protected itemClick() {
         this.itemClickHandler.emit({
-            id,
-            name
+            id: this.id() as string,
+            name: this.name() as string
         });
     }
 }

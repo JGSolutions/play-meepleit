@@ -1,14 +1,14 @@
 <button class="item-link"
-    (click)="itemClick(data().id, data().rawName)">
+    (click)="itemClick()">
     <div>
-        <app-game-image [image]="data().image"
+        <app-game-image [image]="image()"
             [width]="56"
             [height]="56">
         </app-game-image>
     </div>
     <div class="info">
         <div class="label"
-            [innerHTML]="data().rawName"></div>
-        <div class="secondary-label">{{ data().yearPublished }}</div>
+            [innerHTML]="name()"></div>
+        <div class="secondary-label">{{ yearPublished() }}</div>
     </div>
 </button>

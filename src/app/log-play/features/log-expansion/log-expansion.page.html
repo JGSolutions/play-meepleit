@@ -10,7 +10,10 @@
 <ul class="search-result-list">
     @for (game of $expansionsApi(); track game.id) {
     <li>
-        <app-game-item [data]="game"
+        <app-game-item [name]="game.name"
+            [id]="game.id"
+            [image]="game.image"
+            [yearPublished]="game.yearPublished"
             (itemClickHandler)="onItemClickHandler($event)">
         </app-game-item>
     </li>
