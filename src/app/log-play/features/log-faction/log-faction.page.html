@@ -1,5 +1,13 @@
 <h2>Factions</h2>
 
-<app-game-feature-item [name]="'Faction 1'"
+@for (game of baseGameFactions(); track game) {
+<app-game-feature-item [name]="game"
     (itemClickHandler)="onItemClickHandler($event)">
 </app-game-feature-item>
+}
+
+@for (game of expansionFactions(); track game) {
+<app-game-feature-item [name]="game"
+    (itemClickHandler)="onItemClickHandler($event)">
+</app-game-feature-item>
+}
