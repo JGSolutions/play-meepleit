@@ -52,6 +52,11 @@ export class LogPlayState {
         return state?.selectedLogPlay?.expansion;
     }
 
+    @Selector()
+    static selectedLogPlayFaction(state: LogPlayStateModel): string | undefined {
+        return state?.selectedLogPlay?.faction;
+    }
+
     @Selector([
         LogPlayState.selectedLogPlayGame,
         LogPlayState.gameFeatureDetails
