@@ -7,6 +7,7 @@ import { NgxsModule } from '@ngxs/store';
 import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
 import { LogSummaryPage } from './log-play/features/log-summary/log-summary.page';
+import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -34,6 +35,7 @@ export const routes: Routes = [
             { path: 'search', component: PlaySearchPage },
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogSummaryPage },
+            { path: 'faction', component: LogFactionPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
