@@ -60,10 +60,10 @@ export class PlaySearchPage {
             filter(([details, expansions]) => !!details && !!expansions),
             take(1)
         ).subscribe(([details, expansions]) => {
-            const nextStep = this._resolveNextStep(
-                details as IGameFeatureDetails,
-                expansions as IGameBoardDetail[]
-            );
+            // const nextStep = this._resolveNextStep(
+            //     details as IGameFeatureDetails,
+            //     expansions as IGameBoardDetail[]
+            // );
 
         //     if (details.factions.length > 0) {
         //         this._navigateToStep('faction');
@@ -73,7 +73,7 @@ export class PlaySearchPage {
         //         this._navigateToStep('scenario');
         // }
 
-            this._navigateToStep(nextStep);
+            // this._navigateToStep(nextStep);
         });
     }
 

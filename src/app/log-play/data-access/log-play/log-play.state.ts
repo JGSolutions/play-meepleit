@@ -5,6 +5,7 @@ import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeat
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { patch } from '@ngxs/store/operators';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -31,7 +32,7 @@ export class LogPlayState {
     }
 
     @Selector()
-    static featureGameDetails(state: LogPlayStateModel): IGameFeatureDetails | undefined {
+    static featureGameDetails(state: LogPlayStateModel): Record<string, IGameFeatureDetails> | undefined {
         return state?.featureGameDetails;
     }
 
@@ -56,12 +57,16 @@ export class LogPlayState {
     }
 
     @Action(FetchFeatureGameDetails)
-    fetchFeatureGameDetails(ctx: StateContext<LogPlayStateModel>, { id }: FetchFeatureGameDetails) {
+    fetchFeatureGameDetails({ setState }: StateContext<LogPlayStateModel>, { id }: FetchFeatureGameDetails) {
         return this._boardGameService.getFeatureGameDetails(id).pipe(
             tap((res) => {
-                ctx.patchState({
-                    featureGameDetails: res,
-                });
+                setState(
+                    patch<LogPlayStateModel>({
+                        featureGameDetails: patch({
+                            [id]: res,
+                        }),
+                    })
+                );
 
                 this._boardGameService.saveFeatureGameDetailsToFirestore(id, res).subscribe();
             })
@@ -69,16 +74,20 @@ export class LogPlayState {
     }
 
     @Action(FetchGameFeatureDetailsFromFirestore)
-    fetchGameFeatureDetailsFromFirestore({ patchState }: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
+    fetchGameFeatureDetailsFromFirestore({ setState }: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
         return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
             switchMap((res) => {
                 if (res === null) {
                     return this._store.dispatch(new FetchFeatureGameDetails(id));
                 }
 
-                patchState({
-                    featureGameDetails: res,
-                });
+                setState(
+                    patch<LogPlayStateModel>({
+                        featureGameDetails: patch({
+                            [id]: res,
+                        }),
+                    })
+                );
 
                 return of(null);
             })
