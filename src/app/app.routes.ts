@@ -8,6 +8,7 @@ import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
 import { LogSummaryPage } from './log-play/features/log-summary/log-summary.page';
 import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
+import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -36,6 +37,7 @@ export const routes: Routes = [
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogSummaryPage },
             { path: 'faction', component: LogFactionPage },
+            { path: 'scenario', component: LogScenarioPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
