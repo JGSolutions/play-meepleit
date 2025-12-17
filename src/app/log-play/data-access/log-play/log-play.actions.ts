@@ -30,3 +30,8 @@ export class SetSelectedExpansion {
     static readonly type = '[LogPlay] SetSelectedExpansion';
     constructor(public id: string, public name: string, public image: string) {}
 }
+
+export class SetSelectFaction {
+    static readonly type = '[LogPlay] SetSelectFaction';
+    constructor(public name: string) {}
+}

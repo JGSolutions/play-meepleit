@@ -1,7 +1,7 @@
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { ISelectedGame, LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame, SetSelectedGame, SetSelectedExpansion } from './log-play.actions';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame, SetSelectedGame, SetSelectedExpansion, SetSelectFaction } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -155,6 +155,17 @@ export class LogPlayState {
                         name,
                         image,
                     },
+                }),
+            })
+        );
+    }
+
+    @Action(SetSelectFaction)
+    setSelectFaction({ setState }: StateContext<LogPlayStateModel>, { name }: SetSelectFaction) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    faction: name,
                 }),
             })
         );
