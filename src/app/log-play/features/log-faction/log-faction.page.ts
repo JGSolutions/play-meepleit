@@ -1,23 +1,19 @@
 import { Component, computed, inject, Signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button'
+import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
-import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router } from '@angular/router';
+
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
     styleUrls: ['./log-faction.page.scss'],
-    imports: [
-        MatButtonModule,
-        MatToolbarModule,
-        GameFeatureItem
-    ]
+    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem],
 })
 export class LogFactionPage {
     private _titleService = inject(Title);
@@ -26,7 +22,9 @@ export class LogFactionPage {
 
     protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
     protected $selectedLogPlayGame = this._store.selectSignal(LogPlayState.selectedLogPlayGame);
-    protected $selectedLogPlayExpansion = this._store.selectSignal(LogPlayState.selectedLogPlayExpansion);
+    protected $selectedLogPlayExpansion = this._store.selectSignal(
+        LogPlayState.selectedLogPlayExpansion,
+    );
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -50,16 +48,34 @@ export class LogFactionPage {
         return gameFeatureDetails[selectedLogPlayExpansion.id].factions;
     });
 
+    protected $combinedScernarios: Signal<string[]> = computed(() => {
+        const selectedLogGame = this.$selectedLogPlayGame();
+        const selectedLogExpansion = this.$selectedLogPlayExpansion();
+        const features = this.$gameFeatureDetails();
+
+        if (!selectedLogGame || !selectedLogExpansion || !features) {
+            return [];
+        }
+
+        const gameScenarios = features[selectedLogGame.id].scenarios;
+        const expScenarios = features[selectedLogExpansion.id].scenarios;
+
+        return [...gameScenarios, ...expScenarios];
+    });
+
     constructor() {
         this._titleService.setTitle('Select Faction');
     }
 
     protected onItemClickHandler(name: string) {
-        this._store.dispatch(new SetSelectFaction(name));
+        this._store.dispatch(new SetSelectFaction(name)).subscribe(() => {
+            const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
+            this._navigateToStep(resolvedStep);
+        });
     }
 
-    private _resolveNextStep(details: IGameFeatureDetails) {
-        if (details.scenarios.length > 0) {
+    private _resolveNextStep(details: string[]) {
+        if (details.length > 0) {
             return 'scenario';
         }
 
