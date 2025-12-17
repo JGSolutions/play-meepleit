@@ -4,7 +4,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
-import { GameFeatureItem } from '../../../shared/ui/game-item copy/game-feature-item';
+import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
