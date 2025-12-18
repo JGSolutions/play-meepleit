@@ -1,1 +1,17 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button>
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <span>Select Scenario</span>
+    <span class="toolbar-spacer"></span>
+</mat-toolbar>
+
 <h2>Scenarios</h2>
+
+@for (game of $scenarios(); track game) {
+    <app-game-feature-item
+        [name]="game"
+        (itemClickHandler)="onItemClickHandler($event)">
+    </app-game-feature-item>
+}

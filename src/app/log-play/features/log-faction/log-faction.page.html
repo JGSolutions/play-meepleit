@@ -1,15 +1,22 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button>
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <span>Select Faction</span>
+    <span class="toolbar-spacer"></span>
+</mat-toolbar>
+
 <h2>Factions</h2>
 
 <h3>{{ $selectedLogPlayGame()?.name }}</h3>
 @for (game of baseGameFactions(); track game) {
-<app-game-feature-item [name]="game"
-    (itemClickHandler)="onItemClickHandler($event)">
+<app-game-feature-item [name]="game" (itemClickHandler)="onItemClickHandler($event)">
 </app-game-feature-item>
 }
 
 <h3>{{ $selectedLogPlayExpansion()?.name }}</h3>
 @for (game of expansionFactions(); track game) {
-<app-game-feature-item [name]="game"
-    (itemClickHandler)="onItemClickHandler($event)">
+<app-game-feature-item [name]="game" (itemClickHandler)="onItemClickHandler($event)">
 </app-game-feature-item>
 }

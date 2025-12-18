@@ -1,7 +1,15 @@
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { ISelectedGame, LogPlayStateModel } from './log-play.types';
-import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, FetchFeatureGameDetails, SearchGame, SetSelectedGame, SetSelectedExpansion, SetSelectFaction } from './log-play.actions';
+import {
+    FetchExpansionsForGame,
+    FetchGameFeatureDetailsFromFirestore,
+    FetchFeatureGameDetails,
+    SearchGame,
+    SetSelectedGame,
+    SetSelectedExpansion,
+    SetSelectFaction,
+} from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -19,7 +27,7 @@ import { patch } from '@ngxs/store/operators';
             expansion: undefined,
             faction: undefined,
             scenario: undefined,
-        }
+        },
     },
 })
 @Injectable()
@@ -38,7 +46,9 @@ export class LogPlayState {
     }
 
     @Selector()
-    static gameFeatureDetails(state: LogPlayStateModel): Record<string, IGameFeatureDetails> | undefined {
+    static gameFeatureDetails(
+        state: LogPlayStateModel,
+    ): Record<string, IGameFeatureDetails> | undefined {
         return state?.gameFeatureDetails;
     }
 
@@ -57,13 +67,35 @@ export class LogPlayState {
         return state?.selectedLogPlay?.faction;
     }
 
+    @Selector()
+    static selectedLogPlayScenario(state: LogPlayStateModel): string | undefined {
+        return state?.selectedLogPlay?.scenario;
+    }
+
     @Selector([
         LogPlayState.selectedLogPlayGame,
-        LogPlayState.gameFeatureDetails
+        LogPlayState.selectedLogPlayExpansion,
+        LogPlayState.gameFeatureDetails,
     ])
+    static scenariosForSelectedGame(
+        logPlayGame: ISelectedGame | undefined,
+        selectedLogPlayExpansion: ISelectedGame | undefined,
+        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+    ): string[] {
+        if (!logPlayGame || !selectedLogPlayExpansion || !gameFeatureDetails) {
+            return [];
+        }
+
+        return [
+            ...gameFeatureDetails[logPlayGame.id].scenarios,
+            ...gameFeatureDetails[selectedLogPlayExpansion.id].scenarios,
+        ];
+    }
+
+    @Selector([LogPlayState.selectedLogPlayGame, LogPlayState.gameFeatureDetails])
     static gameFeatureDetailsForGame(
         game: ISelectedGame | undefined,
-        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined
+        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ) {
         if (!game || !gameFeatureDetails) {
             return;
@@ -88,12 +120,15 @@ export class LogPlayState {
                 return ctx.patchState({
                     expansionsApi: res.results,
                 });
-            })
+            }),
         );
     }
 
     @Action(FetchFeatureGameDetails)
-    fetchFeatureGameDetails({ setState }: StateContext<LogPlayStateModel>, { id }: FetchFeatureGameDetails) {
+    fetchFeatureGameDetails(
+        { setState }: StateContext<LogPlayStateModel>,
+        { id }: FetchFeatureGameDetails,
+    ) {
         return this._boardGameService.getFeatureGameDetails(id).pipe(
             tap((res) => {
                 setState(
@@ -101,16 +136,19 @@ export class LogPlayState {
                         gameFeatureDetails: patch({
                             [id]: res,
                         }),
-                    })
+                    }),
                 );
 
                 this._boardGameService.saveFeatureGameDetailsToFirestore(id, res).subscribe();
-            })
+            }),
         );
     }
 
     @Action(FetchGameFeatureDetailsFromFirestore)
-    fetchGameFeatureDetailsFromFirestore({ setState }: StateContext<LogPlayStateModel>, { id }: FetchGameFeatureDetailsFromFirestore) {
+    fetchGameFeatureDetailsFromFirestore(
+        { setState }: StateContext<LogPlayStateModel>,
+        { id }: FetchGameFeatureDetailsFromFirestore,
+    ) {
         return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
             switchMap((res) => {
                 if (res === null) {
@@ -122,16 +160,19 @@ export class LogPlayState {
                         gameFeatureDetails: patch({
                             [id]: res,
                         }),
-                    })
+                    }),
                 );
 
                 return of(null);
-            })
+            }),
         );
     }
 
     @Action(SetSelectedGame)
-    setSelectedGame({ setState }: StateContext<LogPlayStateModel>, { id, name, image }: SetSelectedGame) {
+    setSelectedGame(
+        { setState }: StateContext<LogPlayStateModel>,
+        { id, name, image }: SetSelectedGame,
+    ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
@@ -141,12 +182,15 @@ export class LogPlayState {
                         image,
                     },
                 }),
-            })
+            }),
         );
     }
 
     @Action(SetSelectedExpansion)
-    setSelectedExpansion({ setState }: StateContext<LogPlayStateModel>, { id, name, image }: SetSelectedExpansion) {
+    setSelectedExpansion(
+        { setState }: StateContext<LogPlayStateModel>,
+        { id, name, image }: SetSelectedExpansion,
+    ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
@@ -156,7 +200,7 @@ export class LogPlayState {
                         image,
                     },
                 }),
-            })
+            }),
         );
     }
 
@@ -167,7 +211,7 @@ export class LogPlayState {
                 selectedLogPlay: patch({
                     faction: name,
                 }),
-            })
+            }),
         );
     }
 }

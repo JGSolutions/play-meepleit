@@ -8,12 +8,13 @@ import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-featu
 import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
     styleUrls: ['./log-faction.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem],
+    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem, MatIconModule],
 })
 export class LogFactionPage {
     private _titleService = inject(Title);
@@ -74,7 +75,7 @@ export class LogFactionPage {
         });
     }
 
-    private _resolveNextStep(details: string[]) {
+    private _resolveNextStep(details: string[]): PlayFlowStep {
         if (details.length > 0) {
             return 'scenario';
         }
