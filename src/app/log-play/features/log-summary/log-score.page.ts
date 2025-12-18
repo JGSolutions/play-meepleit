@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import {MatButtonToggleModule} from '@angular/material/button-toggle';
+import {MatButtonToggleChange, MatButtonToggleModule} from '@angular/material/button-toggle';
 
 @Component({
     selector: 'app-log-score',
@@ -21,5 +21,13 @@ export class LogScorePage {
 
     constructor() {
         this.titleService.setTitle('Log Score');
+    }
+
+    protected toggleSolo(evt: MatButtonToggleChange) {
+        console.log(evt.value);
+    }
+
+    protected toggleOutcome(evt: MatButtonToggleChange) {
+        console.log(evt.value);
     }
 }

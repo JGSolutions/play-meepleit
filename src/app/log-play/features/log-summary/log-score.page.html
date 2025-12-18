@@ -12,12 +12,12 @@
     <div >Enter score</div>
 </div>
 
-<mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+<mat-button-toggle-group (change)="toggleSolo($event)">
     <mat-button-toggle value="true">Solo</mat-button-toggle>
     <mat-button-toggle value="false">With Players</mat-button-toggle>
 </mat-button-toggle-group>
 
-<mat-button-toggle-group name="outCome">
+<mat-button-toggle-group name="outcome" (change)="toggleOutcome($event)">
     <mat-button-toggle value="true">Win</mat-button-toggle>
     <mat-button-toggle value="false">Lose</mat-button-toggle>
 </mat-button-toggle-group>
