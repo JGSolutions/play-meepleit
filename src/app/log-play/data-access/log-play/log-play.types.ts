@@ -10,6 +10,9 @@ export interface LogPlayStateModel {
         expansion: ISelectedGame | undefined;
         faction: string | undefined;
         scenario: string | undefined;
+        isSolo: boolean | undefined;
+        won: boolean | undefined;
+        loggedDate: string | undefined;
     };
 }
 

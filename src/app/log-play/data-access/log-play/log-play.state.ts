@@ -28,6 +28,9 @@ import { patch } from '@ngxs/store/operators';
             expansion: undefined,
             faction: undefined,
             scenario: undefined,
+            isSolo: undefined,
+            won: undefined,
+            loggedDate: undefined
         },
     },
 })

@@ -30,4 +30,8 @@ export class LogScorePage {
     protected toggleOutcome(evt: MatButtonToggleChange) {
         console.log(evt.value);
     }
+
+    protected handleLogPlay() {
+        console.warn('dkdkdk')
+    }
 }
