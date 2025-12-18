@@ -6,6 +6,8 @@ import { Store } from '@ngxs/store';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
+import { SetSelectedScenario } from '../../data-access/log-play/log-play.actions';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-log-scenario',
@@ -16,18 +18,17 @@ import { MatIconModule } from '@angular/material/icon';
 export class LogScenarioPage {
     private _titleService = inject(Title);
     private _store = inject(Store);
+    private _router = inject(Router);
 
     protected $scenarios = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
 
     constructor() {
-        this._titleService.setTitle('Select Faction');
+        this._titleService.setTitle('Select Scenario');
     }
 
     protected onItemClickHandler(name: string) {
-        console.log(name);
-        // this._store.dispatch(new SetSelectFaction(name)).subscribe(() => {
-        //     const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
-        //     this._navigateToStep(resolvedStep);
-        // });
+        this._store.dispatch(new SetSelectedScenario(name)).subscribe(() => {
+            this._router.navigate(['/', 'log-play', 'summary']);
+        });
     }
 }

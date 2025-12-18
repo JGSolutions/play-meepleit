@@ -9,6 +9,7 @@ import {
     SetSelectedGame,
     SetSelectedExpansion,
     SetSelectFaction,
+    SetSelectedScenario,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -210,6 +211,17 @@ export class LogPlayState {
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
                     faction: name,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetSelectedScenario)
+    setSelectedScenario({ setState }: StateContext<LogPlayStateModel>, { name }: SetSelectedScenario) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    scenario: name,
                 }),
             }),
         );

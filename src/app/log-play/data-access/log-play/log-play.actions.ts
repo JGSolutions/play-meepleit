@@ -35,3 +35,8 @@ export class SetSelectFaction {
     static readonly type = '[LogPlay] SetSelectFaction';
     constructor(public name: string) {}
 }
+
+export class SetSelectedScenario {
+    static readonly type = '[LogPlay] SetSelectedScenario';
+    constructor(public name: string) {}
+}
