@@ -10,6 +10,8 @@ import {
     SetSelectedExpansion,
     SetSelectFaction,
     SetSelectedScenario,
+    SetSelectedOutcome,
+    SetSelectedSolo,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -30,7 +32,7 @@ import { patch } from '@ngxs/store/operators';
             scenario: undefined,
             isSolo: undefined,
             won: undefined,
-            loggedDate: undefined
+            loggedDate: undefined,
         },
     },
 })
@@ -220,11 +222,39 @@ export class LogPlayState {
     }
 
     @Action(SetSelectedScenario)
-    setSelectedScenario({ setState }: StateContext<LogPlayStateModel>, { name }: SetSelectedScenario) {
+    setSelectedScenario(
+        { setState }: StateContext<LogPlayStateModel>,
+        { name }: SetSelectedScenario,
+    ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
                     scenario: name,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetSelectedOutcome)
+    selectedOutcome(
+        { setState }: StateContext<LogPlayStateModel>,
+        { outcome }: SetSelectedOutcome,
+    ) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    won: outcome,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetSelectedSolo)
+    selectedSolo({ setState }: StateContext<LogPlayStateModel>, { value }: SetSelectedSolo) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    isSolo: value,
                 }),
             }),
         );

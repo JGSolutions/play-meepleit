@@ -23,12 +23,20 @@ export class FetchGameFeatureDetailsFromFirestore {
 
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
-    constructor(public id: string, public name: string, public image: string) {}
+    constructor(
+        public id: string,
+        public name: string,
+        public image: string,
+    ) {}
 }
 
 export class SetSelectedExpansion {
     static readonly type = '[LogPlay] SetSelectedExpansion';
-    constructor(public id: string, public name: string, public image: string) {}
+    constructor(
+        public id: string,
+        public name: string,
+        public image: string,
+    ) {}
 }
 
 export class SetSelectFaction {
@@ -39,4 +47,14 @@ export class SetSelectFaction {
 export class SetSelectedScenario {
     static readonly type = '[LogPlay] SetSelectedScenario';
     constructor(public name: string) {}
+}
+
+export class SetSelectedOutcome {
+    static readonly type = '[LogPlay] SetSelectedOutcome';
+    constructor(public outcome: boolean) {}
+}
+
+export class SetSelectedSolo {
+    static readonly type = '[LogPlay] SetSelectedSolo';
+    constructor(public value: boolean) {}
 }
