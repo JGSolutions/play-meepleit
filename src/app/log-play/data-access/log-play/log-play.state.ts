@@ -12,6 +12,7 @@ import {
     SetSelectedScenario,
     SetSelectedOutcome,
     SetSelectedSolo,
+    LogPlay,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -258,5 +259,12 @@ export class LogPlayState {
                 }),
             }),
         );
+    }
+
+    @Action(LogPlay)
+    logPlay({ getState }: StateContext<LogPlayStateModel>) {
+        const selectedLogPlay = getState().selectedLogPlay;
+
+        console.log(selectedLogPlay)
     }
 }
