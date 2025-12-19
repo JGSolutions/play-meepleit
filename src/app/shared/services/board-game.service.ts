@@ -1,17 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
-import { from, map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
-import { doc, Firestore, getDoc, setDoc } from '@angular/fire/firestore';
 
 @Injectable()
 export class BoardGameService {
     private _http = inject(HttpClient);
-    private firestore = inject(Firestore);
     private _clientAlgoliasearch!: SearchClient;
-    private _path = 'game-features';
 
     constructor() {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
@@ -25,24 +22,8 @@ export class BoardGameService {
         return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
     }
 
-    public getFeatureGameDetails(id: string): Observable<IGameFeatureDetails> {
+    public getGameFeaturesFromAI(id: string): Observable<IGameFeatureDetails> {
         return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
-    }
-
-    public getFeatureGameDetailsFromFirestore(id: string): Observable<IGameFeatureDetails | null> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(getDoc(docRef)).pipe(
-            map(snapshot =>
-                snapshot.exists()
-                    ? (snapshot.data() as IGameFeatureDetails)
-                    : null
-            )
-        );
-    }
-
-    public saveFeatureGameDetailsToFirestore(id: string, details: IGameFeatureDetails): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(setDoc(docRef, details));
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

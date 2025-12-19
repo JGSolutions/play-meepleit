@@ -18,6 +18,7 @@ import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
+import { GameFeaturesService } from '../../../shared/services/game-features.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -40,6 +41,7 @@ import { patch } from '@ngxs/store/operators';
 @Injectable()
 export class LogPlayState {
     private _boardGameService = inject(BoardGameService);
+    private _gameFeaturesService = inject(GameFeaturesService);
     private _store = inject(Store);
 
     @Selector()
@@ -136,7 +138,7 @@ export class LogPlayState {
         { setState }: StateContext<LogPlayStateModel>,
         { id }: FetchFeatureGameDetails,
     ) {
-        return this._boardGameService.getFeatureGameDetails(id).pipe(
+        return this._boardGameService.getGameFeaturesFromAI(id).pipe(
             tap((res) => {
                 setState(
                     patch<LogPlayStateModel>({
@@ -146,7 +148,7 @@ export class LogPlayState {
                     }),
                 );
 
-                this._boardGameService.saveFeatureGameDetailsToFirestore(id, res).subscribe();
+                this._gameFeaturesService.saveGameFeatures(id, res).subscribe();
             }),
         );
     }
@@ -156,7 +158,7 @@ export class LogPlayState {
         { setState }: StateContext<LogPlayStateModel>,
         { id }: FetchGameFeatureDetailsFromFirestore,
     ) {
-        return this._boardGameService.getFeatureGameDetailsFromFirestore(id).pipe(
+        return this._gameFeaturesService.getGameFeatures(id).pipe(
             switchMap((res) => {
                 if (res === null) {
                     return this._store.dispatch(new FetchFeatureGameDetails(id));
