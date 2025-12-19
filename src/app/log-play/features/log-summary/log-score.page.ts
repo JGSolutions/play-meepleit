@@ -1,9 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button'
+import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import {MatButtonToggleChange, MatButtonToggleModule} from '@angular/material/button-toggle';
+import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
+import { Store } from '@ngxs/store';
+import { SetSelectedOutcome, SetSelectedSolo } from '../../data-access/log-play/log-play.actions';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
     selector: 'app-log-score',
@@ -13,25 +16,36 @@ import {MatButtonToggleChange, MatButtonToggleModule} from '@angular/material/bu
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
-        MatButtonToggleModule
-    ]
+        MatButtonToggleModule,
+        ReactiveFormsModule
+    ],
 })
 export class LogScorePage {
-    private titleService = inject(Title);
+    private _titleService = inject(Title);
+    private _store = inject(Store);
+
+    scoreControl = new FormControl('', [
+        Validators.min(0),
+        Validators.max(999)
+    ]);
 
     constructor() {
-        this.titleService.setTitle('Log Score');
+        this._titleService.setTitle('Log Score');
+
+        this.scoreControl.valueChanges.subscribe(value => {
+            console.log(value)
+        });
     }
 
     protected toggleSolo(evt: MatButtonToggleChange) {
-        console.log(evt.value);
+        this._store.dispatch(new SetSelectedSolo(evt.value));
     }
 
     protected toggleOutcome(evt: MatButtonToggleChange) {
-        console.log(evt.value);
+        this._store.dispatch(new SetSelectedOutcome(evt.value));
     }
 
     protected handleLogPlay() {
-        console.warn('dkdkdk')
+        // this._store.dispatch(new SetSelectedOutcome(evt.value))
     }
 }

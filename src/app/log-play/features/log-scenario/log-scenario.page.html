@@ -10,8 +10,6 @@
 <h2>Scenarios</h2>
 
 @for (game of $scenarios(); track game) {
-    <app-game-feature-item
-        [name]="game"
-        (itemClickHandler)="onItemClickHandler($event)">
-    </app-game-feature-item>
+<app-game-feature-item [name]="game" (itemClickHandler)="onItemClickHandler($event)">
+</app-game-feature-item>
 }
