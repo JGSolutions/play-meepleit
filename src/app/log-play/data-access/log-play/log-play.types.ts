@@ -6,18 +6,19 @@ export interface LogPlayStateModel {
     searchedGameResults: any[] | undefined;
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
-    selectedLogPlay: {
-        game: ISelectedGame | undefined;
-        expansion: ISelectedGame | undefined;
-        faction: string | undefined;
-        scenario: string | undefined;
-        isSolo: boolean | undefined;
-        won: boolean | undefined;
-        uid: string | undefined;
-        loggedDate: FieldValue | undefined;
-    };
+    selectedLogPlay: ISelectedLogPlay;
 }
 
+export interface ISelectedLogPlay {
+    game: ISelectedGame | undefined;
+    expansion: ISelectedGame | undefined;
+    faction: string | undefined;
+    scenario: string | undefined;
+    isSolo: boolean | undefined;
+    won: boolean | undefined;
+    uid: string | undefined;
+    loggedDate: FieldValue | undefined;
+}
 export interface ISelectedGame {
     id: string;
     name: string;

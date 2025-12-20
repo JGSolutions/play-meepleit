@@ -20,6 +20,7 @@ import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { serverTimestamp } from '@angular/fire/firestore';
+import { LogPlayService } from '../../../shared/services/log-play.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -44,6 +45,7 @@ import { serverTimestamp } from '@angular/fire/firestore';
 export class LogPlayState {
     private _boardGameService = inject(BoardGameService);
     private _gameFeaturesService = inject(GameFeaturesService);
+    private _logPlayService = inject(LogPlayService);
     private _store = inject(Store);
 
     @Selector()
@@ -278,6 +280,6 @@ export class LogPlayState {
 
         const selectedLogPlay = getState().selectedLogPlay;
 
-        console.log(selectedLogPlay);
+        return this._logPlayService.addLogPlay(selectedLogPlay);
     }
 }
