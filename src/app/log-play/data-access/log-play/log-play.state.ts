@@ -19,6 +19,7 @@ import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
+import { serverTimestamp } from '@angular/fire/firestore';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -35,6 +36,7 @@ import { GameFeaturesService } from '../../../shared/services/game-features.serv
             isSolo: undefined,
             won: undefined,
             loggedDate: undefined,
+            uid: undefined
         },
     },
 })
@@ -264,9 +266,18 @@ export class LogPlayState {
     }
 
     @Action(LogPlay)
-    logPlay({ getState }: StateContext<LogPlayStateModel>) {
+    logPlay({ getState, setState }: StateContext<LogPlayStateModel>) {
+        setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    loggedDate: serverTimestamp(),
+                    uid: 'dkdkdk'
+                }),
+            }),
+        );
+
         const selectedLogPlay = getState().selectedLogPlay;
 
-        console.log(selectedLogPlay)
+        console.log(selectedLogPlay);
     }
 }

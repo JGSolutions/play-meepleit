@@ -1,3 +1,4 @@
+import { FieldValue } from "@angular/fire/firestore";
 import { IGameBoardDetail, IGameFeatureDetails } from "../../../shared/types/board-game.types";
 
 export interface LogPlayStateModel {
@@ -12,7 +13,8 @@ export interface LogPlayStateModel {
         scenario: string | undefined;
         isSolo: boolean | undefined;
         won: boolean | undefined;
-        loggedDate: string | undefined;
+        uid: string | undefined;
+        loggedDate: FieldValue | undefined;
     };
 }
 
