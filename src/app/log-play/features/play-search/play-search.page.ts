@@ -36,7 +36,7 @@ export class PlaySearchPage {
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
-    protected expansionsApi$ = this._store.select(LogPlayState.expansionsApi);
+    protected expansions$ = this._store.select(LogPlayState.expansionsApi);
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
@@ -74,7 +74,7 @@ export class PlaySearchPage {
 
     private _setupFlowListener() {
         combineLatest([
-            this.expansionsApi$,
+            this.expansions$,
             this.gameFeatureDetailsForGame$
         ]).pipe(
             filter(([expansions, gameFeatureDetailsForGame]) => !!expansions && !!gameFeatureDetailsForGame),
@@ -105,7 +105,7 @@ export class PlaySearchPage {
         return 'summary';
     }
 
-    private _navigateToStep(step: PlayFlowStep) {
+    private _navigateToStep(step: PlayFlowStep): void {
         switch (step) {
             case 'expansion':
                 this._router.navigate(['/', 'log-play', 'expansion']);
