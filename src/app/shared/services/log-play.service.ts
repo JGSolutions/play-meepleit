@@ -11,7 +11,7 @@ export class LogPlayService {
         return addDoc(collection(this.firestore, this._path), data);
     }
 
-    async fetchLogPlays(uid: string) {
+    async fetchLogPlays(uid: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._path);
         const q = query(ref, where('uid', '==', uid));
 
