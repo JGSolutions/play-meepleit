@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
-import { addDoc, collection, collectionData, DocumentData, DocumentReference, Firestore } from '@angular/fire/firestore';
-import { map, Observable } from 'rxjs';
 import { ILogPlay } from '../types/log-play.types';
-
+import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, query, where } from '@angular/fire/firestore';
 @Injectable()
 export class LogPlayService {
     private firestore = inject(Firestore);
@@ -13,24 +11,35 @@ export class LogPlayService {
         return addDoc(collection(this.firestore, this._path), data);
     }
 
-    public fetchLogPlays(): Observable<ILogPlay[]> {
+    async fetchLogPlays(uid: string) {
         const ref = collection(this.firestore, this._path);
+        const q = query(ref, where('uid', '==', uid));
 
-        return collectionData(ref, { idField: 'docid' }).pipe(
-            map((data) => {
-                return data.map((d: any) => {
-                    return {
-                        game: d.game,
-                        expansion: d.expansion,
-                        isSolo: d.isSolo,
-                        won: d.won,
-                        scenario: d.scenario,
-                        faction: d.faction,
-                        loggedDate: d.loggedDate,
-                        uid: d.uid
-                    }
-                })
-            })
-        );
+        const snapshot = await getDocs(q);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+
+        // return collectionData(refq, { idField: 'docid' }).pipe(
+        //     map((data) => {
+        //         return data.map((d: any) => {
+        //             return {
+        //                 game: d.game,
+        //                 expansion: d.expansion,
+        //                 isSolo: d.isSolo,
+        //                 won: d.won,
+        //                 scenario: d.scenario,
+        //                 faction: d.faction,
+        //                 loggedDate: d.loggedDate,
+        //                 uid: d.uid,
+        //                 docid: d.docid // ✅ Add this if you need the document ID
+        //             }
+        //         })
+        //     })
+        // );
     }
 }
