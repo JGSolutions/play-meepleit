@@ -3,13 +3,12 @@ import { inject, Injectable } from '@angular/core';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ListPlaysStateModel } from './list-plays.types';
 import { FetchPlays } from './list-plays.actions';
+import { listPlaysStateDefaults } from './list-play.utils';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ListPlaysStateModel>({
-    name: 'listPlays',
-    defaults: {
-        plays: undefined
-    },
+    name: listPlaysStateDefaults.sliceName,
+    defaults: listPlaysStateDefaults.defaults
 })
 @Injectable()
 export class ListPlaysState {
