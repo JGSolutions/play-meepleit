@@ -11,7 +11,7 @@ export interface LogPlayStateModel {
 
 export interface ISelectedLogPlay {
     game: ISelectedGame | undefined;
-    expansion: ISelectedGame | undefined;
+    expansion: ISelectedExpansion | undefined;
     faction: string | undefined;
     scenario: string | undefined;
     isSolo: boolean | undefined;
@@ -20,6 +20,15 @@ export interface ISelectedLogPlay {
     loggedDate: FieldValue | undefined;
 }
 export interface ISelectedGame {
+    id: string;
+    name: string;
+    image: string
+    categories: string[];
+    mechanics: string[];
+    yearPublished: number;
+}
+
+export interface ISelectedExpansion {
     id: string;
     name: string;
     image: string

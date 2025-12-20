@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { ISelectedGame, LogPlayStateModel } from './log-play.types';
+import { ISelectedExpansion, ISelectedGame, LogPlayStateModel } from './log-play.types';
 import {
     FetchExpansionsForGame,
     FetchGameFeatureDetailsFromFirestore,
@@ -71,7 +72,7 @@ export class LogPlayState {
     }
 
     @Selector()
-    static selectedLogPlayExpansion(state: LogPlayStateModel): ISelectedGame | undefined {
+    static selectedLogPlayExpansion(state: LogPlayStateModel): ISelectedExpansion | undefined {
         return state?.selectedLogPlay?.expansion;
     }
 
@@ -86,13 +87,28 @@ export class LogPlayState {
     }
 
     @Selector([
+        LogPlayState.searchedGameResults,
+    ])
+    static findSearchedGame(
+        searchedGameResults: any[] | undefined,
+    ): any | undefined {
+        return (id: string) => {
+            if (!searchedGameResults) {
+                return;
+            }
+
+            return searchedGameResults.find((res) => res.id === id);
+        }
+    }
+
+    @Selector([
         LogPlayState.selectedLogPlayGame,
         LogPlayState.selectedLogPlayExpansion,
         LogPlayState.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
         logPlayGame: ISelectedGame | undefined,
-        selectedLogPlayExpansion: ISelectedGame | undefined,
+        selectedLogPlayExpansion: ISelectedExpansion | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
         if (!logPlayGame || !selectedLogPlayExpansion || !gameFeatureDetails) {
@@ -184,16 +200,12 @@ export class LogPlayState {
     @Action(SetSelectedGame)
     setSelectedGame(
         { setState }: StateContext<LogPlayStateModel>,
-        { id, name, image }: SetSelectedGame,
+        { data }: SetSelectedGame,
     ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    game: {
-                        id,
-                        name,
-                        image,
-                    },
+                    game: data,
                 }),
             }),
         );
@@ -202,16 +214,12 @@ export class LogPlayState {
     @Action(SetSelectedExpansion)
     setSelectedExpansion(
         { setState }: StateContext<LogPlayStateModel>,
-        { id, name, image }: SetSelectedExpansion,
+        { data }: SetSelectedExpansion,
     ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    expansion: {
-                        id,
-                        name,
-                        image,
-                    },
+                    expansion: data,
                 }),
             }),
         );

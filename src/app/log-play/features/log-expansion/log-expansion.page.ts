@@ -5,12 +5,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
-import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { ISelectedExpansion, PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 
 @Component({
     selector: 'app-log-expansion',
@@ -30,15 +30,22 @@ export class LogExpansionPage {
 
     protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
+    protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
     }
 
-    protected onItemClickHandler(evt: IGameItemData): void {
+    protected onItemClickHandler(game: IGameItemData): void {
+        const data: ISelectedExpansion = {
+            id: game.id,
+            name: game.name,
+            image: game.image,
+        };
+
         this._store.dispatch([
-            new SetSelectedExpansion(evt.id, evt.name, 'https://via.placeholder.com/150'),
-            new FetchGameFeatureDetailsFromFirestore(evt.id),
+            new SetSelectedExpansion(data),
+            new FetchGameFeatureDetailsFromFirestore(game.id),
         ]).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
             this._navigateToStep(resolvedStep);

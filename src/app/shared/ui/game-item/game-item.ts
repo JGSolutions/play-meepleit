@@ -21,7 +21,8 @@ export class GameItem {
     protected itemClick() {
         this.itemClickHandler.emit({
             id: this.id() as string,
-            name: this.name() as string
+            name: this.name() as string,
+            image: this.image() as string
         });
     }
 }

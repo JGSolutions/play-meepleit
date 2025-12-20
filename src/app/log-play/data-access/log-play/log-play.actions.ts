@@ -1,3 +1,5 @@
+import { ISelectedExpansion, ISelectedGame } from "./log-play.types";
+
 export class LogPlay {
     static readonly type = '[LogPlay] LogPlay';
 }
@@ -24,18 +26,14 @@ export class FetchGameFeatureDetailsFromFirestore {
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(
-        public id: string,
-        public name: string,
-        public image: string,
+        public data: ISelectedGame
     ) {}
 }
 
 export class SetSelectedExpansion {
     static readonly type = '[LogPlay] SetSelectedExpansion';
     constructor(
-        public id: string,
-        public name: string,
-        public image: string,
+        public data: ISelectedExpansion
     ) {}
 }
 

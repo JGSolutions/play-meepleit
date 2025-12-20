@@ -10,10 +10,11 @@ import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
-import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
+// import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { ISelectedGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 
 @Component({
     selector: 'app-play-search',
@@ -37,17 +38,29 @@ export class PlaySearchPage {
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected expansionsApi$ = this._store.select(LogPlayState.expansionsApi);
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
+    protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
     constructor() {
         this._titleService.setTitle('Search Game');
         this._setupFlowListener();
     }
 
-    protected onItemClickHandler(evt: IGameItemData): void {
+    protected onItemClickHandler(game: IGameItemData): void {
+        const gameFound = this.$findSearchedGame()(game.id);
+
+        const data: ISelectedGame = {
+            id: game.id,
+            name: gameFound.rawName,
+            image: game.image,
+            categories: gameFound.categories,
+            mechanics: gameFound.mechanics,
+            yearPublished: gameFound.yearPublished
+        };
+
         this._store.dispatch([
-            new SetSelectedGame(evt.id, evt.name, 'jdjdj'),
-            new FetchExpansionsForGame(evt.id),
-            new FetchGameFeatureDetailsFromFirestore(evt.id)
+            new SetSelectedGame(data),
+            new FetchExpansionsForGame(game.id),
+            new FetchGameFeatureDetailsFromFirestore(game.id)
         ]);
     }
 
