@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { ISelectedExpansion, ISelectedGame, LogPlayStateModel } from './log-play.types';
+import { LogPlayStateModel } from './log-play.types';
 import {
     FetchExpansionsForGame,
     FetchGameFeatureDetailsFromFirestore,
@@ -22,6 +22,7 @@ import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { serverTimestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
+import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -67,12 +68,12 @@ export class LogPlayState {
     }
 
     @Selector()
-    static selectedLogPlayGame(state: LogPlayStateModel): ISelectedGame | undefined {
+    static selectedLogPlayGame(state: LogPlayStateModel): ILogPlayGame | undefined {
         return state?.selectedLogPlay?.game;
     }
 
     @Selector()
-    static selectedLogPlayExpansion(state: LogPlayStateModel): ISelectedExpansion | undefined {
+    static selectedLogPlayExpansion(state: LogPlayStateModel): ILogPlayExpansion | undefined {
         return state?.selectedLogPlay?.expansion;
     }
 
@@ -107,8 +108,8 @@ export class LogPlayState {
         LogPlayState.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
-        logPlayGame: ISelectedGame | undefined,
-        selectedLogPlayExpansion: ISelectedExpansion | undefined,
+        logPlayGame: ILogPlayGame | undefined,
+        selectedLogPlayExpansion: ILogPlayExpansion | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
         if (!logPlayGame || !selectedLogPlayExpansion || !gameFeatureDetails) {
@@ -123,7 +124,7 @@ export class LogPlayState {
 
     @Selector([LogPlayState.selectedLogPlayGame, LogPlayState.gameFeatureDetails])
     static gameFeatureDetailsForGame(
-        game: ISelectedGame | undefined,
+        game: ILogPlayGame | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ) {
         if (!game || !gameFeatureDetails) {

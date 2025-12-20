@@ -1,5 +1,5 @@
-import { ISelectedLogPlay } from "../../../log-play/data-access/log-play/log-play.types";
+import { ILogPlay } from "../../../shared/types/log-play.types";
 
 export interface ListPlaysStateModel {
-    plays: ISelectedLogPlay[] | undefined;
+    plays: ILogPlay[] | undefined;
 }

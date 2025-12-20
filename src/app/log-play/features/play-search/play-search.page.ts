@@ -10,11 +10,11 @@ import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
-// import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { ISelectedGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
+import { ILogPlayGame } from '../../../shared/types/log-play.types';
 
 @Component({
     selector: 'app-play-search',
@@ -48,7 +48,7 @@ export class PlaySearchPage {
     protected onItemClickHandler(game: IGameItemData): void {
         const gameFound = this.$findSearchedGame()(game.id);
 
-        const data: ISelectedGame = {
+        const data: ILogPlayGame = {
             id: game.id,
             name: gameFound.rawName,
             image: game.image,
