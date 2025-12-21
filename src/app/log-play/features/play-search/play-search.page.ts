@@ -15,6 +15,7 @@ import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/boa
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayGame } from '../../../shared/types/log-play.types';
+import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
     selector: 'app-play-search',
@@ -40,6 +41,8 @@ export class PlaySearchPage {
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
+    private _$authUser = this._store.selectSignal(UserState.userState);
+
     constructor() {
         this._titleService.setTitle('Search Game');
         this._setupFlowListener();
@@ -58,7 +61,7 @@ export class PlaySearchPage {
         };
 
         this._store.dispatch([
-            new SetSelectedGame(data),
+            new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
         ]);

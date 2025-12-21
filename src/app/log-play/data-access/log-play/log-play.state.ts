@@ -201,12 +201,13 @@ export class LogPlayState {
     @Action(SetSelectedGame)
     setSelectedGame(
         { setState }: StateContext<LogPlayStateModel>,
-        { data }: SetSelectedGame,
+        { data, uid }: SetSelectedGame,
     ) {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
                     game: data,
+                    uid
                 }),
             }),
         );
@@ -281,8 +282,7 @@ export class LogPlayState {
         setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    loggedDate: serverTimestamp(),
-                    uid: 'dkdkdk'
+                    loggedDate: serverTimestamp()
                 }),
             }),
         );
