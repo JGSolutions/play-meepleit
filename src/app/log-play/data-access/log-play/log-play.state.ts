@@ -39,8 +39,7 @@ import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.
             isSolo: undefined,
             won: undefined,
             loggedDate: undefined,
-            uid: undefined,
-            id: undefined
+            uid: undefined
         },
     },
 })
@@ -289,7 +288,6 @@ export class LogPlayState {
         );
 
         const selectedLogPlay = getState().selectedLogPlay;
-
         return this._logPlayService.addLogPlay(selectedLogPlay);
     }
 }
