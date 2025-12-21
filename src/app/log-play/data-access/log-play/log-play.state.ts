@@ -39,7 +39,8 @@ import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.
             isSolo: undefined,
             won: undefined,
             loggedDate: undefined,
-            uid: undefined
+            uid: undefined,
+            id: undefined
         },
     },
 })

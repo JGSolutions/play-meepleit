@@ -1,0 +1,32 @@
+:host {
+    padding: 6px 0;
+}
+
+.item-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    // padding: 6px 0;
+    justify-content: space-between;
+    display: flex;
+    color: inherit;
+    width: 100%;
+    text-decoration: none;
+    gap: 16px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.label {
+    font: var(--mat-sys-title-large);
+}
+
+.secondary-label {
+    font: var(--mat-sys-body-large);
+}

@@ -8,6 +8,7 @@ import { RouterModule } from '@angular/router';
 import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
+import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 
 @Component({
     selector: 'app-list-plays',
@@ -17,7 +18,8 @@ import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
     MatButtonModule,
     MatToolbarModule,
     MatIconModule,
-    RouterModule
+    RouterModule,
+    ListPlayItem
 ],
 })
 export class ListPlaysPage {
@@ -30,5 +32,9 @@ export class ListPlaysPage {
     constructor() {
         this._titleService.setTitle('Plays');
         this._store.dispatch(new FetchPlays(this._$authUser()?.uid as string));
+    }
+
+    protected onItemClickHandler(id: string) {
+        console.log(id);
     }
 }

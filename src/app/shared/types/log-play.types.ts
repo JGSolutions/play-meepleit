@@ -8,6 +8,7 @@ export interface ILogPlay {
     isSolo: boolean | undefined;
     won: boolean | undefined;
     uid: string | undefined;
+    id?: string;
     loggedDate: FieldValue | undefined;
 }
 

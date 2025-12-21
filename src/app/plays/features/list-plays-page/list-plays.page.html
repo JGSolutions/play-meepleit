@@ -9,5 +9,15 @@
 </mat-toolbar>
 
 <div class="content">
-    {{ $plays() }}
+    <ul>
+        @for (play of $plays(); track play.id) {
+            <li>
+                <app-list-play-item
+                    [image]="play.game?.image"
+                    [name]="play.game?.name"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-list-play-item>
+            </li>
+        }
+    </ul>
 </div>
