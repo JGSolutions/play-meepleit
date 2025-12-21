@@ -23,13 +23,5 @@ export class ListPlaysState {
         return ctx.patchState({
             plays,
         });
-
-        // return this._logPlayService.fetchLogPlays(authUserId).pipe(
-        //     tap((results) => {
-        //         return ctx.patchState({
-        //             plays: results,
-        //         });
-        //     })
-        // );
     }
 }

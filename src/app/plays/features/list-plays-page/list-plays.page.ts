@@ -25,11 +25,10 @@ export class ListPlaysPage {
     private _titleService = inject(Title);
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
-    private _$user = this._store.selectSignal(UserState.userState);
+    private _$authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Plays');
-        this._store.dispatch(new FetchPlays(this._$user()?.uid as string));
+        this._store.dispatch(new FetchPlays(this._$authUser()?.uid as string));
     }
-
 }
