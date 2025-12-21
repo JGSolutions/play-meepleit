@@ -33,9 +33,9 @@ import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.
         gameFeatureDetails: undefined,
         selectedLogPlay: {
             game: undefined,
-            expansion: undefined,
-            faction: undefined,
-            scenario: undefined,
+            expansion: null,
+            faction: null,
+            scenario: null,
             isSolo: undefined,
             won: undefined,
             loggedDate: undefined,
@@ -73,17 +73,17 @@ export class LogPlayState {
     }
 
     @Selector()
-    static selectedLogPlayExpansion(state: LogPlayStateModel): ILogPlayExpansion | undefined {
+    static selectedLogPlayExpansion(state: LogPlayStateModel): ILogPlayExpansion | null {
         return state?.selectedLogPlay?.expansion;
     }
 
     @Selector()
-    static selectedLogPlayFaction(state: LogPlayStateModel): string | undefined {
+    static selectedLogPlayFaction(state: LogPlayStateModel): string | null {
         return state?.selectedLogPlay?.faction;
     }
 
     @Selector()
-    static selectedLogPlayScenario(state: LogPlayStateModel): string | undefined {
+    static selectedLogPlayScenario(state: LogPlayStateModel): string | null {
         return state?.selectedLogPlay?.scenario;
     }
 
@@ -109,7 +109,7 @@ export class LogPlayState {
     ])
     static scenariosForSelectedGame(
         logPlayGame: ILogPlayGame | undefined,
-        selectedLogPlayExpansion: ILogPlayExpansion | undefined,
+        selectedLogPlayExpansion: ILogPlayExpansion | null,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
         if (!logPlayGame || !selectedLogPlayExpansion || !gameFeatureDetails) {
@@ -288,6 +288,7 @@ export class LogPlayState {
         );
 
         const selectedLogPlay = getState().selectedLogPlay;
+        console.log(selectedLogPlay);
         return this._logPlayService.addLogPlay(selectedLogPlay);
     }
 }

@@ -2,9 +2,9 @@ import { FieldValue } from "@angular/fire/firestore";
 
 export interface ILogPlay {
     game: ILogPlayGame | undefined;
-    expansion: ILogPlayExpansion | undefined;
-    faction: string | undefined;
-    scenario: string | undefined;
+    expansion: ILogPlayExpansion | null;
+    faction: string | null;
+    scenario: string | null;
     isSolo: boolean | undefined;
     won: boolean | undefined;
     uid: string | undefined;
