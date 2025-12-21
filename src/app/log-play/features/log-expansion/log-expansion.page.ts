@@ -7,10 +7,11 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { ISelectedExpansion, PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
+import { ILogPlayExpansion } from '../../../shared/types/log-play.types';
 
 @Component({
     selector: 'app-log-expansion',
@@ -37,7 +38,7 @@ export class LogExpansionPage {
     }
 
     protected onItemClickHandler(game: IGameItemData): void {
-        const data: ISelectedExpansion = {
+        const data: ILogPlayExpansion = {
             id: game.id,
             name: game.name,
             image: game.image,

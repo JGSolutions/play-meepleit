@@ -11,6 +11,7 @@ import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.p
 import { LogScorePage } from './log-play/features/log-summary/log-score.page';
 import { LogPlayService } from './shared/services/log-play.service';
 import { GameFeaturesService } from './shared/services/game-features.service';
+import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -21,9 +22,13 @@ export const routes: Routes = [
     },
     {
         path: 'plays',
-        loadComponent: () => import('./lists/features/list-plays-page/list-plays.page').then(mod => mod.ListPlaysPage),
+        loadComponent: () => import('./plays/features/list-plays-page/list-plays.page').then(mod => mod.ListPlaysPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            LogPlayService,
+            importProvidersFrom(NgxsModule.forFeature([ListPlaysState]))
+        ],
     },
     {
         path: 'log-play',
