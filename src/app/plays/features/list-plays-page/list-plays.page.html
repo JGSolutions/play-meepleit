@@ -3,11 +3,6 @@
         <img src="../../../../assets/new-meepleit-logo.svg" alt="logo" width="120">
     </span>
     <span class="toolbar-spacer"></span>
-
-    <a matIconButton
-        [routerLink]="['/log-play', 'search']">
-        <mat-icon>add</mat-icon>
-    </a>
 </mat-toolbar>
 
 <div class="content">
@@ -24,4 +19,13 @@
             </li>
         }
     </ul>
+
 </div>
+<a
+    matFab
+    extended
+    [routerLink]="['/log-play', 'search']"
+    class="add-new-button">
+    <mat-icon>play_arrow</mat-icon>
+    New Play Log
+</a>
