@@ -17,7 +17,7 @@ import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayGame } from '../../../shared/types/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-log-game',
@@ -37,13 +37,15 @@ export class LogGamePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
-    readonly dialog = inject(MatDialog);
+    private _dialog = inject(MatDialog);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected expansions$ = this._store.select(LogPlayState.expansionsApi);
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     private _$authUser = this._store.selectSignal(UserState.userState);
 
@@ -64,9 +66,8 @@ export class LogGamePage {
             yearPublished: gameFound.yearPublished
         };
 
-        this._openDialog('0ms', '0ms');
+        this._openDialog('200ms', '200ms');
 
-        return;
         this._store.dispatch([
             new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
@@ -91,6 +92,7 @@ export class LogGamePage {
                 expansions as IGameBoardDetail[]
             );
 
+            this.dialogRef.close();
             this._navigateToStep(nextStep);
         });
     }
@@ -127,8 +129,8 @@ export class LogGamePage {
         }
     }
 
-    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
-        this.dialog.open(LoadingDialog, {
+    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        this.dialogRef = this._dialog.open(LoadingDialog, {
             width: '375px',
             enterAnimationDuration,
             exitAnimationDuration,
