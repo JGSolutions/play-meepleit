@@ -3,7 +3,7 @@ import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
@@ -22,13 +22,14 @@ import { UserState } from '../../../shared/data-access/user/user.state';
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
     imports: [
-        MatButtonModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatToolbarModule,
-        MatIcon,
-        GameItem
-    ],
+    MatButtonModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    MatToolbarModule,
+    MatIcon,
+    GameItem,
+    RouterLink
+],
 })
 export class PlaySearchPage {
     private _titleService = inject(Title);
@@ -65,10 +66,6 @@ export class PlaySearchPage {
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
         ]);
-    }
-
-    protected goBack() {
-        this._router.navigate(['/', 'plays']);
     }
 
     protected searchHander(): void {
