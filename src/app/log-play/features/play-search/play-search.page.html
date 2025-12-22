@@ -7,17 +7,19 @@
     <span class="toolbar-spacer"></span>
 </mat-toolbar>
 
-<mat-form-field>
-    <mat-label>Search Game</mat-label>
-    <input matInput
-        [formControl]="searchControl"
-        placeholder="Ex. Terraforming Mars">
-</mat-form-field>
+<div class="content">
+    <mat-form-field>
+        <mat-label>Search Game</mat-label>
+        <input matInput
+            [formControl]="searchControl"
+            placeholder="Ex. Terraforming Mars">
+    </mat-form-field>
 
-<button mat-icon-button
-    (click)="searchHander()">
-    <mat-icon>search</mat-icon>
-</button>
+    <button mat-icon-button
+        (click)="searchHander()">
+        <mat-icon>search</mat-icon>
+    </button>
+</div>
 
 <ul class="search-result-list">
     @for (game of searchedGameResults(); track game.id) {
