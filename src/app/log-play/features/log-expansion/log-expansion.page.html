@@ -3,19 +3,23 @@
         <mat-icon>arrow_back</mat-icon>
     </button>
 
-    <span>Select Expansions</span>
+    <span>Expansions</span>
     <span class="toolbar-spacer"></span>
 </mat-toolbar>
 
-<ul class="search-result-list">
-    @for (game of $expansionsApi(); track game.id) {
-    <li>
-        <app-game-item [name]="game.name"
-            [id]="game.id"
-            [image]="game.image"
-            [yearPublished]="game.yearPublished"
-            (itemClickHandler)="onItemClickHandler($event)">
-        </app-game-item>
-    </li>
-    }
-</ul>
+<div class="content content-layout">
+    <h1 class="play-log-header">Select expansion?</h1>
+
+    <ul class="search-result-list">
+        @for (game of $expansionsApi(); track game.id) {
+        <li>
+            <app-game-item [name]="game.name"
+                [id]="game.id"
+                [image]="game.image"
+                [yearPublished]="game.yearPublished"
+                (itemClickHandler)="onItemClickHandler($event)">
+            </app-game-item>
+        </li>
+        }
+    </ul>
+</div>
