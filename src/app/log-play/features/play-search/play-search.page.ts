@@ -3,7 +3,7 @@ import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
@@ -15,19 +15,21 @@ import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/boa
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayGame } from '../../../shared/types/log-play.types';
+import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
     selector: 'app-play-search',
     templateUrl: './play-search.page.html',
     styleUrls: ['./play-search.page.scss'],
     imports: [
-        MatButtonModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatToolbarModule,
-        MatIcon,
-        GameItem
-    ],
+    MatButtonModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    MatToolbarModule,
+    MatIcon,
+    GameItem,
+    RouterLink
+],
 })
 export class PlaySearchPage {
     private _titleService = inject(Title);
@@ -39,6 +41,8 @@ export class PlaySearchPage {
     protected expansions$ = this._store.select(LogPlayState.expansionsApi);
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+
+    private _$authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Search Game');
@@ -58,14 +62,10 @@ export class PlaySearchPage {
         };
 
         this._store.dispatch([
-            new SetSelectedGame(data),
+            new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
         ]);
-    }
-
-    protected goBack() {
-        this._router.navigate(['/', 'plays']);
     }
 
     protected searchHander(): void {

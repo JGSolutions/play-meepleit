@@ -1,0 +1,9 @@
+<button class="item-link" (click)="itemClick()">
+    <div>
+        <app-game-image [image]="image()" [width]="56" [height]="56"> </app-game-image>
+    </div>
+    <div class="info">
+        <div class="label" [innerHTML]="name()"></div>
+        <div class="secondary-label">{{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}</div>
+    </div>
+</button>

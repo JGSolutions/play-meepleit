@@ -61,6 +61,16 @@ body {
 
 .content {
     padding: 24px 16px 0 16px;
+    position: relative;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 //   .content {

@@ -26,7 +26,8 @@ export class FetchGameFeatureDetailsFromFirestore {
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(
-        public data: ILogPlayGame
+        public data: ILogPlayGame,
+        public uid: string
     ) {}
 }
 
