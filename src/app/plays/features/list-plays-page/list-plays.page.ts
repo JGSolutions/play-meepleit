@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -9,6 +9,7 @@ import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
+import { orderBy as _orderBy } from 'lodash';
 
 @Component({
     selector: 'app-list-plays',
@@ -28,6 +29,10 @@ export class ListPlaysPage {
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     private _$authUser = this._store.selectSignal(UserState.userState);
+
+    public $orderedPlays = computed(() => {
+        return _orderBy(this.$plays(), (e) => e.loggedDate, 'desc');
+    });
 
     constructor() {
         this._titleService.setTitle('Plays');

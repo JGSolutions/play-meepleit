@@ -287,8 +287,6 @@ export class LogPlayState {
             }),
         );
 
-        const selectedLogPlay = getState().selectedLogPlay;
-        console.log(selectedLogPlay);
-        return this._logPlayService.addLogPlay(selectedLogPlay);
+        return this._logPlayService.addLogPlay(getState().selectedLogPlay);
     }
 }
