@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 import { BoardGameService } from './shared/services/board-game.service';
-import { PlaySearchPage } from './log-play/features/play-search/play-search.page';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
 import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
@@ -12,6 +11,7 @@ import { LogScorePage } from './log-play/features/log-summary/log-score.page';
 import { LogPlayService } from './shared/services/log-play.service';
 import { GameFeaturesService } from './shared/services/game-features.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
+import { LogGamePage } from './log-play/features/log-game/log-game.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -42,7 +42,7 @@ export const routes: Routes = [
             importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],
         children: [
-            { path: 'search', component: PlaySearchPage },
+            { path: 'search', component: LogGamePage },
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogScorePage },
             { path: 'faction', component: LogFactionPage },

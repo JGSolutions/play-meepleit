@@ -18,9 +18,9 @@ import { ILogPlayGame } from '../../../shared/types/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
-    selector: 'app-play-search',
-    templateUrl: './play-search.page.html',
-    styleUrls: ['./play-search.page.scss'],
+    selector: 'app-log-game',
+    templateUrl: './log-game.page.html',
+    styleUrls: ['./log-game.page.scss'],
     imports: [
     MatButtonModule,
     MatInputModule,
@@ -31,7 +31,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
     RouterLink
 ],
 })
-export class PlaySearchPage {
+export class LogGamePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
