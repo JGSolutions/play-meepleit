@@ -10,7 +10,7 @@
 <div class="content content-layout">
     <h1 class="play-log-header">What Game Did You Play?</h1>
 
-    <mat-form-field class="search-input">
+    <mat-form-field>
         <mat-label>Search Game</mat-label>
         <input matInput
             type="search"
@@ -36,6 +36,11 @@
                     }
                 </ul>
             </section>
+        } @else {
+            <h2 class="section-title">No Results</h2>
+            <div class="no-results">
+                <img src="../../../../assets/no-results.svg" alt="no results" width="350" height="350">
+            </div>
         }
     }
 </div>

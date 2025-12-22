@@ -3,6 +3,7 @@
     display: block;
 }
 
-.search-input {
-    max-width: 500px;
+.no-results {
+    display: flex;
+    justify-content: center;
 }
