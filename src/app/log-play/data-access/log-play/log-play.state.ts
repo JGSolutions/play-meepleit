@@ -20,7 +20,7 @@ import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
-import { serverTimestamp } from '@angular/fire/firestore';
+import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.types';
 
@@ -282,7 +282,7 @@ export class LogPlayState {
         setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    loggedDate: serverTimestamp()
+                    loggedDate: serverTimestamp() as Timestamp
                 }),
             }),
         );

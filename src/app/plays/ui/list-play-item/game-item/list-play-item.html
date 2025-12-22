@@ -4,6 +4,6 @@
     </div>
     <div class="info">
         <div class="label" [innerHTML]="name()"></div>
-        <!-- <div class="secondary-label">{{ yearPublished() }}</div> -->
+        <div class="secondary-label">{{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}</div>
     </div>
 </button>

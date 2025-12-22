@@ -1,4 +1,4 @@
-import { FieldValue } from "@angular/fire/firestore";
+import { Timestamp } from "@angular/fire/firestore";
 
 export interface ILogPlay {
     game: ILogPlayGame | undefined;
@@ -9,7 +9,7 @@ export interface ILogPlay {
     won: boolean | undefined;
     uid: string | undefined;
     id?: string;
-    loggedDate: FieldValue | undefined;
+    loggedDate: Timestamp | undefined;
 }
 
 export interface ILogPlayGame {
