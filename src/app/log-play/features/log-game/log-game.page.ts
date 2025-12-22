@@ -16,6 +16,8 @@ import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayGame } from '../../../shared/types/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-log-game',
@@ -35,6 +37,7 @@ export class LogGamePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+    readonly dialog = inject(MatDialog);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected expansions$ = this._store.select(LogPlayState.expansionsApi);
@@ -61,6 +64,9 @@ export class LogGamePage {
             yearPublished: gameFound.yearPublished
         };
 
+        this._openDialog('0ms', '0ms');
+
+        return;
         this._store.dispatch([
             new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
@@ -119,5 +125,13 @@ export class LogGamePage {
             default:
                 this._router.navigate(['/', 'log-play', 'summary']);
         }
+    }
+
+    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+        this.dialog.open(LoadingDialog, {
+            width: '375px',
+            enterAnimationDuration,
+            exitAnimationDuration,
+        });
     }
 }
