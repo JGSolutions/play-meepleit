@@ -37,9 +37,9 @@ export class PlaySearchPage {
     private _router = inject(Router);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected expansions$ = this._store.select(LogPlayState.expansionsApi);
     protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
+    protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
     private _$authUser = this._store.selectSignal(UserState.userState);
