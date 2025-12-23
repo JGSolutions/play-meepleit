@@ -66,6 +66,10 @@ body {
         flex-direction: column;
         // gap: 24px;
     }
+
+    &.content-padding {
+        padding-top: 24px;
+    }
 }
 
 ul {

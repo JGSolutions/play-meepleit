@@ -2,10 +2,10 @@
     <span>
         <img src="../../../../assets/new-meepleit-logo.svg" alt="logo" width="120">
     </span>
-    <span class="toolbar-spacer"></span>
+    <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
-<div class="content">
+<div class="content content-padding">
     <ul>
         @for (play of $orderedPlays(); track play.id) {
             <li>
@@ -19,8 +19,8 @@
             </li>
         }
     </ul>
-
 </div>
+
 <a
     matFab
     extended
