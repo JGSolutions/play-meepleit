@@ -44,7 +44,12 @@ export class LogExpansionPage {
         this._titleService.setTitle('Select Expansion');
     }
 
-    protected onItemClickHandler(game: IGameItemData): void {
+    protected handleSkip(): void {
+        const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
+        this._navigateToStep(resolvedStep);
+    }
+
+    protected handleItemClick(game: IGameItemData): void {
         const data: ILogPlayExpansion = {
             id: game.id,
             name: game.name,
