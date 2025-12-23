@@ -12,6 +12,8 @@ import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayExpansion } from '../../../shared/types/log-play.types';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 
 @Component({
     selector: 'app-log-expansion',
@@ -29,27 +31,43 @@ export class LogExpansionPage {
     private _store = inject(Store);
     private _router = inject(Router);
     private _titleService = inject(Title);
+    private _dialog = inject(MatDialog);
 
-    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
+    protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
     }
 
-    protected onItemClickHandler(game: IGameItemData): void {
+    protected handleSkip(): void {
+        const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
+        this._navigateToStep(resolvedStep);
+    }
+
+    protected handleItemClick(game: IGameItemData): void {
         const data: ILogPlayExpansion = {
             id: game.id,
             name: game.name,
             image: game.image,
         };
 
+        this._openDialog('200ms', '200ms');
+
         this._store.dispatch([
             new SetSelectedExpansion(data),
             new FetchGameFeatureDetailsFromFirestore(game.id),
         ]).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
+
+            if (this.dialogRef) {
+                this.dialogRef.close();
+            }
+
             this._navigateToStep(resolvedStep);
         });
     }
@@ -77,5 +95,14 @@ export class LogExpansionPage {
             default:
                 this._router.navigate(['/', 'log-play', 'summary']);
         }
+    }
+
+    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        this.dialogRef = this._dialog.open(LoadingDialog, {
+            width: '375px',
+            data: { label: 'Retrieving game information, please wait.' },
+            enterAnimationDuration,
+            exitAnimationDuration,
+        });
     }
 }
