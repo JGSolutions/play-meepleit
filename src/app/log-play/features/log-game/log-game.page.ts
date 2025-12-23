@@ -10,7 +10,6 @@ import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
-import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
@@ -40,10 +39,11 @@ export class LogGamePage {
     private _dialog = inject(MatDialog);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected expansions$ = this._store.select(LogPlayState.expansionsApi);
-    protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
+    protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
+    protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
@@ -51,7 +51,6 @@ export class LogGamePage {
 
     constructor() {
         this._titleService.setTitle('Search Game');
-        this._setupFlowListener();
     }
 
     protected onItemClickHandler(game: IGameItemData): void {
@@ -72,7 +71,13 @@ export class LogGamePage {
             new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
-        ]);
+        ]).subscribe(() => {
+            if (this.dialogRef) {
+                this.dialogRef.close();
+            }
+
+            this._setupFlowListener();
+        });
     }
 
     protected searchHander(): void {
@@ -80,24 +85,12 @@ export class LogGamePage {
     }
 
     private _setupFlowListener() {
-        combineLatest([
-            this.expansions$,
-            this.gameFeatureDetailsForGame$
-        ]).pipe(
-            filter(([expansions, gameFeatureDetailsForGame]) => !!expansions && !!gameFeatureDetailsForGame),
-            take(1)
-        ).subscribe(([expansions, gameFeatureDetailsForGame]) => {
-            const nextStep = this._resolveNextStep(
-                gameFeatureDetailsForGame as IGameFeatureDetails,
-                expansions as IGameBoardDetail[]
-            );
+        const nextStep = this._resolveNextStep(
+            this.$gameFeatureDetailsForGame() as IGameFeatureDetails,
+            this.$expansions() as IGameBoardDetail[]
+        );
 
-            if (this.dialogRef) {
-                this.dialogRef.close();
-            }
-
-            this._navigateToStep(nextStep);
-        });
+        this._navigateToStep(nextStep);
     }
 
     private _resolveNextStep(details: IGameFeatureDetails, expansions: IGameBoardDetail[]) {
