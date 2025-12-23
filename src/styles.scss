@@ -6,12 +6,10 @@
 @use '@angular/material' as mat;
 
 html {
-    @include mat.theme((color: (primary: mat.$azure-palette,
-                tertiary: mat.$blue-palette,
-            ),
-            typography: Roboto,
-            density: 0,
-        ));
+    @include mat.theme((color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette),
+        typography: Roboto,
+        density: 0,
+    ));
 }
 
 body {
@@ -60,13 +58,13 @@ body {
 }
 
 .content {
-    padding: 24px 16px 0 16px;
+    padding: 0 16px 0 16px;
     position: relative;
 
     &.content-layout {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        // gap: 24px;
     }
 }
 
@@ -81,8 +79,9 @@ ul {
 
 .play-log-header {
     font: var(--mat-sys-headline-small);
+    color: var(--mat-sys-primary);
     margin: 0;
-    padding: 0;
+    padding: 48px 0;
 }
 
 .section-title {

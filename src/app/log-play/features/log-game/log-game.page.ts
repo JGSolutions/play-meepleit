@@ -92,7 +92,10 @@ export class LogGamePage {
                 expansions as IGameBoardDetail[]
             );
 
-            this.dialogRef.close();
+            if (this.dialogRef) {
+                this.dialogRef.close();
+            }
+
             this._navigateToStep(nextStep);
         });
     }
