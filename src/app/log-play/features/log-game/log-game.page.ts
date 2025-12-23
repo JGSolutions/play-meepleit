@@ -10,17 +10,18 @@ import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
-import { combineLatest, filter, take } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayGame } from '../../../shared/types/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-    selector: 'app-play-search',
-    templateUrl: './play-search.page.html',
-    styleUrls: ['./play-search.page.scss'],
+    selector: 'app-log-game',
+    templateUrl: './log-game.page.html',
+    styleUrls: ['./log-game.page.scss'],
     imports: [
     MatButtonModule,
     MatInputModule,
@@ -31,22 +32,25 @@ import { UserState } from '../../../shared/data-access/user/user.state';
     RouterLink
 ],
 })
-export class PlaySearchPage {
+export class LogGamePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+    private _dialog = inject(MatDialog);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
+    protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
+    protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
-    protected expansions$ = this._store.select(LogPlayState.expansionsApi);
-    protected gameFeatureDetailsForGame$ = this._store.select(LogPlayState.gameFeatureDetailsForGame);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     private _$authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Search Game');
-        this._setupFlowListener();
     }
 
     protected onItemClickHandler(game: IGameItemData): void {
@@ -61,11 +65,19 @@ export class PlaySearchPage {
             yearPublished: gameFound.yearPublished
         };
 
+        this._openDialog('200ms', '200ms');
+
         this._store.dispatch([
             new SetSelectedGame(data, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
-        ]);
+        ]).subscribe(() => {
+            if (this.dialogRef) {
+                this.dialogRef.close();
+            }
+
+            this._setupFlowListener();
+        });
     }
 
     protected searchHander(): void {
@@ -73,20 +85,12 @@ export class PlaySearchPage {
     }
 
     private _setupFlowListener() {
-        combineLatest([
-            this.expansions$,
-            this.gameFeatureDetailsForGame$
-        ]).pipe(
-            filter(([expansions, gameFeatureDetailsForGame]) => !!expansions && !!gameFeatureDetailsForGame),
-            take(1)
-        ).subscribe(([expansions, gameFeatureDetailsForGame]) => {
-            const nextStep = this._resolveNextStep(
-                gameFeatureDetailsForGame as IGameFeatureDetails,
-                expansions as IGameBoardDetail[]
-            );
+        const nextStep = this._resolveNextStep(
+            this.$gameFeatureDetailsForGame() as IGameFeatureDetails,
+            this.$expansions() as IGameBoardDetail[]
+        );
 
-            this._navigateToStep(nextStep);
-        });
+        this._navigateToStep(nextStep);
     }
 
     private _resolveNextStep(details: IGameFeatureDetails, expansions: IGameBoardDetail[]) {
@@ -119,5 +123,14 @@ export class PlaySearchPage {
             default:
                 this._router.navigate(['/', 'log-play', 'summary']);
         }
+    }
+
+    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        this.dialogRef = this._dialog.open(LoadingDialog, {
+            width: '375px',
+            data: { label: 'Retrieving game information, please wait.' },
+            enterAnimationDuration,
+            exitAnimationDuration,
+        });
     }
 }

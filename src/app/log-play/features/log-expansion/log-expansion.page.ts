@@ -8,7 +8,7 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { ILogPlayExpansion } from '../../../shared/types/log-play.types';
@@ -18,11 +18,12 @@ import { ILogPlayExpansion } from '../../../shared/types/log-play.types';
     templateUrl: './log-expansion.page.html',
     styleUrls: ['./log-expansion.page.scss'],
     imports: [
-        MatButtonModule,
-        MatIconModule,
-        GameItem,
-        MatToolbarModule
-    ]
+    MatButtonModule,
+    MatIconModule,
+    GameItem,
+    MatToolbarModule,
+    RouterLink
+]
 })
 export class LogExpansionPage {
     private _store = inject(Store);
