@@ -7,14 +7,14 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
     styleUrls: ['./log-faction.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem, MatIconModule],
+    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem, MatIconModule, RouterModule],
 })
 export class LogFactionPage {
     private _titleService = inject(Title);
