@@ -1,7 +1,6 @@
-import {Component, inject} from '@angular/core';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {Component, Inject, inject} from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-
 
 @Component({
     selector: 'app-loading-dialog',
@@ -11,4 +10,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 })
 export class LoadingDialog {
     readonly dialogRef = inject(MatDialogRef<LoadingDialog>);
+
+    // eslint-disable-next-line @angular-eslint/prefer-inject
+    constructor(@Inject(MAT_DIALOG_DATA) public data: { label: string }) { }
 }

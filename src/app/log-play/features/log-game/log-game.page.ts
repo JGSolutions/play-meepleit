@@ -135,6 +135,7 @@ export class LogGamePage {
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         this.dialogRef = this._dialog.open(LoadingDialog, {
             width: '375px',
+            data: { label: 'Retrieving game information, please wait.' },
             enterAnimationDuration,
             exitAnimationDuration,
         });
