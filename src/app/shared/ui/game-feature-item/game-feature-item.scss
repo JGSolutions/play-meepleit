@@ -1,14 +1,15 @@
-.item-link {
-    background: var(--mat-sys-surface-container-high);
+.item {
+    background: var(--mat-sys-surface-container);
     border: none;
     cursor: pointer;
     padding: 12px;
     display: flex;
     color: inherit;
     width: 100%;
-    border-radius: 8px;
+    height: 125px;
+    border-radius: 6px;
 }
 
 .label {
-    font: var(--mat-sys-title-large);
+    font: var(--mat-sys-body-large);
 }
