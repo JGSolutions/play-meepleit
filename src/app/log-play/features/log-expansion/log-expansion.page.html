@@ -11,7 +11,7 @@
     <h1 class="play-log-header">Select expansion?</h1>
 
     <ul class="search-result-list">
-        @for (game of $expansionsApi(); track game.id) {
+        @for (game of $expansions(); track game.id) {
         <li>
             <app-game-item [name]="game.name"
                 [id]="game.id"
