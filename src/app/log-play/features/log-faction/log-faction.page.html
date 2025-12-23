@@ -8,17 +8,33 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <h1 class="play-log-header">What faction did you play as?</h1>
+<h1 class="play-log-header">What faction did you play as?</h1>
 
-    <h3>{{ $selectedLogPlayGame()?.name }}</h3>
-    @for (game of baseGameFactions(); track game) {
-    <app-game-feature-item [name]="game" (itemClickHandler)="onItemClickHandler($event)">
-    </app-game-feature-item>
-    }
+<h3>{{ $selectedLogPlayGame()?.name }}</h3>
+<div class="fluid-container">
+    <div class="row g-2">
+        @for (game of baseGameFactions(); track game) {
+            <div class="col-6 col-md-4">
+                <app-game-feature-item
+                    [name]="game"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-game-feature-item>
+            </div>
+        }
+    </div>
+</div>
 
-    <h3>{{ $selectedLogPlayExpansion()?.name }}</h3>
-    @for (game of expansionFactions(); track game) {
-    <app-game-feature-item [name]="game" (itemClickHandler)="onItemClickHandler($event)">
-    </app-game-feature-item>
-    }
+<h3>{{ $selectedLogPlayExpansion()?.name }}</h3>
+<div class="fluid-container">
+    <div class="row g-2">
+        @for (game of expansionFactions(); track game) {
+            <div class="col-6 col-md-4">
+                <app-game-feature-item
+                    [name]="game"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-game-feature-item>
+            </div>
+        }
+    </div>
+</div>
 </div>
