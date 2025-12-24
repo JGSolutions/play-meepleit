@@ -5,16 +5,14 @@
 
     <span>Expansions</span>
     <span class="toolbar-spacer"></span>
+
+    <button matButton="outlined" (click)="handleSkip()">
+        Skip
+    </button>
 </mat-toolbar>
 
 <div class="content content-layout">
     <h1 class="play-log-header">Select expansion?</h1>
-    <div class="button-wrapper">
-        <button matFab extended (click)="handleSkip()">
-            <mat-icon>arrow_forward</mat-icon>
-            Skip
-        </button>
-    </div>
     <ul class="search-result-list">
         @for (game of $expansions(); track game.id) {
         <li>
