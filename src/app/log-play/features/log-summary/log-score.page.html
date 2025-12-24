@@ -7,24 +7,26 @@
     <span class="toolbar-spacer"></span>
 </mat-toolbar>
 
-<div class="score-wrapper">
-    <input
-        type="number"
-        [formControl]="scoreControl"
-        class="score-input"
-        oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
-    />
-    <div>Enter score</div>
+<div class="content content-layout">
+    <div class="score-wrapper">
+        <input
+            type="number"
+            [formControl]="scoreControl"
+            class="score-input"
+            oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
+        />
+        <div>Enter score</div>
+    </div>
+
+    <mat-button-toggle-group (change)="toggleSolo($event)">
+        <mat-button-toggle value="true">Solo</mat-button-toggle>
+        <mat-button-toggle value="false">With Players</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <mat-button-toggle-group (change)="toggleOutcome($event)">
+        <mat-button-toggle value="true">Win</mat-button-toggle>
+        <mat-button-toggle value="false">Lose</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <button matButton="filled" (click)="handleLogPlay()">Log Play</button>
 </div>
-
-<mat-button-toggle-group (change)="toggleSolo($event)">
-    <mat-button-toggle value="true">Solo</mat-button-toggle>
-    <mat-button-toggle value="false">With Players</mat-button-toggle>
-</mat-button-toggle-group>
-
-<mat-button-toggle-group (change)="toggleOutcome($event)">
-    <mat-button-toggle value="true">Win</mat-button-toggle>
-    <mat-button-toggle value="false">Lose</mat-button-toggle>
-</mat-button-toggle-group>
-
-<button matButton="filled" (click)="handleLogPlay()">Log Play</button>
