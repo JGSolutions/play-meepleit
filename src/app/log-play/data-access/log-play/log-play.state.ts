@@ -23,7 +23,6 @@ import { GameFeaturesService } from '../../../shared/services/game-features.serv
 import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.types';
-import { francAll } from 'franc-min';
 
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -148,23 +147,9 @@ export class LogPlayState {
     fetchExpansionsForGame(ctx: StateContext<LogPlayStateModel>, { id }: FetchExpansionsForGame) {
         return this._boardGameService.getExpansionsForGame(id).pipe(
             tap((res) => {
-                const excludePattern = /\b(promo|cards)\b/i;
                 const filtered = res.results.filter((expansion: any) => {
-                    const name = expansion.name || '';
-
-                    // Filter out promo/cards
-                    if (excludePattern.test(name)) {
-                        return false;
-                    }
-
-                    const detected = francAll(name, { minLength: 3 });
-
-                    if (detected.length > 0) {
-                        const topLanguage = detected[0][0];
-                        return topLanguage === 'eng' || topLanguage === 'und';
-                    }
-
-                    return true;
+                    const name = expansion.name?.toLowerCase() || '';
+                    return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
                 });
 
                 return ctx.patchState({
