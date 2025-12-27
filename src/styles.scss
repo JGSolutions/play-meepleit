@@ -64,6 +64,7 @@ body {
     &.content-layout {
         display: flex;
         flex-direction: column;
+        gap: 24px;
     }
 
     &.content-padding {
@@ -81,10 +82,10 @@ ul {
 }
 
 .play-log-header {
-    font: var(--mat-sys-headline-medium);
+    font: var(--mat-sys-headline-small);
     color: var(--mat-sys-primary);
     margin: 0;
-    padding: 48px 0;
+    padding: 36px 0;
 }
 
 .section-title {

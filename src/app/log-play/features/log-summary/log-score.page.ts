@@ -7,7 +7,7 @@ import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/
 import { Store } from '@ngxs/store';
 import { LogPlay, SetSelectedOutcome, SetSelectedSolo } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-log-score',
@@ -18,7 +18,8 @@ import { Router } from '@angular/router';
         MatToolbarModule,
         MatIconModule,
         MatButtonToggleModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        RouterLink
     ],
 })
 export class LogScorePage {
