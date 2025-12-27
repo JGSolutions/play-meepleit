@@ -27,6 +27,10 @@ export class LogFactionPage {
         LogPlayState.selectedLogPlayExpansion,
     );
 
+    protected $selectedLogPlayFaction = this._store.selectSignal(
+        LogPlayState.selectedLogPlayFaction,
+    );
+
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlayGame = this.$selectedLogPlayGame();

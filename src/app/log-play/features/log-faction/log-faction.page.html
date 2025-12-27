@@ -17,6 +17,7 @@
             @for (game of baseGameFactions(); track game) {
             <div class="col-6 col-md-4">
                 <app-game-feature-item [name]="game"
+                    [selected]="game === $selectedLogPlayFaction()"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-game-feature-item>
             </div>

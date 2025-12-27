@@ -1,5 +1,6 @@
 <button class="item"
     matRipple
+    [ngClass]="{ 'selected': selected() }"
     [matRippleCentered]="true"
     (click)="itemClick()">
 

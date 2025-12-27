@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { MatRippleModule } from '@angular/material/core';
 
@@ -6,11 +7,13 @@ import { MatRippleModule } from '@angular/material/core';
     templateUrl: './game-feature-item.html',
     styleUrls: ['./game-feature-item.scss'],
     imports: [
-        MatRippleModule
+        MatRippleModule,
+        NgClass
     ]
 })
 export class GameFeatureItem {
     public name = input<string>();
+    public selected = input<boolean>();
 
     itemClickHandler = output<string>();
 

@@ -1,5 +1,6 @@
 <mat-toolbar class="app-toolbar">
-    <a mat-icon-button [routerLink]="['/', 'log-play', 'faction']">
+    <a mat-icon-button
+        [routerLink]="['/', 'log-play', 'faction']">
         <mat-icon>arrow_back</mat-icon>
     </a>
 
@@ -13,12 +14,12 @@
     <div class="fluid-container">
         <div class="row g-2">
             @for (game of $scenarios(); track game) {
-                <div class="col-6 col-md-4">
-                    <app-game-feature-item
-                        [name]="game"
-                        (itemClickHandler)="onItemClickHandler($event)">
-                    </app-game-feature-item>
-                </div>
+            <div class="col-6 col-md-4">
+                <app-game-feature-item [selected]="game === $selectedLogPlayScenario()"
+                    [name]="game"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-game-feature-item>
+            </div>
             }
         </div>
     </div>
