@@ -49,4 +49,8 @@ export class LogScorePage {
             this._router.navigate(['/', 'plays']);
         })
     }
+
+    protected onBackClickHandler() {
+        window.history.back();
+    }
 }

@@ -7,13 +7,13 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
 import { SetSelectedScenario } from '../../data-access/log-play/log-play.actions';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-log-scenario',
     templateUrl: './log-scenario.page.html',
     styleUrls: ['./log-scenario.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem, RouterLink],
+    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem],
 })
 export class LogScenarioPage {
     private _titleService = inject(Title);
@@ -31,5 +31,9 @@ export class LogScenarioPage {
         this._store.dispatch(new SetSelectedScenario(name)).subscribe(() => {
             this._router.navigate(['/', 'log-play', 'summary']);
         });
+    }
+
+    protected onBackClickHandler() {
+        window.history.back();
     }
 }
