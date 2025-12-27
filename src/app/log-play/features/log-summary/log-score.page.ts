@@ -34,10 +34,6 @@ export class LogScorePage {
 
     constructor() {
         this._titleService.setTitle('Log Score');
-
-        this.scoreControl.valueChanges.subscribe(value => {
-            console.log(value)
-        });
     }
 
     protected toggleSolo(evt: MatButtonToggleChange) {
