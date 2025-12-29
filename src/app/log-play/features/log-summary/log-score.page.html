@@ -21,7 +21,7 @@
     </div>
 
     <div class="field">
-        <h2 class="section-title">Solo?</h2>
+        <h2 class="section-title">Player Count</h2>
         <mat-button-toggle-group (change)="toggleSolo($event)">
             <mat-button-toggle value="true">Solo</mat-button-toggle>
             <mat-button-toggle value="false">With Players</mat-button-toggle>
@@ -31,8 +31,9 @@
     <div class="field">
         <h2 class="section-title">Outcome?</h2>
         <mat-button-toggle-group (change)="toggleOutcome($event)">
-            <mat-button-toggle value="true">Won</mat-button-toggle>
-            <mat-button-toggle value="false">Lost</mat-button-toggle>
+            <mat-button-toggle [value]="IOutcome.WIN">Won</mat-button-toggle>
+            <mat-button-toggle [value]="IOutcome.LOSE">Lost</mat-button-toggle>
+            <mat-button-toggle [value]="IOutcome.DRAW">Draw</mat-button-toggle>
         </mat-button-toggle-group>
     </div>
 </div>
