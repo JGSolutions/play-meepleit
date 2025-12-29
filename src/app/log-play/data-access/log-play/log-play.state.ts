@@ -22,8 +22,6 @@ import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
-import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.types';
-
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
     name: 'logPlay',
@@ -31,16 +29,7 @@ import { ILogPlayExpansion, ILogPlayGame } from '../../../shared/types/log-play.
         searchedGameResults: undefined,
         expansionsApi: undefined,
         gameFeatureDetails: undefined,
-        selectedLogPlay: {
-            game: undefined,
-            expansion: null,
-            faction: null,
-            scenario: null,
-            isSolo: undefined,
-            won: undefined,
-            loggedDate: undefined,
-            uid: undefined
-        },
+        selectedLogPlay: undefined,
     },
 })
 @Injectable()

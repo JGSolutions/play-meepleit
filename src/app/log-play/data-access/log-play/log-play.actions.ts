@@ -1,4 +1,4 @@
-import { ILogPlayExpansion, ILogPlayGame } from "../../../shared/types/log-play.types";
+import { ILogPlayExpansion, ILogPlayGame } from "./log-play.types";
 
 export class LogPlay {
     static readonly type = '[LogPlay] LogPlay';

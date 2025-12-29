@@ -7,11 +7,10 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { ILogPlayExpansion, PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
-import { ILogPlayExpansion } from '../../../shared/types/log-play.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 

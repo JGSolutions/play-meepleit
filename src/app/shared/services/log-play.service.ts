@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
-import { ILogPlay } from '../types/log-play.types';
+import { ILogPlay } from '../types/plays.types';
 import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, query, where } from '@angular/fire/firestore';
 @Injectable()
 export class LogPlayService {

@@ -11,9 +11,8 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { ILogPlayGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
-import { ILogPlayGame } from '../../../shared/types/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -57,9 +56,9 @@ export class LogGamePage {
         const gameFound = this.$findSearchedGame()(game.id);
 
         const data: ILogPlayGame = {
-            id: game.id,
-            name: gameFound.rawName,
-            image: game.image,
+            gameId: game.id,
+            gameName: gameFound.rawName,
+            gameImage: game.image,
             categories: gameFound.categories,
             mechanics: gameFound.mechanics,
             yearPublished: gameFound.yearPublished
