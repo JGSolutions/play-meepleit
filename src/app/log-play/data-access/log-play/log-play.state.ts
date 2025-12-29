@@ -22,6 +22,7 @@ import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
+import { ILogPlay } from '../../../shared/types/plays.types';
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
     name: 'logPlay',
@@ -57,23 +58,8 @@ export class LogPlayState {
     }
 
     @Selector()
-    static selectedLogPlayGame(state: LogPlayStateModel): ILogPlayGame | undefined {
-        return state?.selectedLogPlay?.game;
-    }
-
-    @Selector()
-    static selectedLogPlayExpansion(state: LogPlayStateModel): ILogPlayExpansion | null {
-        return state?.selectedLogPlay?.expansion;
-    }
-
-    @Selector()
-    static selectedLogPlayFaction(state: LogPlayStateModel): string | null {
-        return state?.selectedLogPlay?.faction;
-    }
-
-    @Selector()
-    static selectedLogPlayScenario(state: LogPlayStateModel): string | null {
-        return state?.selectedLogPlay?.scenario;
+    static selectedLogPlay(state: LogPlayStateModel): ILogPlay | undefined {
+        return state?.selectedLogPlay;
     }
 
     @Selector([
@@ -92,35 +78,35 @@ export class LogPlayState {
     }
 
     @Selector([
-        LogPlayState.selectedLogPlayGame,
-        LogPlayState.selectedLogPlayExpansion,
+        LogPlayState.selectedLogPlay,
         LogPlayState.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
-        logPlayGame: ILogPlayGame | undefined,
-        selectedLogPlayExpansion: ILogPlayExpansion | null,
+        logPlay: ILogPlay | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
-        if (!logPlayGame || !selectedLogPlayExpansion || !gameFeatureDetails) {
+        if (!logPlay || !gameFeatureDetails) {
             return [];
         }
 
         return [
-            ...gameFeatureDetails[logPlayGame.id].scenarios,
-            ...gameFeatureDetails[selectedLogPlayExpansion.id].scenarios,
+            ...gameFeatureDetails[logPlay.gameId].scenarios,
+            ...gameFeatureDetails[logPlay.expansionId].scenarios,
         ];
     }
 
-    @Selector([LogPlayState.selectedLogPlayGame, LogPlayState.gameFeatureDetails])
+    @Selector([
+        LogPlayState.selectedLogPlay,
+        LogPlayState.gameFeatureDetails])
     static gameFeatureDetailsForGame(
-        game: ILogPlayGame | undefined,
+        logPlay: ILogPlay | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ) {
-        if (!game || !gameFeatureDetails) {
+        if (!logPlay || !gameFeatureDetails) {
             return;
         }
 
-        return gameFeatureDetails?.[game.id];
+        return gameFeatureDetails?.[logPlay.gameId];
     }
 
     @Action(SearchGame)
@@ -200,7 +186,12 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    game: data,
+                    gameId: data.gameId,
+                    gameName: data.gameName,
+                    gameImage: data.gameImage,
+                    categories: data.categories,
+                    mechanics: data.mechanics,
+                    yearPublished: data.yearPublished,
                     uid
                 }),
             }),
@@ -215,7 +206,9 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    expansion: data,
+                    expansionId: data.id,
+                    expansionName: data.name,
+                    expansionImage: data.image,
                 }),
             }),
         );
@@ -254,7 +247,7 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    won: outcome,
+                    outcome,
                 }),
             }),
         );
@@ -265,7 +258,7 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    isSolo: value,
+                    singlePlayer: value,
                 }),
             }),
         );
@@ -281,6 +274,6 @@ export class LogPlayState {
             }),
         );
 
-        return this._logPlayService.addLogPlay(getState().selectedLogPlay);
+        return this._logPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
     }
 }

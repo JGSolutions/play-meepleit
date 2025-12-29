@@ -1,3 +1,4 @@
+import { IOutcome } from "../../../shared/types/plays.types";
 import { ILogPlayExpansion, ILogPlayGame } from "./log-play.types";
 
 export class LogPlay {
@@ -50,7 +51,7 @@ export class SetSelectedScenario {
 
 export class SetSelectedOutcome {
     static readonly type = '[LogPlay] SetSelectedOutcome';
-    constructor(public outcome: boolean) {}
+    constructor(public outcome: IOutcome) {}
 }
 
 export class SetSelectedSolo {
