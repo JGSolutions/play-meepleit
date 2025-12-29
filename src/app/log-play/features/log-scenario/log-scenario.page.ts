@@ -21,7 +21,7 @@ export class LogScenarioPage {
     private _router = inject(Router);
 
     protected $scenarios = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
-    protected $selectedLogPlayScenario = this._store.selectSignal(LogPlayState.selectedLogPlayScenario);
+    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     constructor() {
         this._titleService.setTitle('Select Scenario');

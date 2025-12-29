@@ -11,13 +11,13 @@
 <div class="content content-layout">
     <h1 class="play-log-header">Which faction did you play?</h1>
 
-    <h3>{{ $selectedLogPlayGame()?.name }}</h3>
+    <h3>{{ $selectedLogPlay()?.gameName }}</h3>
     <div class="fluid-container">
         <div class="row g-2">
             @for (game of baseGameFactions(); track game) {
             <div class="col-6 col-md-4">
                 <app-game-feature-item [name]="game"
-                    [selected]="game === $selectedLogPlayFaction()"
+                    [selected]="game === $selectedLogPlay()?.faction"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-game-feature-item>
             </div>
@@ -25,12 +25,13 @@
         </div>
     </div>
 
-    <h3>{{ $selectedLogPlayExpansion()?.name }}</h3>
+    <h3>{{ $selectedLogPlay()?.expansionName }}</h3>
     <div class="fluid-container">
         <div class="row g-2">
             @for (game of expansionFactions(); track game) {
             <div class="col-6 col-md-4">
                 <app-game-feature-item [name]="game"
+                    [selected]="game === $selectedLogPlay()?.faction"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-game-feature-item>
             </div>
