@@ -1,4 +1,5 @@
 import { Timestamp } from "@angular/fire/firestore";
+import { IScoringType } from "./board-game.types";
 
 export enum IOutcome {
     WIN = 'win',
@@ -21,5 +22,6 @@ export interface ILogPlay {
     outcome: IOutcome | undefined;
     uid: string | undefined;
     id?: string;
+    scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
 }

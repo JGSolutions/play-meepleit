@@ -146,6 +146,9 @@ export class LogPlayState {
                         gameFeatureDetails: patch({
                             [id]: res,
                         }),
+                        selectedLogPlay: patch({
+                            scoringType: res.scoringType,
+                        }),
                     }),
                 );
 
@@ -169,6 +172,9 @@ export class LogPlayState {
                     patch<LogPlayStateModel>({
                         gameFeatureDetails: patch({
                             [id]: res,
+                        }),
+                        selectedLogPlay: patch({
+                            scoringType: res.scoringType,
                         }),
                     }),
                 );
