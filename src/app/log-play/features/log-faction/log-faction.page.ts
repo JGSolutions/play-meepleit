@@ -43,7 +43,7 @@ export class LogFactionPage {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlay.expansionId].factions;
+        return gameFeatureDetails[selectedLogPlay.expansionId]?.factions || [];
     });
 
     protected $combinedScernarios: Signal<string[]> = computed(() => {
@@ -55,7 +55,7 @@ export class LogFactionPage {
         }
 
         const gameScenarios = features[selectedLogPlay.gameId].scenarios;
-        const expScenarios = features[selectedLogPlay.expansionId].scenarios;
+        const expScenarios = features[selectedLogPlay.expansionId]?.scenarios ?? [];
 
         return [...gameScenarios, ...expScenarios];
     });
