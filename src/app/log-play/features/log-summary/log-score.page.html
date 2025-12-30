@@ -23,8 +23,8 @@
     <div class="field">
         <h2 class="section-title">Player Count</h2>
         <mat-button-toggle-group (change)="toggleSolo($event)">
-            <mat-button-toggle value="true">Solo</mat-button-toggle>
-            <mat-button-toggle value="false">With Players</mat-button-toggle>
+            <mat-button-toggle [value]="true">Solo</mat-button-toggle>
+            <mat-button-toggle [value]="false">With Players</mat-button-toggle>
         </mat-button-toggle-group>
     </div>
 
