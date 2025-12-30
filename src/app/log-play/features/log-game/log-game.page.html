@@ -1,5 +1,7 @@
 <mat-toolbar class="app-toolbar">
-    <a mat-icon-button [routerLink]="['/', 'plays']">
+    <a mat-icon-button
+        [routerLink]="['/', 'plays']"
+        (click)="resetLogPlayState()">
         <mat-icon>close</mat-icon>
     </a>
 
@@ -20,27 +22,30 @@
     </mat-form-field>
 
     @if(searchedGameResults(); as results) {
-        @if(results.length > 0) {
-            <section>
-                <h2 class="section-title">Search Results</h2>
-                <ul class="search-result-list">
-                    @for (game of searchedGameResults(); track game.id) {
-                    <li>
-                        <app-game-item [name]="game.rawName"
-                            [id]="game.id"
-                            [image]="game.image"
-                            [yearPublished]="game.yearPublished"
-                            (itemClickHandler)="onItemClickHandler($event)">
-                        </app-game-item>
-                    </li>
-                    }
-                </ul>
-            </section>
-        } @else {
-            <h2 class="section-title">No Results</h2>
-            <div class="no-results">
-                <img src="../../../../assets/no-results.svg" alt="no results" width="350" height="350">
-            </div>
-        }
+    @if(results.length > 0) {
+    <section>
+        <h2 class="section-title">Search Results</h2>
+        <ul class="search-result-list">
+            @for (game of searchedGameResults(); track game.id) {
+            <li>
+                <app-game-item [name]="game.rawName"
+                    [id]="game.id"
+                    [image]="game.image"
+                    [yearPublished]="game.yearPublished"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-game-item>
+            </li>
+            }
+        </ul>
+    </section>
+    } @else {
+    <h2 class="section-title">No Results</h2>
+    <div class="no-results">
+        <img src="../../../../assets/no-results.svg"
+            alt="no results"
+            width="300"
+            height="300">
+    </div>
+    }
     }
 </div>

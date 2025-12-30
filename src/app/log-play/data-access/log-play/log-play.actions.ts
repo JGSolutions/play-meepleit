@@ -58,3 +58,7 @@ export class SetSelectedSolo {
     static readonly type = '[LogPlay] SetSelectedSolo';
     constructor(public value: boolean) {}
 }
+
+export class ResetLogPlayState {
+    static readonly type = '[LogPlay] ResetLogPlayState';
+}

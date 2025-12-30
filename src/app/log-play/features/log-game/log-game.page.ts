@@ -9,7 +9,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
+import { FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { ILogPlayGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
@@ -131,5 +131,9 @@ export class LogGamePage {
             enterAnimationDuration,
             exitAnimationDuration,
         });
+    }
+
+    protected resetLogPlayState(): void {
+        this._store.dispatch(new ResetLogPlayState());
     }
 }

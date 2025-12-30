@@ -14,6 +14,7 @@ import {
     SetSelectedOutcome,
     SetSelectedSolo,
     LogPlay,
+    ResetLogPlayState,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -281,5 +282,10 @@ export class LogPlayState {
         );
 
         return this._logPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
+    }
+
+    @Action(ResetLogPlayState)
+    resetLogPlayState(ctx: StateContext<LogPlayStateModel>) {
+        return ctx.patchState(logPlayStateDefaults.defaults);
     }
 }
