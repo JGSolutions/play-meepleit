@@ -23,15 +23,11 @@ import { GameFeaturesService } from '../../../shared/services/game-features.serv
 import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ILogPlay } from '../../../shared/types/plays.types';
+import { logPlayStateDefaults } from './log-play.utils';
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
-    name: 'logPlay',
-    defaults: {
-        searchedGameResults: undefined,
-        expansionsApi: undefined,
-        gameFeatureDetails: undefined,
-        selectedLogPlay: undefined,
-    },
+    name: logPlayStateDefaults.sliceName,
+    defaults: logPlayStateDefaults.defaults
 })
 @Injectable()
 export class LogPlayState {
