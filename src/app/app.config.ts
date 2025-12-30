@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
@@ -10,6 +10,7 @@ import { UserState } from './shared/data-access/user/user.state';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -32,7 +33,10 @@ export const appConfig: ApplicationConfig = {
 
             return firestore;
         }),
-        provideAuth(() => getAuth()),
+        provideAuth(() => getAuth()), provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000'
+        }),
         // provideAnalytics(() => getAnalytics()),
     ]
 };
