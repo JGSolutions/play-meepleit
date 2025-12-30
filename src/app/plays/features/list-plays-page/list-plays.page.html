@@ -1,6 +1,8 @@
 <mat-toolbar class="app-toolbar">
     <span>
-        <img src="../../../../assets/new-meepleit-logo.svg" alt="logo" width="120">
+        <img src="../../../../assets/new-meepleit-logo.svg"
+            alt="logo"
+            width="120">
     </span>
     <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
@@ -8,21 +10,19 @@
 <div class="content content-padding">
     <ul>
         @for (play of $orderedPlays(); track play.id) {
-            <li>
-                <app-list-play-item
-                    [image]="play.game?.image"
-                    [name]="play.game?.name"
-                    [id]="play.game?.id"
-                    [playedDate]="play.loggedDate"
-                    (itemClickHandler)="onItemClickHandler($event)">
-                </app-list-play-item>
-            </li>
+        <li>
+            <app-list-play-item [image]="play.gameImage"
+                [name]="play.gameName"
+                [id]="play.gameId"
+                [playedDate]="play.loggedDate"
+                (itemClickHandler)="onItemClickHandler($event)">
+            </app-list-play-item>
+        </li>
         }
     </ul>
 </div>
 
-<a
-    matFab
+<a matFab
     extended
     [routerLink]="['/log-play', 'search']"
     class="add-new-button">

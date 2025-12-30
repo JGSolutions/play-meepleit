@@ -20,7 +20,12 @@ export interface IGameBoardDetail {
     type: string;
 }
 
+export enum IScoringType {
+    POINTS = 'POINTS',
+    NO_POINTS = 'NO_POINTS',
+}
 export interface IGameFeatureDetails {
     factions: string[];
     scenarios: string[];
+    scoringType: IScoringType;
 }

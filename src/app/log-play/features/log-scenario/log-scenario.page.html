@@ -15,7 +15,7 @@
         <div class="row g-2">
             @for (game of $scenarios(); track game) {
             <div class="col-6 col-md-4">
-                <app-game-feature-item [selected]="game === $selectedLogPlayScenario()"
+                <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
                     [name]="game"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-game-feature-item>

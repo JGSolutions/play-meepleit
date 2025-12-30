@@ -5,9 +5,10 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { Store } from '@ngxs/store';
-import { LogPlay, SetSelectedOutcome, SetSelectedSolo } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetSelectedOutcome, SetSelectedSolo } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { IOutcome } from '../../../shared/types/plays.types';
 
 @Component({
     selector: 'app-log-score',
@@ -22,6 +23,8 @@ import { Router } from '@angular/router';
     ],
 })
 export class LogScorePage {
+    protected IOutcome = IOutcome;
+
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -45,6 +48,7 @@ export class LogScorePage {
 
     protected handleLogPlay() {
         this._store.dispatch(new LogPlay()).subscribe(() => {
+            this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
     }

@@ -22,48 +22,40 @@ export class LogFactionPage {
     private _store = inject(Store);
 
     protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
-    protected $selectedLogPlayGame = this._store.selectSignal(LogPlayState.selectedLogPlayGame);
-    protected $selectedLogPlayExpansion = this._store.selectSignal(
-        LogPlayState.selectedLogPlayExpansion,
-    );
-
-    protected $selectedLogPlayFaction = this._store.selectSignal(
-        LogPlayState.selectedLogPlayFaction,
-    );
+    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlayGame = this.$selectedLogPlayGame();
+        const selectedLogPlay = this.$selectedLogPlay();
 
-        if (!gameFeatureDetails || !selectedLogPlayGame) {
+        if (!gameFeatureDetails || !selectedLogPlay) {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlayGame.id].factions;
+        return gameFeatureDetails[selectedLogPlay.gameId].factions;
     });
 
     protected expansionFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlayExpansion = this.$selectedLogPlayExpansion();
+        const selectedLogPlay = this.$selectedLogPlay();
 
-        if (!gameFeatureDetails || !selectedLogPlayExpansion) {
+        if (!gameFeatureDetails || !selectedLogPlay) {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlayExpansion.id].factions;
+        return gameFeatureDetails[selectedLogPlay.expansionId]?.factions || [];
     });
 
     protected $combinedScernarios: Signal<string[]> = computed(() => {
-        const selectedLogGame = this.$selectedLogPlayGame();
-        const selectedLogExpansion = this.$selectedLogPlayExpansion();
+        const selectedLogPlay = this.$selectedLogPlay();
         const features = this.$gameFeatureDetails();
 
-        if (!selectedLogGame || !selectedLogExpansion || !features) {
+        if (!selectedLogPlay || !features) {
             return [];
         }
 
-        const gameScenarios = features[selectedLogGame.id].scenarios;
-        const expScenarios = features[selectedLogExpansion.id].scenarios;
+        const gameScenarios = features[selectedLogPlay.gameId].scenarios;
+        const expScenarios = features[selectedLogPlay.expansionId]?.scenarios ?? [];
 
         return [...gameScenarios, ...expScenarios];
     });
