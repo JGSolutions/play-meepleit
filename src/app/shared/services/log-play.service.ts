@@ -5,14 +5,14 @@ import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs
 @Injectable()
 export class LogPlayService {
     private firestore = inject(Firestore);
-    private _path = 'logPlays';
+    private _firestorePath = 'sessionPlays';
 
     async addLogPlay(data: ILogPlay): Promise<DocumentReference<DocumentData, DocumentData>> {
-        return addDoc(collection(this.firestore, this._path), data);
+        return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
     async fetchLogPlays(uid: string): Promise<ILogPlay[]> {
-        const ref = collection(this.firestore, this._path);
+        const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('uid', '==', uid));
 
         const snapshot = await getDocs(q);

@@ -18,7 +18,6 @@ export interface ILogPlay {
     expansionImage: string;
     faction: string | null;
     scenario: string | null;
-    singlePlayer: boolean | undefined;
     outcome: IOutcome | undefined;
     uid: string | undefined;
     id?: string;
