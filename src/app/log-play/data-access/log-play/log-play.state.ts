@@ -264,7 +264,8 @@ export class LogPlayState {
         setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    loggedDate: serverTimestamp() as Timestamp
+                    loggedDate: serverTimestamp() as Timestamp,
+                    playerCount: 1,
                 }),
             }),
         );

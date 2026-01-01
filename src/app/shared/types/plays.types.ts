@@ -21,6 +21,7 @@ export interface ILogPlay {
     outcome: IOutcome | undefined;
     uid: string | undefined;
     id?: string;
+    playerCount: number;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
 }
