@@ -33,6 +33,10 @@ export class LogScenarioPage {
         });
     }
 
+    protected handleSkip() {
+        this._router.navigate(['/', 'log-play', 'summary']);
+    }
+
     protected onBackClickHandler() {
         window.history.back();
     }

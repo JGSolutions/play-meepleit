@@ -71,6 +71,11 @@ export class LogFactionPage {
         });
     }
 
+    protected handleSkip() {
+        const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
+        this._navigateToStep(resolvedStep);
+    }
+
     private _resolveNextStep(details: string[]): PlayFlowStep {
         if (details.length > 0) {
             return 'scenario';
