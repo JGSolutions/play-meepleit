@@ -1,10 +1,10 @@
 <mat-toolbar class="app-toolbar">
     <a mat-icon-button
-        [routerLink]="['/', 'log-play', 'expansion']">
+        [routerLink]="$backRoute()">
         <mat-icon>arrow_back</mat-icon>
     </a>
 
-    <span>Factions</span>
+    <span>Select Faction</span>
     <span class="toolbar-spacer"></span>
     <button matButton="outlined"
         (click)="handleSkip()">
@@ -13,7 +13,6 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <h1 class="play-log-header">Which faction did you play?</h1>
 
     <h3>{{ $selectedLogPlay()?.gameName }}</h3>
     <div class="fluid-container">

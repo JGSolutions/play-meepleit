@@ -2,7 +2,7 @@
     background: var(--mat-sys-surface-container);
     border: none;
     cursor: pointer;
-    padding: 6px;
+    padding: 8px;
     display: flex;
     color: inherit;
     width: 100%;
@@ -22,7 +22,7 @@
 }
 
 .label {
-    font: var(--mat-sys-body-medium);
+    font: var(--mat-sys-body-large);
     color: var(--mat-sys-primary);
 }
 
