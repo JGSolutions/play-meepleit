@@ -7,18 +7,21 @@
     display: flex;
     width: 100%;
     flex-direction: column;
+    gap: 8px;
     align-items: center;
     padding: 65px 0;
 
     .score-input {
-        font-size: 42px;
+        font-size: 60px;
         border: none;
         width: 100px;
         height: 70px;
         text-align: center;
+        padding: 12px;
         border-radius: 6px;
-        background-color: var(--mat-sys-surface-container-high);
-}
+        color: var(--mat-sys-on-primary-container);
+        background-color: var(--mat-sys-surface-container);
+    }
 }
 
 .field {
