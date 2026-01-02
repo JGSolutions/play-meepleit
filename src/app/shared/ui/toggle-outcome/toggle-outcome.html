@@ -1,0 +1,14 @@
+{{ value() }}
+@if(value()) {
+<button matButton="filled"
+    (click)="itemClick()">
+    <mat-icon>emoji_events</mat-icon>
+    WON
+</button>
+} @else {
+<button matButton="tonal"
+    (click)="itemClick()">
+    <mat-icon>block</mat-icon>
+    LOST
+</button>
+}

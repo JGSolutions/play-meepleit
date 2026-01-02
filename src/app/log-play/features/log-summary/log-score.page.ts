@@ -9,6 +9,7 @@ import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-acces
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 
 @Component({
     selector: 'app-log-score',
@@ -19,7 +20,8 @@ import { IOutcome } from '../../../shared/types/plays.types';
         MatToolbarModule,
         MatIconModule,
         MatButtonToggleModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        ToggleOutcome
     ],
 })
 export class LogScorePage {
