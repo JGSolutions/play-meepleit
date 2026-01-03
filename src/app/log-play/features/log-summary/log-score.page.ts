@@ -12,6 +12,7 @@ import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-log-score',
@@ -24,7 +25,8 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
         MatIconModule,
         ReactiveFormsModule,
         MatDatepickerModule,
-        ToggleOutcome
+        ToggleOutcome,
+        DatePipe
     ],
 })
 export class LogScorePage {
