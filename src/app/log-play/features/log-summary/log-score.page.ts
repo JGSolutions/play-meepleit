@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -13,7 +13,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { DatePipe } from '@angular/common';
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -32,6 +32,7 @@ import { DatePipe } from '@angular/common';
 export class LogScorePage {
     public outcome = IOutcome;
     private _titleService = inject(Title);
+    private _destroyRef = inject(DestroyRef);
     private _store = inject(Store);
     private _router = inject(Router);
 
@@ -46,6 +47,7 @@ export class LogScorePage {
         this._titleService.setTitle('Log Score');
 
         this.scoreControl.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
         ).subscribe((value) => {
             this._store.dispatch(new SetSelectedScore(value as number));
         });
