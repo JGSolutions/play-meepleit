@@ -12,16 +12,18 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <div style="display: flex; justify-content: space-between; align-items: center">
+    <button style="display: flex; justify-content: space-between; align-items: center"
+        (click)="picker.open()">
         <div style="display: flex; flex-direction: column; gap: 6px">
-            <div style="font:var(--mat-sys-title-medium)">Date Played</div>
-            <div style="font:var(--mat-sys-title-large)">Today</div>
+            <div style="font:var(--mat-sys-title-small)">Date Played</div>
+            <div style="font:var(--mat-sys-title-medium)">Today</div>
         </div>
-
-        <button mat-icon-button>
-            <mat-icon>edit</mat-icon>
-        </button>
-    </div>
+        <input [matDatepicker]="picker"
+            tabindex="-1"
+            (dateInput)="addEvent($event)"
+            style="position: absolute; opacity: 0; pointer-events: none;">
+        <mat-datepicker #picker></mat-datepicker>
+    </button>
 
     <div class="score-wrapper">
         <input type="number"

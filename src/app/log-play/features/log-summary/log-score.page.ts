@@ -9,17 +9,20 @@ import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-acces
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
-
+import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
+    providers: [provideNativeDateAdapter()],
     imports: [
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
         MatButtonToggleModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        MatDatepickerModule
     ],
 })
 export class LogScorePage {
@@ -47,6 +50,11 @@ export class LogScorePage {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
+    }
+
+    protected addEvent(event: MatDatepickerInputEvent<Date>) {
+        console.log(event.value);
+        // this.events.update(events => [...events, `${type}: ${event.value}`]);
     }
 
     protected onBackClickHandler() {
