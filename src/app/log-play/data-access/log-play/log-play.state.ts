@@ -48,15 +48,15 @@ export class LogPlayState {
     }
 
     @Selector()
+    static selectedLogPlay(state: LogPlayStateModel): ILogPlay | undefined {
+        return state?.selectedLogPlay;
+    }
+
+    @Selector()
     static gameFeatureDetails(
         state: LogPlayStateModel,
     ): Record<string, IGameFeatureDetails> | undefined {
         return state?.gameFeatureDetails;
-    }
-
-    @Selector()
-    static selectedLogPlay(state: LogPlayStateModel): ILogPlay | undefined {
-        return state?.selectedLogPlay;
     }
 
     @Selector([
