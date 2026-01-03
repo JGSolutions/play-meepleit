@@ -12,7 +12,6 @@ import {
     SetSelectFaction,
     SetSelectedScenario,
     SetSelectedOutcome,
-    SetSelectedSolo,
     LogPlay,
     ResetLogPlayState,
 } from './log-play.actions';
@@ -260,23 +259,13 @@ export class LogPlayState {
         );
     }
 
-    @Action(SetSelectedSolo)
-    selectedSolo({ setState }: StateContext<LogPlayStateModel>, { value }: SetSelectedSolo) {
-        return setState(
-            patch<LogPlayStateModel>({
-                selectedLogPlay: patch({
-                    singlePlayer: value,
-                }),
-            }),
-        );
-    }
-
     @Action(LogPlay)
     logPlay({ getState, setState }: StateContext<LogPlayStateModel>) {
         setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    loggedDate: serverTimestamp() as Timestamp
+                    loggedDate: serverTimestamp() as Timestamp,
+                    playerCount: 1,
                 }),
             }),
         );

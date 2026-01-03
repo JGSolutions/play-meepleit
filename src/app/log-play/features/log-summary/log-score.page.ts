@@ -5,7 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetSelectedOutcome, SetSelectedSolo } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -36,10 +36,6 @@ export class LogScorePage {
 
     constructor() {
         this._titleService.setTitle('Log Score');
-    }
-
-    protected toggleSolo(evt: MatButtonToggleChange) {
-        this._store.dispatch(new SetSelectedSolo(evt.value));
     }
 
     protected toggleOutcome(evt: MatButtonToggleChange) {

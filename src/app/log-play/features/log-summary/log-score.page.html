@@ -8,7 +8,7 @@
     <span class="toolbar-spacer"></span>
 
     <button matButton="filled"
-        (click)="handleLogPlay()">Log</button>
+        (click)="handleLogPlay()">Save</button>
 </mat-toolbar>
 
 <div class="content content-layout">
@@ -28,18 +28,11 @@
             [formControl]="scoreControl"
             class="score-input"
             oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);" />
-        <div>Enter score</div>
+        <div style="font: var(--mat-sys-body-large); color: var(--mat-sys-on-surface);">Enter score</div>
     </div>
 
     <div class="field">
-        <h2 class="section-title">Player Count</h2>
-        <mat-button-toggle-group (change)="toggleSolo($event)">
-            <mat-button-toggle [value]="true">Solo</mat-button-toggle>
-            <mat-button-toggle [value]="false">With Players</mat-button-toggle>
-        </mat-button-toggle-group>
-    </div>
-    <div class="field">
-        <h2 class="section-title">Outcome?</h2>
+        <h2 class="section-title">Outcome (click to change)</h2>
         <mat-button-toggle-group (change)="toggleOutcome($event)">
             <mat-button-toggle [value]="IOutcome.WIN">Won</mat-button-toggle>
             <mat-button-toggle [value]="IOutcome.LOSE">Lost</mat-button-toggle>

@@ -23,6 +23,7 @@ export class LogFactionPage {
 
     protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -44,6 +45,20 @@ export class LogFactionPage {
         }
 
         return gameFeatureDetails[selectedLogPlay.expansionId]?.factions || [];
+    });
+
+    protected $backRoute: Signal<string[]> = computed(() => {
+        const expansions = this.$expansionsApi();
+
+        if (!expansions) {
+            return ['/', 'log-play', 'search'];
+        }
+
+        if (expansions.length > 0) {
+            return ['/', 'log-play', 'expansion'];
+        }
+
+        return ['/', 'log-play', 'search'];
     });
 
     protected $combinedScernarios: Signal<string[]> = computed(() => {
@@ -69,6 +84,11 @@ export class LogFactionPage {
             const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
             this._navigateToStep(resolvedStep);
         });
+    }
+
+    protected handleSkip() {
+        const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
+        this._navigateToStep(resolvedStep);
     }
 
     private _resolveNextStep(details: string[]): PlayFlowStep {
