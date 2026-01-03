@@ -29,11 +29,10 @@
 }
 
 .date-picker-btn {
-    background-color: var(--mat-sys-surface-container);
+    background-color: transparent;
     color: var(--mat-sys-on-surface-container);
-    border-radius: 6px;
     display: flex;
-    justify-content: space-between;
+    gap: 16px;
     align-items: center;
     border: none;
     outline: none;
@@ -42,6 +41,6 @@
     .date-picker-label {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 2px;
     }
 }
