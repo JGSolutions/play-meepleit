@@ -17,7 +17,7 @@
         <div class="date-picker-label">
             <div style="font:var(--mat-sys-title-small); text-align: start">Date Played</div>
             <div style="font:var(--mat-sys-title-medium); text-align: start">
-                {{ $selectedLogPlay()?.loggedDate?.toDate() | date: 'medium' }}
+                {{ $selectedLogPlay()?.loggedDate?.toDate() | date: 'MMM d, y' }}
             </div>
         </div>
         <input [matDatepicker]="picker"
