@@ -28,3 +28,21 @@
 .field {
     width: 300px;
 }
+
+.date-picker-btn {
+    background-color: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface-container);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    outline: none;
+    padding: 12px;
+
+    .date-picker-label {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
