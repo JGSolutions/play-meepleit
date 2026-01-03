@@ -1,43 +1,56 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
-
+import { DatePipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
+    providers: [provideNativeDateAdapter()],
     imports: [
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
         ReactiveFormsModule,
-        ToggleOutcome
+        MatDatepickerModule,
+        ToggleOutcome,
+        DatePipe
     ],
 })
 export class LogScorePage {
     public outcome = IOutcome;
     private _titleService = inject(Title);
+    private _destroyRef = inject(DestroyRef);
     private _store = inject(Store);
     private _router = inject(Router);
 
     public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
-    scoreControl = new FormControl('', [
+    scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
         Validators.max(999)
     ]);
 
     constructor() {
         this._titleService.setTitle('Log Score');
+
+        this.scoreControl.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((value) => {
+            this._store.dispatch(new SetSelectedScore(value as number));
+        });
     }
 
     protected toggleOutcome(evt: IOutcome) {
@@ -49,6 +62,10 @@ export class LogScorePage {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
+    }
+
+    protected addEvent(event: MatDatepickerInputEvent<Date>) {
+        this._store.dispatch(new SetSelectedDate(event.value as Date));
     }
 
     protected onBackClickHandler() {

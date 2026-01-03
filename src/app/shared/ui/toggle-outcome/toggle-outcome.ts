@@ -14,9 +14,9 @@ export class ToggleOutcome {
     public value = input<IOutcome>();
     public outcomes = IOutcome;
 
-    public itemClickHandler = output<IOutcome>();
+    public handleClick = output<IOutcome>();
 
     protected itemClick(evt: IOutcome) {
-        this.itemClickHandler.emit(evt);
+        this.handleClick.emit(evt);
     }
 }

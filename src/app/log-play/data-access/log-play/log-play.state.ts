@@ -14,15 +14,17 @@ import {
     SetSelectedOutcome,
     LogPlay,
     ResetLogPlayState,
+    SetSelectedDate,
+    SetSelectedScore,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
-import { serverTimestamp, Timestamp } from '@angular/fire/firestore';
+import { Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
-import { ILogPlay } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { logPlayStateDefaults } from './log-play.utils';
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -198,6 +200,8 @@ export class LogPlayState {
                     categories: data.categories,
                     mechanics: data.mechanics,
                     yearPublished: data.yearPublished,
+                    loggedDate: Timestamp.now(),
+                    outcome: IOutcome.WIN,
                     uid
                 }),
             }),
@@ -259,12 +263,39 @@ export class LogPlayState {
         );
     }
 
+    @Action(SetSelectedScore)
+    setSelectedScore(
+        { setState }: StateContext<LogPlayStateModel>,
+        { score }: SetSelectedScore,
+    ) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    score,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetSelectedDate)
+    setSelectedDate(
+        { setState }: StateContext<LogPlayStateModel>,
+        { date }: SetSelectedDate,
+    ) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    loggedDate: Timestamp.fromDate(date),
+                }),
+            }),
+        );
+    }
+
     @Action(LogPlay)
     logPlay({ getState, setState }: StateContext<LogPlayStateModel>) {
         setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    loggedDate: serverTimestamp() as Timestamp,
                     playerCount: 1,
                 }),
             }),
