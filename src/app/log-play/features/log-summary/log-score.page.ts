@@ -5,7 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -53,8 +53,7 @@ export class LogScorePage {
     }
 
     protected addEvent(event: MatDatepickerInputEvent<Date>) {
-        console.log(event.value);
-        // this.events.update(events => [...events, `${type}: ${event.value}`]);
+        this._store.dispatch(new SetSelectedDate(event.value as Date));
     }
 
     protected onBackClickHandler() {

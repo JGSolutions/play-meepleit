@@ -54,6 +54,11 @@ export class SetSelectedOutcome {
     constructor(public outcome: IOutcome) {}
 }
 
+export class SetSelectedDate {
+    static readonly type = '[LogPlay] SetSelectedDate';
+    constructor(public date: Date) {}
+}
+
 export class ResetLogPlayState {
     static readonly type = '[LogPlay] ResetLogPlayState';
 }

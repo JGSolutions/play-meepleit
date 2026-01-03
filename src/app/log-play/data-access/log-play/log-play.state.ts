@@ -14,6 +14,7 @@ import {
     SetSelectedOutcome,
     LogPlay,
     ResetLogPlayState,
+    SetSelectedDate,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -254,6 +255,20 @@ export class LogPlayState {
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
                     outcome,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetSelectedDate)
+    setSelectedDate(
+        { setState }: StateContext<LogPlayStateModel>,
+        { date }: SetSelectedDate,
+    ) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    loggedDate: Timestamp.fromDate(date),
                 }),
             }),
         );
