@@ -3,13 +3,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { Store } from '@ngxs/store';
 import { LogPlay, ResetLogPlayState, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
+import { LogPlayState } from '../../data-access/log-play/log-play.state';
 
 @Component({
     selector: 'app-log-score',
@@ -19,17 +19,17 @@ import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome'
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
-        MatButtonToggleModule,
         ReactiveFormsModule,
         ToggleOutcome
     ],
 })
 export class LogScorePage {
-    protected IOutcome = IOutcome;
-
+    public outcome = IOutcome;
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+
+    public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     scoreControl = new FormControl('', [
         Validators.min(0),
@@ -40,8 +40,8 @@ export class LogScorePage {
         this._titleService.setTitle('Log Score');
     }
 
-    protected toggleOutcome(evt: MatButtonToggleChange) {
-        this._store.dispatch(new SetSelectedOutcome(evt.value));
+    protected toggleOutcome(evt: IOutcome) {
+        this._store.dispatch(new SetSelectedOutcome(evt));
     }
 
     protected handleLogPlay() {

@@ -1,13 +1,12 @@
-{{ value() }}
-@if(value()) {
+@if(value() === outcomes.WIN) {
 <button matButton="filled"
-    (click)="itemClick()">
+    (click)="itemClick(outcomes.LOSE)">
     <mat-icon>emoji_events</mat-icon>
     WON
 </button>
 } @else {
 <button matButton="tonal"
-    (click)="itemClick()">
+    (click)="itemClick(outcomes.WIN)">
     <mat-icon>block</mat-icon>
     LOST
 </button>

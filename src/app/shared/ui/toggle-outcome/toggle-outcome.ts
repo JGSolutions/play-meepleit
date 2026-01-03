@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { IOutcome } from '../../types/plays.types';
 
 @Component({
     selector: 'app-toggle-outcome',
@@ -10,11 +11,12 @@ import { MatIconModule } from '@angular/material/icon';
 
 })
 export class ToggleOutcome {
-    public value = input<boolean>();
+    public value = input<IOutcome>();
+    public outcomes = IOutcome;
 
-    public itemClickHandler = output<boolean>();
+    public itemClickHandler = output<IOutcome>();
 
-    protected itemClick() {
-        this.itemClickHandler.emit(true);
+    protected itemClick(evt: IOutcome) {
+        this.itemClickHandler.emit(evt);
     }
 }
