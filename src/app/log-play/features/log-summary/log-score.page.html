@@ -22,10 +22,7 @@
 
     <div class="field">
         <h2 class="section-title">Outcome (click to change)</h2>
-        <mat-button-toggle-group (change)="toggleOutcome($event)">
-            <mat-button-toggle [value]="IOutcome.WIN">Won</mat-button-toggle>
-            <mat-button-toggle [value]="IOutcome.LOSE">Lost</mat-button-toggle>
-            <mat-button-toggle [value]="IOutcome.DRAW">Draw</mat-button-toggle>
-        </mat-button-toggle-group>
+        <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"
+            (itemClickHandler)="toggleOutcome($event)"></app-toggle-outcome>
     </div>
 </div>
