@@ -24,7 +24,7 @@ import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
-import { ILogPlay } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { logPlayStateDefaults } from './log-play.utils';
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
@@ -201,6 +201,7 @@ export class LogPlayState {
                     mechanics: data.mechanics,
                     yearPublished: data.yearPublished,
                     loggedDate: Timestamp.now(),
+                    outcome: IOutcome.WIN,
                     uid
                 }),
             }),
