@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -37,13 +37,18 @@ export class LogScorePage {
 
     public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
-    scoreControl = new FormControl('', [
+    scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
         Validators.max(999)
     ]);
 
     constructor() {
         this._titleService.setTitle('Log Score');
+
+        this.scoreControl.valueChanges.pipe(
+        ).subscribe((value) => {
+            this._store.dispatch(new SetSelectedScore(value as number));
+        });
     }
 
     protected toggleOutcome(evt: IOutcome) {
