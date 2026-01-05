@@ -28,6 +28,8 @@
             </div>
         </div>
     </section>
+
+    @if(expansionFactions().length > 0) {
     <section>
         <h2 class="section-title">{{ $selectedLogPlay()?.expansionName }}</h2>
         <div class="fluid-container">
@@ -43,4 +45,5 @@
             </div>
         </div>
     </section>
+    }
 </div>
