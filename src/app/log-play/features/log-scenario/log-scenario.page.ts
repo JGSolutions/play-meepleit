@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
@@ -20,8 +20,30 @@ export class LogScenarioPage {
     private _store = inject(Store);
     private _router = inject(Router);
 
-    protected $scenarios = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
+
+    protected baseGameScenarios: Signal<string[]> = computed(() => {
+        const gameFeatureDetails = this.$gameFeatureDetails();
+        const selectedLogPlay = this.$selectedLogPlay();
+
+        if (!gameFeatureDetails || !selectedLogPlay) {
+            return [];
+        }
+
+        return gameFeatureDetails[selectedLogPlay.gameId].scenarios;
+    });
+
+    protected expansionScenarios: Signal<string[]> = computed(() => {
+        const gameFeatureDetails = this.$gameFeatureDetails();
+        const selectedLogPlay = this.$selectedLogPlay();
+
+        if (!gameFeatureDetails || !selectedLogPlay) {
+            return [];
+        }
+
+        return gameFeatureDetails[selectedLogPlay.expansionId]?.scenarios || [];
+    });
 
     constructor() {
         this._titleService.setTitle('Select Scenario');

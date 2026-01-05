@@ -13,16 +13,35 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <div class="fluid-container">
-        <div class="row g-2">
-            @for (game of $scenarios(); track game) {
-            <div class="col-6 col-md-4">
-                <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
-                    [name]="game"
-                    (itemClickHandler)="onItemClickHandler($event)">
-                </app-game-feature-item>
+    <section>
+        <h2 class="section-title">{{ $selectedLogPlay()?.gameName }}</h2>
+        <div class="fluid-container">
+            <div class="row g-2">
+                @for (game of baseGameScenarios(); track game) {
+                <div class="col-6 col-md-4">
+                    <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
+                        [name]="game"
+                        (itemClickHandler)="onItemClickHandler($event)">
+                    </app-game-feature-item>
+                </div>
+                }
             </div>
-            }
         </div>
-    </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">{{ $selectedLogPlay()?.expansionName }}</h2>
+        <div class="fluid-container">
+            <div class="row g-2">
+                @for (game of expansionScenarios(); track game) {
+                <div class="col-6 col-md-4">
+                    <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
+                        [name]="game"
+                        (itemClickHandler)="onItemClickHandler($event)">
+                    </app-game-feature-item>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
 </div>
