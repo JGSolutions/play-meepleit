@@ -23,6 +23,7 @@ export class LogFactionPage {
 
     protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    protected $scenariosForSelectedGame = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
@@ -61,33 +62,19 @@ export class LogFactionPage {
         return ['/', 'log-play', 'search'];
     });
 
-    protected $combinedScernarios: Signal<string[]> = computed(() => {
-        const selectedLogPlay = this.$selectedLogPlay();
-        const features = this.$gameFeatureDetails();
-
-        if (!selectedLogPlay || !features) {
-            return [];
-        }
-
-        const gameScenarios = features[selectedLogPlay.gameId].scenarios;
-        const expScenarios = features[selectedLogPlay.expansionId]?.scenarios ?? [];
-
-        return [...gameScenarios, ...expScenarios];
-    });
-
     constructor() {
         this._titleService.setTitle('Select Faction');
     }
 
     protected onItemClickHandler(name: string) {
         this._store.dispatch(new SetSelectFaction(name)).subscribe(() => {
-            const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
+            const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
             this._navigateToStep(resolvedStep);
         });
     }
 
     protected handleSkip() {
-        const resolvedStep = this._resolveNextStep(this.$combinedScernarios());
+        const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
         this._navigateToStep(resolvedStep);
     }
 
