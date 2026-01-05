@@ -80,19 +80,19 @@ export class LogPlayState {
         LogPlayState.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
-        loggedPlay: ILogPlay | undefined,
+        selectedLogPlay: ILogPlay | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
-        if (!loggedPlay || !gameFeatureDetails) {
+        if (!selectedLogPlay || !gameFeatureDetails) {
             return [];
         }
 
-        const expScenarios = loggedPlay.expansionId
-        ? (gameFeatureDetails[loggedPlay.expansionId]?.scenarios ?? [])
+        const expScenarios = selectedLogPlay.expansionId
+        ? (gameFeatureDetails[selectedLogPlay.expansionId]?.scenarios ?? [])
         : [];
 
         return [
-            ...gameFeatureDetails[loggedPlay.gameId].scenarios || [],
+            ...gameFeatureDetails[selectedLogPlay.gameId].scenarios || [],
             ...expScenarios,
         ];
     }
