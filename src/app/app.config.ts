@@ -9,7 +9,7 @@ import { environment } from '../environments/environment';
 import { UserState } from './shared/data-access/user/user.state';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
-import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
@@ -25,11 +25,11 @@ export const appConfig: ApplicationConfig = {
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {
             const firestore = getFirestore();
-            const isLocal = typeof window !== "undefined" && window.location.hostname === "localhost";
-            if (!environment.production && typeof window !== "undefined" && isLocal ) {
-                console.log('environment.production', environment.production);
-                connectFirestoreEmulator(firestore, 'localhost', 4300);
-            }
+            // const isLocal = typeof window !== "undefined" && window.location.hostname === "localhost";
+            // if (!environment.production && typeof window !== "undefined" && isLocal ) {
+            //     console.log('environment.production', environment.production);
+            //     connectFirestoreEmulator(firestore, 'localhost', 4300);
+            // }
 
             return firestore;
         }),
