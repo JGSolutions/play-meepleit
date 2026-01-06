@@ -6,19 +6,19 @@
     </a>
 
     <span>Select Game</span>
-    <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
 <div class="content content-layout">
-    <mat-form-field style="max-width: 450px;">
-        <mat-label>Search Game</mat-label>
-        <input matInput
-            type="search"
-            (keydown.enter)="searchHander()"
-            [formControl]="searchControl"
-            placeholder="Ex. Terraforming Mars">
-    </mat-form-field>
-
+    <div class="search-container">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <mat-icon>search</mat-icon>
+            <input type="search"
+                class="search-input"
+                (keydown.enter)="searchHander()"
+                [formControl]="searchControl"
+                placeholder="Search for BoardGame">
+        </div>
+    </div>
     @if(searchedGameResults(); as results) {
     @if(results.length > 0) {
     <section>
