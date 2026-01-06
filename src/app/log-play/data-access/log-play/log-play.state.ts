@@ -19,13 +19,15 @@ import {
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
-import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { logPlayStateDefaults } from './log-play.utils';
+import { keyBy as _keyBy } from 'lodash';
+
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
     name: logPlayStateDefaults.sliceName,
@@ -60,6 +62,11 @@ export class LogPlayState {
         return state?.gameFeatureDetails;
     }
 
+    @Selector([LogPlayState.expansionsApi])
+    static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
+        return _keyBy(expansionsApi || [], (expansion) => expansion.id);
+    }
+
     @Selector([
         LogPlayState.searchedGameResults,
     ])
@@ -87,12 +94,15 @@ export class LogPlayState {
             return [];
         }
 
-        const expScenarios = selectedLogPlay.expansionId
-        ? (gameFeatureDetails[selectedLogPlay.expansionId]?.scenarios ?? [])
-        : [];
+        const baseGameScenarios = gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [];
+        const expScenarios = selectedLogPlay.expansionIds?.length
+            ? selectedLogPlay.expansionIds.flatMap(id =>
+                gameFeatureDetails[id]?.scenarios || []
+            )
+            : [];
 
         return [
-            ...gameFeatureDetails[selectedLogPlay.gameId].scenarios || [],
+            ...baseGameScenarios,
             ...expScenarios,
         ];
     }
@@ -216,9 +226,7 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    expansionId: data.id,
-                    expansionName: data.name,
-                    expansionImage: data.image,
+                    expansionIds: data
                 }),
             }),
         );

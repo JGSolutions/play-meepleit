@@ -48,17 +48,8 @@ body {
     flex: 1 1 auto;
 }
 
-.search-result-list {
-    list-style: none;
-    width: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
 .content {
-    padding: 24px 16px 0 16px;
+    padding: 12px 12px 0 12px;
     position: relative;
 
     &.content-layout {
@@ -74,11 +65,12 @@ body {
 
 ul {
     list-style: none;
+    width: 100%;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 1px;
 }
 
 .play-log-header {

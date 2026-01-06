@@ -26,9 +26,9 @@ export const appConfig: ApplicationConfig = {
         provideFirestore(() => {
             const firestore = getFirestore();
             // const isLocal = typeof window !== "undefined" && window.location.hostname === "localhost";
-
             // if (!environment.production && typeof window !== "undefined" && isLocal ) {
-            //     connectFirestoreEmulator(firestore, 'localhost', 8080);
+            //     console.log('environment.production', environment.production);
+            //     connectFirestoreEmulator(firestore, 'localhost', 4300);
             // }
 
             return firestore;

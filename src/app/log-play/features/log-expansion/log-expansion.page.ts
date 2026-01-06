@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { ILogPlayExpansion, PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
@@ -49,16 +49,10 @@ export class LogExpansionPage {
     }
 
     protected handleItemClick(game: IGameItemData): void {
-        const data: ILogPlayExpansion = {
-            id: game.id,
-            name: game.name,
-            image: game.image,
-        };
-
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedExpansion(data),
+            new SetSelectedExpansion([game.id]),
             new FetchGameFeatureDetailsFromFirestore(game.id),
         ]).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);

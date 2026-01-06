@@ -29,14 +29,15 @@
         </div>
     </section>
 
+    @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title">{{ $selectedLogPlay()?.expansionName }}</h2>
+        <h2 class="section-title">{{ $expansionsById()[id]?.name }}</h2>
         <div class="fluid-container">
             <div class="row g-2">
-                @for (game of expansionScenarios(); track game) {
+                @for (scenario of $expansionScenarios()[id]; track scenario) {
                 <div class="col-6 col-md-4">
-                    <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
-                        [name]="game"
+                    <app-game-feature-item [name]="scenario"
+                        [selected]="scenario === $selectedLogPlay()?.scenario"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
@@ -44,4 +45,5 @@
             </div>
         </div>
     </section>
+    }
 </div>

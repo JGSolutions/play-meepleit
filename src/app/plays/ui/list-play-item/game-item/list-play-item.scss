@@ -1,8 +1,4 @@
-:host {
-    padding: 6px 0;
-}
-
-.item-link {
+.item {
     background: none;
     border: none;
     cursor: pointer;
@@ -13,12 +9,14 @@
     color: inherit;
     width: 100%;
     text-decoration: none;
-    gap: 16px;
+    gap: 12px;
+    padding: 8px 0;
 }
 
 .info {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     flex: 1;
 }
 
@@ -27,5 +25,5 @@
 }
 
 .secondary-label {
-    font: var(--mat-sys-body-medium);
+    font: var(--mat-sys-title-small);
 }
