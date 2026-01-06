@@ -10,5 +10,14 @@
         "frameworksBackend": {
             "region": "us-east1"
         }
+    },
+    "emulators": {
+        "firestore": {
+            "port": 4300
+        },
+        "ui": {
+            "enabled": true
+        },
+        "singleProjectMode": true
     }
 }
