@@ -19,9 +19,6 @@ export interface ILogPlayGame {
 }
 
 export interface ILogPlayExpansion {
-    id: string;
-    name: string;
-    image: string;
     expansionIds: string[];
 }
 

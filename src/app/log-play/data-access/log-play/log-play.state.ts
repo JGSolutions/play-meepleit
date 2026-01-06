@@ -94,12 +94,15 @@ export class LogPlayState {
             return [];
         }
 
-        const expScenarios = selectedLogPlay.expansionId
-        ? (gameFeatureDetails[selectedLogPlay.expansionId]?.scenarios ?? [])
-        : [];
+        const baseGameScenarios = gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [];
+        const expScenarios = selectedLogPlay.expansionIds?.length
+            ? selectedLogPlay.expansionIds.flatMap(id =>
+                gameFeatureDetails[id]?.scenarios || []
+            )
+            : [];
 
         return [
-            ...gameFeatureDetails[selectedLogPlay.gameId].scenarios || [],
+            ...baseGameScenarios,
             ...expScenarios,
         ];
     }
@@ -223,10 +226,7 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    expansionId: data.id,
-                    expansionName: data.name,
-                    expansionImage: data.image,
-                    expansionIds: data.expansionIds,
+                    expansionIds: data.expansionIds
                 }),
             }),
         );
