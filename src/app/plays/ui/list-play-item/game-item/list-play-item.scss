@@ -9,12 +9,14 @@
     color: inherit;
     width: 100%;
     text-decoration: none;
-    gap: 10px;
+    gap: 12px;
+    padding: 8px 0;
 }
 
 .info {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     flex: 1;
 }
 
