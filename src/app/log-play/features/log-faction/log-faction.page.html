@@ -31,10 +31,10 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title">{{ expansionsById()[id]?.name }}</h2>
+        <h2 class="section-title">{{ $expansionsById()[id]?.name }}</h2>
         <div class="fluid-container">
             <div class="row g-2">
-                @for (faction of newExpansionFactions()[id]; track faction) {
+                @for (faction of $expansionFactions()[id]; track faction) {
                 <div class="col-6 col-md-4">
                     <app-game-feature-item [name]="faction"
                         [selected]="faction === $selectedLogPlay()?.faction"

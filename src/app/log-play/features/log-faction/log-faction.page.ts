@@ -9,9 +9,6 @@ import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { IGameBoardDetail } from '../../../shared/types/board-game.types';
-import { keyBy as _keyBy } from 'lodash';
-
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -27,6 +24,7 @@ export class LogFactionPage {
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
+    protected $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -39,12 +37,8 @@ export class LogFactionPage {
         return gameFeatureDetails[selectedLogPlay.gameId].factions;
     });
 
-    protected expansionsById: Signal<Record<string, IGameBoardDetail>> = computed(() => {
-        return _keyBy(this.$expansionsApi() || [], 'id');
-    });
-
     // this can moved to a selector
-    protected newExpansionFactions: Signal<Record<string, string[]>> = computed(() => {
+    protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlay = this.$selectedLogPlay();
 

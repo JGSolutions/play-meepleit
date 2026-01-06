@@ -19,13 +19,15 @@ import {
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
-import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { logPlayStateDefaults } from './log-play.utils';
+import { keyBy as _keyBy } from 'lodash';
+
 @SelectorOptions({ injectContainerState: false })
 @State<LogPlayStateModel>({
     name: logPlayStateDefaults.sliceName,
@@ -58,6 +60,11 @@ export class LogPlayState {
         state: LogPlayStateModel,
     ): Record<string, IGameFeatureDetails> | undefined {
         return state?.gameFeatureDetails;
+    }
+
+    @Selector([LogPlayState.expansionsApi])
+    static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
+        return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
     @Selector([
