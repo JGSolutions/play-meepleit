@@ -53,6 +53,7 @@ export class LogExpansionPage {
             id: game.id,
             name: game.name,
             image: game.image,
+            expansionIds: [game.id],
         };
 
         this._openDialog('200ms', '200ms');

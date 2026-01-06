@@ -219,6 +219,7 @@ export class LogPlayState {
                     expansionId: data.id,
                     expansionName: data.name,
                     expansionImage: data.image,
+                    expansionIds: data.expansionIds,
                 }),
             }),
         );

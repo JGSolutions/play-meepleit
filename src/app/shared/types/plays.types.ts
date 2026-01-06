@@ -14,6 +14,7 @@ export interface ILogPlay {
     mechanics: string[];
     yearPublished: number;
     expansionId: string;
+    expansionIds: string[];
     expansionName: string;
     expansionImage: string;
     faction: string | null;

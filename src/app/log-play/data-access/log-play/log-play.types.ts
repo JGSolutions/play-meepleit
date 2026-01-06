@@ -22,6 +22,7 @@ export interface ILogPlayExpansion {
     id: string;
     name: string;
     image: string;
+    expansionIds: string[];
 }
 
 export type PlayFlowStep =
