@@ -9,6 +9,8 @@ import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { IGameBoardDetail } from '../../../shared/types/board-game.types';
+import { keyBy as _keyBy } from 'lodash';
 
 @Component({
     selector: 'app-log-faction',
@@ -37,15 +39,8 @@ export class LogFactionPage {
         return gameFeatureDetails[selectedLogPlay.gameId].factions;
     });
 
-    protected expansionFactions: Signal<string[]> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$selectedLogPlay();
-
-        if (!gameFeatureDetails || !selectedLogPlay) {
-            return [];
-        }
-
-        return gameFeatureDetails[selectedLogPlay.expansionId]?.factions || [];
+    protected expansionsById: Signal<Record<string, IGameBoardDetail>> = computed(() => {
+        return _keyBy(this.$expansionsApi() || [], 'id');
     });
 
     // this can moved to a selector
