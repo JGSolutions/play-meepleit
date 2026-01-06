@@ -25,11 +25,8 @@ body {
     color: var(--mat-sys-on-surface);
     font: var(--mat-sys-body-medium);
 
-    // Reset the user agent margin.
     margin: 0;
 }
-
-/* You can add global styles to this file, and also import other style files */
 
 html,
 body {
@@ -44,10 +41,11 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-:root {
+.app-toolbar {
     @include mat.toolbar-overrides((
         title-text-size: 18px,
     ));
+    box-shadow: var(--mat-sys-level3);
 }
 
 .toolbar-spacer {
