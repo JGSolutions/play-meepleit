@@ -22,6 +22,8 @@ export class LogScenarioPage {
 
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
     protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
+    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
+    protected $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
 
     protected baseGameScenarios: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -34,15 +36,21 @@ export class LogScenarioPage {
         return gameFeatureDetails[selectedLogPlay.gameId].scenarios;
     });
 
-    protected expansionScenarios: Signal<string[]> = computed(() => {
+    protected $expansionScenarios: Signal<Record<string, string[]>> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlay = this.$selectedLogPlay();
 
         if (!gameFeatureDetails || !selectedLogPlay) {
-            return [];
+            return {};
         }
 
-        return gameFeatureDetails[selectedLogPlay.expansionId]?.scenarios || [];
+        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
+            (acc, id) => {
+                acc[id] = gameFeatureDetails[id]?.scenarios || [];
+                return acc;
+            },
+            {}
+        );
     });
 
     constructor() {

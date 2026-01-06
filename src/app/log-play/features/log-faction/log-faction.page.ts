@@ -37,7 +37,6 @@ export class LogFactionPage {
         return gameFeatureDetails[selectedLogPlay.gameId].factions;
     });
 
-    // this can moved to a selector
     protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlay = this.$selectedLogPlay();
@@ -46,13 +45,13 @@ export class LogFactionPage {
             return {};
         }
 
-        const expansionFactionsMap: Record<string, string[]> = {};
-
-        selectedLogPlay.expansionIds.forEach(id => {
-            expansionFactionsMap[id] = gameFeatureDetails[id]?.factions || [];
-        });
-
-        return expansionFactionsMap;
+        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
+            (acc, id) => {
+                acc[id] = gameFeatureDetails[id]?.factions || [];
+                return acc;
+            },
+            {}
+        );
     });
 
     protected $backRoute: Signal<string[]> = computed(() => {
