@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
-import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
@@ -23,7 +22,6 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
     styleUrls: ['./log-game.page.scss'],
     imports: [
     MatButtonModule,
-    MatInputModule,
     ReactiveFormsModule,
     MatToolbarModule,
     MatIcon,
