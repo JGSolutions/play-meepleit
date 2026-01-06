@@ -1,5 +1,5 @@
 import { IOutcome } from "../../../shared/types/plays.types";
-import { ILogPlayExpansion, ILogPlayGame } from "./log-play.types";
+import { ILogPlayGame } from "./log-play.types";
 
 export class LogPlay {
     static readonly type = '[LogPlay] LogPlay';
@@ -35,7 +35,7 @@ export class SetSelectedGame {
 export class SetSelectedExpansion {
     static readonly type = '[LogPlay] SetSelectedExpansion';
     constructor(
-        public data: ILogPlayExpansion
+        public data: string[]
     ) {}
 }
 

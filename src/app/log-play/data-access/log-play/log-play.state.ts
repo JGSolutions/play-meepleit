@@ -226,7 +226,7 @@ export class LogPlayState {
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    expansionIds: data.expansionIds
+                    expansionIds: data
                 }),
             }),
         );

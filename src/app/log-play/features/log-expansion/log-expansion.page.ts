@@ -52,9 +52,7 @@ export class LogExpansionPage {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedExpansion({
-                expansionIds: [game.id],
-            }),
+            new SetSelectedExpansion([game.id]),
             new FetchGameFeatureDetailsFromFirestore(game.id),
         ]).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);

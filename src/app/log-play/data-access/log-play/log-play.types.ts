@@ -18,10 +18,6 @@ export interface ILogPlayGame {
     yearPublished: number;
 }
 
-export interface ILogPlayExpansion {
-    expansionIds: string[];
-}
-
 export type PlayFlowStep =
     | 'expansion'
     | 'faction'
