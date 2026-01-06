@@ -58,7 +58,7 @@ body {
 }
 
 .content {
-    padding: 24px 12px 0 12px;
+    padding: 12px 12px 0 12px;
     position: relative;
 
     &.content-layout {
@@ -78,7 +78,7 @@ ul {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    row-gap: 6px;
 }
 
 .play-log-header {
