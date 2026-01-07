@@ -55,6 +55,8 @@ body {
 .content {
     padding: 12px 12px 0 12px;
     position: relative;
+    max-width: 960px;
+    margin: 0 auto;
 
     &.content-layout {
         display: flex;
