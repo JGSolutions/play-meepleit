@@ -16,6 +16,7 @@ import {
     ResetLogPlayState,
     SetSelectedDate,
     SetSelectedScore,
+    FetchedRecentPlayedGames,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -310,6 +311,19 @@ export class LogPlayState {
         );
 
         return this._logPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
+    }
+
+    @Action(FetchedRecentPlayedGames)
+    async fetchedRecentPlayedGames({ setState }: StateContext<LogPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
+        const data = await this._logPlayService.fetchRecentPlays(uid, limit);
+        console.log(data);
+        // return setState(
+        //     patch<LogPlayStateModel>({
+        //         selectedLogPlay: patch({
+        //             playerCount: 1,
+        //         }),
+        //     }),
+        // );
     }
 
     @Action(ResetLogPlayState)

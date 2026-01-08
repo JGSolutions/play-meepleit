@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, orderBy, query, where } from '@angular/fire/firestore';
+import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, limit, orderBy, query, where } from '@angular/fire/firestore';
 @Injectable()
 export class LogPlayService {
     private firestore = inject(Firestore);
@@ -11,15 +11,13 @@ export class LogPlayService {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
-    async fetchRecentPlays(uid: string): Promise<ILogPlay[]> {
+    async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
-            orderBy('loggedDate', 'desc')
+            orderBy('loggedDate', 'desc'),
+            limit(limitNumber)
         );
-        // where("userId", "==", currentUserId),
-        // orderBy("createdAt", "desc"),
-        // limit(8)
 
         const snapshot = await getDocs(q);
 

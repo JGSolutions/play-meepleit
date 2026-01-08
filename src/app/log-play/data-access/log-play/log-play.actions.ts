@@ -64,6 +64,11 @@ export class SetSelectedScore {
     constructor(public score: number) {}
 }
 
+export class FetchedRecentPlayedGames {
+    static readonly type = '[LogPlay] FetchedRecentPlayedGames';
+    constructor(public uid: string, public limit?: number) {}
+}
+
 export class ResetLogPlayState {
     static readonly type = '[LogPlay] ResetLogPlayState';
 }
