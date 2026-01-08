@@ -7,8 +7,14 @@ export interface LogPlayStateModel {
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
     selectedLogPlay: ILogPlay | undefined;
+    recentPlays: IRecentPlay[] | undefined;
 }
 
+export interface IRecentPlay {
+    game: string;
+    image: string;
+    count: number;
+}
 export interface ILogPlayGame {
     gameId: string;
     gameName: string;

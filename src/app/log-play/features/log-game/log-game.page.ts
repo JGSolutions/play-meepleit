@@ -49,7 +49,7 @@ export class LogGamePage {
     constructor() {
         this._titleService.setTitle('Search Game');
 
-        this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string));
+        this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
     }
 
     protected onItemClickHandler(game: IGameItemData): void {

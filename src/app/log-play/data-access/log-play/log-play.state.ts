@@ -316,14 +316,28 @@ export class LogPlayState {
     @Action(FetchedRecentPlayedGames)
     async fetchedRecentPlayedGames({ setState }: StateContext<LogPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
         const data = await this._logPlayService.fetchRecentPlays(uid, limit);
-        console.log(data);
-        // return setState(
-        //     patch<LogPlayStateModel>({
-        //         selectedLogPlay: patch({
-        //             playerCount: 1,
-        //         }),
-        //     }),
-        // );
+
+        const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
+            const existing = acc.find(item => item.game === d.gameName);
+
+            if (existing) {
+                existing.count++;
+            } else {
+                acc.push({
+                    game: d.gameName,
+                    image: d.gameImage,
+                    count: 1
+                });
+            }
+
+            return acc;
+        }, []);
+
+        return setState(
+            patch<LogPlayStateModel>({
+                recentPlays: groupedByGame,
+            }),
+        );
     }
 
     @Action(ResetLogPlayState)
