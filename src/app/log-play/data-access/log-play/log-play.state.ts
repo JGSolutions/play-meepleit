@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { LogPlayStateModel } from './log-play.types';
+import { IRecentPlay, LogPlayStateModel } from './log-play.types';
 import {
     FetchExpansionsForGame,
     FetchGameFeatureDetailsFromFirestore,
@@ -54,6 +54,11 @@ export class LogPlayState {
     @Selector()
     static selectedLogPlay(state: LogPlayStateModel): ILogPlay | undefined {
         return state?.selectedLogPlay;
+    }
+
+    @Selector()
+    static recentPlays(state: LogPlayStateModel): IRecentPlay[] | undefined {
+        return state?.recentPlays;
     }
 
     @Selector()

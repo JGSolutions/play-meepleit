@@ -40,6 +40,7 @@ export class LogGamePage {
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
+    protected $recentPlays = this._store.selectSignal(LogPlayState.recentPlays);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
