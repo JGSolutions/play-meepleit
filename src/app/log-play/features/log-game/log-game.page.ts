@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -15,6 +15,7 @@ import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-log-game',
@@ -34,6 +35,7 @@ export class LogGamePage {
     private _store = inject(Store);
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
+    private _destroyRef = inject(DestroyRef);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
@@ -48,9 +50,17 @@ export class LogGamePage {
     private _$authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Search Game');
+        this._titleService.setTitle('Select Game');
 
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
+
+        this.searchControl.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((value) => {
+            if (value === '') {
+                console.log('empty...clear results state ');
+            }
+        });
     }
 
     protected onItemClickHandler(game: IGameItemData): void {
