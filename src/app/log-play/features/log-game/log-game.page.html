@@ -49,5 +49,16 @@
 
     @if(!searchedGameResults()) {
     <h2 class="section-title">Recent Plays</h2>
+    <ul>
+        @for (recentPlay of $recentPlays(); track recentPlay.id) {
+        <li>
+            <app-game-item [name]="recentPlay.game"
+                [id]="recentPlay.id"
+                [image]="recentPlay.image"
+                (itemClickHandler)="onItemClickHandler($event)">
+            </app-game-item>
+        </li>
+        }
+    </ul>
     }
 </div>

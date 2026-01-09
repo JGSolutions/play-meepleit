@@ -14,6 +14,7 @@ export interface IRecentPlay {
     game: string;
     image: string;
     count: number;
+    id: string;
 }
 export interface ILogPlayGame {
     gameId: string;
