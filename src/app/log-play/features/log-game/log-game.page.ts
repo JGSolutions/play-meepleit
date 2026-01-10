@@ -17,6 +17,7 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-log-game',
@@ -28,7 +29,8 @@ import { filter } from 'rxjs';
     MatToolbarModule,
     MatIcon,
     GameItem,
-    RouterLink
+    RouterLink,
+    DatePipe
 ],
 })
 export class LogGamePage {

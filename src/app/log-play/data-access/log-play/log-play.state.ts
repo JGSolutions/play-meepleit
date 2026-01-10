@@ -332,6 +332,7 @@ export class LogPlayState {
                 acc.push({
                     game: d.gameName,
                     image: d.gameImage,
+                    loggedDate: d.loggedDate,
                     id: d.gameId,
                     count: 1
                 });
