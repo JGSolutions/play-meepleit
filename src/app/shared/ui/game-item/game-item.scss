@@ -12,6 +12,15 @@
     padding: 8px 0;
 }
 
+.item {
+    border-radius: 8px;
+}
+
+.item:hover {
+    background: var(--mat-sys-surface-container-low);
+    transition: background 0.2s ease;
+}
+
 .info {
     display: flex;
     flex-direction: column;
