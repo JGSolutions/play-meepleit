@@ -4,18 +4,32 @@ import { algoliasearch, SearchClient } from 'algoliasearch';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
+import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
 
 @Injectable()
 export class BoardGameService {
     private _http = inject(HttpClient);
     private _clientAlgoliasearch!: SearchClient;
+    private firestore = inject(Firestore);
+    private _firestorePath = 'bggGames';
 
     constructor() {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
     }
 
-    public getGameDetails(id: string): Observable<IGameBoardDetail> {
-        return this._http.get<IGameBoardDetail>(`${environment.cloudServerApi}/game-profile?id=${ id }`);
+    public async getBoardGameDetails(id: string): Promise<IGameBoardDetail[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const q = query(ref, where('id', '==', id));
+
+        const snapshot = await getDocs(q);
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
     }
 
     public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
