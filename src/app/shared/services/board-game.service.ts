@@ -18,6 +18,12 @@ export class BoardGameService {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
     }
 
+    /**
+     * Get game details directly from firestore
+     *
+     * @param id
+     * @returns
+     */
     public async getBoardGameDetails(id: string): Promise<ILogPlayGame[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('id', '==', id));
