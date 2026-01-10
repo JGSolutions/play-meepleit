@@ -17,7 +17,7 @@ import {
     SetSelectedDate,
     SetSelectedScore,
     FetchedRecentPlayedGames,
-    ResetSearchResults,
+    ResetSearchResults
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -72,21 +72,6 @@ export class LogPlayState {
     @Selector([LogPlayState.expansionsApi])
     static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
-    }
-
-    @Selector([
-        LogPlayState.searchedGameResults,
-    ])
-    static findSearchedGame(
-        searchedGameResults: any[] | undefined,
-    ): any | undefined {
-        return (id: string) => {
-            if (!searchedGameResults) {
-                return;
-            }
-
-            return searchedGameResults.find((res) => res.id === id);
-        }
     }
 
     @Selector([
@@ -204,19 +189,21 @@ export class LogPlayState {
     }
 
     @Action(SetSelectedGame)
-    setSelectedGame(
+    async setSelectedGame(
         { setState }: StateContext<LogPlayStateModel>,
-        { data, uid }: SetSelectedGame,
+        { gameId, uid }: SetSelectedGame,
     ) {
+        const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
+
         return setState(
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
-                    gameId: data.gameId,
-                    gameName: data.gameName,
-                    gameImage: data.gameImage,
-                    categories: data.categories,
-                    mechanics: data.mechanics,
-                    yearPublished: data.yearPublished,
+                    gameId,
+                    gameName: gameDetails[0].gameName,
+                    gameImage: gameDetails[0].gameImage,
+                    categories: gameDetails[0].categories,
+                    mechanics: gameDetails[0].mechanics,
+                    yearPublished: gameDetails[0].yearPublished,
                     loggedDate: Timestamp.now(),
                     outcome: IOutcome.WIN,
                     uid

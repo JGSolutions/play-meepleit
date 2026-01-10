@@ -10,7 +10,7 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { ILogPlayGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -44,7 +44,6 @@ export class LogGamePage {
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
-    protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
     protected $recentPlays = this._store.selectSignal(LogPlayState.recentPlays);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -66,21 +65,10 @@ export class LogGamePage {
     }
 
     protected onItemClickHandler(game: IGameItemData): void {
-        const gameFound = this.$findSearchedGame()(game.id);
-
-        const data: ILogPlayGame = {
-            gameId: game.id,
-            gameName: gameFound.rawName,
-            gameImage: game.image,
-            categories: gameFound.categories,
-            mechanics: gameFound.mechanics,
-            yearPublished: gameFound.yearPublished
-        };
-
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedGame(data, this._$authUser()?.uid as string),
+            new SetSelectedGame(game.id, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(game.id),
             new FetchGameFeatureDetailsFromFirestore(game.id)
         ]).subscribe(() => {

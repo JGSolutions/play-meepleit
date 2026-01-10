@@ -34,7 +34,6 @@ export class LogExpansionPage {
 
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
-    protected $findSearchedGame = this._store.selectSignal(LogPlayState.findSearchedGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
@@ -48,7 +47,7 @@ export class LogExpansionPage {
         this._navigateToStep(resolvedStep);
     }
 
-    protected handleItemClick(game: IGameItemData): void {
+    protected handleItem(game: IGameItemData): void {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
