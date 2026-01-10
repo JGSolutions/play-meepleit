@@ -30,7 +30,7 @@
                     [id]="game.id"
                     [image]="game.image"
                     [secondaryLabel]="game.yearPublished"
-                    (itemClickHandler)="onItemClickHandler($event)">
+                    (itemClickHandler)="handleItem($event)">
                 </app-game-item>
             </li>
             }
@@ -57,7 +57,7 @@
                     [id]="recentPlay.id"
                     [image]="recentPlay.image"
                     [secondaryLabel]="recentPlay.loggedDate.toDate() | date: 'MMM d, y'"
-                    (itemClickHandler)="onItemClickHandler($event)">
+                    (itemClickHandler)="handleItem($event)">
                 </app-game-item>
             </li>
             }

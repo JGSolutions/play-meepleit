@@ -1,6 +1,5 @@
 import { Component, input, output } from '@angular/core';
 import { GameImage } from '../game-image/game-image';
-import { IGameItemData } from './game-item.types';
 
 @Component({
     selector: 'app-game-item',
@@ -16,13 +15,9 @@ export class GameItem {
     public image = input<string>();
     public secondaryLabel = input<unknown>();
 
-    itemClickHandler = output<IGameItemData>();
+    itemClickHandler = output<string>();
 
     protected itemClick() {
-        this.itemClickHandler.emit({
-            id: this.id() as string,
-            name: this.name() as string,
-            image: this.image() as string
-        });
+        this.itemClickHandler.emit(this.id() as string);
     }
 }

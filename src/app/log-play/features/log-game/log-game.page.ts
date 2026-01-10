@@ -11,7 +11,6 @@ import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
-import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -64,13 +63,13 @@ export class LogGamePage {
         });
     }
 
-    protected onItemClickHandler(game: IGameItemData): void {
+    protected handleItem(gameId: string): void {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedGame(game.id, this._$authUser()?.uid as string),
-            new FetchExpansionsForGame(game.id),
-            new FetchGameFeatureDetailsFromFirestore(game.id)
+            new SetSelectedGame(gameId, this._$authUser()?.uid as string),
+            new FetchExpansionsForGame(gameId),
+            new FetchGameFeatureDetailsFromFirestore(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();

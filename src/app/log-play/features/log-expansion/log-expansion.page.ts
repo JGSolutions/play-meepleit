@@ -10,7 +10,6 @@ import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../.
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 
@@ -47,12 +46,12 @@ export class LogExpansionPage {
         this._navigateToStep(resolvedStep);
     }
 
-    protected handleItem(game: IGameItemData): void {
+    protected handleItem(gameId: string): void {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedExpansion([game.id]),
-            new FetchGameFeatureDetailsFromFirestore(game.id),
+            new SetSelectedExpansion([gameId]),
+            new FetchGameFeatureDetailsFromFirestore(gameId),
         ]).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
 
