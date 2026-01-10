@@ -17,6 +17,7 @@ import {
     SetSelectedDate,
     SetSelectedScore,
     FetchedRecentPlayedGames,
+    ResetSearchResults,
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -349,5 +350,12 @@ export class LogPlayState {
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<LogPlayStateModel>) {
         return ctx.patchState(logPlayStateDefaults.defaults);
+    }
+
+    @Action(ResetSearchResults)
+    resetSearchResults(ctx: StateContext<LogPlayStateModel>) {
+        return ctx.patchState({
+            searchedGameResults: undefined
+        });
     }
 }

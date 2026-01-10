@@ -8,7 +8,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
+import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { ILogPlayGame, PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { IGameItemData } from '../../../shared/ui/game-item/game-item.types';
@@ -16,6 +16,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-log-game',
@@ -55,11 +56,10 @@ export class LogGamePage {
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
 
         this.searchControl.valueChanges.pipe(
+            filter((value) => value === ''),
             takeUntilDestroyed(this._destroyRef)
-        ).subscribe((value) => {
-            if (value === '') {
-                console.log('empty...clear results state ');
-            }
+        ).subscribe(() => {
+            this._store.dispatch(new ResetSearchResults());
         });
     }
 

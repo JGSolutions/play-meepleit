@@ -72,3 +72,7 @@ export class FetchedRecentPlayedGames {
 export class ResetLogPlayState {
     static readonly type = '[LogPlay] ResetLogPlayState';
 }
+
+export class ResetSearchResults {
+    static readonly type = '[LogPlay] ResetSearchResults';
+}
