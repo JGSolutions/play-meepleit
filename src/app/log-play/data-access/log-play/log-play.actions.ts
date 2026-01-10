@@ -1,5 +1,4 @@
 import { IOutcome } from "../../../shared/types/plays.types";
-import { ILogPlayGame } from "./log-play.types";
 
 export class LogPlay {
     static readonly type = '[LogPlay] LogPlay';
@@ -27,7 +26,7 @@ export class FetchGameFeatureDetailsFromFirestore {
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(
-        public data: ILogPlayGame,
+        public gameId: string,
         public uid: string
     ) {}
 }
@@ -64,6 +63,15 @@ export class SetSelectedScore {
     constructor(public score: number) {}
 }
 
+export class FetchedRecentPlayedGames {
+    static readonly type = '[LogPlay] FetchedRecentPlayedGames';
+    constructor(public uid: string, public limit?: number) {}
+}
+
 export class ResetLogPlayState {
     static readonly type = '[LogPlay] ResetLogPlayState';
+}
+
+export class ResetSearchResults {
+    static readonly type = '[LogPlay] ResetSearchResults';
 }

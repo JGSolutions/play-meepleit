@@ -20,8 +20,8 @@
             <app-game-item [name]="game.name"
                 [id]="game.id"
                 [image]="game.image"
-                [yearPublished]="game.yearPublished"
-                (itemClickHandler)="handleItemClick($event)">
+                [secondaryLabel]="game.yearPublished"
+                (itemClickHandler)="handleItem($event)">
             </app-game-item>
         </li>
         }

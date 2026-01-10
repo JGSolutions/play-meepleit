@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Timestamp } from "@angular/fire/firestore";
 import { IGameBoardDetail, IGameFeatureDetails } from "../../../shared/types/board-game.types";
 import { ILogPlay } from "../../../shared/types/plays.types";
 
@@ -7,8 +8,16 @@ export interface LogPlayStateModel {
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
     selectedLogPlay: ILogPlay | undefined;
+    recentPlays: IRecentPlay[] | undefined;
 }
 
+export interface IRecentPlay {
+    game: string;
+    image: string;
+    count: number;
+    loggedDate: Timestamp;
+    id: string;
+}
 export interface ILogPlayGame {
     gameId: string;
     gameName: string;

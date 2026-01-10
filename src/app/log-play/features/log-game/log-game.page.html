@@ -29,7 +29,7 @@
                 <app-game-item [name]="game.rawName"
                     [id]="game.id"
                     [image]="game.image"
-                    [yearPublished]="game.yearPublished"
+                    [secondaryLabel]="game.yearPublished"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-game-item>
             </li>
@@ -45,5 +45,23 @@
             height="300">
     </div>
     }
+    }
+
+    @if(!searchedGameResults()) {
+    <section>
+        <h2 class="section-title">Recent Plays</h2>
+        <ul>
+            @for (recentPlay of $recentPlays(); track recentPlay.id) {
+            <li>
+                <app-game-item [name]="recentPlay.game"
+                    [id]="recentPlay.id"
+                    [image]="recentPlay.image"
+                    [secondaryLabel]="recentPlay.loggedDate.toDate() | date: 'MMM d, y'"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-game-item>
+            </li>
+            }
+        </ul>
+    </section>
     }
 </div>

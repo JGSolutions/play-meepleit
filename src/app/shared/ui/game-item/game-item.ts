@@ -14,7 +14,7 @@ export class GameItem {
     public id = input<string>();
     public name = input<string>();
     public image = input<string>();
-    public yearPublished = input<number>();
+    public secondaryLabel = input<unknown>();
 
     itemClickHandler = output<IGameItemData>();
 

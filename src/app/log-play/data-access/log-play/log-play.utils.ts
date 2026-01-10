@@ -8,5 +8,6 @@ export const logPlayStateDefaults: IStateSliceDefaults<LogPlayStateModel> = Obje
         expansionsApi: undefined,
         gameFeatureDetails: undefined,
         selectedLogPlay: undefined,
+        recentPlays: undefined,
     }
 });
