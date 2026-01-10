@@ -45,7 +45,7 @@ body {
     @include mat.toolbar-overrides((
         title-text-size: 18px,
     ));
-    box-shadow: var(--mat-sys-level3);
+    box-shadow: var(--mat-sys-level0);
 }
 
 .toolbar-spacer {
