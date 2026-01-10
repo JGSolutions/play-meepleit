@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
 import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
+import { ILogPlayGame } from '../../log-play/data-access/log-play/log-play.types';
 
 @Injectable()
 export class BoardGameService {
@@ -17,7 +18,7 @@ export class BoardGameService {
         this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
     }
 
-    public async getBoardGameDetails(id: string): Promise<IGameBoardDetail[]> {
+    public async getBoardGameDetails(id: string): Promise<ILogPlayGame[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('id', '==', id));
 
@@ -26,8 +27,12 @@ export class BoardGameService {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return snapshot.docs.map((doc: any) => {
             return {
-                id: doc.id,
-                ...doc.data()
+                gameId: doc.id,
+                gameName: doc.data().name,
+                gameImage: doc.data().image,
+                categories: doc.data().categories,
+                mechanics: doc.data().mechanics,
+                yearPublished: doc.data().yearPublished,
             }
         });
     }
