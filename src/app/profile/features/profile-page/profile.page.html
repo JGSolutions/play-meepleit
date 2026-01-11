@@ -8,6 +8,15 @@
     <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
-<div class="content">
-
+<div class="content no-padding">
+    <div class="profile-hero">
+        <img [src]="userProfile.photoURL"
+            class="profile-user"
+            alt="user avatar">
+    </div>
+    <div class="sub-content">
+        <div class="profile-info">
+            <h1>{{ userProfile.displayName }}</h1>
+        </div>
+    </div>
 </div>

@@ -2,3 +2,23 @@
     height: 100%;
     display: block;
 }
+
+.profile-hero {
+    width: 100%;
+    height: 175px;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    background-color: var(--mat-sys-surface-container-low);
+}
+
+.profile-user {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 4px solid var(--mat-sys-primary);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
