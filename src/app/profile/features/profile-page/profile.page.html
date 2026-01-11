@@ -23,7 +23,8 @@
 
     <div class="sub-content">
         <div class="profile-info">
-            <h1 style="font: var(--mat-sys-title-large)">{{ userProfile.displayName }}</h1>
+            <h1 style="font: var(--mat-sys-title-large);margin: 0;">{{ userProfile.displayName }}</h1>
+            <span style="font: var(--mat-sys-body-large);">@meepleit</span>
         </div>
 
         <mat-chip-listbox (change)="onSelectionChange($event)">
