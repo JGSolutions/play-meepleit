@@ -7,6 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @Component({
     selector: 'app-profile-page',
@@ -17,6 +18,7 @@ import { IProfile } from '../../../shared/data-access/user/user.types';
     MatToolbarModule,
     MatIconModule,
     RouterModule,
+    MatTabsModule
 ],
 })
 export class ProfilePage {
