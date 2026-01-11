@@ -28,7 +28,7 @@ export class ListPlaysPage {
     private _titleService = inject(Title);
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
-    private _$authUser = this._store.selectSignal(UserState.userState);
+    public $authUser = this._store.selectSignal(UserState.userState);
 
     public $orderedPlays = computed(() => {
         return _orderBy(this.$plays(), (e) => e.loggedDate, 'desc');
@@ -36,7 +36,7 @@ export class ListPlaysPage {
 
     constructor() {
         this._titleService.setTitle('Plays');
-        this._store.dispatch(new FetchPlays(this._$authUser()?.uid as string));
+        this._store.dispatch(new FetchPlays(this.$authUser()?.uid as string));
     }
 
     protected onItemClickHandler(id: string) {
