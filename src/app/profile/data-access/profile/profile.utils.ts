@@ -1,0 +1,9 @@
+import { IStateSliceDefaults, StateSliceName } from '../../../shared/data-access/user/store.models';
+import { ProfileStateModel } from './profile.types';
+
+export const profileStateDefaults: IStateSliceDefaults<ProfileStateModel> = Object.freeze({
+    sliceName: StateSliceName.PROFILE,
+    defaults: {
+        plays: undefined,
+    }
+});
