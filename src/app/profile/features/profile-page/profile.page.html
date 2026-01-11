@@ -10,7 +10,6 @@
 
 <div class="content no-padding">
     <div class="profile-hero">
-
         <div class="profile-user">
             <img [src]="userProfile.photoURL"
                 alt="user avatar">
@@ -33,30 +32,30 @@
             <mat-chip-option [value]="'7'">7 days</mat-chip-option>
         </mat-chip-listbox>
 
-        <div class="flui-container">
+        <div class="fluid-container">
             <div class="row">
-                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                <div class="col-6 col-sm-6 gx-2 gy-2">
                     <app-stat-card [value]="23"
                         [caption2]="'plays'"
                         [caption]="'Total plays'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                <div class="col-6 col-sm-6 gx-2 gy-2">
                     <app-stat-card [caption]="'Winning percentage'"
                         [value]="43"
                         [caption2]="'All games'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                <div class="col-6 col-sm-6 gx-2 gy-2">
                     <app-stat-card [caption2]="'Winning rate'"
                         [value]="23 + '%'"
                         [caption]="'All games'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                <div class="col-6 col-sm-6 gx-2 gy-2">
                     <app-stat-card [value]="23"
                         [caption2]="'h-index'"
                         [caption]="'Play Frequency'">
