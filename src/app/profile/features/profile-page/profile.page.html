@@ -10,9 +10,16 @@
 
 <div class="content no-padding">
     <div class="profile-hero">
-        <img [src]="userProfile.photoURL"
-            class="profile-user"
-            alt="user avatar">
+
+        <div class="profile-user">
+            <img [src]="userProfile.photoURL"
+                alt="user avatar">
+
+            <div style="display: flex; align-items: center; gap: 3px;">
+                <mat-icon>play_arrow</mat-icon>
+                <span style="font: var(--mat-sys-body-large)">250 plays</span>
+            </div>
+        </div>
     </div>
     <div class="sub-content">
         <div class="profile-info">
@@ -23,7 +30,7 @@
     <mat-tab-group mat-stretch-tabs="false"
         style="position: sticky; top: 100px;"
         [animationDuration]="0">
-        <mat-tab label="Recent Plays">
+        <mat-tab label="Activity">
             <ng-template matTabContent>
             </ng-template>
         </mat-tab>
