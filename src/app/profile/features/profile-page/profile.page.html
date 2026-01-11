@@ -27,41 +27,77 @@
             <span style="font: var(--mat-sys-body-large);">@meepleit</span>
         </div>
 
-        <mat-chip-listbox (change)="onSelectionChange($event)">
-            <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
-            <mat-chip-option [value]="'28'">28 days</mat-chip-option>
-            <mat-chip-option [value]="'7'">7 days</mat-chip-option>
-        </mat-chip-listbox>
+        <div style="display: flex; gap: 24px; flex-direction: column;">
+            <mat-chip-listbox (change)="onSelectionChange($event)">
+                <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
+                <mat-chip-option [value]="'28'">28 days</mat-chip-option>
+                <mat-chip-option [value]="'7'">7 days</mat-chip-option>
+            </mat-chip-listbox>
 
-        <div class="fluid-container">
-            <div class="row">
-                <div class="col-6 col-sm-6 gx-2 gy-2">
-                    <app-stat-card [value]="23"
-                        [caption2]="'plays'"
-                        [caption]="'Total plays'">
-                    </app-stat-card>
-                </div>
+            <div class="fluid-container">
+                <div class="row">
+                    <div class="col-6 col-sm-6 gx-2 gy-2">
+                        <app-stat-card [value]="23"
+                            [caption2]="'plays'"
+                            [caption]="'Total plays'">
+                        </app-stat-card>
+                    </div>
 
-                <div class="col-6 col-sm-6 gx-2 gy-2">
-                    <app-stat-card [caption]="'Winning percentage'"
-                        [value]="43"
-                        [caption2]="'games'">
-                    </app-stat-card>
-                </div>
+                    <div class="col-6 col-sm-6 gx-2 gy-2">
+                        <app-stat-card [caption]="'Winning percentage'"
+                            [value]="43"
+                            [caption2]="'games'">
+                        </app-stat-card>
+                    </div>
 
-                <div class="col-6 col-sm-6 gx-2 gy-2">
-                    <app-stat-card [caption2]="'Winning rate'"
-                        [value]="23 + '%'"
-                        [caption]="'games'">
-                    </app-stat-card>
-                </div>
+                    <div class="col-6 col-sm-6 gx-2 gy-2">
+                        <app-stat-card [caption2]="'Winning rate'"
+                            [value]="23 + '%'"
+                            [caption]="'games'">
+                        </app-stat-card>
+                    </div>
 
-                <div class="col-6 col-sm-6 gx-2 gy-2">
-                    <app-stat-card [value]="23"
-                        [caption2]="'h-index'"
-                        [caption]="'Play Frequency'">
-                    </app-stat-card>
+                    <div class="col-6 col-sm-6 gx-2 gy-2">
+                        <app-stat-card [value]="23"
+                            [caption2]="'h-index'"
+                            [caption]="'Play Frequency'">
+                        </app-stat-card>
+                    </div>
                 </div>
+            </div>
+
+            <div class="types">
+                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Mechanics Played</h2>
+                <mat-chip-set>
+                    <mat-chip>One fish</mat-chip>
+                    <mat-chip>Two fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                </mat-chip-set>
+            </div>
+
+            <div class="types">
+                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Categories Played</h2>
+                <mat-chip-set>
+                    <mat-chip>One fish</mat-chip>
+                    <mat-chip>Two fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                    <mat-chip>Three fish</mat-chip>
+                </mat-chip-set>
             </div>
         </div>
     </div>
