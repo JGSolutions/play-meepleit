@@ -21,6 +21,10 @@ export const routes: Routes = [
         loadComponent: () => import('./login/features/login.page').then(mod => mod.LoginPage)
     },
     {
+        path: 'profile/:id',
+        loadComponent: () => import('./profile/features/profile-page/profile.page').then(mod => mod.ProfilePage)
+    },
+    {
         path: 'plays',
         loadComponent: () => import('./plays/features/list-plays-page/list-plays.page').then(mod => mod.ListPlaysPage),
         canActivate: [AuthGuard],
