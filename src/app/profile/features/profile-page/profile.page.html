@@ -21,22 +21,49 @@
             </div>
         </div>
     </div>
+
     <div class="sub-content">
         <div class="profile-info">
-            <h1>{{ userProfile.displayName }}</h1>
+            <h1 style="font: var(--mat-sys-title-large)">{{ userProfile.displayName }}</h1>
+        </div>
+
+        <mat-chip-listbox (change)="onSelectionChange($event)">
+            <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
+            <mat-chip-option [value]="'28'">28 days</mat-chip-option>
+            <mat-chip-option [value]="'7'">7 days</mat-chip-option>
+        </mat-chip-listbox>
+
+        <div class="flui-container">
+            <div class="row">
+                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                    <app-stat-card [value]="23"
+                        [caption2]="'plays'"
+                        [caption]="'Total plays'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                    <app-stat-card [caption]="'Winning percentage'"
+                        [value]="43"
+                        [caption2]="'All games'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                    <app-stat-card [caption2]="'Winning rate'"
+                        [value]="23 + '%'"
+                        [caption]="'All games'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-sm-6 col-md-4 gx-2 gy-2">
+                    <app-stat-card [value]="23"
+                        [caption2]="'h-index'"
+                        [caption]="'Play Frequency'">
+                    </app-stat-card>
+                </div>
+            </div>
         </div>
     </div>
 
-    <mat-tab-group mat-stretch-tabs="false"
-        style="position: sticky; top: 100px;"
-        [animationDuration]="0">
-        <mat-tab label="Activity">
-            <ng-template matTabContent>
-            </ng-template>
-        </mat-tab>
-        <mat-tab label="Most Played">
-            <ng-template matTabContent>
-            </ng-template>
-        </mat-tab>
-    </mat-tab-group>
 </div>

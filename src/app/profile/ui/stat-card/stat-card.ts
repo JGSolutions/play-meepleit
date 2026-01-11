@@ -9,5 +9,5 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 export class StatCardComponent {
     @Input() caption!: string | undefined;
     @Input() caption2!: string | undefined;
-    @Input() value!: unknown;
+    @Input() value!: string | number;
 }

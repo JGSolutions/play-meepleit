@@ -7,7 +7,8 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
-import { MatTabsModule } from '@angular/material/tabs';
+import { StatCardComponent } from '../../ui/stat-card/stat-card';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 
 @Component({
     selector: 'app-profile-page',
@@ -18,7 +19,8 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatToolbarModule,
     MatIconModule,
     RouterModule,
-    MatTabsModule
+    MatChipsModule,
+    StatCardComponent
 ],
 })
 export class ProfilePage {
@@ -33,5 +35,9 @@ export class ProfilePage {
         this._titleService.setTitle('Profile');
 
         this.userProfile = this._route.snapshot.data['profile'];
+    }
+
+    protected onSelectionChange(event: MatChipListboxChange) {
+        console.log(event);
     }
 }
