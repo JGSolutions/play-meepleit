@@ -29,3 +29,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.title-large {
+    font: var(--mat-sys-title-large);
+}
+
+.title-small {
+    font: var(--mat-sys-title-small);
+}
