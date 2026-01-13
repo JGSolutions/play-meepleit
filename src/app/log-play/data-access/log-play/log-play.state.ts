@@ -17,7 +17,8 @@ import {
     SetSelectedDate,
     SetSelectedScore,
     FetchedRecentPlayedGames,
-    ResetSearchResults
+    ResetSearchResults,
+    RemoveSelectedGame
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -345,5 +346,20 @@ export class LogPlayState {
         return ctx.patchState({
             searchedGameResults: undefined
         });
+    }
+
+    @Action(RemoveSelectedGame)
+    removeSelectedGame(ctx: StateContext<LogPlayStateModel>) {
+        return ctx.setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    gameName: undefined,
+                    gameImage: undefined,
+                    categories: undefined,
+                    mechanics: undefined,
+                    yearPublished: undefined,
+                }),
+            }),
+        );
     }
 }
