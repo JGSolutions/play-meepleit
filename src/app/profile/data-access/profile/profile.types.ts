@@ -2,9 +2,15 @@ import { ILogPlay } from "../../../shared/types/plays.types";
 
 export interface ProfileStateModel {
     plays: ILogPlay[] | undefined;
-    dateFilter: string;
+    dateFilter: EDateFilter;
 }
 export interface IStartEndDateFilter {
     start: Date;
     end: Date;
+}
+
+export enum EDateFilter {
+    SEVEN_DAYS = '7',
+    TWENTY_EIGHT_DAYS = '28',
+    LAST_MONTH = 'lastMonth'
 }

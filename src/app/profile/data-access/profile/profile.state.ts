@@ -1,7 +1,7 @@
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayService } from '../../../shared/services/log-play.service';
-import { FetchPlays } from './profile.actions';
+import { FetchPlays, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
@@ -41,6 +41,13 @@ export class ProfileState {
         }
 
         return dates;
+    }
+
+    @Action(SetDateFilter)
+    _setDateFilter(ctx: StateContext<ProfileStateModel>, { filter }: SetDateFilter) {
+        return ctx.patchState({
+            dateFilter: filter
+        });
     }
 
     @Action(FetchPlays)
