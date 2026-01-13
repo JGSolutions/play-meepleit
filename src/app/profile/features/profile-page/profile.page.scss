@@ -34,6 +34,12 @@
     width: 100%;
 }
 
+.profile-stats {
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+}
+
 .types {
     display: flex;
     gap: 16px;
