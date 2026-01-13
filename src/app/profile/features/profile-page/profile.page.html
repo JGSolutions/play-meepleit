@@ -33,11 +33,13 @@
         </div>
 
         <div style="display: flex; gap: 24px; flex-direction: column;">
-            <mat-chip-listbox (change)="onSelectionChange($event)">
-                <mat-chip-option [value]="'7'"
+            <mat-chip-listbox (change)="onSelectionChange($event)"
+                [value]="$dateFilter()"
+                [selectable]="true">
+                <mat-chip-option [value]="eDateFilter.SEVEN_DAYS"
                     selected>7 days</mat-chip-option>
-                <mat-chip-option [value]="'28'">28 days</mat-chip-option>
-                <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
+                <mat-chip-option [value]="eDateFilter.TWENTY_EIGHT_DAYS">28 days</mat-chip-option>
+                <mat-chip-option [value]="eDateFilter.LAST_MONTH">Previous month</mat-chip-option>
             </mat-chip-listbox>
 
             <div class="fluid-container">

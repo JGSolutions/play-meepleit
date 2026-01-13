@@ -9,6 +9,8 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
 import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { ProfileState } from '../../data-access/profile/profile.state';
+import { EDateFilter } from '../../data-access/profile/profile.types';
 
 @Component({
     selector: 'app-profile-page',
@@ -29,7 +31,11 @@ export class ProfilePage {
     private _route = inject(ActivatedRoute);
 
     private _$authUser = this._store.selectSignal(UserState.userState);
+    private _$startEndDatesFilter = this._store.selectSignal(ProfileState.startEndDatesFilter);
+    public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
+
     protected userProfile: IProfile;
+    protected eDateFilter = EDateFilter;
 
     constructor() {
         this._titleService.setTitle('Profile');
