@@ -1,9 +1,10 @@
-import { Action, createPropertySelectors, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { FetchPlays } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
-import { ProfileStateModel } from './profile.types';
+import { IStartEndDateFilter, ProfileStateModel } from './profile.types';
+import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
 
 
 @SelectorOptions({ injectContainerState: false })
@@ -12,10 +13,35 @@ import { ProfileStateModel } from './profile.types';
     defaults: profileStateDefaults.defaults
 })
 @Injectable()
-export class ListPlaysState {
+export class ProfileState {
     private _logPlayService = inject(LogPlayService);
 
-    public static selectors = createPropertySelectors<ProfileStateModel>(ListPlaysState);
+    public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
+
+    @Selector([ProfileState.selectors.dateFilter])
+    static startEndDatesFilter(dateFilter: string): IStartEndDateFilter {
+        let dates: IStartEndDateFilter = {
+            start: new Date('2000-01-01'),
+            end: new Date()
+        };
+
+        switch(dateFilter) {
+        case '7':
+            dates = previousDays(7);
+            break;
+        case '14':
+            dates = previousDays(14);
+            break;
+        case '28':
+            dates = previousDays(28);
+            break;
+        case 'month':
+            dates = previousMonth();
+            break;
+        }
+
+        return dates;
+    }
 
     @Action(FetchPlays)
     async fetchPlays(ctx: StateContext<ProfileStateModel>, { authUserId }: FetchPlays) {

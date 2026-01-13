@@ -34,9 +34,10 @@
 
         <div style="display: flex; gap: 24px; flex-direction: column;">
             <mat-chip-listbox (change)="onSelectionChange($event)">
-                <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
+                <mat-chip-option [value]="'7'"
+                    selected>7 days</mat-chip-option>
                 <mat-chip-option [value]="'28'">28 days</mat-chip-option>
-                <mat-chip-option [value]="'7'">7 days</mat-chip-option>
+                <mat-chip-option [value]="'lastMonth'">Last month</mat-chip-option>
             </mat-chip-listbox>
 
             <div class="fluid-container">

@@ -5,5 +5,6 @@ export const profileStateDefaults: IStateSliceDefaults<ProfileStateModel> = Obje
     sliceName: StateSliceName.PROFILE,
     defaults: {
         plays: undefined,
+        dateFilter: '7'
     }
 });

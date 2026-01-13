@@ -13,6 +13,7 @@ import { GameFeaturesService } from './shared/services/game-features.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
+import { ProfileState } from './profile/data-access/profile/profile.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -24,6 +25,10 @@ export const routes: Routes = [
     {
         path: 'profile/:id',
         loadComponent: () => import('./profile/features/profile-page/profile.page').then(mod => mod.ProfilePage),
+        providers: [
+            LogPlayService,
+            importProvidersFrom(NgxsModule.forFeature([ProfileState]))
+        ],
         resolve: {
             profile: ProfileResolver
         }
