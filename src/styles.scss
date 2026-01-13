@@ -41,6 +41,14 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+    @include mat.chips-overrides((
+        container-shape-radius: 32px,
+        label-text-color: var(--mat-sys-variant),
+        outline-color: var(--mat-sys-primary),
+    ));
+}
+
 .app-toolbar {
     @include mat.toolbar-overrides((
         title-text-size: 18px,
