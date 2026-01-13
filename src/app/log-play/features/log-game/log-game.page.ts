@@ -48,6 +48,7 @@ export class LogGamePage {
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(LogPlayState.recentPlays);
+    protected $selectedGame = this._store.selectSignal(LogPlayState.selectedGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
@@ -56,7 +57,6 @@ export class LogGamePage {
 
     constructor() {
         this._titleService.setTitle('Select Game');
-
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
 
         this.searchControl.valueChanges.pipe(

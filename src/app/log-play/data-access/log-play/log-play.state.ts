@@ -70,6 +70,14 @@ export class LogPlayState {
         return state?.gameFeatureDetails;
     }
 
+    @Selector([LogPlayState.selectedLogPlay])
+    static selectedGame(selectedLogPlay: ILogPlay | undefined) {
+        if (!selectedLogPlay) {
+            return [];
+        }
+        return [selectedLogPlay?.gameName];
+    }
+
     @Selector([LogPlayState.expansionsApi])
     static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);

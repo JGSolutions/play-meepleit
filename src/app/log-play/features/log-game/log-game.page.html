@@ -11,7 +11,7 @@
 <div class="content content-layout">
     <mat-chip-grid #templateChipGrid
         aria-label="Enter template form keywords">
-        @for (keyword of templateKeywords(); track keyword) {
+        @for (keyword of $selectedGame(); track keyword) {
         <mat-chip-row (removed)="removeTemplateKeyword(keyword)">
             {{keyword}}
             <button matChipRemove
