@@ -8,7 +8,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
+import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
@@ -141,7 +141,7 @@ export class LogGamePage {
         this._store.dispatch(new ResetLogPlayState());
     }
 
-    removeTemplateKeyword(keyword: string) {
-        console.log(keyword);
+    protected removeTemplateKeyword() {
+        this._store.dispatch(new RemoveSelectedGame());
     }
 }
