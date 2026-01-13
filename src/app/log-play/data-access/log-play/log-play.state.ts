@@ -72,7 +72,7 @@ export class LogPlayState {
 
     @Selector([LogPlayState.selectedLogPlay])
     static selectedGame(selectedLogPlay: ILogPlay | undefined): string[] {
-        if (!selectedLogPlay) {
+        if (!selectedLogPlay?.gameName) {
             return [];
         }
 
