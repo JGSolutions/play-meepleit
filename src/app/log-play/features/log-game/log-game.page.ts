@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -17,6 +17,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
+import { MatChipsModule} from '@angular/material/chips';
 
 @Component({
     selector: 'app-log-game',
@@ -29,7 +30,8 @@ import { DatePipe } from '@angular/common';
     MatIcon,
     GameItem,
     RouterLink,
-    DatePipe
+    DatePipe,
+    MatChipsModule
 ],
 })
 export class LogGamePage {
@@ -38,6 +40,8 @@ export class LogGamePage {
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
+
+    readonly templateKeywords = signal(['Terraforming Mars']);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
@@ -135,5 +139,9 @@ export class LogGamePage {
 
     protected resetLogPlayState(): void {
         this._store.dispatch(new ResetLogPlayState());
+    }
+
+    removeTemplateKeyword(keyword: string) {
+        console.log(keyword);
     }
 }

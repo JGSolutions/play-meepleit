@@ -9,6 +9,19 @@
 </mat-toolbar>
 
 <div class="content content-layout">
+    <mat-chip-grid #templateChipGrid
+        aria-label="Enter template form keywords">
+        @for (keyword of templateKeywords(); track keyword) {
+        <mat-chip-row (removed)="removeTemplateKeyword(keyword)">
+            {{keyword}}
+            <button matChipRemove
+                [attr.aria-label]="'remove template form' + keyword">
+                <mat-icon>cancel</mat-icon>
+            </button>
+        </mat-chip-row>
+        }
+    </mat-chip-grid>
+
     <div class="search-container">
         <div style="display: flex; align-items: center; gap: 8px;">
             <mat-icon>search</mat-icon>
