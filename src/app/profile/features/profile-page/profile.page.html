@@ -37,9 +37,11 @@
                 [value]="$dateFilter()"
                 [selectable]="true">
                 <mat-chip-option [value]="eDateFilter.SEVEN_DAYS"
-                    selected>7 days</mat-chip-option>
-                <mat-chip-option [value]="eDateFilter.TWENTY_EIGHT_DAYS">28 days</mat-chip-option>
-                <mat-chip-option [value]="eDateFilter.LAST_MONTH">Previous month</mat-chip-option>
+                    [selected]="eDateFilter.SEVEN_DAYS === $dateFilter()">7 days</mat-chip-option>
+                <mat-chip-option [value]="eDateFilter.TWENTY_EIGHT_DAYS"
+                    [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 days</mat-chip-option>
+                <mat-chip-option [value]="eDateFilter.LAST_MONTH"
+                    [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Previous month</mat-chip-option>
             </mat-chip-listbox>
 
             <div class="fluid-container">
