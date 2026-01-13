@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, limit, orderBy, query, where } from '@angular/fire/firestore';
+import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class LogPlayService {
     private firestore = inject(Firestore);
@@ -59,5 +59,22 @@ export class LogPlayService {
         //         })
         //     })
         // );
+    }
+
+    public async getPlaySessionsForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const refq = query(ref, where('uid', '==', uid),
+            where("loggedDate", ">=", Timestamp.fromDate(dates.start)),
+            where("loggedDate", "<", Timestamp.fromDate(dates.end)),
+            orderBy('loggedDate', 'desc')
+        );
+        const snapshot = await getDocs(refq);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
     }
 }
