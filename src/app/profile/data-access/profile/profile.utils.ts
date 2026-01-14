@@ -5,6 +5,7 @@ export const profileStateDefaults: IStateSliceDefaults<ProfileStateModel> = Obje
     sliceName: StateSliceName.PROFILE,
     defaults: {
         sessionPlays: undefined,
-        dateFilter: EDateFilter.SEVEN_DAYS
+        dateFilter: EDateFilter.SEVEN_DAYS,
+        totalSessionPlaysCount: undefined
     }
 });

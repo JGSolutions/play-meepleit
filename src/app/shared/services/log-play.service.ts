@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, DocumentData, DocumentReference, Firestore, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, DocumentData, DocumentReference, Firestore, getCountFromServer, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class LogPlayService {
     private firestore = inject(Firestore);
@@ -76,5 +76,14 @@ export class LogPlayService {
                 ...doc.data()
             }
         });
+    }
+
+    async getTotalSessionPlaysCount(uid: string): Promise<number> {
+        const collectionRef = collection(this.firestore, this._firestorePath);
+        const q = query(collectionRef, where('uid', '==', uid));
+        const snapshot = await getCountFromServer(q);
+        const count = snapshot.data().count;
+
+        return count;
     }
 }

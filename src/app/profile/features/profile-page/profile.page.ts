@@ -11,7 +11,7 @@ import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
-import { FetchSessionPlays, SetDateFilter } from '../../data-access/profile/profile.actions';
+import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
 import { withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -38,6 +38,7 @@ export class ProfilePage {
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
+    public $totalSessionPlaysCount = this._store.selectSignal(ProfileState.selectors.totalSessionPlaysCount);
 
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
@@ -51,10 +52,10 @@ export class ProfilePage {
             withLatestFrom(this._authUser$),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([dates, authUser]) => {
-            this._store.dispatch(new FetchSessionPlays(
-                authUser?.uid as string,
-                dates
-            ));
+            this._store.dispatch([
+                new FetchSessionPlays(authUser?.uid as string, dates),
+                new FetchTotalSessionPlaysCount(authUser?.uid as string)
+            ]);
         });
     }
 

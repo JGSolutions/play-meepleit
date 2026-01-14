@@ -3,6 +3,7 @@ import { ILogPlay } from "../../../shared/types/plays.types";
 export interface ProfileStateModel {
     sessionPlays: ILogPlay[] | undefined;
     dateFilter: EDateFilter;
+    totalSessionPlaysCount: number | undefined;
 }
 export interface IStartEndDateFilter {
     start: Date;
