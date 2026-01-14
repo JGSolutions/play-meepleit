@@ -4,7 +4,7 @@ import { EDateFilter, ProfileStateModel } from './profile.types';
 export const profileStateDefaults: IStateSliceDefaults<ProfileStateModel> = Object.freeze({
     sliceName: StateSliceName.PROFILE,
     defaults: {
-        plays: undefined,
+        sessionPlays: undefined,
         dateFilter: EDateFilter.SEVEN_DAYS
     }
 });

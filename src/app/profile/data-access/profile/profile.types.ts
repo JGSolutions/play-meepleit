@@ -1,7 +1,7 @@
 import { ILogPlay } from "../../../shared/types/plays.types";
 
 export interface ProfileStateModel {
-    plays: ILogPlay[] | undefined;
+    sessionPlays: ILogPlay[] | undefined;
     dateFilter: EDateFilter;
 }
 export interface IStartEndDateFilter {

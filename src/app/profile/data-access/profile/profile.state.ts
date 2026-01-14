@@ -50,9 +50,9 @@ export class ProfileState {
     @Action(FetchSessionPlays)
     async fetchSessionPlays(ctx: StateContext<ProfileStateModel>, { authUserId, dates }: FetchSessionPlays) {
         const plays = await this._logPlayService.getPlaySessionsForUser(authUserId, dates);
-        console.log(plays);
+
         return ctx.patchState({
-            plays,
+            sessionPlays: plays,
         });
     }
 }
