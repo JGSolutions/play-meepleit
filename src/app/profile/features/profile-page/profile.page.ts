@@ -35,7 +35,6 @@ export class ProfilePage {
     private _destroyRef = inject(DestroyRef);
 
     private _authUser$ = this._store.select(UserState.userState);
-    private _$startEndDatesFilter = this._store.selectSignal(ProfileState.startEndDatesFilter);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
 
