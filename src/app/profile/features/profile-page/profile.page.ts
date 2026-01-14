@@ -12,7 +12,7 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, SetDateFilter } from '../../data-access/profile/profile.actions';
-import { filter } from 'rxjs';
+import { withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -48,24 +48,17 @@ export class ProfilePage {
         this.userProfile = this._route.snapshot.data['profile'];
 
         this._startEndDatesFilter$.pipe(
+            withLatestFrom(this._authUser$),
             takeUntilDestroyed(this._destroyRef)
-        ).subscribe((dates) => {
-            console.log(dates);
-        });
-
-        this._authUser$.pipe(
-            filter((user) => !!user),
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe((user) => {
+        ).subscribe(([dates, authUser]) => {
             this._store.dispatch(new FetchSessionPlays(
-                user.uid as string,
-                this._$startEndDatesFilter()
+                authUser?.uid as string,
+                dates
             ));
         });
     }
 
     protected onSelectionChange(event: MatChipListboxChange) {
-        console.log(event);
         this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
     }
 }
