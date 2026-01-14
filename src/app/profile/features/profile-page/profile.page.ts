@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -11,6 +11,9 @@ import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
+import { FetchSessionPlays } from '../../data-access/profile/profile.actions';
+import { filter } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-profile-page',
@@ -29,8 +32,9 @@ export class ProfilePage {
     private _store = inject(Store);
     private _titleService = inject(Title);
     private _route = inject(ActivatedRoute);
+    private _destroyRef = inject(DestroyRef);
 
-    private _$authUser = this._store.selectSignal(UserState.userState);
+    private _authUser$ = this._store.select(UserState.userState);
     private _$startEndDatesFilter = this._store.selectSignal(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
 
@@ -41,6 +45,16 @@ export class ProfilePage {
         this._titleService.setTitle('Profile');
 
         this.userProfile = this._route.snapshot.data['profile'];
+
+        this._authUser$.pipe(
+            filter((user) => !!user),
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((user) => {
+            this._store.dispatch(new FetchSessionPlays(
+                user.uid as string,
+                this._$startEndDatesFilter()
+            ));
+        });
     }
 
     protected onSelectionChange(event: MatChipListboxChange) {

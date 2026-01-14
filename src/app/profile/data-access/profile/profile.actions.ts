@@ -1,7 +1,7 @@
-import { EDateFilter } from "./profile.types";
-export class FetchPlays {
-    static readonly type = '[Profile] FetchPlays';
-    constructor(public authUserId: string) { }
+import { EDateFilter, IStartEndDateFilter } from "./profile.types";
+export class FetchSessionPlays {
+    static readonly type = '[Profile] FetchSessionPlays';
+    constructor(public authUserId: string, public dates: IStartEndDateFilter) { }
 }
 
 export class SetDateFilter {

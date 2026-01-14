@@ -1,7 +1,7 @@
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { LogPlayService } from '../../../shared/services/log-play.service';
-import { FetchPlays, SetDateFilter } from './profile.actions';
+import { FetchSessionPlays, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
@@ -50,10 +50,10 @@ export class ProfileState {
         });
     }
 
-    @Action(FetchPlays)
-    async fetchPlays(ctx: StateContext<ProfileStateModel>, { authUserId }: FetchPlays) {
-        const plays = await this._logPlayService.fetchLogPlays(authUserId);
-
+    @Action(FetchSessionPlays)
+    async fetchSessionPlays(ctx: StateContext<ProfileStateModel>, { authUserId, dates }: FetchSessionPlays) {
+        const plays = await this._logPlayService.getPlaySessionsForUser(authUserId, dates);
+        console.log(plays);
         return ctx.patchState({
             plays,
         });
