@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
 import { addDoc, collection, DocumentData, DocumentReference, Firestore, getCountFromServer, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
-export class LogPlayService {
+export class SessionPlaysService {
     private firestore = inject(Firestore);
     private _firestorePath = 'sessionPlays';
 

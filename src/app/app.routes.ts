@@ -8,7 +8,7 @@ import { LogExpansionPage } from './log-play/features/log-expansion/log-expansio
 import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
 import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
 import { LogScorePage } from './log-play/features/log-summary/log-score.page';
-import { LogPlayService } from './shared/services/log-play.service';
+import { SessionPlaysService } from './shared/services/log-play.service';
 import { GameFeaturesService } from './shared/services/game-features.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
@@ -26,7 +26,7 @@ export const routes: Routes = [
         path: 'profile/:id',
         loadComponent: () => import('./profile/features/profile-page/profile.page').then(mod => mod.ProfilePage),
         providers: [
-            LogPlayService,
+            SessionPlaysService,
             importProvidersFrom(NgxsModule.forFeature([ProfileState]))
         ],
         resolve: {
@@ -39,7 +39,7 @@ export const routes: Routes = [
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-            LogPlayService,
+            SessionPlaysService,
             importProvidersFrom(NgxsModule.forFeature([ListPlaysState]))
         ],
     },
@@ -50,7 +50,7 @@ export const routes: Routes = [
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
             BoardGameService,
-            LogPlayService,
+            SessionPlaysService,
             GameFeaturesService,
             importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],

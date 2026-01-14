@@ -1,6 +1,6 @@
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { LogPlayService } from '../../../shared/services/log-play.service';
+import { SessionPlaysService } from '../../../shared/services/log-play.service';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IStartEndDateFilter, ProfileStateModel } from './profile.types';
@@ -14,7 +14,7 @@ import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
 })
 @Injectable()
 export class ProfileState {
-    private _logPlayService = inject(LogPlayService);
+    private _logPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
 
