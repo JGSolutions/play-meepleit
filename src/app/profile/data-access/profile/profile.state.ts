@@ -7,6 +7,7 @@ import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateMo
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
+import { calculateHIndex } from '../../../shared/utils/stats.utils';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -38,6 +39,15 @@ export class ProfileState {
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
+    }
+
+    @Selector([ProfileState.groupedSessionPlays])
+    static hIndex(groupedPlays: IGroupedSessionsPlays[] | undefined): number {
+        if (!groupedPlays) {
+            return 0;
+        }
+
+        return calculateHIndex(groupedPlays.map(group => group.played));
     }
 
     @Selector([ProfileState.selectors.dateFilter])
