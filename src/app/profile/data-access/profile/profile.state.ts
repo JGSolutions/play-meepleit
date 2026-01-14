@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { LogPlayService } from '../../../shared/services/log-play.service';
 import { FetchSessionPlays, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
-import { IStartEndDateFilter, ProfileStateModel } from './profile.types';
+import { EDateFilter, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
 
 
@@ -26,16 +26,13 @@ export class ProfileState {
         };
 
         switch(dateFilter) {
-        case '7':
+        case EDateFilter.SEVEN_DAYS:
             dates = previousDays(7);
             break;
-        case '14':
-            dates = previousDays(14);
-            break;
-        case '28':
+        case EDateFilter.TWENTY_EIGHT_DAYS:
             dates = previousDays(28);
             break;
-        case 'month':
+        case EDateFilter.LAST_MONTH:
             dates = previousMonth();
             break;
         }

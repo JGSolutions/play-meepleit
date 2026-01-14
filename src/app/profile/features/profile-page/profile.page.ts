@@ -11,7 +11,7 @@ import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
-import { FetchSessionPlays } from '../../data-access/profile/profile.actions';
+import { FetchSessionPlays, SetDateFilter } from '../../data-access/profile/profile.actions';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -36,6 +36,7 @@ export class ProfilePage {
 
     private _authUser$ = this._store.select(UserState.userState);
     private _$startEndDatesFilter = this._store.selectSignal(ProfileState.startEndDatesFilter);
+    private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
 
     protected userProfile: IProfile;
@@ -45,6 +46,12 @@ export class ProfilePage {
         this._titleService.setTitle('Profile');
 
         this.userProfile = this._route.snapshot.data['profile'];
+
+        this._startEndDatesFilter$.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((dates) => {
+            console.log(dates);
+        });
 
         this._authUser$.pipe(
             filter((user) => !!user),
@@ -59,5 +66,6 @@ export class ProfilePage {
 
     protected onSelectionChange(event: MatChipListboxChange) {
         console.log(event);
+        this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
     }
 }
