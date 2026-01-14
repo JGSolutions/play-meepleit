@@ -37,6 +37,7 @@ export class ProfilePage {
     private _authUser$ = this._store.select(UserState.userState);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
+    public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
 
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
@@ -57,7 +58,7 @@ export class ProfilePage {
         });
     }
 
-    protected onSelectionChange(event: MatChipListboxChange) {
+    protected onSelectionChange(event: MatChipListboxChange): void {
         this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
     }
 }
