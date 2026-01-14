@@ -54,8 +54,8 @@
                     </div>
 
                     <div class="col-6 col-sm-6 gx-2 gy-2">
-                        <app-stat-card [caption]="'Winning percentage'"
-                            [value]="43"
+                        <app-stat-card [caption]="'Unique games'"
+                            [value]="$groupedSessionPlays()?.length || 0"
                             [caption2]="'games'">
                         </app-stat-card>
                     </div>

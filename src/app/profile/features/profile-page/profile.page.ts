@@ -40,6 +40,7 @@ export class ProfilePage {
     public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
     public $totalSessionPlaysCount = this._store.selectSignal(ProfileState.selectors.totalSessionPlaysCount);
     public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
+    public $groupedSessionPlays = this._store.selectSignal(ProfileState.groupedSessionPlays);
     public $hIndex = this._store.selectSignal(ProfileState.hIndex);
 
     protected userProfile: IProfile;
