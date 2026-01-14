@@ -1,4 +1,5 @@
 import { ILogPlay } from "../../../shared/types/plays.types";
+import { Timestamp } from "@angular/fire/firestore";
 
 export interface ProfileStateModel {
     sessionPlays: ILogPlay[] | undefined;
@@ -8,6 +9,15 @@ export interface ProfileStateModel {
 export interface IStartEndDateFilter {
     start: Date;
     end: Date;
+}
+
+export interface IGroupedSessionsPlays {
+    id: string;
+    game: string;
+    gameImage: string;
+    played: number;
+    totalWins: number;
+    trackedDate: Timestamp | undefined;
 }
 
 export enum EDateFilter {

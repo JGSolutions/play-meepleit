@@ -3,10 +3,10 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
-import { EDateFilter, IStartEndDateFilter, ProfileStateModel } from './profile.types';
+import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
-import { ILogPlay } from '../../../shared/types/plays.types';
-
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -22,6 +22,22 @@ export class ProfileState {
     @Selector([ProfileState.selectors.sessionPlays])
     static totalPlaysByFilter(sessionPlays: ILogPlay[] | undefined): number {
         return sessionPlays?.length || 0;
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays])
+    static groupedSessionPlays(sessionPlays: ILogPlay[] | undefined): IGroupedSessionsPlays[] | undefined {
+        if (!sessionPlays) {
+            return;
+        }
+
+        return _map(_groupBy(sessionPlays, 'gameId'), group => ({
+            id: group[0].gameId,
+            game: group[0].gameName,
+            gameImage: group[0].gameImage,
+            totalWins: _sumBy(group, e => e.outcome === IOutcome.WIN ? 1 : 0),
+            played: group.length,
+            trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
+        }));
     }
 
     @Selector([ProfileState.selectors.dateFilter])
