@@ -5,6 +5,7 @@ import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '.
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
+import { ILogPlay } from '../../../shared/types/plays.types';
 
 
 @SelectorOptions({ injectContainerState: false })
@@ -14,9 +15,14 @@ import { previousDays, previousMonth } from '../../../shared/utils/date.utls';
 })
 @Injectable()
 export class ProfileState {
-    private _logPlayService = inject(SessionPlaysService);
+    private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
+
+    @Selector([ProfileState.selectors.sessionPlays])
+    static totalPlaysByFilter(sessionPlays: ILogPlay[] | undefined): number {
+        return sessionPlays?.length || 0;
+    }
 
     @Selector([ProfileState.selectors.dateFilter])
     static startEndDatesFilter(dateFilter: string): IStartEndDateFilter {
@@ -49,7 +55,7 @@ export class ProfileState {
 
     @Action(FetchSessionPlays)
     async fetchSessionPlays(ctx: StateContext<ProfileStateModel>, { authUserId, dates }: FetchSessionPlays) {
-        const plays = await this._logPlayService.getPlaySessionsForUser(authUserId, dates);
+        const plays = await this._sessionPlayService.getPlaySessionsForUser(authUserId, dates);
 
         return ctx.patchState({
             sessionPlays: plays,
@@ -58,7 +64,7 @@ export class ProfileState {
 
     @Action(FetchTotalSessionPlaysCount)
     async fetchTotalSessionPlaysCount(ctx: StateContext<ProfileStateModel>, { uid }: FetchTotalSessionPlaysCount) {
-        const totalSessionPlaysCount = await this._logPlayService.getTotalSessionPlaysCount(uid);
+        const totalSessionPlaysCount = await this._sessionPlayService.getTotalSessionPlaysCount(uid);
 
         return ctx.patchState({
             totalSessionPlaysCount,

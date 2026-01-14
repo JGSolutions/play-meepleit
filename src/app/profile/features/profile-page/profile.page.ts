@@ -39,6 +39,7 @@ export class ProfilePage {
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
     public $totalSessionPlaysCount = this._store.selectSignal(ProfileState.selectors.totalSessionPlaysCount);
+    public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
 
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
