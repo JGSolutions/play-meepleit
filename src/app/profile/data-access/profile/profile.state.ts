@@ -1,6 +1,6 @@
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlaysService } from '../../../shared/services/log-play.service';
+import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IStartEndDateFilter, ProfileStateModel } from './profile.types';

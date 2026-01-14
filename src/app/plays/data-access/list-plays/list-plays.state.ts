@@ -1,6 +1,6 @@
 import { Action, createPropertySelectors, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlaysService } from '../../../shared/services/log-play.service';
+import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ListPlaysStateModel } from './list-plays.types';
 import { FetchPlays } from './list-plays.actions';
 import { listPlaysStateDefaults } from './list-play.utils';
