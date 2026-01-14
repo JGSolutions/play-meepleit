@@ -50,6 +50,15 @@ export class ProfileState {
         return calculateHIndex(groupedPlays.map(group => group.played));
     }
 
+    @Selector([ProfileState.selectors.sessionPlays])
+    static winningRate(sessionPlays: ILogPlay[] | undefined): number {
+        if (!sessionPlays || sessionPlays.length === 0) {
+            return 0;
+        }
+
+        return Math.round((_sumBy(sessionPlays, e => e.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
+    }
+
     @Selector([ProfileState.selectors.dateFilter])
     static startEndDatesFilter(dateFilter: string): IStartEndDateFilter {
         let dates: IStartEndDateFilter = {
