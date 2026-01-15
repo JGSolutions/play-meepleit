@@ -39,6 +39,8 @@ export class BoardGameService {
                 categories: doc.data().categories,
                 mechanics: doc.data().mechanics,
                 yearPublished: doc.data().yearPublished,
+                publisher: doc.data().publisher,
+                designer: doc.data().designer,
             }
         });
     }

@@ -25,6 +25,8 @@ export interface ILogPlayGame {
     categories: string[];
     mechanics: string[];
     yearPublished: number;
+    publisher: string[];
+    designer: string;
 }
 
 export type PlayFlowStep =
