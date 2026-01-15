@@ -13,6 +13,8 @@ export interface ILogPlay {
     categories: string[];
     mechanics: string[];
     yearPublished: number;
+    publisher: string[];
+    designer: string;
     expansionIds: string[];
     faction: string | null;
     scenario: string | null;
