@@ -214,6 +214,8 @@ export class LogPlayState {
                     categories: gameDetails[0].categories,
                     mechanics: gameDetails[0].mechanics,
                     yearPublished: gameDetails[0].yearPublished,
+                    designer: gameDetails[0].designer,
+                    publisher: gameDetails[0].publisher,
                     loggedDate: Timestamp.now(),
                     outcome: IOutcome.WIN,
                     uid
