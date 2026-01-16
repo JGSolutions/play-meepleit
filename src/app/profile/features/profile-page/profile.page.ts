@@ -12,7 +12,7 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
-import { withLatestFrom } from 'rxjs';
+import { map, Observable, shareReplay, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 
@@ -48,11 +48,23 @@ export class ProfilePage {
 
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
+    protected _queryFilterDate$: Observable<EDateFilter>;
 
     constructor() {
         this._titleService.setTitle('Profile');
 
         this.userProfile = this._route.snapshot.data['profile'];
+
+        this._queryFilterDate$ = this._route.queryParams.pipe(
+            map((params) => params['filter']),
+            shareReplay({ bufferSize: 1, refCount: true })
+        );
+
+        this._queryFilterDate$.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((filter) => {
+            this._store.dispatch(new SetDateFilter(filter as EDateFilter));
+        });
 
         this._startEndDatesFilter$.pipe(
             withLatestFrom(this._authUser$),
