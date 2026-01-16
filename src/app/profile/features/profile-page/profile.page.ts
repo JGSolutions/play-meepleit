@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
 import { StatCardComponent } from '../../ui/stat-card/stat-card';
@@ -34,9 +34,11 @@ export class ProfilePage {
     private _store = inject(Store);
     private _titleService = inject(Title);
     private _route = inject(ActivatedRoute);
+    private _router = inject(Router);
     private _destroyRef = inject(DestroyRef);
 
     private _authUser$ = this._store.select(UserState.userState);
+    private _$authUser = this._store.selectSignal(UserState.userState);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
@@ -79,5 +81,12 @@ export class ProfilePage {
 
     protected onSelectionChange(event: MatChipListboxChange): void {
         this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
+
+        this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
+            queryParams: {
+                ['filter']: event.value
+            },
+            queryParamsHandling: 'merge'
+        });
     }
 }
