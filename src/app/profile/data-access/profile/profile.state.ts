@@ -70,6 +70,9 @@ export class ProfileState {
         case EDateFilter.SEVEN_DAYS:
             dates = previousDays(7);
             break;
+        case EDateFilter.FOURTEEN_DAYS:
+            dates = previousDays(14);
+            break;
         case EDateFilter.TWENTY_EIGHT_DAYS:
             dates = previousDays(28);
             break;
