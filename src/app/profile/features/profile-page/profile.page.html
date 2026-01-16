@@ -80,7 +80,7 @@
             <!-- List of games played -->
             <h2 style="font: var(--mat-sys-title-large);margin: 0;">Games Played</h2>
             @if($groupedSessionPlays()?.length === 0) {
-            <div style="display: flex; align-items: center; flex-direction: column; gap: 10px; width: 100%;">
+            <div class="no-results">
                 <mat-icon class="no-results-icon">casino</mat-icon>
                 <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
             </div>

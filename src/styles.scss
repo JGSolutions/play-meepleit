@@ -108,3 +108,11 @@ ul {
     margin: 0 0 16px 0;
     padding: 0;
 }
+
+.no-results {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
