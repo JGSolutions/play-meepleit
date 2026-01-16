@@ -1,0 +1,26 @@
+import { ILogPlay, IOutcome } from "../types/plays.types";
+
+export const calculateWinRate = (sessions: ILogPlay[]): number => {
+    if (sessions.length === 0) {
+        return 0;
+    }
+
+    const wins = sessions.filter(game => game.outcome === IOutcome.WIN).length;
+
+    return Math.round((wins / sessions.length) * 100);
+}
+
+export const calculateHIndex = (playCounts: number[]): number => {
+    const sorted = playCounts.sort((a, b) => b - a);
+
+    let hIndex = 0;
+    for (let i = 0; i < sorted.length; i++) {
+        if (sorted[i] >= i + 1) {
+            hIndex = i + 1;
+        } else {
+            break;
+        }
+    }
+
+    return hIndex;
+}

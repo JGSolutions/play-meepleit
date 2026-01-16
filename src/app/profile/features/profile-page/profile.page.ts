@@ -1,0 +1,92 @@
+import { Component, DestroyRef, inject } from '@angular/core';
+import { Store } from '@ngxs/store';
+import { MatButtonModule } from '@angular/material/button'
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IProfile } from '../../../shared/data-access/user/user.types';
+import { StatCardComponent } from '../../ui/stat-card/stat-card';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { ProfileState } from '../../data-access/profile/profile.state';
+import { EDateFilter } from '../../data-access/profile/profile.types';
+import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
+import { map, Observable, shareReplay, withLatestFrom } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { GameItem } from '../../../shared/ui/game-item/game-item';
+
+@Component({
+    selector: 'app-profile-page',
+    templateUrl: './profile.page.html',
+    styleUrls: ['./profile.page.scss'],
+    imports: [
+    MatButtonModule,
+    MatToolbarModule,
+    MatIconModule,
+    RouterModule,
+    MatChipsModule,
+    StatCardComponent,
+    GameItem
+],
+})
+export class ProfilePage {
+    private _store = inject(Store);
+    private _titleService = inject(Title);
+    private _route = inject(ActivatedRoute);
+    private _router = inject(Router);
+    private _destroyRef = inject(DestroyRef);
+
+    private _authUser$ = this._store.select(UserState.userState);
+    private _$authUser = this._store.selectSignal(UserState.userState);
+    private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
+    public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
+    public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
+    public $totalSessionPlaysCount = this._store.selectSignal(ProfileState.selectors.totalSessionPlaysCount);
+    public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
+    public $groupedSessionPlays = this._store.selectSignal(ProfileState.groupedSessionPlays);
+    public $winningRate = this._store.selectSignal(ProfileState.winningRate);
+    public $hIndex = this._store.selectSignal(ProfileState.hIndex);
+
+    protected userProfile: IProfile;
+    protected eDateFilter = EDateFilter;
+    protected _queryFilterDate$: Observable<EDateFilter>;
+
+    constructor() {
+        this._titleService.setTitle('Profile');
+
+        this.userProfile = this._route.snapshot.data['profile'];
+
+        this._queryFilterDate$ = this._route.queryParams.pipe(
+            map((params) => params['filter']),
+            shareReplay({ bufferSize: 1, refCount: true })
+        );
+
+        this._queryFilterDate$.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((filter) => {
+            this._store.dispatch(new SetDateFilter(filter as EDateFilter));
+        });
+
+        this._startEndDatesFilter$.pipe(
+            withLatestFrom(this._authUser$),
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe(([dates, authUser]) => {
+            this._store.dispatch([
+                new FetchSessionPlays(authUser?.uid as string, dates),
+                new FetchTotalSessionPlaysCount(authUser?.uid as string)
+            ]);
+        });
+    }
+
+    protected onSelectionChange(event: MatChipListboxChange): void {
+        this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
+
+        this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
+            queryParams: {
+                ['filter']: event.value
+            },
+            queryParamsHandling: 'merge'
+        });
+    }
+}

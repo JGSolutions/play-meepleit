@@ -1,0 +1,28 @@
+import { ILogPlay } from "../../../shared/types/plays.types";
+import { Timestamp } from "@angular/fire/firestore";
+
+export interface ProfileStateModel {
+    sessionPlays: ILogPlay[] | undefined;
+    dateFilter: EDateFilter;
+    totalSessionPlaysCount: number | undefined;
+}
+export interface IStartEndDateFilter {
+    start: Date;
+    end: Date;
+}
+
+export interface IGroupedSessionsPlays {
+    id: string;
+    game: string;
+    gameImage: string;
+    played: number;
+    totalWins: number;
+    trackedDate: Timestamp | undefined;
+}
+
+export enum EDateFilter {
+    SEVEN_DAYS = '7',
+    FOURTEEN_DAYS = '14',
+    TWENTY_EIGHT_DAYS = '28',
+    LAST_MONTH = 'lastMonth'
+}

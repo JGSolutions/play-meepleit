@@ -1,0 +1,11 @@
+<div [innerHTML]="caption"
+    style="font: var(--mat-sys-label-large)"
+    class="caption-ellipsis">
+</div>
+
+<div class="value">
+    <div class="title-large">{{ value }}</div>
+    @if(caption2) {
+    <div class="title-small">{{ caption2 }}</div>
+    }
+</div>

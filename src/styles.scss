@@ -6,7 +6,10 @@
 @use '@angular/material' as mat;
 
 html {
-    @include mat.theme((color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette),
+    @include mat.theme((color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$rose-palette
+    ),
         typography: Roboto,
         density: 0,
     ));
@@ -41,6 +44,15 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+    @include mat.chips-overrides((
+        container-shape-radius: 32px,
+        // elevated-container-color: var(--mat-sys-primary),
+        // label-text-color: var(--mat-sys-on-primary),
+        outline-color: var(--mat-sys-primary),
+    ));
+}
+
 .app-toolbar {
     @include mat.toolbar-overrides((
         title-text-size: 18px,
@@ -67,6 +79,14 @@ body {
     &.content-padding {
         padding-top: 24px;
     }
+
+    &.no-padding {
+        padding: 0;
+    }
+
+    .sub-content {
+        padding: 0 16px;
+    }
 }
 
 ul {
@@ -90,4 +110,12 @@ ul {
     font: var(--mat-sys-title-medium);
     margin: 0 0 16px 0;
     padding: 0;
+}
+
+.no-results {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
 }

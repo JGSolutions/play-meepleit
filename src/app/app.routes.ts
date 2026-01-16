@@ -8,10 +8,12 @@ import { LogExpansionPage } from './log-play/features/log-expansion/log-expansio
 import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
 import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
 import { LogScorePage } from './log-play/features/log-summary/log-score.page';
-import { LogPlayService } from './shared/services/log-play.service';
+import { SessionPlaysService } from './shared/services/session-plays.service';
 import { GameFeaturesService } from './shared/services/game-features.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
+import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
+import { ProfileState } from './profile/data-access/profile/profile.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -21,12 +23,23 @@ export const routes: Routes = [
         loadComponent: () => import('./login/features/login.page').then(mod => mod.LoginPage)
     },
     {
+        path: 'profile/:id',
+        loadComponent: () => import('./profile/features/profile-page/profile.page').then(mod => mod.ProfilePage),
+        providers: [
+            SessionPlaysService,
+            importProvidersFrom(NgxsModule.forFeature([ProfileState]))
+        ],
+        resolve: {
+            profile: ProfileResolver
+        }
+    },
+    {
         path: 'plays',
         loadComponent: () => import('./plays/features/list-plays-page/list-plays.page').then(mod => mod.ListPlaysPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-            LogPlayService,
+            SessionPlaysService,
             importProvidersFrom(NgxsModule.forFeature([ListPlaysState]))
         ],
     },
@@ -37,7 +50,7 @@ export const routes: Routes = [
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
             BoardGameService,
-            LogPlayService,
+            SessionPlaysService,
             GameFeaturesService,
             importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],
