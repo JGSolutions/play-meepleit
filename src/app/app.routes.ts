@@ -26,7 +26,6 @@ export const routes: Routes = [
         path: 'profile/:id',
         loadComponent: () => import('./profile/features/profile-page/profile.page').then(mod => mod.ProfilePage),
         providers: [
-            SessionPlaysService,
             importProvidersFrom(NgxsModule.forFeature([ProfileState]))
         ],
         resolve: {
@@ -39,7 +38,6 @@ export const routes: Routes = [
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-            SessionPlaysService,
             importProvidersFrom(NgxsModule.forFeature([ListPlaysState]))
         ],
     },
