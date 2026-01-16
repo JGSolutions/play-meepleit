@@ -78,25 +78,27 @@
             </div>
 
             <!-- List of games played -->
-            <h2 style="font: var(--mat-sys-title-large);margin: 0;">Games Played</h2>
-            @if($groupedSessionPlays()?.length === 0) {
-            <div class="no-results">
-                <mat-icon class="no-results-icon">casino</mat-icon>
-                <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
-            </div>
-            } @else {
-            <ul>
-                <li>
-                    @for (session of $groupedSessionPlays(); track session.id) {
-                    <app-game-item [name]="session.game"
-                        [id]="session.id"
-                        [image]="session.gameImage"
-                        [secondaryLabel]="`${session.played} plays`">
-                    </app-game-item>
-                    }
-                </li>
-            </ul>
-            }
+            <section>
+                <h2 class="section-title">Games Played</h2>
+                @if($groupedSessionPlays()?.length === 0) {
+                <div class="no-results">
+                    <mat-icon class="no-results-icon">casino</mat-icon>
+                    <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
+                </div>
+                } @else {
+                <ul>
+                    <li>
+                        @for (session of $groupedSessionPlays(); track session.id) {
+                        <app-game-item [name]="session.game"
+                            [id]="session.id"
+                            [image]="session.gameImage"
+                            [secondaryLabel]="`${session.played} plays`">
+                        </app-game-item>
+                        }
+                    </li>
+                </ul>
+                }
+            </section>
             <!-- <div class="types">
                 <h2 style="font: var(--mat-sys-title-large);margin: 0;">Mechanics Played</h2>
                 <mat-chip-set>
