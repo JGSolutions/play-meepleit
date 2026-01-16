@@ -14,7 +14,7 @@ export class ProfileResolver implements Resolve<any> {
     resolve(route: ActivatedRouteSnapshot): Observable<IProfile> {
         this._store.dispatch(new FetchUserProfile(route.paramMap.get('id') as string));
 
-        return this._store.select(UserState.userState).pipe(
+        return this._store.select(UserState.profile).pipe(
             filter(profile => !!profile),
             take(1)
         );

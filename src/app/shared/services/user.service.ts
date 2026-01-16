@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { DocumentData, Firestore, doc, docData, setDoc } from '@angular/fire/firestore';
-import { Observable } from 'rxjs';
+import { DocumentData, Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { IUser } from '../data-access/user/user.types';
 
 @Injectable({ providedIn: 'root' })
@@ -16,8 +15,9 @@ export class UserService {
         return setDoc(ref, data, { merge: true });
     }
 
-    public getUser(uid: string): Observable<DocumentData | undefined> {
+    public async getUser(uid: string): Promise<DocumentData | undefined> {
         const ref = doc(this.firestore, `users/${uid}`);
-        return docData(ref);
+        const snapshot = await getDoc(ref);
+        return snapshot.exists() ? snapshot.data() : undefined;
     }
 }
