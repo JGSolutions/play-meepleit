@@ -9,29 +9,30 @@
 </mat-toolbar>
 
 <div class="content no-padding">
-    <div class="profile-hero">
-        <div class="profile-user">
-            <img [src]="userProfile.photoURL"
-                alt="user avatar">
+    <section style="width: 100%; height: 265px;">
+        <div class="profile-hero">
+            <div class="profile-user">
+                <img [src]="userProfile.photoURL"
+                    alt="user avatar">
 
-            <div style="display: flex; align-items: center; gap: 3px;">
-                <mat-icon>play_arrow</mat-icon>
-                <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} plays</span>
+                <div class="profile-info">
+                    <h1 style="font: var(--mat-sys-title-large);margin: 0;padding: 0">{{ userProfile.displayName }}</h1>
+                    <!-- <span style="font: var(--mat-sys-title-small);">@meepleit</span>
+                        <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
+                        <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
+                            A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents and
+                            push my skills to the limit.
+                        </span> -->
+                    <div style="display: flex; align-items: center; gap: 3px;">
+                        <mat-icon>play_arrow</mat-icon>
+                        <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} plays</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <div class="sub-content">
-        <div class="profile-info">
-            <h1 style="font: var(--mat-sys-title-large);margin: 0;">{{ userProfile.displayName }}</h1>
-            <!-- <span style="font: var(--mat-sys-title-small);">@meepleit</span>
-            <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
-            <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
-                A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents and
-                push my skills to the limit.
-            </span> -->
-        </div>
-
         <div class="profile-stats">
             <mat-chip-listbox (change)="onSelectionChange($event)"
                 [value]="$dateFilter()"
