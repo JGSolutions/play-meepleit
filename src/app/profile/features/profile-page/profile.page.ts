@@ -14,6 +14,7 @@ import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
 import { withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { GameItem } from '../../../shared/ui/game-item/game-item';
 
 @Component({
     selector: 'app-profile-page',
@@ -25,7 +26,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     MatIconModule,
     RouterModule,
     MatChipsModule,
-    StatCardComponent
+    StatCardComponent,
+    GameItem
 ],
 })
 export class ProfilePage {

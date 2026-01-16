@@ -44,6 +44,7 @@
                     [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Previous month</mat-chip-option>
             </mat-chip-listbox>
 
+            <!-- Stat cards-->
             <div class="fluid-container">
                 <div class="row">
                     <div class="col-6 col-sm-6 gx-2 gy-2">
@@ -63,7 +64,7 @@
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [caption2]="'%'"
                             [value]="$winningRate()"
-                            [caption]="'Winning rate'">
+                            [caption]="'Win rate'">
                         </app-stat-card>
                     </div>
 
@@ -76,6 +77,26 @@
                 </div>
             </div>
 
+            <!-- List of games played -->
+            <h2 style="font: var(--mat-sys-title-large);margin: 0;">Games Played</h2>
+            @if($groupedSessionPlays()?.length === 0) {
+            <div style="display: flex; align-items: center; flex-direction: column; gap: 10px; width: 100%;">
+                <mat-icon class="no-results-icon">casino</mat-icon>
+                <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
+            </div>
+            } @else {
+            <ul>
+                <li>
+                    @for (session of $groupedSessionPlays(); track session.id) {
+                    <app-game-item [name]="session.game"
+                        [id]="session.id"
+                        [image]="session.gameImage"
+                        [secondaryLabel]="`${session.played} plays`">
+                    </app-game-item>
+                    }
+                </li>
+            </ul>
+            }
             <!-- <div class="types">
                 <h2 style="font: var(--mat-sys-title-large);margin: 0;">Mechanics Played</h2>
                 <mat-chip-set>
