@@ -55,7 +55,7 @@ export class LogScorePage {
 
     constructor() {
         this._titleService.setTitle('Log Score');
-        console.log(this.$expansionList());
+
         this.scoreControl.valueChanges.pipe(
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((value) => {
