@@ -26,7 +26,7 @@ import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/boa
 import { patch } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { Timestamp } from '@angular/fire/firestore';
-import { LogPlayService } from '../../../shared/services/log-play.service';
+import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { logPlayStateDefaults } from './log-play.utils';
 import { keyBy as _keyBy } from 'lodash';
@@ -40,7 +40,7 @@ import { keyBy as _keyBy } from 'lodash';
 export class LogPlayState {
     private _boardGameService = inject(BoardGameService);
     private _gameFeaturesService = inject(GameFeaturesService);
-    private _logPlayService = inject(LogPlayService);
+    private _logPlayService = inject(SessionPlaysService);
     private _store = inject(Store);
 
     @Selector()

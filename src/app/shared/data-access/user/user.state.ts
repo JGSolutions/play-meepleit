@@ -3,15 +3,16 @@ import { inject, Injectable } from '@angular/core';
 import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/fire/auth';
 import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { UserStateModel } from './user.types';
-import { LoginWithGoogle, SignOut, UpdateAccount, GetUserAuth, InitializeAuth } from './user.actions';
+import { IUser, UserStateModel } from './user.types';
+import { LoginWithGoogle, SignOut, UpdateAccount, GetUserAuth, InitializeAuth, FetchUserProfile } from './user.actions';
 import { UserService } from '../../services/user.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<UserStateModel>({
     name: 'user',
     defaults: {
-        user: undefined
+        user: undefined,
+        profile: undefined
     },
 })
 @Injectable()
@@ -23,6 +24,11 @@ export class UserState {
     @Selector()
     static userState(state: UserStateModel) {
         return state.user;
+    }
+
+    @Selector()
+    static profile(state: UserStateModel) {
+        return state.profile;
     }
 
     @Selector()
@@ -73,6 +79,20 @@ export class UserState {
             displayName: payload.displayName as string,
             photoURL: payload.photoURL as string,
             email: payload.email as string
+        });
+    }
+
+    @Action(FetchUserProfile)
+    async fetchUserProfile(ctx: StateContext<UserStateModel>, { uid }: FetchUserProfile) {
+        const payload = await this._userService.getUser(uid as string)
+        const p = payload as IUser;
+        return ctx.patchState({
+            profile: {
+                uid: p.uid,
+                displayName: p.displayName as string,
+                photoURL: p.photoURL as string,
+                email: p.email as string
+            }
         });
     }
 

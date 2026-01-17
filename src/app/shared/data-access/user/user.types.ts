@@ -1,8 +1,8 @@
 export interface IProfile {
-  photoURL: string;
-  displayName: string;
-  username?: string;
-  uid?: string;
+    uid?: string;
+    displayName: string;
+    photoURL: string;
+    email?: string;
 }
 
 export interface IUser {
@@ -14,4 +14,5 @@ export interface IUser {
 
 export interface UserStateModel {
     user: IUser | null | undefined;
+    profile: IProfile | undefined;
 }

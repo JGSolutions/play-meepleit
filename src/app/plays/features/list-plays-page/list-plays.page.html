@@ -2,10 +2,20 @@
     <span style="display: flex; align-items: center;">
         <img src="../../../../assets/new-meepleit-logo.svg"
             alt="logo"
-            width="140"
-            height="45">
+            width="110">
     </span>
-    <!-- <span class="toolbar-spacer"></span> -->
+    <span class="toolbar-spacer"></span>
+
+    @if($authUser(); as authUser) {
+    <a [routerLink]="['/', 'profile', authUser.uid]"
+        class="profile-btn">
+        <img [src]="authUser.photoURL"
+            width="38"
+            height="38"
+            style="border-radius: 50%;"
+            alt="">
+    </a>
+    }
 </mat-toolbar>
 
 <div class="content">

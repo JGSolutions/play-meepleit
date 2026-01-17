@@ -6,7 +6,10 @@
 @use '@angular/material' as mat;
 
 html {
-    @include mat.theme((color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette),
+    @include mat.theme((color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$rose-palette
+    ),
         typography: Roboto,
         density: 0,
     ));
@@ -75,6 +78,14 @@ body {
     &.content-padding {
         padding-top: 24px;
     }
+
+    &.no-padding {
+        padding: 0;
+    }
+
+    .sub-content {
+        padding: 0 16px;
+    }
 }
 
 ul {
@@ -98,4 +109,12 @@ ul {
     font: var(--mat-sys-title-medium);
     margin: 0 0 16px 0;
     padding: 0;
+}
+
+.no-results {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
 }

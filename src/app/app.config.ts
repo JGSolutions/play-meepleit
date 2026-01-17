@@ -11,11 +11,13 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideServiceWorker } from '@angular/service-worker';
+import { SessionPlaysService } from './shared/services/session-plays.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         ScreenTrackingService,
         UserTrackingService,
+        SessionPlaysService,
         UserService,
         provideBrowserGlobalErrorListeners(),
         provideZonelessChangeDetection(),
