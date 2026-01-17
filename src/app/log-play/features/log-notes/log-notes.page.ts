@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
+import { Store } from '@ngxs/store';
 
 @Component({
     selector: 'app-log-notes',
@@ -22,20 +23,21 @@ import { MatInputModule } from '@angular/material/input';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogNotesPage {
+    private fb = inject(FormBuilder);
+    private store = inject(Store);
 
-    // constructor(
-    //     private _store: Store,
-    //     private route: ActivatedRoute,
-    //     private _location: NavigationService) {
+    protected frmPlay: FormGroup;
 
-    //     this.id$ = this.route.params.pipe(
-    //         map((params) => params['id']),
-    //         shareReplay(1)
-    //     );
-    // }
+    constructor() {
+        this.frmPlay = this.fb.group({
+            comments: ['', []]
+        });
+    }
 
     protected handlerSave() {
-        console.log('logg')
+        const formData = this.frmPlay.value;
+        console.log('Form data:', formData);
+        // Handle save logic here
     }
 
     protected goBack() {
