@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { PlayFlowStep, SelectedExpansion } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep, ISelectedExpansion } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -42,7 +42,7 @@ export class LogExpansionPage {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
-    protected $expansionList: Signal<SelectedExpansion[]> = computed(() => {
+    protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
         const expansions = this.$expansionsById();
         const selectedExp = this.$selectedLogPlay()?.expansionIds;
         console.log(selectedExp);

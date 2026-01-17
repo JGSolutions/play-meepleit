@@ -29,7 +29,7 @@ export interface ILogPlayGame {
     designer: string;
 }
 
-export interface SelectedExpansion {
+export interface ISelectedExpansion {
     id: string;
     name: string;
 }
