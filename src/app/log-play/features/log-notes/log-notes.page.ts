@@ -39,8 +39,4 @@ export class LogNotesPage {
         console.log('Form data:', formData);
         // Handle save logic here
     }
-
-    protected goBack() {
-        // this._location.back();
-    }
 }
