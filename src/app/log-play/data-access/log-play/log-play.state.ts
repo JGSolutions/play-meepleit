@@ -369,6 +369,8 @@ export class LogPlayState {
                     categories: undefined,
                     mechanics: undefined,
                     yearPublished: undefined,
+                    designer: undefined,
+                    publisher: undefined
                 }),
             }),
         );

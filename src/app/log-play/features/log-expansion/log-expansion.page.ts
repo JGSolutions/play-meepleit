@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon';
@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
+import { MatChipsModule} from '@angular/material/chips';
 
 @Component({
     selector: 'app-log-expansion',
@@ -22,7 +23,8 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
     MatIconModule,
     GameItem,
     MatToolbarModule,
-    RouterLink
+    RouterLink,
+    MatChipsModule
 ]
 })
 export class LogExpansionPage {
@@ -33,9 +35,22 @@ export class LogExpansionPage {
 
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
+    public $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
+    public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
+
+    protected $expansionList: Signal<string[]> = computed(() => {
+        const expansions = this.$expansionsById();
+        const selectedExp = this.$selectedLogPlay()?.expansionIds;
+
+        if (!selectedExp) {
+            return [];
+        }
+
+        return selectedExp?.map((e) => expansions[e].name);
+    });
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
@@ -95,5 +110,9 @@ export class LogExpansionPage {
             enterAnimationDuration,
             exitAnimationDuration,
         });
+    }
+
+    protected removeTemplateKeyword() {
+        // this._store.dispatch(new RemoveSelectedGame());
     }
 }
