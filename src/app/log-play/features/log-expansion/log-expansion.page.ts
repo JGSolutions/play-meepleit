@@ -43,17 +43,16 @@ export class LogExpansionPage {
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
-        const expansions = this.$expansionsById();
-        const selectedExp = this.$selectedLogPlay()?.expansionIds;
-        console.log(selectedExp);
+        const expansionsById = this.$expansionsById();
+        const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
 
-        if (!selectedExp) {
+        if (!selectedExpansions) {
             return [];
         }
 
-        return selectedExp.map((e) => ({
-            id: e,
-            name: expansions[e].name
+        return selectedExpansions.map((id) => ({
+            id,
+            name: expansionsById[id].name
         }));
     });
 
