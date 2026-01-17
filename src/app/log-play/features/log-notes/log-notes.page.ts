@@ -48,4 +48,8 @@ export class LogNotesPage implements AfterViewInit {
         console.log('Form data:', formData);
         // Handle save logic here
     }
+
+    protected onBackClickHandler() {
+        window.history.back();
+    }
 }
