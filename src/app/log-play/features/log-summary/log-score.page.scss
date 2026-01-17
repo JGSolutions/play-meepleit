@@ -44,8 +44,11 @@
     display: flex;
     gap: 16px;
     align-items: center;
-    // padding: 16px 0;
     height: 48px;
+
+    .value {
+        font: var(--mat-sys-body-large);
+    }
 
     a.link {
         text-decoration: none;
@@ -67,8 +70,7 @@
     background-color: transparent;
     color: var(--mat-sys-on-surface-container);
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
+    padding: 0;
     border: none;
     outline: none;
 

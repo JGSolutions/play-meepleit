@@ -12,47 +12,50 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <div class="field">
-        <div class="label">Game:</div>
+    <div class="field-button">
+        <mat-icon>casino</mat-icon>
         <div class="value">{{ $selectedLogPlay()?.gameName }}</div>
     </div>
 
     @if($expansionList()) {
-    <div class="field">
-        <div class="label">Expansion:</div>
+    <div class="field-button">
+        <mat-icon>extension</mat-icon>
         <div class="value">{{ $expansionList() }}</div>
     </div>
     }
 
     @if($selectedLogPlay()?.faction) {
-    <div class="field">
-        <div class="label">Faction:</div>
+    <div class="field-button">
+        <mat-icon>recent_actors</mat-icon>
         <div class="value">{{ $selectedLogPlay()?.faction }}</div>
     </div>
     }
 
     @if($selectedLogPlay()?.scenario) {
-    <div class="field">
-        <div class="label">Scenario:</div>
+    <div class="field-button">
+        <mat-icon>web_stories</mat-icon>
         <div class="value">{{ $selectedLogPlay()?.scenario }}</div>
     </div>
     }
 
-    <button class="date-picker-btn"
-        (click)="picker.open()">
+    <div class="field-button">
         <mat-icon>calendar_today</mat-icon>
-        <div class="date-picker-label">
-            <div style="font:var(--mat-sys-title-small); text-align: start">Date Played</div>
-            <div style="font:var(--mat-sys-title-medium); text-align: start">
-                {{ $selectedLogPlay()?.loggedDate?.toDate() | date: 'MMM d, y' }}
+        <button class="date-picker-btn"
+            (click)="picker.open()">
+            <div class="date-picker-label">
+                <!-- <div style="font:var(--mat-sys-title-small); text-align: start">Date Played</div> -->
+                <div style="font:var(--mat-sys-title-medium); text-align: start">
+                    {{ $selectedLogPlay()?.loggedDate?.toDate() | date: 'MMM d, y' }}
+                </div>
             </div>
-        </div>
-        <input [matDatepicker]="picker"
-            tabindex="-1"
-            (dateInput)="addEvent($event)"
-            style="position: absolute; opacity: 0; pointer-events: none;">
-        <mat-datepicker #picker></mat-datepicker>
-    </button>
+            <input [matDatepicker]="picker"
+                tabindex="-1"
+                (dateInput)="addEvent($event)"
+                style="position: absolute; opacity: 0; pointer-events: none;">
+            <mat-datepicker #picker></mat-datepicker>
+        </button>
+    </div>
+
 
     <div class="field-button">
         <mat-icon>description</mat-icon>
