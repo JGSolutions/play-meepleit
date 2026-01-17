@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -22,9 +22,11 @@ import { Store } from '@ngxs/store';
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LogNotesPage {
+export class LogNotesPage implements AfterViewInit {
     private fb = inject(FormBuilder);
     private store = inject(Store);
+
+    @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
 
@@ -32,6 +34,13 @@ export class LogNotesPage {
         this.frmPlay = this.fb.group({
             comments: ['', []]
         });
+    }
+
+    ngAfterViewInit(): void {
+        // Focus after view is initialized
+        setTimeout(() => {
+            this.commentsTextarea.nativeElement.focus();
+        }, 0);
     }
 
     protected handlerSave() {

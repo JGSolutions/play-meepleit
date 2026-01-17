@@ -12,14 +12,13 @@
 <div class="content content-layout">
     <form class="frmPlay"
         [formGroup]="frmPlay">
-        <mat-form-field appearance="outline">
-            <textarea matInput
-                cdkTextareaAutosize
-                #autosize="cdkTextareaAutosize"
-                formControlName="comments"
-                placeholder="Enter events"
-                cdkAutosizeMinRows="7"
-                cdkAutosizeMaxRows="10"></textarea>
-        </mat-form-field>
+        <textarea cdkTextareaAutosize
+            #commentsTextarea
+            class="textarea"
+            #autosize="cdkTextareaAutosize"
+            formControlName="comments"
+            placeholder="Enter events"
+            cdkAutosizeMinRows="7"
+            cdkAutosizeMaxRows="45"></textarea>
     </form>
 </div>
