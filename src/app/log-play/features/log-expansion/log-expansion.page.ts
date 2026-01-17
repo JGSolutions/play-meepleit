@@ -7,12 +7,13 @@ import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep, SelectedExpansion } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
+
 
 @Component({
     selector: 'app-log-expansion',
@@ -41,15 +42,19 @@ export class LogExpansionPage {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
-    protected $expansionList: Signal<string[]> = computed(() => {
+    protected $expansionList: Signal<SelectedExpansion[]> = computed(() => {
         const expansions = this.$expansionsById();
         const selectedExp = this.$selectedLogPlay()?.expansionIds;
-        console.log(selectedExp)
+        console.log(selectedExp);
+
         if (!selectedExp) {
             return [];
         }
 
-        return selectedExp?.map((e) => expansions[e].name);
+        return selectedExp.map((e) => ({
+            id: e,
+            name: expansions[e].name
+        }));
     });
 
     constructor() {
@@ -112,7 +117,7 @@ export class LogExpansionPage {
         });
     }
 
-    protected removeSelectedExpansion(keyword: string) {
-        this._store.dispatch(new RemoveSelectedExpansion(keyword));
+    protected removeSelectedExpansion(id: string) {
+        this._store.dispatch(new RemoveSelectedExpansion(id));
     }
 }

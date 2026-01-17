@@ -29,6 +29,11 @@ export interface ILogPlayGame {
     designer: string;
 }
 
+export interface SelectedExpansion {
+    id: string;
+    name: string;
+}
+
 export type PlayFlowStep =
     | 'expansion'
     | 'faction'
