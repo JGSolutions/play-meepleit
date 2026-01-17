@@ -69,6 +69,11 @@ export class SetSelectedDate {
     constructor(public date: Date) {}
 }
 
+export class SetNotes {
+    static readonly type = '[LogPlay] SetNotes';
+    constructor(public notes: string) {}
+}
+
 export class SetSelectedScore {
     static readonly type = '[LogPlay] SetSelectedScore';
     constructor(public score: number) {}

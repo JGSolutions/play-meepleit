@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
+import { SetNotes } from '../../data-access/log-play/log-play.actions';
 
 @Component({
     selector: 'app-log-notes',
@@ -24,7 +25,7 @@ import { Store } from '@ngxs/store';
 })
 export class LogNotesPage implements AfterViewInit {
     private fb = inject(FormBuilder);
-    private store = inject(Store);
+    private _store = inject(Store);
 
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
@@ -37,7 +38,6 @@ export class LogNotesPage implements AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        // Focus after view is initialized
         setTimeout(() => {
             this.commentsTextarea.nativeElement.focus();
         }, 0);
@@ -47,6 +47,10 @@ export class LogNotesPage implements AfterViewInit {
         const formData = this.frmPlay.value;
         console.log('Form data:', formData);
         // Handle save logic here
+
+        this._store.dispatch(new SetNotes(this.frmPlay.value.comments));
+
+        window.history.back();
     }
 
     protected onBackClickHandler() {

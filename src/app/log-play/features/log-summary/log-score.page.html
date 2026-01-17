@@ -57,7 +57,15 @@
     <div class="field-button">
         <mat-icon>description</mat-icon>
         <a class="link"
-            [routerLink]="['/', 'log-play', 'notes']">Add events</a>
+            [routerLink]="['/', 'log-play', 'notes']">
+            @if($selectedLogPlay()?.notes) {
+            {{ $selectedLogPlay()?.notes }}
+            }
+
+            @if(!$selectedLogPlay()?.notes) {
+            Add Events
+            }
+        </a>
     </div>
 
     <div class="score-wrapper">

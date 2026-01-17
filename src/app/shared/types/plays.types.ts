@@ -25,4 +25,5 @@ export interface ILogPlay {
     score: number | null;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
+    notes?: string;
 }
