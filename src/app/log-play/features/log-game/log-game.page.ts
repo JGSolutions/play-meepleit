@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -8,7 +8,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
+import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
@@ -17,6 +17,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
+import { MatChipsModule} from '@angular/material/chips';
 
 @Component({
     selector: 'app-log-game',
@@ -29,7 +30,8 @@ import { DatePipe } from '@angular/common';
     MatIcon,
     GameItem,
     RouterLink,
-    DatePipe
+    DatePipe,
+    MatChipsModule
 ],
 })
 export class LogGamePage {
@@ -39,11 +41,14 @@ export class LogGamePage {
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
 
+    readonly templateKeywords = signal(['Terraforming Mars']);
+
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
     protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(LogPlayState.recentPlays);
+    protected $selectedGame = this._store.selectSignal(LogPlayState.selectedGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
@@ -52,7 +57,6 @@ export class LogGamePage {
 
     constructor() {
         this._titleService.setTitle('Select Game');
-
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
 
         this.searchControl.valueChanges.pipe(
@@ -135,5 +139,9 @@ export class LogGamePage {
 
     protected resetLogPlayState(): void {
         this._store.dispatch(new ResetLogPlayState());
+    }
+
+    protected removeTemplateKeyword() {
+        this._store.dispatch(new RemoveSelectedGame());
     }
 }

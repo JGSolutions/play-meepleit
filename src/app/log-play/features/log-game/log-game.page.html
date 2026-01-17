@@ -19,6 +19,23 @@
                 placeholder="Search for BoardGame">
         </div>
     </div>
+
+    @if($selectedGame().length > 0) {
+    <section>
+        <h2 class="section-title">Selected Game</h2>
+        <mat-chip-grid>
+            @for (keyword of $selectedGame(); track keyword) {
+            <mat-chip-row (removed)="removeTemplateKeyword()">
+                {{keyword}}
+                <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                </button>
+            </mat-chip-row>
+            }
+        </mat-chip-grid>
+    </section>
+    }
+
     @if(searchedGameResults(); as results) {
     @if(results.length > 0) {
     <section>

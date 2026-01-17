@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -37,11 +37,21 @@ export class LogScorePage {
     private _router = inject(Router);
 
     public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    public $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
 
-    scoreControl = new FormControl<number | null>(null, [
+    protected scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
         Validators.max(999)
     ]);
+
+    protected $expansionList: Signal<string | undefined> = computed(() => {
+        const expansions = this.$expansionsById();
+        const selectedExp = this.$selectedLogPlay()?.expansionIds;
+
+        return selectedExp?.map((e) => {
+            return expansions[e].name;
+        }).join(',');
+    });
 
     constructor() {
         this._titleService.setTitle('Log Score');

@@ -47,8 +47,7 @@ body {
 :root {
     @include mat.chips-overrides((
         container-shape-radius: 32px,
-        // elevated-container-color: var(--mat-sys-primary),
-        // label-text-color: var(--mat-sys-on-primary),
+        label-text-color: var(--mat-sys-variant),
         outline-color: var(--mat-sys-primary),
     ));
 }
