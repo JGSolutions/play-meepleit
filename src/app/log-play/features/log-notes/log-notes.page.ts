@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef, effect} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -7,6 +7,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
 import { SetNotes } from '../../data-access/log-play/log-play.actions';
+import { LogPlayState } from '../../data-access/log-play/log-play.state';
 
 @Component({
     selector: 'app-log-notes',
@@ -30,10 +31,15 @@ export class LogNotesPage implements AfterViewInit {
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
+    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     constructor() {
         this.frmPlay = this.fb.group({
             comments: ['', []]
+        });
+
+        effect(() => {
+            this.frmPlay.controls['comments'].setValue(this.$selectedLogPlay()?.notes as string);
         });
     }
 
@@ -44,12 +50,7 @@ export class LogNotesPage implements AfterViewInit {
     }
 
     protected handlerSave() {
-        const formData = this.frmPlay.value;
-        console.log('Form data:', formData);
-        // Handle save logic here
-
         this._store.dispatch(new SetNotes(this.frmPlay.value.comments));
-
         window.history.back();
     }
 
