@@ -54,6 +54,12 @@
         <mat-datepicker #picker></mat-datepicker>
     </button>
 
+    <div class="field-button">
+        <mat-icon>description</mat-icon>
+        <a class="link"
+            [routerLink]="['/', 'log-play', 'notes']">Add events</a>
+    </div>
+
     <div class="score-wrapper">
         <input type="number"
             [formControl]="scoreControl"

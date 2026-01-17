@@ -6,7 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -26,7 +26,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         ReactiveFormsModule,
         MatDatepickerModule,
         ToggleOutcome,
-        DatePipe
+        DatePipe,
+        RouterModule
     ],
 })
 export class LogScorePage {
