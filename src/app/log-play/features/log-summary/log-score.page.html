@@ -17,6 +17,13 @@
         <div class="value">{{ $selectedLogPlay()?.gameName }}</div>
     </div>
 
+    @if($expansionList()) {
+    <div class="field">
+        <div class="label">Expansion:</div>
+        <div class="value">{{ $expansionList() }}</div>
+    </div>
+    }
+
     @if($selectedLogPlay()?.faction) {
     <div class="field">
         <div class="label">Faction:</div>
