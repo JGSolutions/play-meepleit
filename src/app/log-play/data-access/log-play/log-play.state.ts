@@ -18,12 +18,13 @@ import {
     SetSelectedScore,
     FetchedRecentPlayedGames,
     ResetSearchResults,
-    RemoveSelectedGame
+    RemoveSelectedGame,
+    RemoveSelectedExpansion
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { patch } from '@ngxs/store/operators';
+import { patch, removeItem } from '@ngxs/store/operators';
 import { GameFeaturesService } from '../../../shared/services/game-features.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
@@ -371,6 +372,18 @@ export class LogPlayState {
                     yearPublished: undefined,
                     designer: undefined,
                     publisher: undefined
+                }),
+            }),
+        );
+    }
+
+    @Action(RemoveSelectedExpansion)
+    removeSelectedExpansion(ctx: StateContext<LogPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
+        console.log(keyword);
+        return ctx.setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    expansionIds: removeItem<string>(id => id === keyword),
                 }),
             }),
         );

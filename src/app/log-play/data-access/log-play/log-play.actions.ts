@@ -35,6 +35,13 @@ export class RemoveSelectedGame {
     static readonly type = '[LogPlay] RemoveSelectedGame';
 }
 
+export class RemoveSelectedExpansion {
+    static readonly type = '[LogPlay] RemoveSelectedExpansion';
+    constructor(
+        public keyword: string
+    ) {}
+}
+
 export class SetSelectedExpansion {
     static readonly type = '[LogPlay] SetSelectedExpansion';
     constructor(

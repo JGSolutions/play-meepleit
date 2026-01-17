@@ -6,7 +6,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchGameFeatureDetailsFromFirestore, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
+import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/log-play/log-play.actions';
 import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -44,7 +44,7 @@ export class LogExpansionPage {
     protected $expansionList: Signal<string[]> = computed(() => {
         const expansions = this.$expansionsById();
         const selectedExp = this.$selectedLogPlay()?.expansionIds;
-
+        console.log(selectedExp)
         if (!selectedExp) {
             return [];
         }
@@ -112,7 +112,7 @@ export class LogExpansionPage {
         });
     }
 
-    protected removeTemplateKeyword() {
-        // this._store.dispatch(new RemoveSelectedGame());
+    protected removeSelectedExpansion(keyword: string) {
+        this._store.dispatch(new RemoveSelectedExpansion(keyword));
     }
 }

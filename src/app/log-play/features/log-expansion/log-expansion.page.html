@@ -19,7 +19,7 @@
         <h2 class="section-title">Selected Expanion(s)</h2>
         <mat-chip-grid>
             @for (keyword of $expansionList(); track keyword) {
-            <mat-chip-row (removed)="removeTemplateKeyword()">
+            <mat-chip-row (removed)="removeSelectedExpansion(keyword)">
                 {{keyword}}
                 <button matChipRemove>
                     <mat-icon>cancel</mat-icon>
