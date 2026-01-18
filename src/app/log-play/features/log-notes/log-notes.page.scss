@@ -11,6 +11,13 @@
     font: var(--mat-sys-body-large);
 }
 
+.description {
+    padding: 0;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
 .frmPlay {
     display: flex;
     flex-direction: column;
