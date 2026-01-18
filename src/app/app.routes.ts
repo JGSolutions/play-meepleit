@@ -14,6 +14,7 @@ import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state'
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
+import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -56,6 +57,7 @@ export const routes: Routes = [
             { path: 'search', component: LogGamePage },
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogScorePage },
+            { path: 'notes', component: LogNotesPage },
             { path: 'faction', component: LogFactionPage },
             { path: 'scenario', component: LogScenarioPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },

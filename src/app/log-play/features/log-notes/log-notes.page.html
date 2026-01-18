@@ -1,0 +1,31 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button
+        (click)="onBackClickHandler()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Notes</span>
+    <span class="toolbar-spacer"></span>
+    <button mat-button
+        (click)="handlerSave()">Done</button>
+</mat-toolbar>
+
+<div class="content content-layout">
+    <span class="description">
+        Tell us about the decisions and events that happened in your game. The more details you
+        share, the better our AI can understand your gameplay and give you tailored advice to
+        become a stronger player. <br><br>
+
+        <strong>Not required</strong> but AI analysis requires event details to generate feedback.
+    </span>
+    <form class="frmPlay"
+        [formGroup]="frmPlay">
+        <textarea cdkTextareaAutosize
+            #commentsTextarea
+            class="textarea"
+            #autosize="cdkTextareaAutosize"
+            formControlName="comments"
+            placeholder="Describe your events here..."
+            cdkAutosizeMinRows="7"
+            cdkAutosizeMaxRows="45"></textarea>
+    </form>
+</div>

@@ -19,7 +19,8 @@ import {
     FetchedRecentPlayedGames,
     ResetSearchResults,
     RemoveSelectedGame,
-    RemoveSelectedExpansion
+    RemoveSelectedExpansion,
+    SetNotes
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -301,6 +302,20 @@ export class LogPlayState {
             patch<LogPlayStateModel>({
                 selectedLogPlay: patch({
                     loggedDate: Timestamp.fromDate(date),
+                }),
+            }),
+        );
+    }
+
+    @Action(SetNotes)
+    setNotes(
+        { setState }: StateContext<LogPlayStateModel>,
+        { notes }: SetNotes,
+    ) {
+        return setState(
+            patch<LogPlayStateModel>({
+                selectedLogPlay: patch({
+                    notes,
                 }),
             }),
         );
