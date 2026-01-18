@@ -8,6 +8,7 @@
 
     @if($authUser(); as authUser) {
     <a [routerLink]="['/', 'profile', authUser.uid]"
+        [queryParams]="{filter: '7'}"
         class="profile-btn">
         <img [src]="authUser.photoURL"
             width="38"
