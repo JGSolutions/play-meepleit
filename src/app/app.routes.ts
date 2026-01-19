@@ -16,6 +16,7 @@ import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
 import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
 import { ViewPlayState } from './plays/data-access/view-play/view-play.state';
+import { SessionPlayResolver } from './plays/resolvers/session-play.resolver';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -48,6 +49,9 @@ export const routes: Routes = [
         loadComponent: () => import('./plays/features/view-play/view-play.page').then(mod => mod.ViewPlayPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
+        resolve: {
+            play: SessionPlayResolver
+        },
         providers: [
             importProvidersFrom(NgxsModule.forFeature([ViewPlayState]))
         ],
