@@ -12,13 +12,13 @@ import { listPlaysStateDefaults } from './list-plays.utils';
 })
 @Injectable()
 export class ListPlaysState {
-    private _logPlayService = inject(SessionPlaysService);
+    private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<ListPlaysStateModel>(ListPlaysState);
 
     @Action(FetchPlays)
     async fetchPlays(ctx: StateContext<ListPlaysStateModel>, { authUserId }: FetchPlays) {
-        const plays = await this._logPlayService.fetchSessionsPlays(authUserId);
+        const plays = await this._sessionPlayService.fetchSessionsPlays(authUserId);
 
         return ctx.patchState({
             plays,
