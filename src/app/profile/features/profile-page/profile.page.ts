@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
 import { StatCardComponent } from '../../ui/stat-card/stat-card';
@@ -25,6 +25,7 @@ import { GameItem } from '../../../shared/ui/game-item/game-item';
     MatToolbarModule,
     MatIconModule,
     RouterModule,
+    RouterLink,
     MatChipsModule,
     StatCardComponent,
     GameItem
