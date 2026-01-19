@@ -23,12 +23,15 @@
     <ul>
         @for (play of $orderedPlays(); track play.id) {
         <li>
-            <app-list-play-item [image]="play.gameImage"
-                [name]="play.gameName"
-                [id]="play.gameId"
-                [playedDate]="play.loggedDate"
-                (itemClickHandler)="onItemClickHandler($event)">
-            </app-list-play-item>
+            <a [routerLink]="['/view-play', play.id]"
+                class="item-select-link">
+                <app-list-play-item [image]="play.gameImage"
+                    [name]="play.gameName"
+                    [id]="play.gameId"
+                    [playedDate]="play.loggedDate"
+                    (itemClickHandler)="onItemClickHandler($event)">
+                </app-list-play-item>
+            </a>
         </li>
         }
     </ul>
