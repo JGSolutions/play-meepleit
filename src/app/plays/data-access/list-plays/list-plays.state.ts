@@ -18,7 +18,7 @@ export class ListPlaysState {
 
     @Action(FetchPlays)
     async fetchPlays(ctx: StateContext<ListPlaysStateModel>, { authUserId }: FetchPlays) {
-        const plays = await this._logPlayService.fetchLogPlays(authUserId);
+        const plays = await this._logPlayService.fetchSessionsPlays(authUserId);
 
         return ctx.patchState({
             plays,
