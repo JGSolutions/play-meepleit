@@ -43,6 +43,15 @@ export const routes: Routes = [
         ],
     },
     {
+        path: 'view-play/:id',
+        loadComponent: () => import('./plays/features/view-play/view-play.page').then(mod => mod.ViewPlayPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            importProvidersFrom(NgxsModule.forFeature([ListPlaysState]))
+        ],
+    },
+    {
         path: 'log-play',
         loadComponent: () => import('./log-play/features/log-play-shell/log-play-shell.page').then(mod => mod.LogPlayShellPage),
         canActivate: [AuthGuard],
