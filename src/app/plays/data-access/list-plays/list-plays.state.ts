@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ListPlaysStateModel } from './list-plays.types';
 import { FetchPlays } from './list-plays.actions';
-import { listPlaysStateDefaults } from './list-play.utils';
+import { listPlaysStateDefaults } from './list-plays.utils';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ListPlaysStateModel>({
