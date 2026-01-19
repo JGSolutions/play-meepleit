@@ -20,9 +20,9 @@ export class ViewPlayState {
     @Action(FetchPlay)
     async fetchPlay(ctx: StateContext<ViewPlayStateModel>, { id }: FetchPlay) {
         const play = await this._sessionPlayService.getSessionPlayForId(id);
-        console.log(play);
+
         return ctx.patchState({
-            sessionPlay: undefined,
+            sessionPlay: play,
         });
     }
 }

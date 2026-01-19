@@ -4,9 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MatIcon } from '@angular/material/icon';
-import { UserState } from '../../../shared/data-access/user/user.state';
 import { ILogPlay } from '../../../shared/types/plays.types';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-view-play',
@@ -15,7 +14,7 @@ import { ILogPlay } from '../../../shared/types/plays.types';
     imports: [
     MatButtonModule,
     MatToolbarModule,
-    MatIcon,
+    MatIconModule,
     RouterLink,
     // DatePipe
 ],
@@ -28,12 +27,13 @@ export class ViewPlayPage {
 
     readonly templateKeywords = signal(['Terraforming Mars']);
 
-    private _$authUser = this._store.selectSignal(UserState.userState);
     protected sessionPlay: ILogPlay;
 
     constructor() {
         this._titleService.setTitle('Edit Play');
 
         this.sessionPlay = this._route.snapshot.data['play'];
+
+        console.log(this.sessionPlay);
     }
 }

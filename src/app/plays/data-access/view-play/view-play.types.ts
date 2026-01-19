@@ -1,5 +1,6 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
+// import { ILogPlay } from "../../../shared/types/plays.types";
 
 export interface ViewPlayStateModel {
-    sessionPlay: ILogPlay | undefined;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    sessionPlay: any | undefined;
 }
