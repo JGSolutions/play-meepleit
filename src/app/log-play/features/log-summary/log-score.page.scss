@@ -65,31 +65,32 @@
         background: var(--mat-sys-surface-container-low);
         transition: background 0.2s ease;
     }
-}
 
-.date-picker-btn {
-    background-color: transparent;
-    color: var(--mat-sys-on-surface-container);
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    outline: none;
-
-    .input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .date-picker-label {
+    .date-picker-btn {
+        background-color: transparent;
+        color: var(--mat-sys-on-surface-container);
         display: flex;
-        flex-direction: column;
-        gap: 2px;
-        font: var(--mat-sys-body-large);
-        text-align: start;
+        align-items: center;
+        cursor: pointer;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+
+        .input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .date-picker-label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font: var(--mat-sys-body-large);
+            text-align: start;
+        }
     }
 }
+
