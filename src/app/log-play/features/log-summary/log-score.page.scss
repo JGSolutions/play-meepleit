@@ -89,11 +89,17 @@
     border: none;
     outline: none;
 
+    .input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
     .date-picker-label {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        font:var(--mat-sys-body-large);
+        font: var(--mat-sys-body-large);
         text-align: start;
     }
 }
