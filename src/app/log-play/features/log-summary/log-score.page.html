@@ -56,16 +56,17 @@
 
     <div class="field-button">
         <mat-icon>description</mat-icon>
-        <a class="link ellipsis-text"
-            [routerLink]="['/', 'log-play', 'notes']">
+        <button class="link ellipsis-text"
+            (click)="navigateToNotes()">
             @if($selectedLogPlay()?.notes) {
             {{ $selectedLogPlay()?.notes }}
             }
 
             @if(!$selectedLogPlay()?.notes) {
-            Add Events
+            <div>Add Events</div>
+            <div style="font: var(--mat-sys-label-medium)">Get feedback by adding some events or comments</div>
             }
-        </a>
+        </button>
     </div>
 
     <div class="score-wrapper">

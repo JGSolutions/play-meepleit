@@ -1,10 +1,10 @@
-import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, Signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -14,6 +14,7 @@ import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome'
 import { LogPlayState } from '../../data-access/log-play/log-play.state';
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NotesReturnService } from '../log-notes/notes.service';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -30,12 +31,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         RouterModule
     ],
 })
-export class LogScorePage {
+export class LogScorePage implements OnInit {
     public outcome = IOutcome;
     private _titleService = inject(Title);
     private _destroyRef = inject(DestroyRef);
     private _store = inject(Store);
     private _router = inject(Router);
+
+    private notesReturnService = inject(NotesReturnService);
 
     public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
     public $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
@@ -64,6 +67,13 @@ export class LogScorePage {
         });
     }
 
+    ngOnInit(): void {
+        const notes = this.notesReturnService.getNotes();
+        if (notes !== null) {
+            this._store.dispatch(new SetNotes(notes));
+        }
+    }
+
     protected toggleOutcome(evt: IOutcome) {
         this._store.dispatch(new SetSelectedOutcome(evt));
     }
@@ -81,5 +91,15 @@ export class LogScorePage {
 
     protected onBackClickHandler() {
         window.history.back();
+    }
+
+    protected navigateToNotes() {
+        this._router.navigate(['/', 'log-play', 'notes'], {
+            state: {
+                initialValue: this.$selectedLogPlay()?.notes,
+                returnUrl: '/log-play/summary',
+            },
+            replaceUrl: true
+        });
     }
 }
