@@ -9,4 +9,18 @@
 
 <div class="content content-layout">
 
+    <div class="field-button">
+        <mat-icon>description</mat-icon>
+        <button class="date-picker-btn ellipsis-text">
+            @if(sessionPlay.notes) {
+            {{ sessionPlay.notes }}
+            }
+
+            @if(!sessionPlay.notes) {
+            <div class="date-picker-label">Add Events</div>
+            <div class="date-picker-label"
+                style="font: var(--mat-sys-label-medium)">Add events to receive AI feedback</div>
+            }
+        </button>
+    </div>
 </div>
