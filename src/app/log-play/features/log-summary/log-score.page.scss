@@ -61,16 +61,6 @@
         padding: 3px;
     }
 
-    a.link {
-        text-decoration: none;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        font: var(--mat-sys-body-large);
-        color: var(--mat-sys-on-surface-container);
-    }
-
-    a.link:hover,
     button:hover {
         background: var(--mat-sys-surface-container-low);
         transition: background 0.2s ease;

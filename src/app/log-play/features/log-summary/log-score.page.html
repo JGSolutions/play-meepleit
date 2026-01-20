@@ -56,15 +56,16 @@
 
     <div class="field-button">
         <mat-icon>description</mat-icon>
-        <button class="link ellipsis-text"
+        <button class="date-picker-btn ellipsis-text"
             (click)="navigateToNotes()">
             @if($selectedLogPlay()?.notes) {
             {{ $selectedLogPlay()?.notes }}
             }
 
             @if(!$selectedLogPlay()?.notes) {
-            <div>Add Events</div>
-            <div style="font: var(--mat-sys-label-medium)">Get feedback by adding some events or comments</div>
+            <div class="date-picker-label">Add Events</div>
+            <div class="date-picker-label"
+                style="font: var(--mat-sys-label-medium)">Get feedback by adding some events or comments</div>
             }
         </button>
     </div>
