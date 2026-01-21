@@ -15,7 +15,12 @@ export class SessionPlaysService {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         const snapshot = await getDoc(ref);
 
-        return snapshot.exists() ? snapshot.data() : undefined;
+        if (!snapshot.exists()) return undefined;
+
+        return {
+            id: snapshot.id,
+            ...snapshot.data(),
+        };
     }
 
     async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {

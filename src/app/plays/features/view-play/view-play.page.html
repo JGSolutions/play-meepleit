@@ -11,7 +11,8 @@
 
     <div class="field-button">
         <mat-icon>description</mat-icon>
-        <button class="date-picker-btn ellipsis-text">
+        <button class="date-picker-btn ellipsis-text"
+            (click)="navigateToNotes()">
             @if(sessionPlay.notes) {
             {{ sessionPlay.notes }}
             }

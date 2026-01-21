@@ -44,8 +44,7 @@ export class LogNotesPage implements AfterViewInit {
     protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
 
     constructor() {
-        const navigation = this.router.currentNavigation();
-        this.navigationState = (navigation?.extras?.state as NotesPageConfig) || null;
+        this.navigationState = history.state;
 
         this.frmPlay = this.fb.group({
             comments: [this.navigationState?.initialValue || '', []]
@@ -63,6 +62,7 @@ export class LogNotesPage implements AfterViewInit {
     protected handlerSave() {
         const notes = this.frmPlay.value.comments;
         this.notesReturnService.setNotes(notes);
+
         this.onBackClickHandler()
     }
 

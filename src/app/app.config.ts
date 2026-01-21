@@ -12,6 +12,7 @@ import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideServiceWorker } from '@angular/service-worker';
 import { SessionPlaysService } from './shared/services/session-plays.service';
+import { NotesReturnService } from './log-play/features/log-notes/notes.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -19,6 +20,7 @@ export const appConfig: ApplicationConfig = {
         UserTrackingService,
         SessionPlaysService,
         UserService,
+        NotesReturnService,
         provideBrowserGlobalErrorListeners(),
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),

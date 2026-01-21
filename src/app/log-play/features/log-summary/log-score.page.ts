@@ -85,7 +85,7 @@ export class LogScorePage implements OnInit {
         })
     }
 
-    protected addEvent(event: MatDatepickerInputEvent<Date>) {
+    protected addDateEvent(event: MatDatepickerInputEvent<Date>) {
         this._store.dispatch(new SetSelectedDate(event.value as Date));
     }
 
