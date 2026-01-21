@@ -4,7 +4,8 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 
 import { ViewPlayStateModel } from './view-play.types';
 import { viewPlayStateDefaults } from './view-play.utils';
-import { FetchPlay } from './view-play.actions';
+import { FetchPlay, SetSessionPlayByProperty } from './view-play.actions';
+import { patch } from '@ngxs/store/operators';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ViewPlayStateModel>({
@@ -24,5 +25,20 @@ export class ViewPlayState {
         return ctx.patchState({
             sessionPlay: play,
         });
+    }
+
+    @Action(SetSessionPlayByProperty)
+    async setSessionPlayByProperty(ctx: StateContext<ViewPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
+        await this._sessionPlayService.updateSessionPlay(id, {
+            [property]: value
+        });
+
+        return ctx.setState(
+            patch<ViewPlayStateModel>({
+                sessionPlay: patch({
+                    [property]: value,
+                }),
+            }),
+        );
     }
 }

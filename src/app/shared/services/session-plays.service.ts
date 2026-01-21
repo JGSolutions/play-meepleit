@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -97,5 +97,10 @@ export class SessionPlaysService {
         const count = snapshot.data().count;
 
         return count;
+    }
+
+    public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {
+        const ref = doc(this.firestore, `sessionPlays/${id}`);
+        return setDoc(ref, payload, { merge: true });
     }
 }
