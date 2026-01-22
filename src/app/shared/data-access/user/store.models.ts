@@ -1,6 +1,6 @@
 export enum StateSliceName {
     LIST_PLAYS = 'listPlays',
-    LOG_PLAY = 'logPlay',
+    SESSION_PLAY = 'sessionPlay',
     PROFILE = 'profile'
 }
 export interface IStateSliceDefaults<T> {

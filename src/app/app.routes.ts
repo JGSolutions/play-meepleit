@@ -3,7 +3,7 @@ import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 import { BoardGameService } from './shared/services/board-game.service';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
-import { SessionPlayState } from './log-play/data-access/log-play/session-play.state';
+import { SessionPlayState } from './log-play/data-access/session-play/session-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
 import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
 import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';

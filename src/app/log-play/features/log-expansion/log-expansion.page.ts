@@ -4,10 +4,10 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { SessionPlayState } from '../../data-access/log-play/session-play.state';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/log-play/session-play.actions';
-import { PlayFlowStep, ISelectedExpansion } from '../../data-access/log-play/session-play.types';
+import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
+import { PlayFlowStep, ISelectedExpansion } from '../../data-access/session-play/session-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';

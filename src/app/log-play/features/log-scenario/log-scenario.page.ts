@@ -3,10 +3,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { SessionPlayState } from '../../data-access/log-play/session-play.state';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
-import { SetSelectedScenario } from '../../data-access/log-play/session-play.actions';
+import { SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 
 @Component({

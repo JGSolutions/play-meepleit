@@ -3,8 +3,8 @@ import { ActivatedRouteSnapshot, Resolve } from "@angular/router";
 import { Store } from "@ngxs/store";
 import { filter, Observable, take } from "rxjs";
 import { ILogPlay } from "../../shared/types/plays.types";
-import { FetchPlay } from "../../log-play/data-access/log-play/session-play.actions";
-import { SessionPlayState } from "../../log-play/data-access/log-play/session-play.state";
+import { FetchPlay } from "../../log-play/data-access/session-play/session-play.actions";
+import { SessionPlayState } from "../../log-play/data-access/session-play/session-play.state";
 
 @Injectable({ providedIn: 'root' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

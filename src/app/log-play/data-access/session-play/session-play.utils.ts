@@ -2,7 +2,7 @@ import { IStateSliceDefaults, StateSliceName } from "../../../shared/data-access
 import { SessionPlayStateModel } from "./session-play.types";
 
 export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel> = Object.freeze({
-    sliceName: StateSliceName.LOG_PLAY,
+    sliceName: StateSliceName.SESSION_PLAY,
     defaults: {
         searchedGameResults: undefined,
         expansionsApi: undefined,

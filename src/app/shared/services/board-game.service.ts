@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
 import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
-import { ILogPlayGame } from '../../log-play/data-access/log-play/session-play.types';
+import { ILogPlayGame } from '../../log-play/data-access/session-play/session-play.types';
 
 @Injectable()
 export class BoardGameService {

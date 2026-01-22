@@ -6,8 +6,8 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { SetSessionPlayByProperty } from '../../../log-play/data-access/log-play/session-play.actions';
-import { SessionPlayState } from '../../../log-play/data-access/log-play/session-play.state';
+import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 
 @Component({
     selector: 'app-view-play',

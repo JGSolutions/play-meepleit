@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { SessionPlayState } from '../../data-access/log-play/session-play.state';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from './notes.service';
 
 export interface NotesPageConfig {
