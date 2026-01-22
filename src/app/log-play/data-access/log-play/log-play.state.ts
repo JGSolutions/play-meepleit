@@ -20,7 +20,9 @@ import {
     ResetSearchResults,
     RemoveSelectedGame,
     RemoveSelectedExpansion,
-    SetNotes
+    SetNotes,
+    SetSessionPlayByProperty,
+    FetchPlay
 } from './log-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -402,5 +404,29 @@ export class LogPlayState {
                 }),
             }),
         );
+    }
+
+    @Action(FetchPlay)
+    async fetchPlay(ctx: StateContext<LogPlayStateModel>, { id }: FetchPlay) {
+        await this._logPlayService.getSessionPlayForId(id);
+
+        // return ctx.patchState({
+        //     sessionPlay: play,
+        // });
+    }
+
+    @Action(SetSessionPlayByProperty)
+    async setSessionPlayByProperty(ctx: StateContext<LogPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
+        await this._logPlayService.updateSessionPlay(id, {
+            [property]: value
+        });
+
+        // return ctx.setState(
+        //     patch<LogPlayStateModel>({
+        //         sessionPlay: patch({
+        //             [property]: value,
+        //         }),
+        //     }),
+        // );
     }
 }

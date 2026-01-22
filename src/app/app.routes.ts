@@ -15,7 +15,6 @@ import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
 import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
-import { ViewPlayState } from './plays/data-access/view-play/view-play.state';
 import { SessionPlayResolver } from './plays/resolvers/session-play.resolver';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
@@ -53,7 +52,7 @@ export const routes: Routes = [
             play: SessionPlayResolver
         },
         providers: [
-            importProvidersFrom(NgxsModule.forFeature([ViewPlayState]))
+            importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],
     },
     {
