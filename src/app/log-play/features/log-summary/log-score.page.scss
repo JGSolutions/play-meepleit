@@ -23,21 +23,6 @@
     }
 }
 
-.field {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-
-    .label {
-        font: var(--mat-sys-title-small);
-    }
-
-    .value {
-        font: var(--mat-sys-title-medium);
-    }
-}
-
 .field-button {
     width: 100%;
     display: flex;
@@ -94,4 +79,3 @@
         }
     }
 }
-
