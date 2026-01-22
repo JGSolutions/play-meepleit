@@ -4,7 +4,7 @@
         <mat-icon>close</mat-icon>
     </a>
 
-    <span>{{ $sessionPlay().gameName || 'View Play' }}</span>
+    <span>{{ $sessionPlay()?.gameName || 'View Play' }}</span>
 </mat-toolbar>
 
 <div class="content content-layout">
@@ -20,11 +20,11 @@
         <mat-icon>description</mat-icon>
         <button class="date-picker-btn ellipsis-text"
             (click)="navigateToNotes()">
-            @if($sessionPlay().notes) {
-            {{ $sessionPlay().notes }}
+            @if($sessionPlay()?.notes) {
+            {{ $sessionPlay()?.notes }}
             }
 
-            @if(!$sessionPlay().notes) {
+            @if(!$sessionPlay()?.notes) {
             <div class="date-picker-label">Add Events</div>
             <div class="date-picker-label"
                 style="font: var(--mat-sys-label-medium)">Add events to receive AI feedback</div>

@@ -52,6 +52,9 @@ export const routes: Routes = [
             play: SessionPlayResolver
         },
         providers: [
+            BoardGameService,
+            SessionPlaysService,
+            GameFeaturesService,
             importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
         ],
     },

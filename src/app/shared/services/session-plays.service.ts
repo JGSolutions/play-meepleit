@@ -11,7 +11,7 @@ export class SessionPlaysService {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
-    async getSessionPlayForId(id: string): Promise<DocumentData | undefined> {
+    async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         const snapshot = await getDoc(ref);
 
@@ -20,7 +20,7 @@ export class SessionPlaysService {
         return {
             id: snapshot.id,
             ...snapshot.data(),
-        };
+        } as ILogPlay;
     }
 
     async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {

@@ -408,11 +408,11 @@ export class LogPlayState {
 
     @Action(FetchPlay)
     async fetchPlay(ctx: StateContext<LogPlayStateModel>, { id }: FetchPlay) {
-        await this._logPlayService.getSessionPlayForId(id);
+        const play = await this._logPlayService.getSessionPlayForId(id);
 
-        // return ctx.patchState({
-        //     sessionPlay: play,
-        // });
+        return ctx.patchState({
+            selectedLogPlay: play,
+        });
     }
 
     @Action(SetSessionPlayByProperty)
