@@ -6,8 +6,8 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { SetSessionPlayByProperty } from '../../../log-play/data-access/log-play/log-play.actions';
-import { LogPlayState } from '../../../log-play/data-access/log-play/log-play.state';
+import { SetSessionPlayByProperty } from '../../../log-play/data-access/log-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/log-play/session-play.state';
 
 @Component({
     selector: 'app-view-play',
@@ -27,8 +27,8 @@ export class ViewPlayPage implements OnInit {
     private _router = inject(Router);
     private _notesReturnService = inject(NotesReturnService);
 
-    protected $sessionPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
-    protected $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
+    protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected $expansionList: Signal<string | undefined> = computed(() => {
         const expansions = this.$expansionsById();

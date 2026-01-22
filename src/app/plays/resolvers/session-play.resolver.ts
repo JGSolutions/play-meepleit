@@ -3,8 +3,8 @@ import { ActivatedRouteSnapshot, Resolve } from "@angular/router";
 import { Store } from "@ngxs/store";
 import { filter, Observable, take } from "rxjs";
 import { ILogPlay } from "../../shared/types/plays.types";
-import { FetchPlay } from "../../log-play/data-access/log-play/log-play.actions";
-import { LogPlayState } from "../../log-play/data-access/log-play/log-play.state";
+import { FetchPlay } from "../../log-play/data-access/log-play/session-play.actions";
+import { SessionPlayState } from "../../log-play/data-access/log-play/session-play.state";
 
 @Injectable({ providedIn: 'root' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -14,7 +14,7 @@ export class SessionPlayResolver implements Resolve<any> {
     resolve(route: ActivatedRouteSnapshot): Observable<ILogPlay> {
         this._store.dispatch(new FetchPlay(route.paramMap.get('id') as string));
 
-        return this._store.select(LogPlayState.selectedLogPlay).pipe(
+        return this._store.select(SessionPlayState.selectedLogPlay).pipe(
             filter(sessionPlay => !!sessionPlay),
             take(1)
         );

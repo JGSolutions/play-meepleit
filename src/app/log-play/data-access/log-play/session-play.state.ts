@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { IRecentPlay, LogPlayStateModel } from './log-play.types';
+import { IRecentPlay, SessionPlayStateModel } from './session-play.types';
 import {
     FetchExpansionsForGame,
     FetchGameFeatureDetailsFromFirestore,
@@ -23,7 +23,7 @@ import {
     SetNotes,
     SetSessionPlayByProperty,
     FetchPlay
-} from './log-play.actions';
+} from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
@@ -32,49 +32,49 @@ import { GameFeaturesService } from '../../../shared/services/game-features.serv
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { logPlayStateDefaults } from './log-play.utils';
+import { sessionPlayStateDefaults } from './session-play.utils';
 import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
-@State<LogPlayStateModel>({
-    name: logPlayStateDefaults.sliceName,
-    defaults: logPlayStateDefaults.defaults
+@State<SessionPlayStateModel>({
+    name: sessionPlayStateDefaults.sliceName,
+    defaults: sessionPlayStateDefaults.defaults
 })
 @Injectable()
-export class LogPlayState {
+export class SessionPlayState {
     private _boardGameService = inject(BoardGameService);
     private _gameFeaturesService = inject(GameFeaturesService);
     private _logPlayService = inject(SessionPlaysService);
     private _store = inject(Store);
 
     @Selector()
-    static searchedGameResults(state: LogPlayStateModel) {
+    static searchedGameResults(state: SessionPlayStateModel) {
         return state.searchedGameResults;
     }
 
     @Selector()
-    static expansionsApi(state: LogPlayStateModel) {
+    static expansionsApi(state: SessionPlayStateModel) {
         return state.expansionsApi;
     }
 
     @Selector()
-    static selectedLogPlay(state: LogPlayStateModel): ILogPlay | undefined {
+    static selectedLogPlay(state: SessionPlayStateModel): ILogPlay | undefined {
         return state?.selectedLogPlay;
     }
 
     @Selector()
-    static recentPlays(state: LogPlayStateModel): IRecentPlay[] | undefined {
+    static recentPlays(state: SessionPlayStateModel): IRecentPlay[] | undefined {
         return state?.recentPlays;
     }
 
     @Selector()
     static gameFeatureDetails(
-        state: LogPlayStateModel,
+        state: SessionPlayStateModel,
     ): Record<string, IGameFeatureDetails> | undefined {
         return state?.gameFeatureDetails;
     }
 
-    @Selector([LogPlayState.selectedLogPlay])
+    @Selector([SessionPlayState.selectedLogPlay])
     static selectedGame(selectedLogPlay: ILogPlay | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
@@ -83,14 +83,14 @@ export class LogPlayState {
         return [selectedLogPlay.gameName];
     }
 
-    @Selector([LogPlayState.expansionsApi])
+    @Selector([SessionPlayState.expansionsApi])
     static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
     @Selector([
-        LogPlayState.selectedLogPlay,
-        LogPlayState.gameFeatureDetails,
+        SessionPlayState.selectedLogPlay,
+        SessionPlayState.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
         selectedLogPlay: ILogPlay | undefined,
@@ -114,8 +114,8 @@ export class LogPlayState {
     }
 
     @Selector([
-        LogPlayState.selectedLogPlay,
-        LogPlayState.gameFeatureDetails])
+        SessionPlayState.selectedLogPlay,
+        SessionPlayState.gameFeatureDetails])
     static gameFeatureDetailsForGame(
         logPlay: ILogPlay | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
@@ -128,7 +128,7 @@ export class LogPlayState {
     }
 
     @Action(SearchGame)
-    async searchGame(ctx: StateContext<LogPlayStateModel>, { query }: SearchGame) {
+    async searchGame(ctx: StateContext<SessionPlayStateModel>, { query }: SearchGame) {
         const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);
 
         return ctx.patchState({
@@ -137,7 +137,7 @@ export class LogPlayState {
     }
 
     @Action(FetchExpansionsForGame)
-    fetchExpansionsForGame(ctx: StateContext<LogPlayStateModel>, { id }: FetchExpansionsForGame) {
+    fetchExpansionsForGame(ctx: StateContext<SessionPlayStateModel>, { id }: FetchExpansionsForGame) {
         return this._boardGameService.getExpansionsForGame(id).pipe(
             tap((res) => {
                 const filtered = res.results.filter((expansion: any) => {
@@ -154,13 +154,13 @@ export class LogPlayState {
 
     @Action(FetchFeatureGameDetails)
     fetchFeatureGameDetails(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { id }: FetchFeatureGameDetails,
     ) {
         return this._boardGameService.getGameFeaturesFromAI(id).pipe(
             tap((res) => {
                 setState(
-                    patch<LogPlayStateModel>({
+                    patch<SessionPlayStateModel>({
                         gameFeatureDetails: patch({
                             [id]: res,
                         }),
@@ -177,7 +177,7 @@ export class LogPlayState {
 
     @Action(FetchGameFeatureDetailsFromFirestore)
     fetchGameFeatureDetailsFromFirestore(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { id }: FetchGameFeatureDetailsFromFirestore,
     ) {
         return this._gameFeaturesService.getGameFeatures(id).pipe(
@@ -187,7 +187,7 @@ export class LogPlayState {
                 }
 
                 setState(
-                    patch<LogPlayStateModel>({
+                    patch<SessionPlayStateModel>({
                         gameFeatureDetails: patch({
                             [id]: res,
                         }),
@@ -204,13 +204,13 @@ export class LogPlayState {
 
     @Action(SetSelectedGame)
     async setSelectedGame(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { gameId, uid }: SetSelectedGame,
     ) {
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
 
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     gameId,
                     gameName: gameDetails[0].gameName,
@@ -230,11 +230,11 @@ export class LogPlayState {
 
     @Action(SetSelectedExpansion)
     setSelectedExpansion(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { data }: SetSelectedExpansion,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     expansionIds: data
                 }),
@@ -243,9 +243,9 @@ export class LogPlayState {
     }
 
     @Action(SetSelectFaction)
-    setSelectFaction({ setState }: StateContext<LogPlayStateModel>, { name }: SetSelectFaction) {
+    setSelectFaction({ setState }: StateContext<SessionPlayStateModel>, { name }: SetSelectFaction) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     faction: name,
                 }),
@@ -255,11 +255,11 @@ export class LogPlayState {
 
     @Action(SetSelectedScenario)
     setSelectedScenario(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { name }: SetSelectedScenario,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     scenario: name,
                 }),
@@ -269,11 +269,11 @@ export class LogPlayState {
 
     @Action(SetSelectedOutcome)
     selectedOutcome(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { outcome }: SetSelectedOutcome,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     outcome,
                 }),
@@ -283,11 +283,11 @@ export class LogPlayState {
 
     @Action(SetSelectedScore)
     setSelectedScore(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { score }: SetSelectedScore,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     score,
                 }),
@@ -297,11 +297,11 @@ export class LogPlayState {
 
     @Action(SetSelectedDate)
     setSelectedDate(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { date }: SetSelectedDate,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     loggedDate: Timestamp.fromDate(date),
                 }),
@@ -311,11 +311,11 @@ export class LogPlayState {
 
     @Action(SetNotes)
     setNotes(
-        { setState }: StateContext<LogPlayStateModel>,
+        { setState }: StateContext<SessionPlayStateModel>,
         { notes }: SetNotes,
     ) {
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     notes,
                 }),
@@ -324,9 +324,9 @@ export class LogPlayState {
     }
 
     @Action(LogPlay)
-    logPlay({ getState, setState }: StateContext<LogPlayStateModel>) {
+    logPlay({ getState, setState }: StateContext<SessionPlayStateModel>) {
         setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     playerCount: 1,
                 }),
@@ -337,7 +337,7 @@ export class LogPlayState {
     }
 
     @Action(FetchedRecentPlayedGames)
-    async fetchedRecentPlayedGames({ setState }: StateContext<LogPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
+    async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
         const data = await this._logPlayService.fetchRecentPlays(uid, limit);
 
         const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
@@ -359,28 +359,28 @@ export class LogPlayState {
         }, []);
 
         return setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 recentPlays: groupedByGame,
             }),
         );
     }
 
     @Action(ResetLogPlayState)
-    resetLogPlayState(ctx: StateContext<LogPlayStateModel>) {
-        return ctx.patchState(logPlayStateDefaults.defaults);
+    resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {
+        return ctx.patchState(sessionPlayStateDefaults.defaults);
     }
 
     @Action(ResetSearchResults)
-    resetSearchResults(ctx: StateContext<LogPlayStateModel>) {
+    resetSearchResults(ctx: StateContext<SessionPlayStateModel>) {
         return ctx.patchState({
             searchedGameResults: undefined
         });
     }
 
     @Action(RemoveSelectedGame)
-    removeSelectedGame(ctx: StateContext<LogPlayStateModel>) {
+    removeSelectedGame(ctx: StateContext<SessionPlayStateModel>) {
         return ctx.setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     gameName: undefined,
                     gameImage: undefined,
@@ -395,10 +395,10 @@ export class LogPlayState {
     }
 
     @Action(RemoveSelectedExpansion)
-    removeSelectedExpansion(ctx: StateContext<LogPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
+    removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
         console.log(keyword);
         return ctx.setState(
-            patch<LogPlayStateModel>({
+            patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     expansionIds: removeItem<string>(id => id === keyword),
                 }),
@@ -407,7 +407,7 @@ export class LogPlayState {
     }
 
     @Action(FetchPlay)
-    async fetchPlay(ctx: StateContext<LogPlayStateModel>, { id }: FetchPlay) {
+    async fetchPlay(ctx: StateContext<SessionPlayStateModel>, { id }: FetchPlay) {
         const play = await this._logPlayService.getSessionPlayForId(id);
 
         return ctx.patchState({
@@ -416,7 +416,7 @@ export class LogPlayState {
     }
 
     @Action(SetSessionPlayByProperty)
-    async setSessionPlayByProperty(ctx: StateContext<LogPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
+    async setSessionPlayByProperty(ctx: StateContext<SessionPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
         await this._logPlayService.updateSessionPlay(id, {
             [property]: value
         });

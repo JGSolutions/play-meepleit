@@ -4,14 +4,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/log-play.actions';
+import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/log-play/session-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/log-play/session-play.state';
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -40,8 +40,8 @@ export class LogScorePage implements OnInit {
 
     private notesReturnService = inject(NotesReturnService);
 
-    public $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
-    public $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
+    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    public $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),

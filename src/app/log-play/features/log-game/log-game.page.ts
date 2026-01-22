@@ -6,11 +6,11 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/log-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/log-play.actions';
+import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/log-play/session-play.actions';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { PlayFlowStep } from '../../data-access/log-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -44,11 +44,11 @@ export class LogGamePage {
     readonly templateKeywords = signal(['Terraforming Mars']);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected $expansions = this._store.selectSignal(LogPlayState.expansionsApi);
-    protected $gameFeatureDetailsForGame = this._store.selectSignal(LogPlayState.gameFeatureDetailsForGame);
-    protected searchedGameResults = this._store.selectSignal(LogPlayState.searchedGameResults);
-    protected $recentPlays = this._store.selectSignal(LogPlayState.recentPlays);
-    protected $selectedGame = this._store.selectSignal(LogPlayState.selectedGame);
+    protected $expansions = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
+    protected searchedGameResults = this._store.selectSignal(SessionPlayState.searchedGameResults);
+    protected $recentPlays = this._store.selectSignal(SessionPlayState.recentPlays);
+    protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;

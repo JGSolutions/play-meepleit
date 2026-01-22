@@ -1,7 +1,7 @@
 import { IStateSliceDefaults, StateSliceName } from "../../../shared/data-access/user/store.models";
-import { LogPlayStateModel } from "./log-play.types";
+import { SessionPlayStateModel } from "./session-play.types";
 
-export const logPlayStateDefaults: IStateSliceDefaults<LogPlayStateModel> = Object.freeze({
+export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel> = Object.freeze({
     sliceName: StateSliceName.LOG_PLAY,
     defaults: {
         searchedGameResults: undefined,

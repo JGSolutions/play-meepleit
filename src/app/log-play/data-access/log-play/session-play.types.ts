@@ -3,7 +3,7 @@ import { Timestamp } from "@angular/fire/firestore";
 import { IGameBoardDetail, IGameFeatureDetails } from "../../../shared/types/board-game.types";
 import { ILogPlay } from "../../../shared/types/plays.types";
 
-export interface LogPlayStateModel {
+export interface SessionPlayStateModel {
     searchedGameResults: any[] | undefined;
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
@@ -18,6 +18,7 @@ export interface IRecentPlay {
     loggedDate: Timestamp;
     id: string;
 }
+
 export interface ILogPlayGame {
     gameId: string;
     gameName: string;

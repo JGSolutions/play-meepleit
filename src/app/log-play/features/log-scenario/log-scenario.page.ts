@@ -3,10 +3,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/log-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
-import { SetSelectedScenario } from '../../data-access/log-play/log-play.actions';
+import { SetSelectedScenario } from '../../data-access/log-play/session-play.actions';
 import { Router } from '@angular/router';
 
 @Component({
@@ -20,10 +20,10 @@ export class LogScenarioPage {
     private _store = inject(Store);
     private _router = inject(Router);
 
-    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
-    protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
-    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
-    protected $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.gameFeatureDetails);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected baseGameScenarios: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();

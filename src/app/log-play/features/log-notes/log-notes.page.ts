@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/log-play/session-play.state';
 import { NotesReturnService } from './notes.service';
 
 export interface NotesPageConfig {
@@ -41,7 +41,7 @@ export class LogNotesPage implements AfterViewInit {
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
-    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
 
     constructor() {
         this.navigationState = history.state;
