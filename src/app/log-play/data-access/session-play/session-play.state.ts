@@ -63,6 +63,17 @@ export class SessionPlayState {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
+    @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
+    static expansionsList(expansionsById: Record<string, IGameBoardDetail>, selectedLogPlay: ILogPlay | undefined): string {
+        if (!expansionsById || !selectedLogPlay?.expansionIds) {
+            return '';
+        }
+
+        return selectedLogPlay?.expansionIds?.map((e: string) => {
+            return expansionsById[e].name;
+        }).join(',');
+    }
+
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
         SessionPlayState.selectors.gameFeatureDetails,

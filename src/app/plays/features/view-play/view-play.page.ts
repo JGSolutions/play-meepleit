@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, Signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -29,20 +29,7 @@ export class ViewPlayPage implements OnInit {
     private _notesReturnService = inject(NotesReturnService);
 
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
-
-    protected $expansionList: Signal<string | undefined> = computed(() => {
-        const expansions = this.$expansionsById();
-        const selectedExp = this.$sessionPlay()?.expansionIds;
-
-        if (!expansions || !selectedExp) {
-            return;
-        }
-
-        return selectedExp?.map((e: string) => {
-            return expansions[e].name;
-        }).join(',');
-    });
+    protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
 
     constructor() {
         this._titleService.setTitle('Edit Play');
