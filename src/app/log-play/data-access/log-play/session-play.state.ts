@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Action, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { IRecentPlay, SessionPlayStateModel } from './session-play.types';
+import { SessionPlayStateModel } from './session-play.types';
 import {
     FetchExpansionsForGame,
     FetchGameFeatureDetailsFromFirestore,
@@ -47,34 +47,9 @@ export class SessionPlayState {
     private _logPlayService = inject(SessionPlaysService);
     private _store = inject(Store);
 
-    @Selector()
-    static searchedGameResults(state: SessionPlayStateModel) {
-        return state.searchedGameResults;
-    }
+    public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
-    @Selector()
-    static expansionsApi(state: SessionPlayStateModel) {
-        return state.expansionsApi;
-    }
-
-    @Selector()
-    static selectedLogPlay(state: SessionPlayStateModel): ILogPlay | undefined {
-        return state?.selectedLogPlay;
-    }
-
-    @Selector()
-    static recentPlays(state: SessionPlayStateModel): IRecentPlay[] | undefined {
-        return state?.recentPlays;
-    }
-
-    @Selector()
-    static gameFeatureDetails(
-        state: SessionPlayStateModel,
-    ): Record<string, IGameFeatureDetails> | undefined {
-        return state?.gameFeatureDetails;
-    }
-
-    @Selector([SessionPlayState.selectedLogPlay])
+    @Selector([SessionPlayState.selectors.selectedLogPlay])
     static selectedGame(selectedLogPlay: ILogPlay | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
@@ -83,14 +58,14 @@ export class SessionPlayState {
         return [selectedLogPlay.gameName];
     }
 
-    @Selector([SessionPlayState.expansionsApi])
+    @Selector([SessionPlayState.selectors.expansionsApi])
     static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
     @Selector([
-        SessionPlayState.selectedLogPlay,
-        SessionPlayState.gameFeatureDetails,
+        SessionPlayState.selectors.selectedLogPlay,
+        SessionPlayState.selectors.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
         selectedLogPlay: ILogPlay | undefined,
@@ -114,8 +89,8 @@ export class SessionPlayState {
     }
 
     @Selector([
-        SessionPlayState.selectedLogPlay,
-        SessionPlayState.gameFeatureDetails])
+        SessionPlayState.selectors.selectedLogPlay,
+        SessionPlayState.selectors.gameFeatureDetails])
     static gameFeatureDetailsForGame(
         logPlay: ILogPlay | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,

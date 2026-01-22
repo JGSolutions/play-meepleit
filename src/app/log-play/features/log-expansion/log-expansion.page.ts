@@ -34,10 +34,10 @@ export class LogExpansionPage {
     private _titleService = inject(Title);
     private _dialog = inject(MatDialog);
 
-    protected $expansions = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
     public $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
-    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;

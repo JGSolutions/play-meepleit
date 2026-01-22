@@ -40,7 +40,7 @@ export class LogScorePage implements OnInit {
 
     private notesReturnService = inject(NotesReturnService);
 
-    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected scoreControl = new FormControl<number | null>(null, [

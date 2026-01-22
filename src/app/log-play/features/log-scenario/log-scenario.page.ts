@@ -20,9 +20,9 @@ export class LogScenarioPage {
     private _store = inject(Store);
     private _router = inject(Router);
 
-    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
-    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.gameFeatureDetails);
-    protected $expansionsApi = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected baseGameScenarios: Signal<string[]> = computed(() => {

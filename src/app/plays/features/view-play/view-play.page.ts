@@ -27,7 +27,7 @@ export class ViewPlayPage implements OnInit {
     private _router = inject(Router);
     private _notesReturnService = inject(NotesReturnService);
 
-    protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected $expansionList: Signal<string | undefined> = computed(() => {

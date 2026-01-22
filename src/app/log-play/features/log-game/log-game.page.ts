@@ -44,10 +44,10 @@ export class LogGamePage {
     readonly templateKeywords = signal(['Terraforming Mars']);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected $expansions = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
-    protected searchedGameResults = this._store.selectSignal(SessionPlayState.searchedGameResults);
-    protected $recentPlays = this._store.selectSignal(SessionPlayState.recentPlays);
+    protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+    protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

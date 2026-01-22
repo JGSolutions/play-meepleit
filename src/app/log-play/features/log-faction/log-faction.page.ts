@@ -20,10 +20,10 @@ export class LogFactionPage {
     private _router = inject(Router);
     private _store = inject(Store);
 
-    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.gameFeatureDetails);
-    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
-    protected $expansionsApi = this._store.selectSignal(SessionPlayState.expansionsApi);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {

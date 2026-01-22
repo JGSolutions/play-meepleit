@@ -41,7 +41,7 @@ export class LogNotesPage implements AfterViewInit {
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
-    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectedLogPlay);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     constructor() {
         this.navigationState = history.state;
