@@ -14,7 +14,7 @@ export class SessionPlayResolver implements Resolve<any> {
     resolve(route: ActivatedRouteSnapshot): Observable<ILogPlay> {
         this._store.dispatch(new FetchPlay(route.paramMap.get('id') as string));
 
-        return this._store.select(SessionPlayState.selectedLogPlay).pipe(
+        return this._store.select(SessionPlayState.selectors.selectedLogPlay).pipe(
             filter(sessionPlay => !!sessionPlay),
             take(1)
         );
