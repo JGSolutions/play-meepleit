@@ -10,10 +10,9 @@
 <div class="content content-layout">
 
     @if($expansionList()) {
-    <div class="field-button">
-        <mat-icon>extension</mat-icon>
-        <div class="value">{{ $expansionList() }}</div>
-    </div>
+    <app-expansion-selection [label]="$expansionList()"
+        [icon]="'extension'">
+    </app-expansion-selection>
     }
 
     <div class="field-button">

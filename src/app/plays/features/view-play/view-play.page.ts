@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 
 @Component({
     selector: 'app-view-play',
@@ -18,7 +19,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
     MatToolbarModule,
     MatIconModule,
     RouterLink,
-    // DatePipe
+    ExpansionSelection
 ],
 })
 export class ViewPlayPage implements OnInit {

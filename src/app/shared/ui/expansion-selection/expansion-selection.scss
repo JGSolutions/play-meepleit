@@ -1,0 +1,11 @@
+:host {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.value {
+    font: var(--mat-sys-body-large);
+}
