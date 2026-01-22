@@ -23,7 +23,7 @@
     <ul>
         @for (play of $orderedPlays(); track play.id) {
         <li>
-            <a [routerLink]="['/view-play', play.id]"
+            <a [routerLink]="['/view-play', play.id, play.gameId]"
                 class="item-select-link">
                 <app-list-play-item [image]="play.gameImage"
                     [name]="play.gameName"

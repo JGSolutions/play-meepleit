@@ -44,7 +44,7 @@ export const routes: Routes = [
         ],
     },
     {
-        path: 'view-play/:id',
+        path: 'view-play/:id/:gameId',
         loadComponent: () => import('./plays/features/view-play/view-play.page').then(mod => mod.ViewPlayPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
