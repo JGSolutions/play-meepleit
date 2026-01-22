@@ -9,6 +9,13 @@
 
 <div class="content content-layout">
 
+    @if($expansionList()) {
+    <div class="field-button">
+        <mat-icon>extension</mat-icon>
+        <div class="value">{{ $expansionList() }}</div>
+    </div>
+    }
+
     <div class="field-button">
         <mat-icon>description</mat-icon>
         <button class="date-picker-btn ellipsis-text"

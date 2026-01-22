@@ -5,5 +5,6 @@ export const viewPlayStateDefaults: IStateSliceDefaults<ViewPlayStateModel> = Ob
     sliceName: StateSliceName.VIEW_PLAY,
     defaults: {
         sessionPlay: undefined,
+        expansionsApi: undefined
     }
 });
