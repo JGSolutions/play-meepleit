@@ -9,6 +9,7 @@ import { NotesReturnService } from '../../../log-play/features/log-notes/notes.s
 import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
+import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 
 @Component({
     selector: 'app-view-play',
@@ -19,7 +20,8 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
     MatToolbarModule,
     MatIconModule,
     RouterLink,
-    ExpansionSelection
+    ExpansionSelection,
+    DatePicker
 ],
 })
 export class ViewPlayPage implements OnInit {
@@ -51,5 +53,10 @@ export class ViewPlayPage implements OnInit {
             },
             replaceUrl: true
         });
+    }
+
+    protected addDateEvent(event: Date) {
+        console.log(event);
+        // this._store.dispatch(new SetSelectedDate(event as Date));
     }
 }

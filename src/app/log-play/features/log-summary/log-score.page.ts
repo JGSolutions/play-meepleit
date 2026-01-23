@@ -8,7 +8,6 @@ import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutco
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,7 +18,6 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
-    providers: [provideNativeDateAdapter()],
     imports: [
         MatButtonModule,
         MatToolbarModule,

@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -12,7 +13,8 @@ import { MatIconModule } from '@angular/material/icon';
         MatIconModule,
         MatDatepickerModule,
         DatePipe
-    ]
+    ],
+    providers: [provideNativeDateAdapter()],
 })
 export class DatePicker {
     public date = input<Timestamp>();

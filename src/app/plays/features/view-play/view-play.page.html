@@ -28,6 +28,9 @@
     </app-expansion-selection>
     }
 
+    <app-date-picker [date]="$sessionPlay()?.loggedDate"
+        (handleDateChange)="addDateEvent($event)"></app-date-picker>
+
     <div class="field-button">
         <mat-icon>description</mat-icon>
         <button class="date-picker-btn ellipsis-text"
