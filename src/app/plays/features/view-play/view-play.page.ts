@@ -11,6 +11,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
+import { FieldButton } from '../../../shared/ui/field-button/field-button';
 
 @Component({
     selector: 'app-view-play',
@@ -22,7 +23,8 @@ import { Timestamp } from '@angular/fire/firestore';
     MatIconModule,
     RouterLink,
     ExpansionSelection,
-    DatePicker
+    DatePicker,
+    FieldButton
 ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
@@ -54,7 +56,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         this._router.navigate(['/', 'log-play', 'notes'], {
             state: {
                 initialValue: this.$sessionPlay()?.notes,
-                returnUrl: `/view-play/${this.$sessionPlay()?.id}`,
+                returnUrl: `/view-play/${this.$sessionPlay()?.id}/${this.$sessionPlay()?.gameId}`,
             },
             replaceUrl: true
         });
