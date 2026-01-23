@@ -69,9 +69,7 @@ export class SessionPlayState {
             return '';
         }
 
-        return selectedLogPlay?.expansionIds?.map((e: string) => {
-            return expansionsById[e].name;
-        }).join(',');
+        return selectedLogPlay?.expansionIds?.map((e: string) => expansionsById[e].name).join(',');
     }
 
     @Selector([
