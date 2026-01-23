@@ -38,21 +38,11 @@
     <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
-    <div class="field-button">
-        <mat-icon>description</mat-icon>
-        <button class="date-picker-btn ellipsis-text"
-            (click)="navigateToNotes()">
-            @if($selectedLogPlay()?.notes) {
-            {{ $selectedLogPlay()?.notes }}
-            }
-
-            @if(!$selectedLogPlay()?.notes) {
-            <div class="date-picker-label">Add Events</div>
-            <div class="date-picker-label"
-                style="font: var(--mat-sys-label-medium)">Add events to receive AI feedback</div>
-            }
-        </button>
-    </div>
+    <app-field-button [icon]="'description'"
+        [label]="$selectedLogPlay()?.notes || ''"
+        [mainLabel]="'Add Events'"
+        [secondaryLabel]="'Add events to receive AI feedback'"
+        (itemClickHandler)="navigateToNotes()"></app-field-button>
 
     <div class="score-wrapper">
         <input type="number"
@@ -62,7 +52,7 @@
         <div style="font: var(--mat-sys-body-large); color: var(--mat-sys-on-surface);">Enter score</div>
     </div>
 
-    <div class="field-button">
+    <div>
         <h2 class="section-title">Outcome (click to change)</h2>
         <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"
             (handleClick)="toggleOutcome($event)"></app-toggle-outcome>

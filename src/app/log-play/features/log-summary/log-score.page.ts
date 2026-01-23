@@ -14,6 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
+import { FieldButton } from '../../../shared/ui/field-button/field-button';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -26,7 +27,8 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
         ToggleOutcome,
         RouterModule,
         DatePicker,
-        ExpansionSelection
+        ExpansionSelection,
+        FieldButton
     ],
 })
 export class LogScorePage implements OnInit {
