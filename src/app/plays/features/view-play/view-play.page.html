@@ -4,11 +4,15 @@
         <mat-icon>close</mat-icon>
     </a>
 
-    <span>{{ $sessionPlay()?.gameName || 'View Play' }}</span>
+    <span>Details</span>
 </mat-toolbar>
 
 <div class="content content-layout"
     style="gap: 6px">
+
+    <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
+        [icon]="'casino'">
+    </app-expansion-selection>
 
     @if($expansionList()) {
     <app-expansion-selection [label]="$expansionList()"
