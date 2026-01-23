@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -6,7 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -24,7 +24,7 @@ import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
     DatePicker
 ],
 })
-export class ViewPlayPage implements OnInit {
+export class ViewPlayPage implements OnInit, OnDestroy {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -43,6 +43,11 @@ export class ViewPlayPage implements OnInit {
         if (notes !== null) {
             this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
         }
+    }
+
+    ngOnDestroy(): void {
+        this._notesReturnService.setNotes('');
+        this._store.dispatch(new ResetLogPlayState());
     }
 
     protected navigateToNotes() {

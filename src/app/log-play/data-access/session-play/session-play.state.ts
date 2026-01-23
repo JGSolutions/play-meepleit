@@ -380,7 +380,6 @@ export class SessionPlayState {
 
     @Action(RemoveSelectedExpansion)
     removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
-        console.log(keyword);
         return ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
@@ -405,12 +404,12 @@ export class SessionPlayState {
             [property]: value
         });
 
-        // return ctx.setState(
-        //     patch<LogPlayStateModel>({
-        //         sessionPlay: patch({
-        //             [property]: value,
-        //         }),
-        //     }),
-        // );
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    [property]: value,
+                }),
+            }),
+        );
     }
 }
