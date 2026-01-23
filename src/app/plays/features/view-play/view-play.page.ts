@@ -10,6 +10,7 @@ import { ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/d
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
+import { Timestamp } from '@angular/fire/firestore';
 
 @Component({
     selector: 'app-view-play',
@@ -46,7 +47,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        this._notesReturnService.setNotes('');
         this._store.dispatch(new ResetLogPlayState());
     }
 
@@ -61,7 +61,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected addDateEvent(event: Date) {
-        console.log(event);
-        // this._store.dispatch(new SetSelectedDate(event as Date));
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            Timestamp.fromDate(event),
+            'loggedDate'
+        ));
     }
 }
