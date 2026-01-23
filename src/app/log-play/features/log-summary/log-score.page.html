@@ -39,20 +39,8 @@
     </div>
     }
 
-    <div class="field-button">
-        <mat-icon>calendar_today</mat-icon>
-        <button class="date-picker-btn"
-            (click)="picker.open()">
-            <div class="date-picker-label">
-                {{ $selectedLogPlay()?.loggedDate?.toDate() | date: 'MMM d, y' }}
-            </div>
-            <input [matDatepicker]="picker"
-                tabindex="-1"
-                (dateInput)="addDateEvent($event)"
-                class="input">
-            <mat-datepicker #picker></mat-datepicker>
-        </button>
-    </div>
+    <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
+        (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
     <div class="field-button">
         <mat-icon>description</mat-icon>

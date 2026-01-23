@@ -1,0 +1,25 @@
+import { DatePipe } from '@angular/common';
+import { Component, input, output } from '@angular/core';
+import { Timestamp } from '@angular/fire/firestore';
+import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
+
+@Component({
+    selector: 'app-date-picker',
+    templateUrl: './date-picker.html',
+    styleUrls: ['./date-picker.scss'],
+    imports: [
+        MatIconModule,
+        MatDatepickerModule,
+        DatePipe
+    ]
+})
+export class DatePicker {
+    public date = input<Timestamp>();
+
+    handleDateChange = output<Date>();
+
+    protected handleDateChangeHandler(event: MatDatepickerInputEvent<Date>) {
+        this.handleDateChange.emit(event.value as Date);
+    }
+}

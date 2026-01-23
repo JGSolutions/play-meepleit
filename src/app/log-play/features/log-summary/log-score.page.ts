@@ -8,13 +8,12 @@ import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutco
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NotesReturnService } from '../log-notes/notes.service';
+import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -25,10 +24,9 @@ import { NotesReturnService } from '../log-notes/notes.service';
         MatToolbarModule,
         MatIconModule,
         ReactiveFormsModule,
-        MatDatepickerModule,
         ToggleOutcome,
-        DatePipe,
-        RouterModule
+        RouterModule,
+        DatePicker,
     ],
 })
 export class LogScorePage implements OnInit {
@@ -85,8 +83,8 @@ export class LogScorePage implements OnInit {
         })
     }
 
-    protected addDateEvent(event: MatDatepickerInputEvent<Date>) {
-        this._store.dispatch(new SetSelectedDate(event.value as Date));
+    protected addDateEvent(event: Date) {
+        this._store.dispatch(new SetSelectedDate(event as Date));
     }
 
     protected onBackClickHandler() {
