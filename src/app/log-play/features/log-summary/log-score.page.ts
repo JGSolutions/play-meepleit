@@ -14,6 +14,7 @@ import { SessionPlayState } from '../../data-access/session-play/session-play.st
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
+import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -27,6 +28,7 @@ import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
         ToggleOutcome,
         RouterModule,
         DatePicker,
+        ExpansionSelection
     ],
 })
 export class LogScorePage implements OnInit {

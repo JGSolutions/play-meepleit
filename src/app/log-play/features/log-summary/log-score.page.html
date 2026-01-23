@@ -13,30 +13,26 @@
 
 <div class="content content-layout"
     style="gap: 6px">
-    <div class="field-button">
-        <mat-icon>casino</mat-icon>
-        <div class="value">{{ $selectedLogPlay()?.gameName }}</div>
-    </div>
+    <app-expansion-selection [label]="$selectedLogPlay()?.gameName || ''"
+        [icon]="'casino'">
+    </app-expansion-selection>
 
     @if($expansionList()) {
-    <div class="field-button">
-        <mat-icon>extension</mat-icon>
-        <div class="value">{{ $expansionList() }}</div>
-    </div>
+    <app-expansion-selection [label]="$expansionList() || ''"
+        [icon]="'extension'">
+    </app-expansion-selection>
     }
 
     @if($selectedLogPlay()?.faction) {
-    <div class="field-button">
-        <mat-icon>recent_actors</mat-icon>
-        <div class="value">{{ $selectedLogPlay()?.faction }}</div>
-    </div>
+    <app-expansion-selection [label]="$selectedLogPlay()?.faction || ''"
+        [icon]="'recent_actors'">
+    </app-expansion-selection>
     }
 
     @if($selectedLogPlay()?.scenario) {
-    <div class="field-button">
-        <mat-icon>web_stories</mat-icon>
-        <div class="value">{{ $selectedLogPlay()?.scenario }}</div>
-    </div>
+    <app-expansion-selection [label]="$selectedLogPlay()?.scenario || ''"
+        [icon]="'web_stories'">
+    </app-expansion-selection>
     }
 
     <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
