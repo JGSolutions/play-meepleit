@@ -30,14 +30,13 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
     ],
 })
 export class LogScorePage implements OnInit {
-    public outcome = IOutcome;
     private _titleService = inject(Title);
     private _destroyRef = inject(DestroyRef);
     private _store = inject(Store);
     private _router = inject(Router);
-
     private notesReturnService = inject(NotesReturnService);
 
+    public outcome = IOutcome;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
 
