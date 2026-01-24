@@ -1,4 +1,6 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -8,6 +10,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { IOutcome } from '../../../shared/types/plays.types';
+import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
@@ -24,7 +28,9 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
     RouterLink,
     ExpansionSelection,
     DatePicker,
-    FieldButton
+    FieldButton,
+    ReactiveFormsModule,
+    ToggleOutcome
 ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
@@ -32,12 +38,30 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private _store = inject(Store);
     private _router = inject(Router);
     private _notesReturnService = inject(NotesReturnService);
+    private _destroyRef = inject(DestroyRef);
 
+    public outcome = IOutcome;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
 
+    protected scoreControl = new FormControl<number | null>(null, [
+        Validators.min(0),
+        Validators.max(999)
+    ]);
+
     constructor() {
         this._titleService.setTitle('Edit Play');
+
+        this.scoreControl.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((value) => {
+            if (this.$sessionPlay()?.id) {
+                this._store.dispatch(new SetSessionPlayByProperty(
+                    this.$sessionPlay()?.id as string,
+                    value as number, 'score')
+                );
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -45,6 +69,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
         if (notes !== null) {
             this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
+        }
+
+        if (this.$sessionPlay()?.score !== undefined) {
+            this.scoreControl.setValue(this.$sessionPlay()?.score as number, { emitEvent: false });
         }
     }
 
@@ -67,6 +95,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this.$sessionPlay()?.id as string,
             Timestamp.fromDate(event),
             'loggedDate'
+        ));
+    }
+
+    protected toggleOutcome(evt: IOutcome) {
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            evt,
+            'outcome'
         ));
     }
 }
