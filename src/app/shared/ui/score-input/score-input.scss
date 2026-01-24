@@ -21,4 +21,16 @@
     border-radius: 12px;
     color: var(--mat-sys-on-primary-container);
     background-color: var(--mat-sys-surface-container);
+
+    /* Chrome, Safari, Edge, Opera */
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    &[type="number"] {
+        -moz-appearance: textfield;
+    }
 }
