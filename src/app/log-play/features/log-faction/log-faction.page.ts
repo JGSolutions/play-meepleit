@@ -3,10 +3,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
-import { SetSelectFaction } from '../../data-access/log-play/log-play.actions';
-import { PlayFlowStep } from '../../data-access/log-play/log-play.types';
+import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 @Component({
@@ -20,11 +20,11 @@ export class LogFactionPage {
     private _router = inject(Router);
     private _store = inject(Store);
 
-    protected $gameFeatureDetails = this._store.selectSignal(LogPlayState.gameFeatureDetails);
-    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
-    protected $scenariosForSelectedGame = this._store.selectSignal(LogPlayState.scenariosForSelectedGame);
-    protected $expansionsApi = this._store.selectSignal(LogPlayState.expansionsApi);
-    protected $expansionsById = this._store.selectSignal(LogPlayState.expansionsById);
+    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();

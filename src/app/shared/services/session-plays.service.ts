@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, DocumentData, DocumentReference, Firestore, getCountFromServer, getDocs, limit, orderBy, query, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -9,6 +9,18 @@ export class SessionPlaysService {
 
     async addLogPlay(data: ILogPlay): Promise<DocumentReference<DocumentData, DocumentData>> {
         return addDoc(collection(this.firestore, this._firestorePath), data);
+    }
+
+    async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
+        const ref = doc(this.firestore, `sessionPlays/${id}`);
+        const snapshot = await getDoc(ref);
+
+        if (!snapshot.exists()) return undefined;
+
+        return {
+            id: snapshot.id,
+            ...snapshot.data(),
+        } as ILogPlay;
     }
 
     async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
@@ -29,7 +41,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchLogPlays(uid: string): Promise<ILogPlay[]> {
+    async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('uid', '==', uid));
 
@@ -61,7 +73,7 @@ export class SessionPlaysService {
         // );
     }
 
-    public async getPlaySessionsForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
+    public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const refq = query(ref, where('uid', '==', uid),
             where("loggedDate", ">=", Timestamp.fromDate(dates.start)),
@@ -85,5 +97,10 @@ export class SessionPlaysService {
         const count = snapshot.data().count;
 
         return count;
+    }
+
+    public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {
+        const ref = doc(this.firestore, `sessionPlays/${id}`);
+        return setDoc(ref, payload, { merge: true });
     }
 }

@@ -1,0 +1,13 @@
+<mat-icon>{{ icon() }}</mat-icon>
+<button class="button ellipsis-text"
+    (click)="itemClick()">
+    @if(label()) {
+    {{ label() }}
+    }
+
+    @if(!label()) {
+    <div class="button-label">{{ mainLabel() }}</div>
+    <div class="button-label"
+        style="font: var(--mat-sys-label-medium)">{{ secondaryLabel() }}</div>
+    }
+</button>

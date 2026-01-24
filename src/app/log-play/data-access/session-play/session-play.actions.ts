@@ -1,5 +1,14 @@
 import { IOutcome } from "../../../shared/types/plays.types";
 
+export class FetchPlay {
+    static readonly type = '[LogPlay] FetchPlay';
+    constructor(public id: string) { }
+}
+
+export class SetSessionPlayByProperty {
+    static readonly type = '[LogPlay] SetSessionPlayByProperty';
+    constructor(public id: string, public value: unknown, public property: string) { }
+}
 export class LogPlay {
     static readonly type = '[LogPlay] LogPlay';
 }

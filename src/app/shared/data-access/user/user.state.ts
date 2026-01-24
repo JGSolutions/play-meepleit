@@ -86,6 +86,7 @@ export class UserState {
     async fetchUserProfile(ctx: StateContext<UserStateModel>, { uid }: FetchUserProfile) {
         const payload = await this._userService.getUser(uid as string)
         const p = payload as IUser;
+
         return ctx.patchState({
             profile: {
                 uid: p.uid,

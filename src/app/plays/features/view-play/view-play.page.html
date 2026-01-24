@@ -1,0 +1,51 @@
+<mat-toolbar class="app-toolbar">
+    <a mat-icon-button
+        [routerLink]="['/', 'plays']">
+        <mat-icon>close</mat-icon>
+    </a>
+
+    <span>Details</span>
+</mat-toolbar>
+
+<div class="content content-layout"
+    style="gap: 6px">
+
+    <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
+        [icon]="'casino'">
+    </app-expansion-selection>
+
+    @if($expansionList()) {
+    <app-expansion-selection [label]="$expansionList()"
+        [icon]="'extension'">
+    </app-expansion-selection>
+    }
+
+    @if($sessionPlay()?.faction) {
+    <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
+        [icon]="'recent_actors'">
+    </app-expansion-selection>
+    }
+
+    @if($sessionPlay()?.scenario) {
+    <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
+        [icon]="'web_stories'">
+    </app-expansion-selection>
+    }
+
+    <app-date-picker [date]="$sessionPlay()?.loggedDate"
+        (handleDateChange)="addDateEvent($event)"></app-date-picker>
+
+    <app-field-button [icon]="'description'"
+        [label]="$sessionPlay()?.notes || ''"
+        [mainLabel]="'Add Events'"
+        [secondaryLabel]="'Add events to receive AI feedback'"
+        (itemClickHandler)="navigateToNotes()"></app-field-button>
+
+    <app-score-input [control]="scoreControl"></app-score-input>
+
+    <div>
+        <h2 class="section-title">Outcome (click to change)</h2>
+        <app-toggle-outcome [value]="$sessionPlay()?.outcome"
+            (handleClick)="toggleOutcome($event)"></app-toggle-outcome>
+    </div>
+</div>

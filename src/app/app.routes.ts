@@ -3,7 +3,7 @@ import { AuthGuard, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 import { BoardGameService } from './shared/services/board-game.service';
 import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
-import { LogPlayState } from './log-play/data-access/log-play/log-play.state';
+import { SessionPlayState } from './log-play/data-access/session-play/session-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
 import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
 import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
@@ -15,6 +15,7 @@ import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
 import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
+import { SessionPlayResolver } from './plays/resolvers/session-play.resolver';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -43,6 +44,21 @@ export const routes: Routes = [
         ],
     },
     {
+        path: 'view-play/:id/:gameId',
+        loadComponent: () => import('./plays/features/view-play/view-play.page').then(mod => mod.ViewPlayPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        resolve: {
+            play: SessionPlayResolver
+        },
+        providers: [
+            BoardGameService,
+            SessionPlaysService,
+            GameFeaturesService,
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
+        ],
+    },
+    {
         path: 'log-play',
         loadComponent: () => import('./log-play/features/log-play-shell/log-play-shell.page').then(mod => mod.LogPlayShellPage),
         canActivate: [AuthGuard],
@@ -51,7 +67,7 @@ export const routes: Routes = [
             BoardGameService,
             SessionPlaysService,
             GameFeaturesService,
-            importProvidersFrom(NgxsModule.forFeature([LogPlayState]))
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
         children: [
             { path: 'search', component: LogGamePage },

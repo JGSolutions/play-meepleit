@@ -3,7 +3,7 @@
         (click)="onBackClickHandler()">
         <mat-icon>arrow_back</mat-icon>
     </button>
-    <span>Notes</span>
+    <span>Events</span>
     <span class="toolbar-spacer"></span>
     <button mat-button
         (click)="handlerSave()">Done</button>
@@ -11,11 +11,8 @@
 
 <div class="content content-layout">
     <span class="description">
-        Tell us about the decisions and events that happened in your game. The more details you
-        share, the better our AI can understand your gameplay and give you tailored advice to
-        become a stronger player. <br><br>
-
-        <strong>Not required</strong> but AI analysis requires event details to generate feedback.
+        Share the key decisions and events from your game. The more details you provide,
+        the better AI insights you'll receive.
     </span>
     <form class="frmPlay"
         [formGroup]="frmPlay">

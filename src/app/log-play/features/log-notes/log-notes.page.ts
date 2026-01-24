@@ -1,13 +1,18 @@
-import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef, effect} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { SetNotes } from '../../data-access/log-play/log-play.actions';
-import { LogPlayState } from '../../data-access/log-play/log-play.state';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
+import { NotesReturnService } from './notes.service';
+
+export interface NotesPageConfig {
+    initialValue?: string;
+    returnUrl?: string;
+}
 
 @Component({
     selector: 'app-log-notes',
@@ -27,20 +32,25 @@ import { LogPlayState } from '../../data-access/log-play/log-play.state';
 export class LogNotesPage implements AfterViewInit {
     private fb = inject(FormBuilder);
     private _store = inject(Store);
+    private router = inject(Router);
+    private notesReturnService = inject(NotesReturnService);
+
+    private returnUrl: string;
+    private navigationState: NotesPageConfig | null = null;
 
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
-    protected $selectedLogPlay = this._store.selectSignal(LogPlayState.selectedLogPlay);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     constructor() {
+        this.navigationState = history.state;
+
         this.frmPlay = this.fb.group({
-            comments: ['', []]
+            comments: [this.navigationState?.initialValue || '', []]
         });
 
-        effect(() => {
-            this.frmPlay.controls['comments'].setValue(this.$selectedLogPlay()?.notes as string);
-        });
+        this.returnUrl = this.navigationState?.returnUrl || '';
     }
 
     ngAfterViewInit(): void {
@@ -50,11 +60,13 @@ export class LogNotesPage implements AfterViewInit {
     }
 
     protected handlerSave() {
-        this._store.dispatch(new SetNotes(this.frmPlay.value.comments));
-        window.history.back();
+        const notes = this.frmPlay.value.comments;
+        this.notesReturnService.setNotes(notes);
+
+        this.onBackClickHandler()
     }
 
     protected onBackClickHandler() {
-        window.history.back();
+        this.router.navigate([this.returnUrl], { replaceUrl: true });
     }
 }
