@@ -1,0 +1,5 @@
+<input type="number"
+    [formControl]="control"
+    class="score-input"
+    oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);" />
+<div class="score-label">Enter score</div>

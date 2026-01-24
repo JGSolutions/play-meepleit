@@ -15,6 +15,7 @@ import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
+import { ScoreInput } from '../../../shared/ui/score-input/score-input';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -28,7 +29,8 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
         RouterModule,
         DatePicker,
         ExpansionSelection,
-        FieldButton
+        FieldButton,
+        ScoreInput
     ],
 })
 export class LogScorePage implements OnInit {

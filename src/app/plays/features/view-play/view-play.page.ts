@@ -16,6 +16,7 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
+import { ScoreInput } from '../../../shared/ui/score-input/score-input';
 
 @Component({
     selector: 'app-view-play',
@@ -30,7 +31,8 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
     DatePicker,
     FieldButton,
     ReactiveFormsModule,
-    ToggleOutcome
+    ToggleOutcome,
+    ScoreInput
 ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
@@ -72,7 +74,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         }
 
         if (this.$sessionPlay()?.score !== undefined) {
-            this.scoreControl.setValue(this.$sessionPlay()?.score as number, { emitEvent: false });
+            this.scoreControl.setValue(
+                this.$sessionPlay()?.score as number,
+                { emitEvent: false }
+            );
         }
     }
 

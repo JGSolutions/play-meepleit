@@ -41,13 +41,7 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <div class="score-wrapper">
-        <input type="number"
-            [formControl]="scoreControl"
-            class="score-input"
-            oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);" />
-        <div style="font: var(--mat-sys-body-large); color: var(--mat-sys-on-surface);">Enter score</div>
-    </div>
+    <app-score-input [control]="scoreControl"></app-score-input>
 
     <div>
         <h2 class="section-title">Outcome (click to change)</h2>
