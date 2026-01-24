@@ -9,6 +9,7 @@ import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
+import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
 
 @Component({
@@ -20,7 +21,8 @@ import { orderBy as _orderBy } from 'lodash';
     MatToolbarModule,
     MatIconModule,
     RouterModule,
-    ListPlayItem
+    ListPlayItem,
+    LogoComponent
 ],
 })
 export class ListPlaysPage {

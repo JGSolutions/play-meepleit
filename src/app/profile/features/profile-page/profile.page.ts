@@ -15,6 +15,7 @@ import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '.
 import { map, Observable, shareReplay, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
+import { LogoComponent } from '../../../shared/ui/logo/logo';
 
 @Component({
     selector: 'app-profile-page',
@@ -28,7 +29,8 @@ import { GameItem } from '../../../shared/ui/game-item/game-item';
     RouterLink,
     MatChipsModule,
     StatCardComponent,
-    GameItem
+    GameItem,
+    LogoComponent
 ],
 })
 export class ProfilePage {
