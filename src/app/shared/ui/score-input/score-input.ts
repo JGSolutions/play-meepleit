@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
@@ -8,5 +8,5 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
     imports: [ReactiveFormsModule],
 })
 export class ScoreInput {
-    @Input({ required: true }) control!: FormControl<number | null>;
+    public control = input.required<FormControl<number | null>>();
 }
