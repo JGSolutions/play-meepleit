@@ -110,7 +110,8 @@ export class LogExpansionPage {
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         this.dialogRef = this._dialog.open(LoadingDialog, {
             width: '375px',
-            data: { label: 'Retrieving game information, please wait.' },
+            disableClose: true,
+            data: { label: 'Our AI is retrieving game information, as we don\'t have it yet.' },
             enterAnimationDuration,
             exitAnimationDuration,
         });
