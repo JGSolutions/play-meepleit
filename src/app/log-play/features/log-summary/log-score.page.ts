@@ -16,6 +16,7 @@ import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { ScoreInput } from '../../../shared/ui/score-input/score-input';
+import { filter } from 'rxjs';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -53,6 +54,7 @@ export class LogScorePage implements OnInit {
         this._titleService.setTitle('Log Score');
 
         this.scoreControl.valueChanges.pipe(
+            filter((value) => value !== null),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((value) => {
             this._store.dispatch(new SetSelectedScore(value as number));
@@ -61,9 +63,12 @@ export class LogScorePage implements OnInit {
 
     ngOnInit(): void {
         const notes = this.notesReturnService.getNotes();
+
         if (notes !== null) {
             this._store.dispatch(new SetNotes(notes));
         }
+
+        this.scoreControl.setValue(this.$selectedLogPlay()?.score || null);
     }
 
     protected toggleOutcome(evt: IOutcome) {
