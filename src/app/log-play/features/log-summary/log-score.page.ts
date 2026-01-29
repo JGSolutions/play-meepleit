@@ -19,6 +19,7 @@ import { ScoreInput } from '../../../shared/ui/score-input/score-input';
 import { filter } from 'rxjs';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
+import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -34,7 +35,8 @@ import { IScoringType } from '../../../shared/types/board-game.types';
         DatePicker,
         ExpansionSelection,
         FieldButton,
-        ScoreInput
+        ScoreInput,
+        PlayerItem
     ],
 })
 export class LogScorePage implements OnInit {
