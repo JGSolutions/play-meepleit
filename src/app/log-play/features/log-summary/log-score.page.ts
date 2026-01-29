@@ -17,6 +17,8 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { ScoreInput } from '../../../shared/ui/score-input/score-input';
 import { filter } from 'rxjs';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { IScoringType } from '../../../shared/types/board-game.types';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -25,6 +27,7 @@ import { filter } from 'rxjs';
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
+        MatChipsModule,
         ReactiveFormsModule,
         ToggleOutcome,
         RouterModule,
@@ -42,6 +45,7 @@ export class LogScorePage implements OnInit {
     private notesReturnService = inject(NotesReturnService);
 
     public outcome = IOutcome;
+    public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
 
@@ -98,5 +102,10 @@ export class LogScorePage implements OnInit {
             },
             replaceUrl: true
         });
+    }
+
+    protected toggleCoop(event: MatChipListboxChange) {
+        console.log(event);
+        // this._store.dispatch(new SetSelectedCoop(event.value));
     }
 }

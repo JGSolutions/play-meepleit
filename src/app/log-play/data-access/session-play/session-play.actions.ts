@@ -1,3 +1,4 @@
+import { IScoringType } from "../../../shared/types/board-game.types";
 import { IOutcome } from "../../../shared/types/plays.types";
 
 export class FetchPlay {
@@ -86,6 +87,11 @@ export class SetNotes {
 export class SetSelectedScore {
     static readonly type = '[LogPlay] SetSelectedScore';
     constructor(public score: number) {}
+}
+
+export class SetScoreType {
+    static readonly type = '[LogPlay] SetScoreType';
+    constructor(public scoreType: IScoringType) {}
 }
 
 export class FetchedRecentPlayedGames {

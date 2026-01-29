@@ -13,6 +13,14 @@
 
 <div class="content content-layout"
     style="gap: 6px">
+
+    <mat-chip-listbox (change)="toggleCoop($event)"
+        [selectable]="true"
+        [value]="$selectedLogPlay()?.scoringType">
+        <mat-chip-option [value]="scoringType.POINTS">Scoring</mat-chip-option>
+        <mat-chip-option [value]="scoringType.NO_POINTS">Cooperate</mat-chip-option>
+    </mat-chip-listbox>
+
     <app-expansion-selection [label]="$selectedLogPlay()?.gameName || ''"
         [icon]="'casino'">
     </app-expansion-selection>
