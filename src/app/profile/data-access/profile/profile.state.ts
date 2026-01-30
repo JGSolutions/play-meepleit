@@ -79,6 +79,9 @@ export class ProfileState {
         case EDateFilter.LAST_MONTH:
             dates = previousMonth();
             break;
+        case EDateFilter.MONTH:
+            // dates = previousMonth();
+            break;
         }
 
         return dates;

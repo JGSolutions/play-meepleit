@@ -12,7 +12,7 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
-import { map, Observable, shareReplay, withLatestFrom } from 'rxjs';
+import { combineLatest, map, Observable, shareReplay, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
@@ -54,20 +54,28 @@ export class ProfilePage implements OnInit {
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
     protected _queryFilterDate$: Observable<EDateFilter>;
+    protected _queryMonth$: Observable<string | null>;
 
     constructor() {
         this._titleService.setTitle('Profile');
 
         this.userProfile = this._route.snapshot.data['profile'];
 
+        // ?filter=month&month=january-2026
         this._queryFilterDate$ = this._route.queryParams.pipe(
             map((params) => params['filter']),
             shareReplay({ bufferSize: 1, refCount: true })
         );
 
-        this._queryFilterDate$.pipe(
+        this._queryMonth$ = this._route.queryParams.pipe(
+            map((params) => params['month']),
+            shareReplay({ bufferSize: 1, refCount: true })
+        );
+
+        combineLatest([this._queryFilterDate$, this._queryMonth$]).pipe(
             takeUntilDestroyed(this._destroyRef)
-        ).subscribe((filter) => {
+        ).subscribe(([filter, month]) => {
+            console.log(month, filter);
             this._store.dispatch(new SetDateFilter(filter as EDateFilter));
         });
 
@@ -139,10 +147,10 @@ export class ProfilePage implements OnInit {
         const startDate = new Date(year, month - 1, 1);
         const endDate = new Date(year, month, 0, 23, 59, 59, 999);
 
-        this._store.dispatch([
-            new FetchSessionPlays(this._$authUser()?.uid as string, { startDate, endDate }),
-            new FetchTotalSessionPlaysCount(this._$authUser()?.uid as string)
-        ]);
+        // this._store.dispatch([
+        //     new FetchSessionPlays(this._$authUser()?.uid as string, { startDate, endDate }),
+        //     new FetchTotalSessionPlaysCount(this._$authUser()?.uid as string)
+        // ]);
     }
 
     protected onSelectionChange(event: MatChipListboxChange): void {

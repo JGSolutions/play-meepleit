@@ -24,5 +24,6 @@ export enum EDateFilter {
     SEVEN_DAYS = '7',
     FOURTEEN_DAYS = '14',
     TWENTY_EIGHT_DAYS = '28',
-    LAST_MONTH = 'lastMonth'
+    LAST_MONTH = 'lastMonth',
+    MONTH = 'month'
 }
