@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -33,7 +33,7 @@ import { LogoComponent } from '../../../shared/ui/logo/logo';
     LogoComponent
 ],
 })
-export class ProfilePage implements OnInit {
+export class ProfilePage {
     private _store = inject(Store);
     private _titleService = inject(Title);
     private _route = inject(ActivatedRoute);
@@ -75,8 +75,10 @@ export class ProfilePage implements OnInit {
         combineLatest([this._queryFilterDate$, this._queryMonth$]).pipe(
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([filter, month]) => {
-            console.log(month, filter);
-            this._store.dispatch(new SetDateFilter(filter as EDateFilter));
+            this._store.dispatch(new SetDateFilter(
+                filter as EDateFilter,
+                month as string
+            ));
         });
 
         this._startEndDatesFilter$.pipe(
@@ -88,69 +90,6 @@ export class ProfilePage implements OnInit {
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
             ]);
         });
-    }
-
-    ngOnInit() {
-        this._route.queryParams.subscribe(params => {
-            const monthFilter = params['month-filter'];
-
-            if (monthFilter) {
-                const { month, year } = this._parseMonthFilter(monthFilter);
-
-                if (month && year) {
-                    this._fetchDataForMonth(year, month);
-                }
-            }
-        });
-    }
-
-    private _parseMonthFilter(filter: string): { month: number | null, year: number | null } {
-        // Split by hyphen
-        const parts = filter.toLowerCase().split('-');
-
-        if (parts.length !== 2) {
-        console.error('Invalid month filter format');
-        return { month: null, year: null };
-        }
-
-        const monthStr = parts[0];
-        const yearStr = parts[1];
-
-        // Map full month names to numbers
-        const monthMap: Record<string, number> = {
-        'january': 1,
-        'february': 2,
-        'march': 3,
-        'april': 4,
-        'may': 5,
-        'june': 6,
-        'july': 7,
-        'august': 8,
-        'september': 9,
-        'october': 10,
-        'november': 11,
-        'december': 12
-        };
-
-        const month = monthMap[monthStr];
-        const year = parseInt(yearStr);
-
-        if (!month || isNaN(year)) {
-            console.error('Invalid month or year');
-            return { month: null, year: null };
-        }
-
-        return { month, year };
-    }
-
-    private _fetchDataForMonth(year: number, month: number) {
-        const startDate = new Date(year, month - 1, 1);
-        const endDate = new Date(year, month, 0, 23, 59, 59, 999);
-
-        // this._store.dispatch([
-        //     new FetchSessionPlays(this._$authUser()?.uid as string, { startDate, endDate }),
-        //     new FetchTotalSessionPlaysCount(this._$authUser()?.uid as string)
-        // ]);
     }
 
     protected onSelectionChange(event: MatChipListboxChange): void {
