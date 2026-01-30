@@ -26,7 +26,7 @@
                         </span> -->
                     <div style="display: flex; align-items: center; gap: 3px;">
                         <mat-icon>play_arrow</mat-icon>
-                        <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} plays</span>
+                        <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} total plays</span>
                     </div>
                 </div>
             </div>
@@ -39,21 +39,25 @@
                 [value]="$dateFilter()"
                 [selectable]="true">
                 <mat-chip-option [value]="eDateFilter.SEVEN_DAYS"
-                    [selected]="eDateFilter.SEVEN_DAYS === $dateFilter()">7 days</mat-chip-option>
+                    [selected]="eDateFilter.SEVEN_DAYS === $dateFilter()">7 d</mat-chip-option>
                 <mat-chip-option [value]="eDateFilter.FOURTEEN_DAYS"
-                    [selected]="eDateFilter.FOURTEEN_DAYS === $dateFilter()">14 days</mat-chip-option>
+                    [selected]="eDateFilter.FOURTEEN_DAYS === $dateFilter()">14 d</mat-chip-option>
                 <mat-chip-option [value]="eDateFilter.TWENTY_EIGHT_DAYS"
-                    [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 days</mat-chip-option>
+                    [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 d</mat-chip-option>
                 <mat-chip-option [value]="eDateFilter.LAST_MONTH"
-                    [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Previous month</mat-chip-option>
-
-                <mat-chip-option [value]="eDateFilter.MONTH"
-                    (click)="dp.open()"
-                    [selected]="eDateFilter.MONTH === $dateFilter()">
+                    [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Last month</mat-chip-option>
+                <!-- <mat-chip-option [value]="eDateFilter.MONTH"
+                    (click)="dp.open()">
                     {{ date ? (date | date:'MMM yyyy') : 'Custom' }}
-                </mat-chip-option>
+                </mat-chip-option> -->
             </mat-chip-listbox>
 
+            <!-- <div>Last 7 Days</div>
+            <button matButton="outlined"
+                (click)="dp.open()">
+                <mat-icon>calendar_today</mat-icon>
+                Filter by date
+            </button> -->
             <mat-form-field style="display: none;">
                 <input matInput
                     [matDatepicker]="dp"
