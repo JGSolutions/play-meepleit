@@ -20,8 +20,6 @@ import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
-import { DatePipe } from '@angular/common';
-
 @Component({
     selector: 'app-profile-page',
     templateUrl: './profile.page.html',
@@ -39,8 +37,7 @@ import { DatePipe } from '@angular/common';
     StatCardComponent,
     GameItem,
     LogoComponent,
-    MatInputModule,
-    DatePipe
+    MatInputModule
 ],
 })
 export class ProfilePage {
