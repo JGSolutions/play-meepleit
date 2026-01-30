@@ -46,22 +46,38 @@
                     [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 days</mat-chip-option>
                 <mat-chip-option [value]="eDateFilter.LAST_MONTH"
                     [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Previous month</mat-chip-option>
+
+                <mat-chip-option [value]="eDateFilter.MONTH"
+                    (click)="dp.open()"
+                    [selected]="eDateFilter.MONTH === $dateFilter()">
+                    {{ date ? (date | date:'MMM yyyy') : 'Custom' }}
+                </mat-chip-option>
             </mat-chip-listbox>
+
+            <mat-form-field style="display: none;">
+                <input matInput
+                    [matDatepicker]="dp"
+                    [(ngModel)]="date">
+                <mat-datepicker #dp
+                    startView="year"
+                    (monthSelected)="setMonthAndYear($event, dp)">
+                </mat-datepicker>
+            </mat-form-field>
 
             <!-- Stat cards-->
             <div class="fluid-container">
                 <div class="row">
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [value]="$totalPlaysByFilter()"
-                            [caption2]="'Plays'"
-                            [caption]="'Total plays'">
+                            [caption2]="''"
+                            [caption]="'Plays'">
                         </app-stat-card>
                     </div>
 
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [caption]="'Unique games'"
                             [value]="$groupedSessionPlays()?.length || 0"
-                            [caption2]="'games'">
+                            [caption2]="''">
                         </app-stat-card>
                     </div>
 

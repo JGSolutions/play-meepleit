@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -16,21 +17,30 @@ import { combineLatest, map, Observable, shareReplay, withLatestFrom } from 'rxj
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-profile-page',
     templateUrl: './profile.page.html',
     styleUrls: ['./profile.page.scss'],
+    providers: [provideNativeDateAdapter()],
     imports: [
+    FormsModule,
     MatButtonModule,
     MatToolbarModule,
+    MatDatepickerModule,
     MatIconModule,
     RouterModule,
     RouterLink,
     MatChipsModule,
     StatCardComponent,
     GameItem,
-    LogoComponent
+    LogoComponent,
+    MatInputModule,
+    DatePipe
 ],
 })
 export class ProfilePage {
@@ -50,6 +60,8 @@ export class ProfilePage {
     public $groupedSessionPlays = this._store.selectSignal(ProfileState.groupedSessionPlays);
     public $winningRate = this._store.selectSignal(ProfileState.winningRate);
     public $hIndex = this._store.selectSignal(ProfileState.hIndex);
+
+    date: Date | null = null;
 
     protected userProfile: IProfile;
     protected eDateFilter = EDateFilter;
@@ -101,5 +113,10 @@ export class ProfilePage {
             },
             queryParamsHandling: 'merge'
         });
+    }
+
+    protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
+        this.date = normalizedMonthAndYear;
+        datepicker.close();
     }
 }
