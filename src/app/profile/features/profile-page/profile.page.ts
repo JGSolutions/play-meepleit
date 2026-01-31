@@ -113,11 +113,6 @@ export class ProfilePage {
     //     });
     // }
 
-    // protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
-    //     this.date = normalizedMonthAndYear;
-    //     datepicker.close();
-    // }
-
     protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         this.dialogRef = this._dialog.open(DateFilterDialog, {
             width: '375px',
@@ -129,10 +124,21 @@ export class ProfilePage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
+                const queryParams: Record<string, string | number | boolean | readonly (string | number | boolean)[]> = {
+                    ['filter']: result.filter
+                };
+
+                if (result.filter === EDateFilter.MONTH && result.month) {
+                    const date = new Date(result.month);
+                    const monthName = date.toLocaleString('default', { month: 'long' }).toLowerCase();
+                    const year = date.getFullYear();
+                    queryParams['month'] = `${monthName}-${year}`;
+                }
+
+                this._store.dispatch(new SetDateFilter(result.filter, queryParams['month'] as string));
+
                 this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
-                    queryParams: {
-                        ['filter']: result
-                    },
+                    queryParams,
                     queryParamsHandling: 'merge'
                 });
             }

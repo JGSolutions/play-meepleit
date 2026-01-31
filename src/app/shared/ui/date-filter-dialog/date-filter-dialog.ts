@@ -3,12 +3,27 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatListModule } from '@angular/material/list';
 import { EDateFilter } from '../../../profile/data-access/profile/profile.types';
 import { MatButtonModule } from '@angular/material/button';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 @Component({
     selector: 'app-date-filter-dialog',
     styleUrl: 'date-filter-dialog.scss',
     templateUrl: 'date-filter-dialog.html',
-    imports: [MatDialogModule, MatListModule, MatButtonModule]
+    imports: [
+        MatDialogModule,
+        MatListModule,
+        MatButtonModule,
+        MatDatepickerModule,
+        MatFormFieldModule,
+        MatInputModule,
+        FormsModule,
+        ReactiveFormsModule
+    ],
+    providers: [provideNativeDateAdapter()]
 })
 export class DateFilterDialog {
     readonly dialogRef = inject(MatDialogRef<DateFilterDialog>);
@@ -22,12 +37,29 @@ export class DateFilterDialog {
     ];
 
     protected selectedFilter: EDateFilter | null = null;
+    protected dateControl = new FormControl<Date | null>(null);
+
+    protected readonly EDateFilter = EDateFilter;
 
     // eslint-disable-next-line @angular-eslint/prefer-inject
     constructor(@Inject(MAT_DIALOG_DATA) public data: { label: string }) { }
 
+    protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
+        this.dateControl.setValue(normalizedMonthAndYear);
+        datepicker.close();
+    }
+
     protected apply() {
-        this.dialogRef.close(this.selectedFilter);
+        if (this.selectedFilter === EDateFilter.MONTH) {
+            this.dialogRef.close({
+                filter: this.selectedFilter,
+                month: this.dateControl.value
+            });
+        } else {
+            this.dialogRef.close({
+                filter: this.selectedFilter
+            });
+        }
     }
 
     protected cancel() {

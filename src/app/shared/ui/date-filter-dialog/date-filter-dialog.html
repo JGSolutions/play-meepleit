@@ -8,11 +8,32 @@
         </mat-list-option>
         }
     </mat-selection-list>
+
+    @if (selectedFilter === EDateFilter.MONTH) {
+    <div class="date-picker-container"
+        style="margin-top: 1rem; padding: 0 16px;">
+        <mat-form-field appearance="outline"
+            style="width: 100%;">
+            <mat-label>Choose Month and Year</mat-label>
+            <input matInput
+                [matDatepicker]="dp"
+                [formControl]="dateControl"
+                readonly>
+            <mat-datepicker-toggle matIconSuffix
+                [for]="dp"></mat-datepicker-toggle>
+            <mat-datepicker #dp
+                startView="multi-year"
+                (monthSelected)="setMonthAndYear($event, dp)"
+                panelClass="example-month-picker">
+            </mat-datepicker>
+        </mat-form-field>
+    </div>
+    }
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <button mat-button
         (click)="cancel()">Cancel</button>
     <button mat-button
         (click)="apply()"
-        [disabled]="!selectedFilter">Apply</button>
+        [disabled]="!selectedFilter || (selectedFilter === EDateFilter.MONTH && !dateControl.value)">Apply</button>
 </mat-dialog-actions>
