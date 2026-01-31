@@ -126,5 +126,16 @@ export class ProfilePage {
             enterAnimationDuration,
             exitAnimationDuration,
         });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
+                    queryParams: {
+                        ['filter']: result
+                    },
+                    queryParamsHandling: 'merge'
+                });
+            }
+        });
     }
 }
