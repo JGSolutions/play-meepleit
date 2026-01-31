@@ -118,19 +118,20 @@ export class ProfilePage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                const queryParams: Record<string, string | number | boolean | readonly (string | number | boolean)[] | null> = {
-                    ['filter']: result.filter
+                const queryParams: { filter: string; month?: string | null } = {
+                    filter: result.filter
                 };
 
                 if (result.filter === EDateFilter.MONTH && result.month) {
                     const date = new Date(result.month);
                     const monthName = date.toLocaleString('default', { month: 'long' }).toLowerCase();
                     const year = date.getFullYear();
-                    queryParams['month'] = `${monthName}-${year}`;
+                    queryParams.month = `${monthName}-${year}`;
                 } else {
-                    queryParams['month'] = null;
+                    queryParams.month = null;
                 }
-                this._store.dispatch(new SetDateFilter(result.filter, queryParams['month'] as string));
+
+                this._store.dispatch(new SetDateFilter(result.filter, queryParams.month || undefined));
 
                 this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
                     queryParams,
