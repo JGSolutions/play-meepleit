@@ -97,7 +97,6 @@ export class ProfilePage {
             withLatestFrom(this._authUser$),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([dates, authUser]) => {
-            console.log('dates: ', dates);
             this._store.dispatch([
                 new FetchSessionPlays(authUser?.uid as string, dates),
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
@@ -119,7 +118,7 @@ export class ProfilePage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                const queryParams: Record<string, string | number | boolean | readonly (string | number | boolean)[]> = {
+                const queryParams: Record<string, string | number | boolean | readonly (string | number | boolean)[] | null> = {
                     ['filter']: result.filter
                 };
 
@@ -128,6 +127,8 @@ export class ProfilePage {
                     const monthName = date.toLocaleString('default', { month: 'long' }).toLowerCase();
                     const year = date.getFullYear();
                     queryParams['month'] = `${monthName}-${year}`;
+                } else {
+                    queryParams['month'] = null;
                 }
                 this._store.dispatch(new SetDateFilter(result.filter, queryParams['month'] as string));
 
