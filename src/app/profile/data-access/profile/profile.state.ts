@@ -59,7 +59,10 @@ export class ProfileState {
         return Math.round((_sumBy(sessionPlays, e => e.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
     }
 
-    @Selector([ProfileState.selectors.dateFilter, ProfileState.selectors.month])
+    @Selector([
+        ProfileState.selectors.dateFilter,
+        ProfileState.selectors.month
+    ])
     static startEndDatesFilter(dateFilter: string, month?: string): IStartEndDateFilter {
         let dates: IStartEndDateFilter = {
             start: new Date('2000-01-01'),
@@ -105,7 +108,7 @@ export class ProfileState {
     @Action(FetchSessionPlays)
     async fetchSessionPlays(ctx: StateContext<ProfileStateModel>, { authUserId, dates }: FetchSessionPlays) {
         const plays = await this._sessionPlayService.getSessionPlaysForUser(authUserId, dates);
-
+        // console.log(plays);
         return ctx.patchState({
             sessionPlays: plays,
         });

@@ -12,7 +12,7 @@ import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
-import { combineLatest, map, Observable, shareReplay, withLatestFrom } from 'rxjs';
+import { combineLatest, map, Observable, shareReplay, take, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
@@ -84,6 +84,7 @@ export class ProfilePage {
         );
 
         combineLatest([this._queryFilterDate$, this._queryMonth$]).pipe(
+            take(1),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([filter, month]) => {
             this._store.dispatch(new SetDateFilter(
@@ -96,6 +97,7 @@ export class ProfilePage {
             withLatestFrom(this._authUser$),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([dates, authUser]) => {
+            console.log('dates: ', dates);
             this._store.dispatch([
                 new FetchSessionPlays(authUser?.uid as string, dates),
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
@@ -127,7 +129,6 @@ export class ProfilePage {
                     const year = date.getFullYear();
                     queryParams['month'] = `${monthName}-${year}`;
                 }
-                console.log(result);
                 this._store.dispatch(new SetDateFilter(result.filter, queryParams['month'] as string));
 
                 this._router.navigate(['/', 'profile', this._$authUser()?.uid], {

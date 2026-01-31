@@ -45,6 +45,10 @@ export class DateFilterDialog {
 
     // eslint-disable-next-line @angular-eslint/prefer-inject
     constructor(@Inject(MAT_DIALOG_DATA) public data: IDialogFilter) {
+        if (data.dateFilter) {
+            this.selectedFilter = data.dateFilter;
+        }
+
         if (data.month) {
             const { month, year } = parseMonthFilter(data.month);
             if (month && year) {
