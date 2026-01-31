@@ -8,6 +8,7 @@ import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { IDialogFilter } from './dialog-filter.types';
 
 @Component({
     selector: 'app-date-filter-dialog',
@@ -42,7 +43,7 @@ export class DateFilterDialog {
     protected readonly EDateFilter = EDateFilter;
 
     // eslint-disable-next-line @angular-eslint/prefer-inject
-    constructor(@Inject(MAT_DIALOG_DATA) public data: { label: string }) { }
+    constructor(@Inject(MAT_DIALOG_DATA) public data: IDialogFilter) { }
 
     protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
         this.dateControl.setValue(normalizedMonthAndYear);

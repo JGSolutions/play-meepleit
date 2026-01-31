@@ -106,7 +106,10 @@ export class ProfilePage {
         this.dialogRef = this._dialog.open(DateFilterDialog, {
             width: '375px',
             disableClose: true,
-            data: { label: 'Our AI is retrieving game information, as we don\'t have it yet.' },
+            data: {
+                dateFilter: this.$dateFilter(),
+                // month: this.$month()
+            },
             enterAnimationDuration,
             exitAnimationDuration,
         });
