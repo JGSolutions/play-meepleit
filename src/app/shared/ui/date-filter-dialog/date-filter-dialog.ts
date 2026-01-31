@@ -34,8 +34,9 @@ export class DateFilterDialog {
         { label: 'Last 7 Days', value: EDateFilter.SEVEN_DAYS },
         { label: 'Last 14 Days', value: EDateFilter.FOURTEEN_DAYS },
         { label: 'Last 28 Days', value: EDateFilter.TWENTY_EIGHT_DAYS },
-        { label: 'Last Month', value: EDateFilter.LAST_MONTH },
-        { label: 'Custom', value: EDateFilter.MONTH },
+        { label: 'Last 3 Months', value: EDateFilter.LAST_3_MONTHS },
+        { label: 'Last 6 Months', value: EDateFilter.LAST_6_MONTHS },
+        { label: 'Custom Month', value: EDateFilter.MONTH },
     ];
 
     protected selectedFilter: EDateFilter | null = null;

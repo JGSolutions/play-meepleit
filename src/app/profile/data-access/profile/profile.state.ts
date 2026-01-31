@@ -4,7 +4,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
-import { fetchDataForMonth, parseMonthFilter, previousDays, previousMonth } from '../../../shared/utils/date.utls';
+import { fetchDataForMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
@@ -79,8 +79,11 @@ export class ProfileState {
         case EDateFilter.TWENTY_EIGHT_DAYS:
             dates = previousDays(28);
             break;
-        case EDateFilter.LAST_MONTH:
-            dates = previousMonth();
+        case EDateFilter.LAST_3_MONTHS:
+            dates = previousDays(90);
+            break;
+        case EDateFilter.LAST_6_MONTHS:
+            dates = previousDays(180);
             break;
         case EDateFilter.MONTH: {
             if (!month) {

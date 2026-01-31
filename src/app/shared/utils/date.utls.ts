@@ -15,22 +15,6 @@ export const previousDays = (days: number): { start: Date, end: Date } => {
     return { start: startDate, end: new Date() };
 }
 
-export const previousMonth = (): { start: Date, end: Date } => {
-    // Get current date
-    const now = new Date();
-
-    // Get first day of current month (May 1, 2025)
-    const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-    // Get first day of previous month (April 1, 2025)
-    const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-
-    return {
-        start: startOfLastMonth,
-        end: startOfThisMonth
-    };
-}
-
 export const previousMonthNameOnly = (): string => {
     const now = new Date();
     const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
