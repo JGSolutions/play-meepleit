@@ -9,13 +9,12 @@
         </mat-list-option>
         }
     </mat-selection-list>
-
-    @if (selectedFilter === EDateFilter.MONTH) {
+    @if (selectedFilter === EDateFilter.MONTH || data.dateFilter === EDateFilter.MONTH) {
     <div class="date-picker-container"
         style="margin-top: 1rem; padding: 0 16px;">
         <mat-form-field appearance="outline"
             style="width: 100%;">
-            <mat-label>Choose Month and Year</mat-label>
+            <mat-label>Select Month and Year</mat-label>
             <input matInput
                 [matDatepicker]="dp"
                 [formControl]="dateControl"
