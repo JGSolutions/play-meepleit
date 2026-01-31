@@ -50,6 +50,7 @@ export class ProfilePage {
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $queryParamMonth = this._store.selectSignal(ProfileState.selectors.month);
+    public $selectedDateLabel = this._store.selectSignal(ProfileState.selectedDateLabel);
     public $sessionPlays = this._store.selectSignal(ProfileState.selectors.sessionPlays);
     public $totalSessionPlaysCount = this._store.selectSignal(ProfileState.selectors.totalSessionPlaysCount);
     public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
@@ -88,8 +89,8 @@ export class ProfilePage {
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(([filter, month]) => {
             this._store.dispatch(new SetDateFilter(
-                filter as EDateFilter,
-                month as string
+                filter ? filter as EDateFilter : EDateFilter.SEVEN_DAYS,
+                month ? month : undefined
             ));
         });
 

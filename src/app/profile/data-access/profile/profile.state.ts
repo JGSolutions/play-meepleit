@@ -100,6 +100,46 @@ export class ProfileState {
         return dates;
     }
 
+    @Selector([
+        ProfileState.selectors.dateFilter,
+        ProfileState.selectors.month
+    ])
+    static selectedDateLabel(dateFilter: string, month?: string): string {
+        let dateLabel = 'All';
+
+        switch(dateFilter) {
+        case EDateFilter.SEVEN_DAYS:
+            dateLabel = 'Last 7 days';
+            break;
+        case EDateFilter.FOURTEEN_DAYS:
+            dateLabel = 'Last 14 days';
+            break;
+        case EDateFilter.TWENTY_EIGHT_DAYS:
+            dateLabel = 'Last 28 days';
+            break;
+        case EDateFilter.LAST_3_MONTHS:
+            dateLabel = 'Last 3 months';
+            break;
+        case EDateFilter.LAST_6_MONTHS:
+            dateLabel = 'Last 6 months';
+            break;
+        case EDateFilter.MONTH: {
+            if (!month) {
+                break;
+            }
+            const parsedDates = parseMonthFilter(month);
+            // if (parsedDates.year && parsedDates.month) {
+            //     dateLabel = fetchDataForMonth(parsedDates.year, parsedDates.month);
+            // }
+
+            dateLabel = `${parsedDates.year} ${parsedDates.month}`;
+            break;
+        }
+        }
+
+        return dateLabel;
+    }
+
     @Action(SetDateFilter)
     _setDateFilter(ctx: StateContext<ProfileStateModel>, { filter, month }: SetDateFilter) {
         return ctx.patchState({
