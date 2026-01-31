@@ -102,17 +102,6 @@ export class ProfilePage {
         });
     }
 
-    // protected onSelectionChange(event: MatChipListboxChange): void {
-    //     this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
-
-    //     this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
-    //         queryParams: {
-    //             ['filter']: event.value
-    //         },
-    //         queryParamsHandling: 'merge'
-    //     });
-    // }
-
     protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         this.dialogRef = this._dialog.open(DateFilterDialog, {
             width: '375px',
@@ -134,7 +123,7 @@ export class ProfilePage {
                     const year = date.getFullYear();
                     queryParams['month'] = `${monthName}-${year}`;
                 }
-
+                console.log(result);
                 this._store.dispatch(new SetDateFilter(result.filter, queryParams['month'] as string));
 
                 this._router.navigate(['/', 'profile', this._$authUser()?.uid], {

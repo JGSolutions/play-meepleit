@@ -80,8 +80,13 @@ export class ProfileState {
             dates = previousMonth();
             break;
         case EDateFilter.MONTH: {
-            const parsedDates = parseMonthFilter(month as string);
-            dates = fetchDataForMonth(parsedDates.year!, parsedDates.month!);
+            if (!month) {
+                break;
+            }
+            const parsedDates = parseMonthFilter(month);
+            if (parsedDates.year && parsedDates.month) {
+                dates = fetchDataForMonth(parsedDates.year, parsedDates.month);
+            }
             break;
         }
         }
