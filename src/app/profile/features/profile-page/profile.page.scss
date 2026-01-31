@@ -52,3 +52,14 @@
     width: 64px;
     height: 64px;
 }
+
+.date-filter {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-label {
+    font: var(--mat-sys-title-large);
+}

@@ -35,7 +35,7 @@
 
     <div class="sub-content">
         <div class="profile-stats">
-            <mat-chip-listbox (change)="onSelectionChange($event)"
+            <!-- <mat-chip-listbox (change)="onSelectionChange($event)"
                 [value]="$dateFilter()"
                 [selectable]="true">
                 <mat-chip-option [value]="eDateFilter.SEVEN_DAYS"
@@ -46,19 +46,20 @@
                     [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 d</mat-chip-option>
                 <mat-chip-option [value]="eDateFilter.LAST_MONTH"
                     [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Last month</mat-chip-option>
-                <!-- <mat-chip-option [value]="eDateFilter.MONTH"
+                <mat-chip-option [value]="eDateFilter.MONTH"
                     (click)="dp.open()">
                     {{ date ? (date | date:'MMM yyyy') : 'Custom' }}
-                </mat-chip-option> -->
-            </mat-chip-listbox>
-
-            <!-- <div>Last 7 Days</div>
-            <button matButton="outlined"
-                (click)="dp.open()">
-                <mat-icon>calendar_today</mat-icon>
-                Filter by date
-            </button> -->
-            <mat-form-field style="display: none;">
+                </mat-chip-option>
+            </mat-chip-listbox> -->
+            <div class="date-filter">
+                <div class="filter-label">Last 7 Days</div>
+                <button matButton="outlined"
+                    (click)="openDateFilterDialog('200ms', '200ms')">
+                    <mat-icon>calendar_today</mat-icon>
+                    Filter by date
+                </button>
+            </div>
+            <!-- <mat-form-field style="display: none;">
                 <input matInput
                     [matDatepicker]="dp"
                     [(ngModel)]="date">
@@ -66,7 +67,7 @@
                     startView="year"
                     (monthSelected)="setMonthAndYear($event, dp)">
                 </mat-datepicker>
-            </mat-form-field>
+            </mat-form-field> -->
 
             <!-- Stat cards-->
             <div class="fluid-container">

@@ -9,7 +9,6 @@ import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/route
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
 import { StatCardComponent } from '../../ui/stat-card/stat-card';
-import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
@@ -18,8 +17,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
-import { MatInputModule } from '@angular/material/input';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-filter-dialog';
+
 @Component({
     selector: 'app-profile-page',
     templateUrl: './profile.page.html',
@@ -29,15 +29,12 @@ import { MatInputModule } from '@angular/material/input';
     FormsModule,
     MatButtonModule,
     MatToolbarModule,
-    MatDatepickerModule,
     MatIconModule,
     RouterModule,
     RouterLink,
-    MatChipsModule,
     StatCardComponent,
     GameItem,
     LogoComponent,
-    MatInputModule
 ],
 })
 export class ProfilePage {
@@ -46,6 +43,7 @@ export class ProfilePage {
     private _route = inject(ActivatedRoute);
     private _router = inject(Router);
     private _destroyRef = inject(DestroyRef);
+    private _dialog = inject(MatDialog);
 
     private _authUser$ = this._store.select(UserState.profile);
     private _$authUser = this._store.selectSignal(UserState.profile);
@@ -64,6 +62,9 @@ export class ProfilePage {
     protected eDateFilter = EDateFilter;
     protected _queryFilterDate$: Observable<EDateFilter>;
     protected _queryMonth$: Observable<string | null>;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    protected dialogRef!: MatDialogRef<DateFilterDialog, any>;
 
     constructor() {
         this._titleService.setTitle('Profile');
@@ -101,19 +102,29 @@ export class ProfilePage {
         });
     }
 
-    protected onSelectionChange(event: MatChipListboxChange): void {
-        this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
+    // protected onSelectionChange(event: MatChipListboxChange): void {
+    //     this._store.dispatch(new SetDateFilter(event.value as EDateFilter));
 
-        this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
-            queryParams: {
-                ['filter']: event.value
-            },
-            queryParamsHandling: 'merge'
+    //     this._router.navigate(['/', 'profile', this._$authUser()?.uid], {
+    //         queryParams: {
+    //             ['filter']: event.value
+    //         },
+    //         queryParamsHandling: 'merge'
+    //     });
+    // }
+
+    // protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
+    //     this.date = normalizedMonthAndYear;
+    //     datepicker.close();
+    // }
+
+    protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        this.dialogRef = this._dialog.open(DateFilterDialog, {
+            width: '375px',
+            disableClose: true,
+            data: { label: 'Our AI is retrieving game information, as we don\'t have it yet.' },
+            enterAnimationDuration,
+            exitAnimationDuration,
         });
-    }
-
-    protected setMonthAndYear(normalizedMonthAndYear: Date, datepicker: MatDatepicker<Date>) {
-        this.date = normalizedMonthAndYear;
-        datepicker.close();
     }
 }
