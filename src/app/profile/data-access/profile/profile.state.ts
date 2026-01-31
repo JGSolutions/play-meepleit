@@ -4,7 +4,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
-import { fetchDataForMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
+import { fetchDataForMonth, formatMonthYearLabel, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
@@ -127,12 +127,7 @@ export class ProfileState {
             if (!month) {
                 break;
             }
-            const parsedDates = parseMonthFilter(month);
-            // if (parsedDates.year && parsedDates.month) {
-            //     dateLabel = fetchDataForMonth(parsedDates.year, parsedDates.month);
-            // }
-
-            dateLabel = `${parsedDates.year} ${parsedDates.month}`;
+            dateLabel = formatMonthYearLabel(month);
             break;
         }
         }

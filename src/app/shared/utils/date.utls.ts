@@ -61,6 +61,17 @@ export const parseMonthFilter = (filter: string): { month: number | null, year: 
     return { month, year };
 };
 
+export const formatMonthYearLabel = (input: string): string => {
+    if (!input) return '';
+
+    const [month, year] = input.split('-');
+
+    const formattedMonth =
+        month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+
+    return `${formattedMonth} ${year}`;
+}
+
 export const fetchDataForMonth = (year: number, month: number) => {
     const startDate = new Date(year, month - 1, 1);
     const endDate = new Date(year, month, 0, 23, 59, 59, 999);
