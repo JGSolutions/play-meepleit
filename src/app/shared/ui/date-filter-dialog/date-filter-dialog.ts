@@ -46,6 +46,10 @@ export class DateFilterDialog {
     protected selectedFilter: EDateFilter | null = null;
     protected dateControl = new FormControl<Date | null>(null);
 
+    // Add min/max date restrictions
+    protected minDate = new Date(2020, 0, 1);  // January 2020
+    protected maxDate = new Date(); // Current date to disable future selection
+
     protected readonly EDateFilter = EDateFilter;
 
     // eslint-disable-next-line @angular-eslint/prefer-inject
