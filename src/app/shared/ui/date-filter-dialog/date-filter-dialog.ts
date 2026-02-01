@@ -7,7 +7,8 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { provideNativeDateAdapter } from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { CustomDateAdapter, MY_FORMATS } from './custom-date-adapter';
 import { IDialogFilter } from './dialog-filter.types';
 import { parseMonthFilter } from '../../utils/date.utls';
 
@@ -25,7 +26,10 @@ import { parseMonthFilter } from '../../utils/date.utls';
         FormsModule,
         ReactiveFormsModule
     ],
-    providers: [provideNativeDateAdapter()]
+    providers: [
+        { provide: DateAdapter, useClass: CustomDateAdapter },
+        { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
+    ]
 })
 export class DateFilterDialog {
     readonly dialogRef = inject(MatDialogRef<DateFilterDialog>);
