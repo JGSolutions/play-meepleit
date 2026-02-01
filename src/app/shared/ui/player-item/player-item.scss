@@ -5,6 +5,21 @@
     width: 100%;
 }
 
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+
+    .name {
+        font: var(--mat-sys-body-large);
+    }
+
+    .personal-best {
+        font: var(--mat-sys-body-medium);
+    }
+}
+
 .input {
     border: none;
     border-bottom: 1px solid var(--mat-sys-primary);
