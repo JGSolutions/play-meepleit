@@ -52,8 +52,15 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <app-score-input [control]="scoreControl"></app-score-input>
-    <app-player-item></app-player-item>
+    <!-- <app-score-input [control]="scoreControl"></app-score-input> -->
+
+    <section>
+        <h2 class="section-title">Your Score</h2>
+        <app-player-item [name]="'Jerry Gagliano (You)'"
+            [personalBest]="78"
+            [score]="45"></app-player-item>
+    </section>
+
     <div>
         <h2 class="section-title">Outcome (click to change)</h2>
         <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"

@@ -9,4 +9,6 @@ import { MonogramComponent } from '../monogram/monogram';
 })
 export class PlayerItem {
     public name = input<string>('');
+    public personalBest = input<number | null>(null);
+    public score = input<number | null>(null);
 }

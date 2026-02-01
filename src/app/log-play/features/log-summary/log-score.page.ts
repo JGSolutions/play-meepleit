@@ -15,7 +15,6 @@ import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
-import { ScoreInput } from '../../../shared/ui/score-input/score-input';
 import { filter } from 'rxjs';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -35,7 +34,6 @@ import { PlayerItem } from '../../../shared/ui/player-item/player-item';
         DatePicker,
         ExpansionSelection,
         FieldButton,
-        ScoreInput,
         PlayerItem
     ],
 })

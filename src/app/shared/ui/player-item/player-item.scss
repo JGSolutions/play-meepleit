@@ -1,4 +1,18 @@
 :host {
     display: flex;
     align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.input {
+    border: none;
+    border-bottom: 1px solid var(--mat-sys-primary);
+    background: transparent;
+    outline: none;
+    padding: 10px;
+    width: 3ch;
+    max-width: 3ch;
+    text-align: center;
+    font: var(--mat-sys-title-large);
 }
