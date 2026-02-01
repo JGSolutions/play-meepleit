@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, HostListener } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -43,5 +43,35 @@ export class ListPlaysPage {
 
     protected onItemClickHandler(id: string) {
         console.log(id);
+    }
+
+    /* Scroll Behavior */
+    public isToolbarHidden = false;
+    private _lastScrollTop = 0;
+    private _scrollThreshold = 50; // Minimum scroll amount to change state
+
+    @HostListener('window:scroll')
+    protected onWindowScroll() {
+        const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+        // Don't do anything if we haven't scrolled enough or are at the top
+        if (Math.abs(currentScroll - this._lastScrollTop) <= 10) return;
+
+        // At the very top, always show
+        if (currentScroll <= 0) {
+            this.isToolbarHidden = false;
+            this._lastScrollTop = 0;
+            return;
+        }
+
+        if (currentScroll > this._lastScrollTop) {
+            // Scrolling Down
+            this.isToolbarHidden = true;
+        } else {
+            // Scrolling Up
+            this.isToolbarHidden = false;
+        }
+
+        this._lastScrollTop = currentScroll;
     }
 }

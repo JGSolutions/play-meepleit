@@ -3,10 +3,28 @@
     display: block;
 }
 
+.app-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+}
+
+.app-toolbar.toolbar-hidden {
+    transform: translateY(-100%);
+}
+
+.content {
+    padding-top: 64px; // Initial toolbar height
+}
+
 .add-new-button {
     position: fixed;
     bottom: 40px;
     right: 16px;
+    z-index: 1000;
 }
 
 .profile-btn {
