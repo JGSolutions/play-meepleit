@@ -26,7 +26,6 @@ import { NavYearHeader } from './nav-year-header/nav-year-header';
         MatInputModule,
         FormsModule,
         ReactiveFormsModule,
-        NavYearHeader
     ],
     providers: [
         { provide: DateAdapter, useClass: CustomDateAdapter },
