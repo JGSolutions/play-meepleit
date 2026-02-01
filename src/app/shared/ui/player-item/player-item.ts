@@ -1,4 +1,4 @@
-import { Component, effect, input, output } from '@angular/core';
+import { Component, computed, effect, input, output } from '@angular/core';
 import { MonogramComponent } from '../monogram/monogram';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -18,7 +18,11 @@ export class PlayerItem {
         Validators.max(999)
     ]);
 
-    scoreChange = output<number>();
+    public scoreChange = output<number>();
+
+    public $firstCharacter = computed(() => {
+        return this.name().charAt(0).toUpperCase();
+    });
 
     constructor() {
         effect(() => {
