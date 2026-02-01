@@ -26,8 +26,22 @@
     background: transparent;
     outline: none;
     padding: 10px;
-    width: 3ch;
-    max-width: 3ch;
+    width: 4ch;
+    max-width: 4ch;
     text-align: center;
     font: var(--mat-sys-title-large);
+
+        /* Chrome, Safari, Edge, Opera */
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    &[type="number"] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
 }

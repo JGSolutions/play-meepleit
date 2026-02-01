@@ -55,6 +55,7 @@
         <h2 class="section-title">Your Score</h2>
         <div style="display: flex; flex-direction: column; gap: 16px">
             <app-player-item [name]="'Jerry Gagliano (You)'"
+                [disableInput]="false"
                 (scoreChange)="handleScoreChange($event)"
                 [score]="$selectedLogPlay()?.score ?? null"></app-player-item>
             <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"
