@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, effect, input, output } from '@angular/core';
 import { MonogramComponent } from '../monogram/monogram';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -21,6 +21,10 @@ export class PlayerItem {
     scoreChange = output<number>();
 
     constructor() {
+        effect(() => {
+            this.scoreControl.setValue(this.score(), { emitEvent: false });
+        });
+
         this.scoreControl.valueChanges.subscribe((value) => {
             this.scoreChange.emit(value as number);
         });
