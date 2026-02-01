@@ -11,6 +11,7 @@ import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { CustomDateAdapter, MY_FORMATS } from './custom-date-adapter';
 import { IDialogFilter } from './dialog-filter.types';
 import { parseMonthFilter } from '../../utils/date.utls';
+import { NavYearHeader } from './nav-year-header/nav-year-header';
 
 @Component({
     selector: 'app-date-filter-dialog',
@@ -24,7 +25,8 @@ import { parseMonthFilter } from '../../utils/date.utls';
         MatFormFieldModule,
         MatInputModule,
         FormsModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        NavYearHeader
     ],
     providers: [
         { provide: DateAdapter, useClass: CustomDateAdapter },
@@ -33,6 +35,7 @@ import { parseMonthFilter } from '../../utils/date.utls';
 })
 export class DateFilterDialog {
     readonly dialogRef = inject(MatDialogRef<DateFilterDialog>);
+    readonly yearHeader = NavYearHeader;
 
     protected options = [
         { label: 'Last 7 Days', value: EDateFilter.SEVEN_DAYS },

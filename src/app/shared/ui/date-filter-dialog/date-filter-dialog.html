@@ -25,6 +25,7 @@
                 [for]="dp"></mat-datepicker-toggle>
             <mat-datepicker #dp
                 startView="year"
+                [calendarHeaderComponent]="yearHeader"
                 (monthSelected)="setMonthAndYear($event, dp)"
                 panelClass="example-month-picker">
             </mat-datepicker>
