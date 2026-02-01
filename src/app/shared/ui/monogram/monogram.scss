@@ -2,9 +2,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background-color: var(--mat-primary);
-    color: var(--mat-primary-contrast);
+    background-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary-container);
+}
+
+.letter {
+    font: var(--mat-sys-title-medium);
 }
