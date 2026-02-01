@@ -6,6 +6,8 @@
 @use '@angular/material' as mat;
 
 html {
+    scroll-behavior: smooth;
+
     @include mat.theme((color: (
         primary: mat.$red-palette,
         tertiary: mat.$rose-palette
