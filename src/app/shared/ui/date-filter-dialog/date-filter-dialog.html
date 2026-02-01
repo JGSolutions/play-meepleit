@@ -12,13 +12,13 @@
     @if (selectedFilter === EDateFilter.MONTH || data.dateFilter === EDateFilter.MONTH) {
     <div class="date-picker-container"
         style="margin-top: 1rem; padding: 0 16px;">
-        <mat-form-field appearance="outline"
-            style="width: 100%;">
-            <mat-label>Select Month and Year</mat-label>
+
+        <mat-form-field>
+            <mat-label>Month and Year</mat-label>
             <input matInput
                 [matDatepicker]="dp"
-                [formControl]="dateControl"
-                readonly>
+                [formControl]="dateControl">
+            <mat-hint>MM/YYYY</mat-hint>
             <mat-datepicker-toggle matIconSuffix
                 [for]="dp"></mat-datepicker-toggle>
             <mat-datepicker #dp
@@ -27,6 +27,7 @@
                 panelClass="example-month-picker">
             </mat-datepicker>
         </mat-form-field>
+
     </div>
     }
 </mat-dialog-content>
