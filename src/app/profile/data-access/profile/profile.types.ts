@@ -4,6 +4,7 @@ import { Timestamp } from "@angular/fire/firestore";
 export interface ProfileStateModel {
     sessionPlays: ILogPlay[] | undefined;
     dateFilter: EDateFilter;
+    month: string | undefined;
     totalSessionPlaysCount: number | undefined;
 }
 export interface IStartEndDateFilter {
@@ -24,5 +25,7 @@ export enum EDateFilter {
     SEVEN_DAYS = '7',
     FOURTEEN_DAYS = '14',
     TWENTY_EIGHT_DAYS = '28',
-    LAST_MONTH = 'lastMonth'
+    LAST_3_MONTHS = '90',
+    LAST_6_MONTHS = '180',
+    MONTH = 'month'
 }

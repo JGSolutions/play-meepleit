@@ -11,5 +11,5 @@ export class FetchTotalSessionPlaysCount {
 
 export class SetDateFilter {
     static readonly type = '[Profile] SetDateFilter';
-    constructor(public filter: EDateFilter) { }
+    constructor(public filter: EDateFilter, public month?: string) { }
 }

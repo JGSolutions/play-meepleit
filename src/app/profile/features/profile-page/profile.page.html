@@ -26,7 +26,7 @@
                         </span> -->
                     <div style="display: flex; align-items: center; gap: 3px;">
                         <mat-icon>play_arrow</mat-icon>
-                        <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} plays</span>
+                        <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} total plays</span>
                     </div>
                 </div>
             </div>
@@ -35,33 +35,29 @@
 
     <div class="sub-content">
         <div class="profile-stats">
-            <mat-chip-listbox (change)="onSelectionChange($event)"
-                [value]="$dateFilter()"
-                [selectable]="true">
-                <mat-chip-option [value]="eDateFilter.SEVEN_DAYS"
-                    [selected]="eDateFilter.SEVEN_DAYS === $dateFilter()">7 days</mat-chip-option>
-                <mat-chip-option [value]="eDateFilter.FOURTEEN_DAYS"
-                    [selected]="eDateFilter.FOURTEEN_DAYS === $dateFilter()">14 days</mat-chip-option>
-                <mat-chip-option [value]="eDateFilter.TWENTY_EIGHT_DAYS"
-                    [selected]="eDateFilter.TWENTY_EIGHT_DAYS === $dateFilter()">28 days</mat-chip-option>
-                <mat-chip-option [value]="eDateFilter.LAST_MONTH"
-                    [selected]="eDateFilter.LAST_MONTH === $dateFilter()">Previous month</mat-chip-option>
-            </mat-chip-listbox>
+            <div class="date-filter">
+                <div class="filter-label">{{ $selectedDateLabel() }}</div>
+                <button matButton="outlined"
+                    (click)="openDateFilterDialog('200ms', '200ms')">
+                    <mat-icon>calendar_today</mat-icon>
+                    Filter
+                </button>
+            </div>
 
             <!-- Stat cards-->
             <div class="fluid-container">
                 <div class="row">
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [value]="$totalPlaysByFilter()"
-                            [caption2]="'Plays'"
-                            [caption]="'Total plays'">
+                            [caption2]="''"
+                            [caption]="'Plays'">
                         </app-stat-card>
                     </div>
 
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [caption]="'Unique games'"
                             [value]="$groupedSessionPlays()?.length || 0"
-                            [caption2]="'games'">
+                            [caption2]="''">
                         </app-stat-card>
                     </div>
 
@@ -74,8 +70,8 @@
 
                     <div class="col-6 col-sm-6 gx-2 gy-2">
                         <app-stat-card [value]="$hIndex()"
-                            [caption2]="'h-index'"
-                            [caption]="'Replay Index'">
+                            [caption2]="''"
+                            [caption]="'H-Index'">
                         </app-stat-card>
                     </div>
                 </div>

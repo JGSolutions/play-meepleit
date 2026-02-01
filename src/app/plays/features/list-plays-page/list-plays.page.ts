@@ -11,6 +11,7 @@ import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
 @Component({
     selector: 'app-list-plays',
@@ -22,7 +23,8 @@ import { orderBy as _orderBy } from 'lodash';
     MatIconModule,
     RouterModule,
     ListPlayItem,
-    LogoComponent
+    LogoComponent,
+    CollapsibleToolbarDirective
 ],
 })
 export class ListPlaysPage {
