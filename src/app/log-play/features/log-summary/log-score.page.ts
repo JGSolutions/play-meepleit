@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
+import { LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -106,8 +106,7 @@ export class LogScorePage implements OnInit {
         });
     }
 
-    protected toggleCoop(event: MatChipListboxChange) {
-        console.log(event);
-        // this._store.dispatch(new SetSelectedCoop(event.value));
+    protected toggleScoringType(event: MatChipListboxChange) {
+        this._store.dispatch(new SetScoreType(event.value));
     }
 }

@@ -51,7 +51,7 @@ export class SessionPlayState {
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static selectedGame(selectedLogPlay: ILogPlay | undefined): string[] {
+    static selectedGame(selectedLogPlay: Partial<ILogPlay> | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
         }
@@ -65,7 +65,7 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
-    static expansionsList(expansionsById: Record<string, IGameBoardDetail>, selectedLogPlay: ILogPlay | undefined): string {
+    static expansionsList(expansionsById: Record<string, IGameBoardDetail>, selectedLogPlay: Partial<ILogPlay> | undefined): string {
         if (!expansionsById || !selectedLogPlay?.expansionIds) {
             return '';
         }
@@ -78,14 +78,14 @@ export class SessionPlayState {
         SessionPlayState.selectors.gameFeatureDetails,
     ])
     static scenariosForSelectedGame(
-        selectedLogPlay: ILogPlay | undefined,
+        selectedLogPlay: Partial<ILogPlay> | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
         if (!selectedLogPlay || !gameFeatureDetails) {
             return [];
         }
 
-        const baseGameScenarios = gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [];
+        const baseGameScenarios = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [] : [];
         const expScenarios = selectedLogPlay.expansionIds?.length
             ? selectedLogPlay.expansionIds.flatMap(id =>
                 gameFeatureDetails[id]?.scenarios || []
@@ -102,10 +102,10 @@ export class SessionPlayState {
         SessionPlayState.selectors.selectedLogPlay,
         SessionPlayState.selectors.gameFeatureDetails])
     static gameFeatureDetailsForGame(
-        logPlay: ILogPlay | undefined,
+        logPlay: Partial<ILogPlay> | undefined,
         gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
     ) {
-        if (!logPlay || !gameFeatureDetails) {
+        if (!logPlay || !gameFeatureDetails || !logPlay.gameId) {
             return;
         }
 

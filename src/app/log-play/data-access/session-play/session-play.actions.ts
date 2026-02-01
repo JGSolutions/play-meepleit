@@ -2,12 +2,12 @@ import { IScoringType } from "../../../shared/types/board-game.types";
 import { IOutcome } from "../../../shared/types/plays.types";
 
 export class FetchPlay {
-    static readonly type = '[LogPlay] FetchPlay';
+    static readonly type = '[SessionPlay] FetchPlay';
     constructor(public id: string) { }
 }
 
 export class SetSessionPlayByProperty {
-    static readonly type = '[LogPlay] SetSessionPlayByProperty';
+    static readonly type = '[SessionPlay] SetSessionPlayByProperty';
     constructor(public id: string, public value: unknown, public property: string) { }
 }
 export class LogPlay {

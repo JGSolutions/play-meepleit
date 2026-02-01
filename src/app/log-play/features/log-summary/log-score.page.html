@@ -14,7 +14,7 @@
 <div class="content content-layout"
     style="gap: 6px">
 
-    <mat-chip-listbox (change)="toggleCoop($event)"
+    <mat-chip-listbox (change)="toggleScoringType($event)"
         [selectable]="true"
         [value]="$selectedLogPlay()?.scoringType">
         <mat-chip-option [value]="scoringType.POINTS">Scoring</mat-chip-option>

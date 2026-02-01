@@ -11,7 +11,7 @@ import { SessionPlayState } from "../../log-play/data-access/session-play/sessio
 export class SessionPlayResolver implements Resolve<any> {
     private _store = inject(Store);
 
-    resolve(route: ActivatedRouteSnapshot): Observable<ILogPlay> {
+    resolve(route: ActivatedRouteSnapshot): Observable<Partial<ILogPlay>> {
         this._store.dispatch([
             new FetchPlay(route.paramMap.get('id') as string),
             new FetchExpansionsForGame(route.paramMap.get('gameId') as string)
