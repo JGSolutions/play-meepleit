@@ -17,6 +17,23 @@ html {
     ));
 }
 
+.app-collapsible-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+
+    &.toolbar-hidden {
+        transform: translateY(-100%);
+    }
+}
+
+.fixed-header-content {
+    padding-top: 64px !important;
+}
+
 body {
     // Default the application to a light color theme. This can be changed to
     // `dark` to enable the dark color theme, or to `light dark` to defer to the

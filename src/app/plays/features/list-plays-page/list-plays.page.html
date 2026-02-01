@@ -1,5 +1,4 @@
-<mat-toolbar class="app-toolbar"
-    [class.toolbar-hidden]="isToolbarHidden">
+<mat-toolbar appCollapsibleToolbar>
     <span style="display: flex; align-items: center;">
         <app-logo />
     </span>
@@ -18,7 +17,7 @@
     }
 </mat-toolbar>
 
-<div class="content">
+<div class="content fixed-header-content">
     <ul>
         @for (play of $orderedPlays(); track play.id) {
         <li>

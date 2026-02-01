@@ -1,4 +1,4 @@
-import { Component, computed, inject, HostListener } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -11,6 +11,7 @@ import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
 @Component({
     selector: 'app-list-plays',
@@ -22,7 +23,8 @@ import { orderBy as _orderBy } from 'lodash';
     MatIconModule,
     RouterModule,
     ListPlayItem,
-    LogoComponent
+    LogoComponent,
+    CollapsibleToolbarDirective
 ],
 })
 export class ListPlaysPage {
@@ -43,35 +45,5 @@ export class ListPlaysPage {
 
     protected onItemClickHandler(id: string) {
         console.log(id);
-    }
-
-    /* Scroll Behavior */
-    public isToolbarHidden = false;
-    private _lastScrollTop = 0;
-    private _scrollThreshold = 50; // Minimum scroll amount to change state
-
-    @HostListener('window:scroll')
-    protected onWindowScroll() {
-        const currentScroll = window.scrollY || document.documentElement.scrollTop;
-
-        // Don't do anything if we haven't scrolled enough or are at the top
-        if (Math.abs(currentScroll - this._lastScrollTop) <= 10) return;
-
-        // At the very top, always show
-        if (currentScroll <= 0) {
-            this.isToolbarHidden = false;
-            this._lastScrollTop = 0;
-            return;
-        }
-
-        if (currentScroll > this._lastScrollTop) {
-            // Scrolling Down
-            this.isToolbarHidden = true;
-        } else {
-            // Scrolling Up
-            this.isToolbarHidden = false;
-        }
-
-        this._lastScrollTop = currentScroll;
     }
 }
