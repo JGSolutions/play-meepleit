@@ -1,14 +1,28 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MonogramComponent } from '../monogram/monogram';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
-    imports: [MonogramComponent]
+    imports: [MonogramComponent, ReactiveFormsModule]
 })
 export class PlayerItem {
     public name = input<string>('');
     public personalBest = input<number | null>(null);
     public score = input<number | null>(null);
+
+    public scoreControl = new FormControl<number | null>(null, [
+        Validators.min(0),
+        Validators.max(999)
+    ]);
+
+    scoreChange = output<number>();
+
+    constructor() {
+        this.scoreControl.valueChanges.subscribe((value) => {
+            this.scoreChange.emit(value as number);
+        });
+    }
 }

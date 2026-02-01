@@ -58,7 +58,8 @@
         <h2 class="section-title">Your Score</h2>
         <app-player-item [name]="'Jerry Gagliano (You)'"
             [personalBest]="78"
-            [score]="45"></app-player-item>
+            (scoreChange)="handleScoreChange($event)"
+            [score]="$selectedLogPlay()?.score ?? null"></app-player-item>
     </section>
 
     <div>
