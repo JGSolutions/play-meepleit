@@ -1,10 +1,10 @@
-import { Component, ChangeDetectionStrategy, OnDestroy, signal, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, inject, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter } from '@angular/material/core';
 import { MatCalendar } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
-import { Subject } from 'rxjs';
-import { startWith, takeUntil } from 'rxjs/operators';
+import { startWith } from 'rxjs/operators';
 
 @Component({
     selector: 'app-nav-year-header',
@@ -13,26 +13,22 @@ import { startWith, takeUntil } from 'rxjs/operators';
     imports: [MatButtonModule, MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NavYearHeader<D> implements OnDestroy {
+export class NavYearHeader<D> {
     private _calendar = inject<MatCalendar<D>>(MatCalendar);
     private _dateAdapter = inject<DateAdapter<D>>(DateAdapter);
-    private _destroyed = new Subject<void>();
+    private _destroyRef = inject(DestroyRef);
+
     readonly periodLabel = signal('');
 
     constructor() {
         this._calendar.stateChanges.pipe(
             startWith(null),
-            takeUntil(this._destroyed)
+            takeUntilDestroyed(this._destroyRef)
         ).subscribe(() => {
             this.periodLabel.set(
                 this._dateAdapter.getYearName(this._calendar.activeDate)
             );
         });
-    }
-
-    ngOnDestroy() {
-        this._destroyed.next();
-        this._destroyed.complete();
     }
 
     previousClicked() {
