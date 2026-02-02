@@ -48,7 +48,6 @@ export class LogScorePage implements OnInit {
 
     constructor() {
         this._titleService.setTitle('Log Score');
-
     }
 
     ngOnInit(): void {

@@ -8,7 +8,14 @@
 </mat-toolbar>
 
 <div class="content content-layout"
-    style="gap: 6px">
+    style="gap: 12px">
+
+    <mat-chip-listbox (change)="toggleScoringType($event)"
+        [selectable]="true"
+        [value]="$sessionPlay()?.scoringType">
+        <mat-chip-option [value]="scoringType.POINTS">Scoring</mat-chip-option>
+        <mat-chip-option [value]="scoringType.NO_POINTS">Cooperate</mat-chip-option>
+    </mat-chip-listbox>
 
     <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
         [icon]="'casino'">

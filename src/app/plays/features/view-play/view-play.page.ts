@@ -14,6 +14,8 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { IScoringType } from '../../../shared/types/board-game.types';
 
 @Component({
     selector: 'app-view-play',
@@ -27,7 +29,8 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
     ExpansionSelection,
     DatePicker,
     FieldButton,
-    ToggleOutcome
+    ToggleOutcome,
+    MatChipsModule
 ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
@@ -37,6 +40,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private _notesReturnService = inject(NotesReturnService);
 
     public outcome = IOutcome;
+    public scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
 
@@ -98,6 +102,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this.$sessionPlay()?.id as string,
             evt,
             'outcome'
+        ));
+    }
+
+    protected toggleScoringType(event: MatChipListboxChange) {
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            event.value,
+            'scoringType'
         ));
     }
 }
