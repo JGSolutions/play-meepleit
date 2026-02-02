@@ -12,7 +12,7 @@ export class PlayerItem {
     public name = input<string>('');
     public personalBest = input<number | null>(null);
     public score = input<number | null>(null);
-    public disableInput = input<boolean>(false);
+    public hideInput = input<boolean>(false);
 
     public scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
@@ -28,13 +28,6 @@ export class PlayerItem {
     constructor() {
         effect(() => {
             this.scoreControl.setValue(this.score(), { emitEvent: false });
-
-            if (this.disableInput()) {
-                this.scoreControl.disable();
-            } else {
-                this.scoreControl.enable();
-            }
-
         });
 
         this.scoreControl.valueChanges.subscribe((value) => {

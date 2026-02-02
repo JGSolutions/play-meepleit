@@ -92,6 +92,10 @@ export class LogScorePage implements OnInit {
     }
 
     protected toggleScoringType(event: MatChipListboxChange) {
+        if (event.value === this.scoringType.NO_POINTS) {
+            this._store.dispatch(new SetSelectedScore(null));
+        }
+
         this._store.dispatch(new SetScoreType(event.value));
     }
 }

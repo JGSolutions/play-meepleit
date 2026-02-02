@@ -51,11 +51,11 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <section>
+    <section style="margin-top: 24px">
         <h2 class="section-title">Your Score</h2>
         <div style="display: flex; flex-direction: column; gap: 16px">
             <app-player-item [name]="'Jerry Gagliano (You)'"
-                [disableInput]="false"
+                [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
                 (scoreChange)="handleScoreChange($event)"
                 [score]="$selectedLogPlay()?.score ?? null"></app-player-item>
             <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"

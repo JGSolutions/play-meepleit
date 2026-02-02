@@ -8,8 +8,10 @@
     }
 </div>
 <div>
+    @if(!hideInput()) {
     <input type="number"
         [formControl]="scoreControl"
         oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
         class="input">
+    }
 </div>

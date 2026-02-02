@@ -86,7 +86,7 @@ export class SetNotes {
 
 export class SetSelectedScore {
     static readonly type = '[LogPlay] SetSelectedScore';
-    constructor(public score: number) {}
+    constructor(public score: number | null) {}
 }
 
 export class SetScoreType {
