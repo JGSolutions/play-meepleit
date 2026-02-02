@@ -63,7 +63,7 @@ export class LogNotesPage implements AfterViewInit {
         const notes = this.frmPlay.value.comments;
         this.notesReturnService.setNotes(notes);
 
-        this.onBackClickHandler()
+        this.onBackClickHandler();
     }
 
     protected onBackClickHandler() {

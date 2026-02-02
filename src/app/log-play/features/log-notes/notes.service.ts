@@ -2,13 +2,13 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class NotesReturnService {
-    private returnData = signal<{ notes: string } | null>(null);
+    private returnData = signal<{ notes: string | null } | null>(null);
 
-    setNotes(notes: string) {
+    public setNotes(notes: string) {
         this.returnData.set({ notes });
     }
 
-    getNotes(): string | null {
+    public getNotes(): string | null {
         const data = this.returnData();
         this.returnData.set(null);
         return data?.notes || null;

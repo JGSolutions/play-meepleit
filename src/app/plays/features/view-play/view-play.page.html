@@ -48,9 +48,15 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <div>
-        <h2 class="section-title">Outcome (click to change)</h2>
-        <app-toggle-outcome [value]="$sessionPlay()?.outcome"
-            (handleClick)="toggleOutcome($event)"></app-toggle-outcome>
-    </div>
+    <section style="margin-top: 24px">
+        <h2 class="section-title">Your Score</h2>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+            <app-player-item [name]="$autUser()?.displayName || 'You'"
+                [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
+                (scoreChange)="handleScoreChange($event)"
+                [score]="$sessionPlay()?.score ?? null"></app-player-item>
+            <app-toggle-outcome [value]="$sessionPlay()?.outcome"
+                (handleClick)="toggleOutcome($event)"></app-toggle-outcome>
+        </div>
+    </section>
 </div>
