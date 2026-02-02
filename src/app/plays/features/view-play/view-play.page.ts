@@ -1,6 +1,4 @@
-import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -16,7 +14,10 @@ import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expan
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
-import { ScoreInput } from '../../../shared/ui/score-input/score-input';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { IScoringType } from '../../../shared/types/board-game.types';
+import { PlayerItem } from '../../../shared/ui/player-item/player-item';
+import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
     selector: 'app-view-play',
@@ -30,55 +31,31 @@ import { ScoreInput } from '../../../shared/ui/score-input/score-input';
     ExpansionSelection,
     DatePicker,
     FieldButton,
-    ReactiveFormsModule,
     ToggleOutcome,
-    ScoreInput
+    MatChipsModule,
+    PlayerItem
 ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
-    private _titleService = inject(Title);
-    private _store = inject(Store);
-    private _router = inject(Router);
-    private _notesReturnService = inject(NotesReturnService);
-    private _destroyRef = inject(DestroyRef);
+    private readonly _titleService = inject(Title);
+    private readonly _store = inject(Store);
+    private readonly _router = inject(Router);
+    private readonly _notesReturnService = inject(NotesReturnService);
 
-    public outcome = IOutcome;
+    protected readonly outcome = IOutcome;
+    protected readonly scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
-
-    protected scoreControl = new FormControl<number | null>(null, [
-        Validators.min(0),
-        Validators.max(999)
-    ]);
+    protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Edit Play');
-
-        this.scoreControl.valueChanges.pipe(
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe((value) => {
-            if (this.$sessionPlay()?.id) {
-                this._store.dispatch(new SetSessionPlayByProperty(
-                    this.$sessionPlay()?.id as string,
-                    value as number, 'score')
-                );
-            }
-        });
+        this._titleService.setTitle('Play Session');
     }
 
     ngOnInit(): void {
         const notes = this._notesReturnService.getNotes();
 
-        if (notes !== null) {
-            this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
-        }
-
-        if (this.$sessionPlay()?.score !== undefined) {
-            this.scoreControl.setValue(
-                this.$sessionPlay()?.score as number,
-                { emitEvent: false }
-            );
-        }
+        this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
     }
 
     ngOnDestroy(): void {
@@ -108,6 +85,22 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this.$sessionPlay()?.id as string,
             evt,
             'outcome'
+        ));
+    }
+
+    protected handleScoreChange(score: number) {
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            score,
+            'score'
+        ));
+    }
+
+    protected toggleScoringType(event: MatChipListboxChange) {
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            event.value,
+            'scoringType'
         ));
     }
 }

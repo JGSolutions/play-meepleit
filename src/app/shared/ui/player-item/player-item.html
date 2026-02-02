@@ -1,0 +1,17 @@
+<div>
+    <app-monogram [letter]="$firstCharacter()"></app-monogram>
+</div>
+<div class="player-info">
+    <span class="name">{{ name() }}</span>
+    @if(personalBest()) {
+    <span class="personal-best">Personal best {{ personalBest() }}</span>
+    }
+</div>
+<div>
+    @if(!hideInput()) {
+    <input type="number"
+        [formControl]="scoreControl"
+        oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
+        class="input">
+    }
+</div>

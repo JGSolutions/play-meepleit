@@ -7,7 +7,7 @@ export interface SessionPlayStateModel {
     searchedGameResults: any[] | undefined;
     expansionsApi: IGameBoardDetail[] | undefined;
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
-    selectedLogPlay: ILogPlay | undefined;
+    selectedLogPlay: Partial<ILogPlay> | undefined;
     recentPlays: IRecentPlay[] | undefined;
 }
 

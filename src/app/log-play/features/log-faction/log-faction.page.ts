@@ -30,7 +30,7 @@ export class LogFactionPage {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlay = this.$selectedLogPlay();
 
-        if (!gameFeatureDetails || !selectedLogPlay) {
+        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.gameId) {
             return [];
         }
 
@@ -41,7 +41,7 @@ export class LogFactionPage {
         const gameFeatureDetails = this.$gameFeatureDetails();
         const selectedLogPlay = this.$selectedLogPlay();
 
-        if (!gameFeatureDetails || !selectedLogPlay) {
+        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.expansionIds) {
             return {};
         }
 
