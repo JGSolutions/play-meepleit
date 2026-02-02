@@ -41,8 +41,6 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <app-score-input [control]="scoreControl"></app-score-input>
-
     <div>
         <h2 class="section-title">Outcome (click to change)</h2>
         <app-toggle-outcome [value]="$sessionPlay()?.outcome"
