@@ -35,8 +35,8 @@ export class LogNotesPage implements AfterViewInit {
     private router = inject(Router);
     private notesReturnService = inject(NotesReturnService);
 
-    private returnUrl: string;
-    private navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
+    private _navigationState: NotesPageConfig | null = null;
 
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
@@ -44,13 +44,13 @@ export class LogNotesPage implements AfterViewInit {
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     constructor() {
-        this.navigationState = history.state;
+        this._navigationState = history.state;
 
         this.frmPlay = this.fb.group({
-            comments: [this.navigationState?.initialValue || '', []]
+            comments: [this._navigationState?.initialValue || '', []]
         });
 
-        this.returnUrl = this.navigationState?.returnUrl || '';
+        this._returnUrl = this._navigationState?.returnUrl || '';
     }
 
     ngAfterViewInit(): void {
@@ -67,6 +67,6 @@ export class LogNotesPage implements AfterViewInit {
     }
 
     protected onBackClickHandler() {
-        this.router.navigate([this.returnUrl], { replaceUrl: true });
+        this.router.navigate([this._returnUrl], { replaceUrl: true });
     }
 }
