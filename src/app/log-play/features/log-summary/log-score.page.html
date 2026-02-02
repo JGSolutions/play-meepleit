@@ -54,7 +54,7 @@
     <section style="margin-top: 24px">
         <h2 class="section-title">Your Score</h2>
         <div style="display: flex; flex-direction: column; gap: 16px">
-            <app-player-item [name]="'Jerry Gagliano (You)'"
+            <app-player-item [name]="$autUser()?.displayName || 'You'"
                 [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
                 (scoreChange)="handleScoreChange($event)"
                 [score]="$selectedLogPlay()?.score ?? null"></app-player-item>

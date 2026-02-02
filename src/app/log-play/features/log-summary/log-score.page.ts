@@ -16,6 +16,7 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
+import { UserState } from '../../../shared/data-access/user/user.state';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -43,7 +44,7 @@ export class LogScorePage implements OnInit {
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
-
+    public $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Log Score');
