@@ -51,7 +51,7 @@
         [label]="$sessionPlay()?.notes ?? undefined"
         [mainLabel]="'Add Events'"
         [secondaryLabel]="'Add events to receive AI feedback'"
-        [isLoading]="!$sessionPlay()?.notes"
+        [isLoading]="!$sessionPlay()?.gameId"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
     <section style="margin-top: 24px">
