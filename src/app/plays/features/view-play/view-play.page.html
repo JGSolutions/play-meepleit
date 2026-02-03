@@ -19,20 +19,20 @@
 
     <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
         [icon]="'casino'"
-        [isLoading]="!$sessionPlay()">
+        [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
+    @if (!$expansionsApi() || $expansionList()) {
     <app-expansion-selection [label]="$expansionList()"
         [icon]="'extension'"
         [isLoading]="!$expansionsApi()">
     </app-expansion-selection>
+    }
 
-    @if($sessionPlay()?.faction) {
     <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
         [icon]="'recent_actors'"
-        [isLoading]="!$sessionPlay()">
+        [isLoading]="!$sessionPlay()?.faction">
     </app-expansion-selection>
-    }
 
     @if($sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
