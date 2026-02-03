@@ -18,24 +18,26 @@
     </mat-chip-listbox>
 
     <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
-        [icon]="'casino'">
+        [icon]="'casino'"
+        [isLoading]="!$sessionPlay()">
     </app-expansion-selection>
 
-    @if($expansionList()) {
     <app-expansion-selection [label]="$expansionList()"
-        [icon]="'extension'">
+        [icon]="'extension'"
+        [isLoading]="!$expansionsApi()">
     </app-expansion-selection>
-    }
 
     @if($sessionPlay()?.faction) {
     <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
-        [icon]="'recent_actors'">
+        [icon]="'recent_actors'"
+        [isLoading]="!$sessionPlay()">
     </app-expansion-selection>
     }
 
     @if($sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
-        [icon]="'web_stories'">
+        [icon]="'web_stories'"
+        [isLoading]="!$sessionPlay()">
     </app-expansion-selection>
     }
 

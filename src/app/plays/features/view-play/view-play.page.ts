@@ -49,7 +49,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected readonly scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
-    protected expansionsApi$ = this._store.select(SessionPlayState.selectors.expansionsApi);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {

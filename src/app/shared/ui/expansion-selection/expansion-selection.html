@@ -1,2 +1,7 @@
+@if (!isLoading()) {
 <mat-icon>{{ icon() }}</mat-icon>
 <div class="value">{{ label() }}</div>
+} @else {
+<div class="skeleton-icon skeleton"></div>
+<div class="skeleton-label skeleton"></div>
+}

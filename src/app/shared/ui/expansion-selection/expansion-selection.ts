@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class ExpansionSelection {
     public label = input<string>();
     public icon = input<string>();
+    public isLoading = input<boolean>(false);
 
     itemClickHandler = output<string>();
 
