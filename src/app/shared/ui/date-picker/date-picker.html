@@ -1,3 +1,4 @@
+@if (!isLoading()) {
 <mat-icon>calendar_today</mat-icon>
 <button class="date-picker-btn"
     (click)="picker.open()">
@@ -10,3 +11,7 @@
         class="input">
     <mat-datepicker #picker></mat-datepicker>
 </button>
+} @else {
+<app-skeleton variant="circle"></app-skeleton>
+<app-skeleton width="140px"></app-skeleton>
+}

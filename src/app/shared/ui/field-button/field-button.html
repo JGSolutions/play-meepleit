@@ -1,3 +1,4 @@
+@if (!isLoading()) {
 <mat-icon>{{ icon() }}</mat-icon>
 <button class="button ellipsis-text"
     (click)="itemClick()">
@@ -11,3 +12,7 @@
         style="font: var(--mat-sys-label-medium)">{{ secondaryLabel() }}</div>
     }
 </button>
+} @else {
+<app-skeleton variant="circle"></app-skeleton>
+<app-skeleton width="140px"></app-skeleton>
+}

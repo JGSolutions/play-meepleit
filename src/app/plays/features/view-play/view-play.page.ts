@@ -1,12 +1,13 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchExpansionsForGame, FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
@@ -40,22 +41,46 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _titleService = inject(Title);
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
+    private readonly _route = inject(ActivatedRoute);
     private readonly _notesReturnService = inject(NotesReturnService);
+    private readonly _destroyRef = inject(DestroyRef);
 
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
+    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Play Session');
+
+        effect(() => {
+            const sessionPlay = this.$sessionPlay();
+            if (!sessionPlay?.id) return;
+
+            const notes = this._notesReturnService.getNotes();
+
+            if (notes !== null && notes !== sessionPlay?.notes) {
+                this._store.dispatch(new SetSessionPlayByProperty(sessionPlay?.id as string, notes, 'notes'));
+            }
+        });
     }
 
     ngOnInit(): void {
-        const notes = this._notesReturnService.getNotes();
+        this._route.paramMap
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe((params) => {
+                const id = params.get('id');
+                const gameId = params.get('gameId');
 
-        this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
+                if (id && gameId) {
+                    this._store.dispatch([
+                        new FetchPlay(id),
+                        new FetchExpansionsForGame(gameId)
+                    ]);
+                }
+            });
     }
 
     ngOnDestroy(): void {

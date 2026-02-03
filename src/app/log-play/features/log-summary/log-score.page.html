@@ -43,6 +43,7 @@
     }
 
     <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
+        [isLoading]="!$selectedLogPlay()?.loggedDate"
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
     <app-field-button [icon]="'description'"

@@ -9,6 +9,7 @@
 .ellipsis-text {
     display: -webkit-box !important;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -44,3 +45,5 @@ button:hover {
         text-align: start;
     }
 }
+
+
