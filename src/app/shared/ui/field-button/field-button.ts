@@ -14,6 +14,7 @@ export class FieldButton {
     public mainLabel = input<string>();
     public secondaryLabel = input<string>();
     public icon = input<string>();
+    public isLoading = input<boolean>(false);
 
     itemClickHandler = output<void>();
 
