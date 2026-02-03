@@ -29,12 +29,14 @@
     </app-expansion-selection>
     }
 
+    @if (!$sessionPlay() || $sessionPlay()?.faction) {
     <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
         [icon]="'recent_actors'"
-        [isLoading]="!$sessionPlay()?.faction">
+        [isLoading]="!$sessionPlay()">
     </app-expansion-selection>
+    }
 
-    @if($sessionPlay()?.scenario) {
+    @if (!$sessionPlay() || $sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
         [icon]="'web_stories'"
         [isLoading]="!$sessionPlay()">
