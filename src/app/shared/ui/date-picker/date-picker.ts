@@ -4,6 +4,7 @@ import { Timestamp } from '@angular/fire/firestore';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
+import { Skeleton } from '../skeleton/skeleton';
 
 @Component({
     selector: 'app-date-picker',
@@ -12,12 +13,14 @@ import { MatIconModule } from '@angular/material/icon';
     imports: [
         MatIconModule,
         MatDatepickerModule,
-        DatePipe
+        DatePipe,
+        Skeleton
     ],
     providers: [provideNativeDateAdapter()],
 })
 export class DatePicker {
     public date = input<Timestamp>();
+    public isLoading = input<boolean>(false);
 
     handleDateChange = output<Date>();
 
