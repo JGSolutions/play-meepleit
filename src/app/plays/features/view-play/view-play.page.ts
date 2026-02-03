@@ -1,4 +1,5 @@
-import { Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -42,6 +43,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
     private readonly _notesReturnService = inject(NotesReturnService);
+    private readonly _destroyRef = inject(DestroyRef);
 
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
@@ -62,17 +64,16 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        const id = this._route.snapshot.paramMap.get('id') as string;
-        const gameId = this._route.snapshot.paramMap.get('gameId') as string;
+        this._route.paramMap
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe((params) => {
+                const id = params.get('id');
+                const gameId = params.get('gameId');
 
-        this._store.dispatch([
-            new FetchPlay(id),
-            new FetchExpansionsForGame(gameId)
-        ]);
-
-        // this.$sessionPlay().pipe(filter(sessionPlay => !!sessionPlay), take(1)).subscribe(sessionPlay => {
-        //     this._store.dispatch(new SetSessionPlayByProperty(sessionPlay?.id as string, notes || '', 'notes'));
-        // });
+                if (id && gameId) {
+                    this._store.dispatch([new FetchPlay(id), new FetchExpansionsForGame(gameId)]);
+                }
+            });
     }
 
     ngOnDestroy(): void {
