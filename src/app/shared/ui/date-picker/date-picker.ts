@@ -22,7 +22,7 @@ export class DatePicker {
     public date = input<Timestamp>();
     public isLoading = input<boolean>(false);
 
-    handleDateChange = output<Date>();
+    public handleDateChange = output<Date>();
 
     protected handleDateChangeHandler(event: MatDatepickerInputEvent<Date>) {
         this.handleDateChange.emit(event.value as Date);
