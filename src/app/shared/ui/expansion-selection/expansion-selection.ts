@@ -1,12 +1,14 @@
 import { Component, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { Skeleton } from '../skeleton/skeleton';
 
 @Component({
     selector: 'app-expansion-selection',
     templateUrl: './expansion-selection.html',
     styleUrls: ['./expansion-selection.scss'],
     imports: [
-        MatIconModule
+        MatIconModule,
+        Skeleton
     ]
 })
 export class ExpansionSelection {
