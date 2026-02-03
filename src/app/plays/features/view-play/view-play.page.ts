@@ -56,10 +56,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         this._titleService.setTitle('Play Session');
 
         effect(() => {
-            // if (this.$sessionPlay()) {
-            // const notes = this._notesReturnService.getNotes();
-            //     this._store.dispatch(new SetSessionPlayByProperty(this.$sessionPlay()?.id as string, notes || '', 'notes'));
-            // }
+            const sessionPlay = this.$sessionPlay();
+            if (!sessionPlay?.id) return;
+
+            const notes = this._notesReturnService.getNotes();
+
+            if (notes !== null && notes !== sessionPlay?.notes) {
+                this._store.dispatch(new SetSessionPlayByProperty(sessionPlay?.id as string, notes, 'notes'));
+            }
         });
     }
 
@@ -71,7 +75,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 const gameId = params.get('gameId');
 
                 if (id && gameId) {
-                    this._store.dispatch([new FetchPlay(id), new FetchExpansionsForGame(gameId)]);
+                    this._store.dispatch([
+                        new FetchPlay(id),
+                        new FetchExpansionsForGame(gameId)
+                    ]);
                 }
             });
     }
