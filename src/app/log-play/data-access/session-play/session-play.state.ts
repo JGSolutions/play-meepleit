@@ -70,7 +70,7 @@ export class SessionPlayState {
             return '';
         }
 
-        return selectedLogPlay?.expansionIds?.map((e: string) => expansionsById[e].name).join(',');
+        return selectedLogPlay?.expansionIds?.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
     }
 
     @Selector([

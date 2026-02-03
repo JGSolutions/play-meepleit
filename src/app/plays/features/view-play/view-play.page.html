@@ -48,7 +48,7 @@
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
     <app-field-button [icon]="'description'"
-        [label]="$sessionPlay()?.notes || ''"
+        [label]="$sessionPlay()?.notes ?? undefined"
         [mainLabel]="'Add Events'"
         [secondaryLabel]="'Add events to receive AI feedback'"
         [isLoading]="!$sessionPlay()?.notes"
