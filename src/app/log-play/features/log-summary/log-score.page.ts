@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
@@ -44,6 +44,7 @@ export class LogScorePage implements OnInit {
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
+    public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
@@ -54,7 +55,10 @@ export class LogScorePage implements OnInit {
         const notes = this.notesReturnService.getNotes();
 
         // if (notes !== null) {
-        this._store.dispatch(new SetNotes(notes?.notes ?? ''));
+        this._store.dispatch([
+            new SetNotes(notes?.notes ?? ''),
+            new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', this.$selectedLogPlay()?.gameId ?? '')
+        ]);
         // }
     }
 

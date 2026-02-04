@@ -103,4 +103,25 @@ export class SessionPlaysService {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return setDoc(ref, payload, { merge: true });
     }
+
+    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay | undefined> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const q = query(ref,
+            where('gameId', '==', gameId),
+            where('uid', '==', uid),
+            orderBy('score', 'desc'),
+            limit(1)
+        );
+
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) return undefined;
+
+        const doc = snapshot.docs[0];
+
+        return {
+            id: doc.id,
+            ...doc.data()
+        } as ILogPlay;
+    }
 }

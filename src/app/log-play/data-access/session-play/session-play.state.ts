@@ -23,7 +23,8 @@ import {
     SetNotes,
     SetSessionPlayByProperty,
     FetchPlay,
-    SetScoreType
+    SetScoreType,
+    FetchPersonalBestScoreForGame
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -357,6 +358,17 @@ export class SessionPlayState {
         return setState(
             patch<SessionPlayStateModel>({
                 recentPlays: groupedByGame,
+            }),
+        );
+    }
+
+    @Action(FetchPersonalBestScoreForGame)
+    async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
+        const data = await this._logPlayService.getHighestScoreForGameByUser(gameId, uid);
+
+        return setState(
+            patch<SessionPlayStateModel>({
+                personalBestScore: data?.score || 0,
             }),
         );
     }

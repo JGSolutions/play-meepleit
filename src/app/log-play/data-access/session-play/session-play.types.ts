@@ -9,6 +9,7 @@ export interface SessionPlayStateModel {
     gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined;
     selectedLogPlay: Partial<ILogPlay> | undefined;
     recentPlays: IRecentPlay[] | undefined;
+    personalBestScore: number | null;
 }
 
 export interface IRecentPlay {

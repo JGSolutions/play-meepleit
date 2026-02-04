@@ -106,3 +106,8 @@ export class ResetLogPlayState {
 export class ResetSearchResults {
     static readonly type = '[LogPlay] ResetSearchResults';
 }
+
+export class FetchPersonalBestScoreForGame {
+    static readonly type = '[SessionPlay] FetchPersonalBestScoreForGame';
+    constructor(public uid: string, public gameId: string) {}
+}
