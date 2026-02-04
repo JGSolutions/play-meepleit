@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
@@ -59,10 +59,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             const sessionPlay = this.$sessionPlay();
             if (!sessionPlay?.id) return;
 
-            const notes = this._notesReturnService.getNotes();
+            const returnedData = untracked(() => this._notesReturnService.getNotes());
 
-            if (notes !== null && notes !== sessionPlay?.notes) {
-                this._store.dispatch(new SetSessionPlayByProperty(sessionPlay?.id as string, notes, 'notes'));
+            if (returnedData && returnedData.notes !== sessionPlay?.notes) {
+                this._store.dispatch(new SetSessionPlayByProperty(
+                    sessionPlay?.id as string,
+                    returnedData.notes ?? '',
+                    'notes'
+                ));
             }
         });
     }
@@ -88,10 +92,11 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected navigateToNotes() {
+        const sessionPlay = this.$sessionPlay();
         this._router.navigate(['/', 'log-play', 'notes'], {
             state: {
-                initialValue: this.$sessionPlay()?.notes,
-                returnUrl: `/view-play/${this.$sessionPlay()?.id}/${this.$sessionPlay()?.gameId}`,
+                initialValue: sessionPlay?.notes,
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
             },
             replaceUrl: true
         });

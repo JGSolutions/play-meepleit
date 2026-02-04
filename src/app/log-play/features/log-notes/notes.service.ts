@@ -8,9 +8,12 @@ export class NotesReturnService {
         this.returnData.set({ notes });
     }
 
-    public getNotes(): string | null {
+    public getNotes(): { notes: string | null } | null {
         const data = this.returnData();
-        this.returnData.set(null);
-        return data?.notes || null;
+        if (data) {
+            this.returnData.set(null);
+        }
+
+        return data;
     }
 }
