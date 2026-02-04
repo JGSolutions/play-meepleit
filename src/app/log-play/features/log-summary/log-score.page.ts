@@ -7,7 +7,6 @@ import { Store } from '@ngxs/store';
 import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -26,7 +25,6 @@ import { UserState } from '../../../shared/data-access/user/user.state';
         MatToolbarModule,
         MatIconModule,
         MatChipsModule,
-        ToggleOutcome,
         RouterModule,
         DatePicker,
         ExpansionSelection,

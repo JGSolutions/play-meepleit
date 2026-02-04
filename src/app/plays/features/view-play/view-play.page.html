@@ -56,13 +56,16 @@
 
     <section style="margin-top: 24px">
         <h2 class="section-title">Your Score</h2>
-        <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
             <app-player-item [name]="$autUser()?.displayName || 'You'"
                 [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
+                [outcome]="$sessionPlay()?.outcome"
                 (scoreChange)="handleScoreChange($event)"
+                (outcomeChange)="toggleOutcome($event)"
                 [score]="$sessionPlay()?.score ?? null"></app-player-item>
-            <app-toggle-outcome [value]="$sessionPlay()?.outcome"
-                (handleClick)="toggleOutcome($event)"></app-toggle-outcome>
+
+            <span style="font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface);">(select to switch between
+                win/lose)</span>
         </div>
     </section>
 </div>

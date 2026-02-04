@@ -1,17 +1,31 @@
-<div>
-    <app-monogram [letter]="$firstCharacter()"></app-monogram>
-</div>
-<div class="player-info">
-    <span class="name">{{ name() }}</span>
-    @if(personalBest()) {
-    <span class="personal-best"><i>Personal best:</i> {{ personalBest() }}</span>
-    }
-</div>
-<div>
-    @if(!hideInput()) {
-    <input type="number"
-        [formControl]="scoreControl"
-        oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
-        class="input">
-    }
-</div>
+<button class="player-container"
+    [class.won]="outcome() === outcomes.WIN"
+    (click)="handleOutcomeClick()">
+    <div style="display: flex; flex-direction: row; align-items: center; gap: 6px">
+        <div class="outcome-indicator">
+            @if(outcome() === outcomes.WIN) {
+            <mat-icon>emoji_events</mat-icon>
+            } @else {
+            <mat-icon>block</mat-icon>
+            }
+        </div>
+        <div>
+            <app-monogram [letter]="$firstCharacter()"></app-monogram>
+        </div>
+        <div class="player-info">
+            <span class="name">{{ name() }}</span>
+            @if(personalBest()) {
+            <span class="personal-best"><i>Personal best:</i> {{ personalBest() }}</span>
+            }
+        </div>
+    </div>
+    <div class="score-input">
+        @if(!hideInput()) {
+        <input type="number"
+            [formControl]="scoreControl"
+            oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
+            class="input"
+            (click)="$event.stopPropagation()">
+        }
+    </div>
+</button>
