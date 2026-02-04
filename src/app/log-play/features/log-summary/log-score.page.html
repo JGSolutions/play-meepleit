@@ -58,10 +58,10 @@
             <app-player-item [name]="$autUser()?.displayName || 'You'"
                 [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
                 [personalBest]="$personalBestScore()"
+                [outcome]="$selectedLogPlay()?.outcome"
                 (scoreChange)="handleScoreChange($event)"
+                (outcomeChange)="toggleOutcome($event)"
                 [score]="$selectedLogPlay()?.score ?? null"></app-player-item>
-            <app-toggle-outcome [value]="$selectedLogPlay()?.outcome"
-                (handleClick)="toggleOutcome($event)"></app-toggle-outcome>
         </div>
     </section>
 </div>

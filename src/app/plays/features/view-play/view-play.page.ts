@@ -10,7 +10,6 @@ import { NotesReturnService } from '../../../log-play/features/log-notes/notes.s
 import { FetchExpansionsForGame, FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { ToggleOutcome } from '../../../shared/ui/toggle-outcome/toggle-outcome';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
@@ -32,7 +31,6 @@ import { UserState } from '../../../shared/data-access/user/user.state';
     ExpansionSelection,
     DatePicker,
     FieldButton,
-    ToggleOutcome,
     MatChipsModule,
     PlayerItem
 ],

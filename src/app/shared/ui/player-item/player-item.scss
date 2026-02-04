@@ -3,7 +3,53 @@
     align-items: center;
     gap: 16px;
     width: 100%;
-    height: 50px;
+    min-height: 50px;
+}
+
+.player-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+
+    &.won {
+        background-color: var(--mat-sys-surface-container-low);
+    }
+
+    &:focus {
+        background-color: transparent;
+    }
+
+    &:hover {
+        background-color: var(--mat-sys-surface-container-high);
+    }
+}
+
+.outcome-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--mat-sys-primary);
+    font: var(--mat-sys-label-large);
+    font-weight: 500;
+
+    mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.score-input {
+    display: flex;
+    align-items: center;
 }
 
 .player-info {
