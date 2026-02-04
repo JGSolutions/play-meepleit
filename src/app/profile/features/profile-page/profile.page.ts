@@ -17,6 +17,7 @@ import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-filter-dialog';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
 @Component({
     selector: 'app-profile-page',
@@ -30,6 +31,7 @@ import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-fil
     RouterLink,
     StatCardComponent,
     GameItem,
+    CollapsibleToolbarDirective,
     LogoComponent,
 ],
 })
