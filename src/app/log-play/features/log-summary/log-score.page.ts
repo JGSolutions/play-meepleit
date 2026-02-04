@@ -54,7 +54,7 @@ export class LogScorePage implements OnInit {
         const notes = this.notesReturnService.getNotes();
 
         if (notes !== null) {
-            this._store.dispatch(new SetNotes(notes));
+            this._store.dispatch(new SetNotes(notes.notes ?? ''));
         }
     }
 

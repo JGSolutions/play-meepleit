@@ -10,6 +10,7 @@ export class NotesReturnService {
 
     public getNotes(): { notes: string | null } | null {
         const data = this.returnData();
+
         if (data) {
             this.returnData.set(null);
         }
