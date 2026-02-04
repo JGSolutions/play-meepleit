@@ -53,9 +53,9 @@ export class LogScorePage implements OnInit {
     ngOnInit(): void {
         const notes = this.notesReturnService.getNotes();
 
-        if (notes !== null) {
-            this._store.dispatch(new SetNotes(notes.notes ?? ''));
-        }
+        // if (notes !== null) {
+        this._store.dispatch(new SetNotes(notes?.notes ?? ''));
+        // }
     }
 
     protected handleScoreChange(score: number) {
