@@ -5,7 +5,8 @@
         <div class="outcome-indicator">
             @if(outcome() === outcomes.WIN) {
             <mat-icon>emoji_events</mat-icon>
-            <!-- <span>WON</span> -->
+            } @else {
+            <mat-icon>block</mat-icon>
             }
         </div>
         <div>
