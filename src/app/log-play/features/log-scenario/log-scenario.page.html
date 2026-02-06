@@ -14,7 +14,8 @@
 
 <div class="content content-layout">
     <section>
-        <h2 class="section-title">{{ $selectedLogPlay()?.gameName }}</h2>
+        <h2 class="section-title"
+            [innerHTML]="$selectedLogPlay()?.gameName"></h2>
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameScenarios(); track game) {
@@ -31,7 +32,8 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title">{{ $expansionsById()[id]?.name }}</h2>
+        <h2 class="section-title"
+            [innerHTML]="$expansionsById()[id]?.name"></h2>
         <div class="fluid-container">
             <div class="row g-2">
                 @for (scenario of $expansionScenarios()[id]; track scenario) {

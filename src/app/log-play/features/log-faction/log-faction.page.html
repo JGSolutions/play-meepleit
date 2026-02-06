@@ -14,7 +14,8 @@
 
 <div class="content content-layout">
     <section>
-        <h2 class="section-title">{{ $selectedLogPlay()?.gameName }}</h2>
+        <h2 class="section-title"
+            [innerHTML]="$selectedLogPlay()?.gameName"></h2>
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameFactions(); track game) {
@@ -31,9 +32,11 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title">{{ $expansionsById()[id]?.name }}</h2>
+        <h2 class="section-title"
+            [innerHTML]="$expansionsById()[id]?.name"></h2>
         <div class="fluid-container">
             <div class="row g-2">
+                @if($expansionFactions()[id].length > 0) {
                 @for (faction of $expansionFactions()[id]; track faction) {
                 <div class="col-6 col-md-4">
                     <app-game-feature-item [name]="faction"
@@ -41,6 +44,9 @@
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
+                }
+                } @else {
+                <p style="text-align: center; width: 100%;font: var(--mat-sys-title-large)">No factions</p>
                 }
             </div>
         </div>

@@ -1,6 +1,7 @@
 @if (!isLoading()) {
 <mat-icon>{{ icon() }}</mat-icon>
-<div class="value">{{ label() }}</div>
+<div class="value"
+    [innerHTML]="label()"></div>
 } @else {
 <app-skeleton variant="circle"></app-skeleton>
 <app-skeleton width="140px"></app-skeleton>
