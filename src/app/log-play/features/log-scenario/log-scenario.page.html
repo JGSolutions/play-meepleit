@@ -36,12 +36,20 @@
             [innerHTML]="$expansionsById()[id]?.name"></h2>
         <div class="fluid-container">
             <div class="row g-2">
+                @if($expansionScenarios()[id].length > 0) {
                 @for (scenario of $expansionScenarios()[id]; track scenario) {
                 <div class="col-6 col-md-4">
                     <app-game-feature-item [name]="scenario"
                         [selected]="scenario === $selectedLogPlay()?.scenario"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
+                </div>
+                }
+                } @else {
+                <div class="col-12"
+                    style="text-align: center; width: 100%;font: var(--mat-sys-title-medium);display: flex;align-items: center;gap: 8px; justify-content: center">
+                    <mat-icon>warning_amber</mat-icon>
+                    No scenarios
                 </div>
                 }
             </div>
