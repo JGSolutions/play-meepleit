@@ -12,6 +12,7 @@ import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
+import { APP_VERSION } from '../../../../environments/app-version';
 
 @Component({
     selector: 'app-list-plays',
