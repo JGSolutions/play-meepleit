@@ -106,6 +106,9 @@ export class ResetLogPlayState {
 export class ResetSearchResults {
     static readonly type = '[LogPlay] ResetSearchResults';
 }
+export class ResetExpansionApiState {
+    static readonly type = '[SessionPlay] ResetExpansionApiState';
+}
 
 export class FetchPersonalBestScoreForGame {
     static readonly type = '[SessionPlay] FetchPersonalBestScoreForGame';

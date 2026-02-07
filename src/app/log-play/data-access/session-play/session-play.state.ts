@@ -24,7 +24,8 @@ import {
     SetSessionPlayByProperty,
     FetchPlay,
     SetScoreType,
-    FetchPersonalBestScoreForGame
+    FetchPersonalBestScoreForGame,
+    ResetExpansionApiState
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -373,6 +374,13 @@ export class SessionPlayState {
         );
     }
 
+    @Action(ResetExpansionApiState)
+    resetExpansionApiState(ctx: StateContext<SessionPlayStateModel>) {
+        return ctx.patchState({
+            expansionsApi: undefined
+        });
+    }
+
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {
         return ctx.patchState(sessionPlayStateDefaults.defaults);
@@ -396,7 +404,8 @@ export class SessionPlayState {
                     mechanics: undefined,
                     yearPublished: undefined,
                     designer: undefined,
-                    publisher: undefined
+                    publisher: undefined,
+                    expansionIds: undefined
                 }),
             }),
         );
