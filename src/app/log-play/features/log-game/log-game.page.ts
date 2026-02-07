@@ -71,6 +71,7 @@ export class LogGamePage {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
+            new RemoveSelectedGame(),
             new SetSelectedGame(gameId, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(gameId),
             new FetchGameFeatureDetailsFromFirestore(gameId)
