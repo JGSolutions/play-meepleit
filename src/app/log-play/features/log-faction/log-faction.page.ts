@@ -85,8 +85,7 @@ export class LogFactionPage {
     }
 
     protected handleAddNewFaction() {
-        // this._router.navigate(['/', 'log-play', 'add-faction']);
-        console.log('Add New Faction');
+        this._openDialog('300ms', '300ms');
     }
 
     protected handleSkip() {
