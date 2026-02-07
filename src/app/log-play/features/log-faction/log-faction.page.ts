@@ -126,5 +126,13 @@ export class LogFactionPage {
             enterAnimationDuration,
             exitAnimationDuration,
         });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                // Handle the returned faction name
+                console.log('New faction name:', result);
+                // TODO: Add logic to save the new faction
+            }
+        });
     }
 }
