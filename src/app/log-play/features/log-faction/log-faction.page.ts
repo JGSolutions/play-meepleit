@@ -79,6 +79,11 @@ export class LogFactionPage {
         });
     }
 
+    protected handleAddNewFaction() {
+        // this._router.navigate(['/', 'log-play', 'add-faction']);
+        console.log('Add New Faction');
+    }
+
     protected handleSkip() {
         const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
         this._navigateToStep(resolvedStep);
