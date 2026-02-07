@@ -5,13 +5,12 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
-import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { AddFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
-import { IManageGameFeaturesDialogData } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -29,7 +28,7 @@ export class LogFactionPage {
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
-    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogData>;
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, { featureName: string }>;
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -112,15 +111,16 @@ export class LogFactionPage {
     }
 
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        const selectedLogPlay = this.$selectedLogPlay();
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
             data: {
-                title: 'The game Factions',
-                gameId: 'sdsd',
+                title: selectedLogPlay?.gameName,
+                gameId: selectedLogPlay?.gameId,
                 inputLabel: 'Faction Name',
                 inputPlaceholder: 'Enter faction name',
-                applyButtonText: 'Add Faction',
+                applyButtonText: 'Add',
                 cancelButtonText: 'Cancel'
             },
             enterAnimationDuration,
@@ -129,9 +129,10 @@ export class LogFactionPage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                // Handle the returned faction name
-                console.log('New faction name:', result);
-                // TODO: Add logic to save the new faction
+                const gameId = this.$selectedLogPlay()?.gameId;
+                if (gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(gameId, result.featureName));
+                }
             }
         });
     }

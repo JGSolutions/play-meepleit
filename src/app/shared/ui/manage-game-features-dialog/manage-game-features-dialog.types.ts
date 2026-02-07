@@ -5,4 +5,5 @@ export interface IManageGameFeaturesDialogData {
     inputPlaceholder: string;
     applyButtonText: string;
     cancelButtonText: string;
+    // mode: 'add' | 'edit';
 }

@@ -25,7 +25,8 @@ import {
     FetchPlay,
     SetScoreType,
     FetchPersonalBestScoreForGame,
-    ResetExpansionApiState
+    ResetExpansionApiState,
+    AddFaction
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
@@ -237,6 +238,27 @@ export class SessionPlayState {
                     faction: name,
                 }),
             }),
+        );
+    }
+
+    @Action(AddFaction)
+    addFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, factionName }: AddFaction) {
+        return this._gameFeaturesService.addFaction(gameId, factionName).pipe(
+            tap(() => {
+                const state = getState();
+                const currentFeatures = state.gameFeatureDetails?.[gameId];
+                if (currentFeatures) {
+                    setState(
+                        patch<SessionPlayStateModel>({
+                            gameFeatureDetails: patch({
+                                [gameId]: patch({
+                                    factions: [...currentFeatures.factions, factionName]
+                                })
+                            })
+                        })
+                    );
+                }
+            })
         );
     }
 

@@ -64,6 +64,11 @@ export class SetSelectFaction {
     constructor(public name: string) {}
 }
 
+export class AddFaction {
+    static readonly type = '[SessionPlay] AddFaction';
+    constructor(public gameId: string, public factionName: string) {}
+}
+
 export class SetSelectedScenario {
     static readonly type = '[LogPlay] SetSelectedScenario';
     constructor(public name: string) {}
