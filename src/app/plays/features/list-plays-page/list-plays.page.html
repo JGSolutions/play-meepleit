@@ -5,7 +5,7 @@
     <span class="toolbar-spacer"></span>
 
     @if($authUser(); as authUser) {
-    <button (click)="openUserMenu($event)"
+    <button [appOverlayTrigger]="userMenuTemplate"
         class="profile-btn">
         <img [src]="authUser.photoURL"
             width="32"
@@ -18,7 +18,6 @@
         <div class="user-menu-overlay">
             <a [routerLink]="['/', 'profile', authUser.uid]"
                 [queryParams]="{filter: '7'}"
-                (click)="navigateToProfile()"
                 class="menu-item">
                 <mat-icon>person</mat-icon>
                 <span>Profile</span>
