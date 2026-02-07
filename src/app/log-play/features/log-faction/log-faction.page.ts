@@ -9,6 +9,9 @@ import { SetSelectFaction } from '../../data-access/session-play/session-play.ac
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+import { IManageGameFeaturesDialogData } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -19,12 +22,14 @@ export class LogFactionPage {
     private _titleService = inject(Title);
     private _router = inject(Router);
     private _store = inject(Store);
+    private _dialog = inject(MatDialog);
 
     protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogData>;
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -105,5 +110,18 @@ export class LogFactionPage {
             default:
                 this._router.navigate(['/', 'log-play', 'summary']);
         }
+    }
+
+    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                label: 'The game Factions',
+                gameId: 'sdsd'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+        });
     }
 }
