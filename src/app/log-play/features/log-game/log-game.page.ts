@@ -18,7 +18,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { MatChipsModule} from '@angular/material/chips';
-
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',

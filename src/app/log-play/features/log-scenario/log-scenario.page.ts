@@ -7,13 +7,13 @@ import { SessionPlayState } from '../../data-access/session-play/session-play.st
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
 import { SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
     selector: 'app-log-scenario',
     templateUrl: './log-scenario.page.html',
     styleUrls: ['./log-scenario.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem],
+    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem, RouterModule],
 })
 export class LogScenarioPage {
     private _titleService = inject(Title);
