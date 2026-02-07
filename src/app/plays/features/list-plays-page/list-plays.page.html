@@ -16,6 +16,8 @@
 
     <ng-template #userMenuTemplate>
         <app-user-menu [userId]="authUser.uid"
+            [photoUrl]="authUser.photoURL"
+            [displayName]="authUser.displayName"
             (logout)="onLogout()" />
     </ng-template>
     }
