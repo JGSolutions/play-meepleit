@@ -11,6 +11,7 @@ import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -38,7 +39,7 @@ export class LogFactionPage {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlay.gameId].factions;
+        return [...gameFeatureDetails[selectedLogPlay.gameId].factions].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     });
 
     protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
@@ -51,7 +52,7 @@ export class LogFactionPage {
 
         return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
             (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.factions || [];
+                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
                 return acc;
             },
             {}
@@ -112,6 +113,7 @@ export class LogFactionPage {
 
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         const selectedLogPlay = this.$selectedLogPlay();
+
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
