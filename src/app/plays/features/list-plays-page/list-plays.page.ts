@@ -13,6 +13,7 @@ import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
+import { SignOut } from '../../../shared/data-access/user/user.actions';
 
 @Component({
     selector: 'app-list-plays',
@@ -50,7 +51,6 @@ export class ListPlaysPage {
     }
 
     protected onLogout() {
-        // TODO: Implement logout functionality
-        console.log('Logout clicked');
+        this._store.dispatch(new SignOut());
     }
 }
