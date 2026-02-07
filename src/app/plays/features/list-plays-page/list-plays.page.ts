@@ -14,6 +14,7 @@ import { orderBy as _orderBy } from 'lodash';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
+import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
 
 @Component({
     selector: 'app-list-plays',
@@ -27,7 +28,8 @@ import { SignOut } from '../../../shared/data-access/user/user.actions';
     ListPlayItem,
     LogoComponent,
     CollapsibleToolbarDirective,
-    OverlayTriggerDirective
+    OverlayTriggerDirective,
+    UserMenuComponent
 ],
 })
 export class ListPlaysPage {

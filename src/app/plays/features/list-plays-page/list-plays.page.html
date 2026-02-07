@@ -15,19 +15,8 @@
     </button>
 
     <ng-template #userMenuTemplate>
-        <div class="user-menu-overlay">
-            <a [routerLink]="['/', 'profile', authUser.uid]"
-                [queryParams]="{filter: '7'}"
-                class="menu-item">
-                <mat-icon>person</mat-icon>
-                <span>Profile</span>
-            </a>
-            <button (click)="onLogout()"
-                class="menu-item">
-                <mat-icon>logout</mat-icon>
-                <span>Logout</span>
-            </button>
-        </div>
+        <app-user-menu [userId]="authUser.uid"
+            (logout)="onLogout()" />
     </ng-template>
     }
 </mat-toolbar>

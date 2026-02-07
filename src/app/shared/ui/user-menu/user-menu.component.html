@@ -1,0 +1,22 @@
+<div class="user-menu-overlay">
+    <a [routerLink]="['/', 'profile', userId()]"
+        [queryParams]="{filter: '7'}"
+        class="menu-item">
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+    </a>
+    <button (click)="onLogoutClick()"
+        class="menu-item">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+    </button>
+
+    <a href="https://ko-fi.com/meepleit"
+        target="_blank"
+        class="menu-item">
+        <img src="../../../../../assets/ko-fi-logo.svg"
+            width="32"
+            alt="support me on ko-fi">
+        <span>Support me Ko-fi</span>
+    </a>
+</div>
