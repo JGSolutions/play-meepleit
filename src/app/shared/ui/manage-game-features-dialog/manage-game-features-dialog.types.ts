@@ -1,4 +1,8 @@
 export interface IManageGameFeaturesDialogData {
-    label: string;
     gameId: string;
+    title: string;
+    inputLabel: string;
+    inputPlaceholder: string;
+    applyButtonText: string;
+    cancelButtonText: string;
 }

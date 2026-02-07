@@ -116,8 +116,12 @@ export class LogFactionPage {
             width: '375px',
             disableClose: true,
             data: {
-                label: 'The game Factions',
-                gameId: 'sdsd'
+                title: 'The game Factions',
+                gameId: 'sdsd',
+                inputLabel: 'Faction Name',
+                inputPlaceholder: 'Enter faction name',
+                applyButtonText: 'Add Faction',
+                cancelButtonText: 'Cancel'
             },
             enterAnimationDuration,
             exitAnimationDuration,
