@@ -5,15 +5,31 @@
     <span class="toolbar-spacer"></span>
 
     @if($authUser(); as authUser) {
-    <a [routerLink]="['/', 'profile', authUser.uid]"
-        [queryParams]="{filter: '7'}"
+    <button (click)="openUserMenu($event)"
         class="profile-btn">
         <img [src]="authUser.photoURL"
-            width="38"
-            height="38"
+            width="32"
+            height="32"
             style="border-radius: 50%;"
             alt="">
-    </a>
+    </button>
+
+    <ng-template #userMenuTemplate>
+        <div class="user-menu-overlay">
+            <a [routerLink]="['/', 'profile', authUser.uid]"
+                [queryParams]="{filter: '7'}"
+                (click)="navigateToProfile()"
+                class="menu-item">
+                <mat-icon>person</mat-icon>
+                <span>Profile</span>
+            </a>
+            <button (click)="onLogout()"
+                class="menu-item">
+                <mat-icon>logout</mat-icon>
+                <span>Logout</span>
+            </button>
+        </div>
+    </ng-template>
     }
 </mat-toolbar>
 
