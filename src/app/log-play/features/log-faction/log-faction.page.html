@@ -22,7 +22,7 @@
     <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
         <div style="display: flex; align-items: center; gap: 8px;">
             <mat-icon>info</mat-icon>
-            <p>Missing factions?</p>
+            <p style="font: var(--mat-sys-title-medium);">Missing factions?</p>
         </div>
         <button mat-icon-button
             (click)="handleAddNewFaction()">
@@ -36,7 +36,7 @@
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameFactions(); track game) {
-                <div class="col-6 col-md-4">
+                <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="game"
                         [selected]="game === $selectedLogPlay()?.faction"
                         (itemClickHandler)="onItemClickHandler($event)">
@@ -55,7 +55,7 @@
             <div class="row g-2">
                 @if($expansionFactions()[id].length > 0) {
                 @for (faction of $expansionFactions()[id]; track faction) {
-                <div class="col-6 col-md-4">
+                <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="faction"
                         [selected]="faction === $selectedLogPlay()?.faction"
                         (itemClickHandler)="onItemClickHandler($event)">
