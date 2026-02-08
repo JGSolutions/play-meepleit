@@ -39,7 +39,7 @@
                 <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="game"
                         [selected]="game === $selectedLogPlay()?.faction"
-                        (editHandler)="handleEditFaction($event, game, $selectedLogPlay()?.gameId)"
+                        (editHandler)="handleEditFaction($event, game, $selectedLogPlay()!.gameId!)"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
