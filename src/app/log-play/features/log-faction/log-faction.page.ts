@@ -86,7 +86,7 @@ export class LogFactionPage {
     }
 
     protected handleAddNewFaction() {
-        this._openDialog('300ms', '300ms');
+        this._openAddDialog('300ms', '300ms');
     }
 
     protected handleEditFaction(name: string) {
@@ -116,7 +116,7 @@ export class LogFactionPage {
         }
     }
 
-    private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
         const selectedLogPlay = this.$selectedLogPlay();
 
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
@@ -132,6 +132,7 @@ export class LogFactionPage {
             },
             enterAnimationDuration,
             exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
         });
 
         this.dialogRef.afterClosed().subscribe(result => {
@@ -160,6 +161,7 @@ export class LogFactionPage {
             },
             enterAnimationDuration,
             exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
         });
 
         this.dialogRef.afterClosed().subscribe(result => {
