@@ -12,5 +12,6 @@
     <button mat-button
         (click)="cancel()">{{ data.cancelButtonText }}</button>
     <button mat-button
+        [disabled]="!featureName || featureName === data.value || featureName.length < 3"
         (click)="apply()">{{ data.applyButtonText }}</button>
 </mat-dialog-actions>
