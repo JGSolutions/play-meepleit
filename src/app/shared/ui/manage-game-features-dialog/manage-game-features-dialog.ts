@@ -31,6 +31,7 @@ export class ManageGameFeaturesDialog {
     protected apply(): void {
         this.dialogRef.close({
             featureName: this.featureName,
+            oldFeatureName: this.data.value ?? undefined,
             gameId: this.data.gameId
         });
     }

@@ -6,5 +6,10 @@ export interface IManageGameFeaturesDialogData {
     inputPlaceholder: string;
     applyButtonText: string;
     cancelButtonText: string;
-    // mode: 'add' | 'edit';
+}
+
+export interface IManageGameFeaturesDialogResult {
+    featureName: string;
+    oldFeatureName?: string;
+    gameId: string;
 }

@@ -11,6 +11,7 @@ import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 
 @Component({
     selector: 'app-log-faction',
@@ -29,7 +30,7 @@ export class LogFactionPage {
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
-    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, { featureName: string }>;
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -135,9 +136,8 @@ export class LogFactionPage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                const gameId = this.$selectedLogPlay()?.gameId;
-                if (gameId && result.featureName) {
-                    this._store.dispatch(new AddFaction(gameId, result.featureName));
+                if (result.gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName));
                 }
             }
         });
@@ -164,10 +164,11 @@ export class LogFactionPage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                const gameId = this.$selectedLogPlay()?.gameId;
-                if (gameId && result.featureName) {
-                    this._store.dispatch(new AddFaction(gameId, result.featureName));
-                }
+                console.log(result.gameId);
+                // const gameId = this.$selectedLogPlay()?.gameId;
+                // if (gameId && result.featureName) {
+                //     this._store.dispatch(new AddFaction(gameId, result.featureName));
+                // }
             }
         });
     }
