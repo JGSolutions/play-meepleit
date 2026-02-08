@@ -24,7 +24,7 @@
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameScenarios(); track game) {
-                <div class="col-6 col-md-4">
+                <div class="col-12 col-sm-6">
                     <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
                         [name]="game"
                         (itemClickHandler)="onItemClickHandler($event)">
@@ -43,7 +43,7 @@
             <div class="row g-2">
                 @if($expansionScenarios()[id].length > 0) {
                 @for (scenario of $expansionScenarios()[id]; track scenario) {
-                <div class="col-6 col-md-4">
+                <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="scenario"
                         [selected]="scenario === $selectedLogPlay()?.scenario"
                         (itemClickHandler)="onItemClickHandler($event)">
