@@ -273,12 +273,11 @@ export class SessionPlayState {
                 const state = getState();
                 const currentFeatures = state.gameFeatureDetails?.[gameId];
                 if (currentFeatures) {
-                    const updatedFactions = currentFeatures.factions.filter(f => f !== oldFactionName);
+                    const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
                     if (!updatedFactions.includes(newFactionName)) {
                         updatedFactions.push(newFactionName);
                     }
 
-                    const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
                     setState(
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({

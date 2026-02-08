@@ -84,7 +84,11 @@ export class LogScenarioPage {
         this._openEditDialog('300ms', '300ms', name, game, id);
     }
 
-    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string): void {
+    private _openAddDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        id: string,
+        name: string): void {
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
@@ -116,7 +120,7 @@ export class LogScenarioPage {
         featureName: string,
         game?: string,
         id?: string
-    ) {
+    ): void {
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
