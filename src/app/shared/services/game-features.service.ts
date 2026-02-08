@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { from, map, Observable } from 'rxjs';
+import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
-import { arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
+import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
 
 @Injectable()
 export class GameFeaturesService {
@@ -29,5 +29,16 @@ export class GameFeaturesService {
         return from(updateDoc(docRef, {
             factions: arrayUnion(faction)
         }));
+    }
+
+    public editFaction(id: string, oldFaction: string, newFaction: string): Observable<void> {
+        const docRef = doc(this.firestore, this._path, id);
+        return from(updateDoc(docRef, {
+            factions: arrayRemove(oldFaction)
+        })).pipe(
+            switchMap(() => updateDoc(docRef, {
+                factions: arrayUnion(newFaction)
+            }))
+        );
     }
 }

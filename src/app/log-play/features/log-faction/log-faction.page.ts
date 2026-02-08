@@ -5,7 +5,7 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
-import { AddFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { AddFaction, EditFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -164,11 +164,10 @@ export class LogFactionPage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                console.log(result.gameId);
-                // const gameId = this.$selectedLogPlay()?.gameId;
-                // if (gameId && result.featureName) {
-                //     this._store.dispatch(new AddFaction(gameId, result.featureName));
-                // }
+                const gameId = this.$selectedLogPlay()?.gameId;
+                if (gameId && result.featureName && result.oldFeatureName) {
+                    this._store.dispatch(new EditFaction(gameId, result.oldFeatureName, result.featureName));
+                }
             }
         });
     }
