@@ -34,6 +34,7 @@
                 <div class="col-12 col-sm-6">
                     <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
                         [name]="game"
+                        (editHandler)="handleEditScenario($event, game, $selectedLogPlay()!.gameId!)"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
@@ -61,6 +62,7 @@
                 <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="scenario"
                         [selected]="scenario === $selectedLogPlay()?.scenario"
+                        (editHandler)="handleEditScenario($event, scenario, id)"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
