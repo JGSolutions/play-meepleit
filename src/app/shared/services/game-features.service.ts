@@ -24,10 +24,10 @@ export class GameFeaturesService {
         return from(setDoc(docRef, details));
     }
 
-    public addFaction(id: string, faction: string): Observable<void> {
+    public addGameFeature(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(updateDoc(docRef, {
-            factions: arrayUnion(faction)
+            [property]: arrayUnion(feature)
         }));
     }
 

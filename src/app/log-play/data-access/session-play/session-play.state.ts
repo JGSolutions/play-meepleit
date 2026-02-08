@@ -244,13 +244,13 @@ export class SessionPlayState {
 
     @Action(AddFaction)
     addFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, factionName, property }: AddFaction) {
-        return this._gameFeaturesService.addFaction(gameId, factionName).pipe(
+        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
+        return this._gameFeaturesService.addGameFeature(gameId, factionName, prop).pipe(
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.gameFeatureDetails?.[gameId];
 
                 if (currentFeatures) {
-                    const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
                     setState(
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({
