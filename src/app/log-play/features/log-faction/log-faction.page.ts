@@ -89,8 +89,8 @@ export class LogFactionPage {
         this._openAddDialog('300ms', '300ms');
     }
 
-    protected handleEditFaction(name: string) {
-        this._openEditDialog('300ms', '300ms', name);
+    protected handleEditFaction(name: string, game: string, id: string) {
+        this._openEditDialog('300ms', '300ms', name, game, id);
     }
 
     protected handleSkip() {
@@ -144,15 +144,19 @@ export class LogFactionPage {
         });
     }
 
-    private _openEditDialog(enterAnimationDuration: string, exitAnimationDuration: string, featureName: string) {
-        const selectedLogPlay = this.$selectedLogPlay();
-
+    private _openEditDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        featureName: string,
+        game?: string,
+        id?: string
+    ) {
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
             data: {
-                title: selectedLogPlay?.gameName,
-                gameId: selectedLogPlay?.gameId,
+                title: game,
+                gameId: id,
                 inputLabel: 'Faction Name',
                 value: featureName,
                 inputPlaceholder: 'Enter faction name',
@@ -166,9 +170,8 @@ export class LogFactionPage {
 
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                const gameId = this.$selectedLogPlay()?.gameId;
-                if (gameId && result.featureName && result.oldFeatureName) {
-                    this._store.dispatch(new EditFaction(gameId, result.oldFeatureName, result.featureName));
+                if (result.gameId && result.featureName && result.oldFeatureName) {
+                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName));
                 }
             }
         });
