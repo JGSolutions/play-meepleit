@@ -85,8 +85,8 @@ export class LogFactionPage {
         });
     }
 
-    protected handleAddNewFaction() {
-        this._openAddDialog('300ms', '300ms');
+    protected handleAddNewFaction(id: string) {
+        this._openAddDialog('300ms', '300ms', id);
     }
 
     protected handleEditFaction(name: string, game: string, id: string) {
@@ -116,7 +116,7 @@ export class LogFactionPage {
         }
     }
 
-    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
+    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string) {
         const selectedLogPlay = this.$selectedLogPlay();
 
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
@@ -124,7 +124,7 @@ export class LogFactionPage {
             disableClose: true,
             data: {
                 title: selectedLogPlay?.gameName,
-                gameId: selectedLogPlay?.gameId,
+                gameId: id,
                 inputLabel: 'Faction Name',
                 inputPlaceholder: 'Enter faction name',
                 applyButtonText: 'Add',

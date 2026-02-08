@@ -19,20 +19,16 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <mat-icon>info</mat-icon>
-            <p style="font: var(--mat-sys-title-medium);">Missing factions?</p>
-        </div>
-        <button mat-icon-button
-            (click)="handleAddNewFaction()">
-            <mat-icon>add</mat-icon>
-        </button>
-    </div>
-
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0;"
+                [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewFaction($selectedLogPlay()!.gameId!)">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameFactions(); track game) {
@@ -50,8 +46,15 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$expansionsById()[id]?.name"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0;"
+                [innerHTML]="$expansionsById()[id]?.name"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewFaction(id)">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
         <div class="fluid-container">
             <div class="row g-2">
                 @if($expansionFactions()[id].length > 0) {
