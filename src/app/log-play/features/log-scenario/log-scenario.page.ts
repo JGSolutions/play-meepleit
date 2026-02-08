@@ -38,7 +38,7 @@ export class LogScenarioPage {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlay.gameId].scenarios;
+        return gameFeatureDetails[selectedLogPlay.gameId].scenarios.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     });
 
     protected $expansionScenarios: Signal<Record<string, string[]>> = computed(() => {
@@ -51,7 +51,7 @@ export class LogScenarioPage {
 
         return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
             (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.scenarios || [];
+                acc[id] = gameFeatureDetails[id]?.scenarios.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
                 return acc;
             },
             {}
