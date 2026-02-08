@@ -267,7 +267,8 @@ export class SessionPlayState {
 
     @Action(EditFaction)
     editFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
-        return this._gameFeaturesService.editFaction(gameId, oldFactionName, newFactionName).pipe(
+        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
+        return this._gameFeaturesService.editGameFeature(gameId, oldFactionName, newFactionName, prop).pipe(
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.gameFeatureDetails?.[gameId];

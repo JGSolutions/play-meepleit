@@ -31,13 +31,13 @@ export class GameFeaturesService {
         }));
     }
 
-    public editFaction(id: string, oldFaction: string, newFaction: string): Observable<void> {
+    public editGameFeature(id: string, oldFeature: string, newFeature: string, property: 'factions' | 'scenarios'): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(updateDoc(docRef, {
-            factions: arrayRemove(oldFaction)
+            [property]: arrayRemove(oldFeature)
         })).pipe(
             switchMap(() => updateDoc(docRef, {
-                factions: arrayUnion(newFaction)
+                [property]: arrayUnion(newFeature)
             }))
         );
     }
