@@ -76,6 +76,10 @@ export class LogScenarioPage {
         window.history.back();
     }
 
+    protected handleAddNewScenario(id: string, name: string): void {
+        this._openAddDialog('300ms', '300ms', id, name);
+    }
+
     private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string): void {
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',

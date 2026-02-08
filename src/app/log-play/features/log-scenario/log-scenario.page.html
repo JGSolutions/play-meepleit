@@ -19,8 +19,15 @@
 
 <div class="content content-layout">
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0;"
+                [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewScenario($selectedLogPlay()!.gameId!, $selectedLogPlay()?.gameName ?? '')">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
         <div class="fluid-container">
             <div class="row g-2">
                 @for (game of baseGameScenarios(); track game) {
@@ -37,8 +44,16 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$expansionsById()[id]?.name"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0;"
+                [innerHTML]="$expansionsById()[id]?.name"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewScenario(id, $expansionsById()[id]?.name ?? '')">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
+
         <div class="fluid-container">
             <div class="row g-2">
                 @if($expansionScenarios()[id].length > 0) {

@@ -248,12 +248,14 @@ export class SessionPlayState {
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.gameFeatureDetails?.[gameId];
+
                 if (currentFeatures) {
+                    const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
                     setState(
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({
                                 [gameId]: patch({
-                                    [property]: [...currentFeatures.factions, factionName]
+                                    [prop]: [...currentFeatures[prop], factionName]
                                 })
                             })
                         })
@@ -275,11 +277,12 @@ export class SessionPlayState {
                         updatedFactions.push(newFactionName);
                     }
 
+                    const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
                     setState(
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({
                                 [gameId]: patch({
-                                    [property]: updatedFactions
+                                    [prop]: updatedFactions
                                 })
                             })
                         })

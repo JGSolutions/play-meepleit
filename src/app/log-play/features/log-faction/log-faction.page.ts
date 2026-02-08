@@ -85,11 +85,11 @@ export class LogFactionPage {
         });
     }
 
-    protected handleAddNewFaction(id: string, name: string) {
+    protected handleAddNewFaction(id: string, name: string): void {
         this._openAddDialog('300ms', '300ms', id, name);
     }
 
-    protected handleEditFaction(name: string, game: string, id: string) {
+    protected handleEditFaction(name: string, game: string, id: string): void {
         this._openEditDialog('300ms', '300ms', name, game, id);
     }
 
