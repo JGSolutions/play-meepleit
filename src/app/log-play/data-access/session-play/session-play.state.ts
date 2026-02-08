@@ -243,7 +243,7 @@ export class SessionPlayState {
     }
 
     @Action(AddFaction)
-    addFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, factionName }: AddFaction) {
+    addFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, factionName, property }: AddFaction) {
         return this._gameFeaturesService.addFaction(gameId, factionName).pipe(
             tap(() => {
                 const state = getState();
@@ -253,7 +253,7 @@ export class SessionPlayState {
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({
                                 [gameId]: patch({
-                                    factions: [...currentFeatures.factions, factionName]
+                                    [property]: [...currentFeatures.factions, factionName]
                                 })
                             })
                         })
@@ -264,7 +264,7 @@ export class SessionPlayState {
     }
 
     @Action(EditFaction)
-    editFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, oldFactionName, newFactionName }: EditFaction) {
+    editFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
         return this._gameFeaturesService.editFaction(gameId, oldFactionName, newFactionName).pipe(
             tap(() => {
                 const state = getState();
@@ -279,7 +279,7 @@ export class SessionPlayState {
                         patch<SessionPlayStateModel>({
                             gameFeatureDetails: patch({
                                 [gameId]: patch({
-                                    factions: updatedFactions
+                                    [property]: updatedFactions
                                 })
                             })
                         })

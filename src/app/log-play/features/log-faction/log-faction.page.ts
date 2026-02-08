@@ -136,7 +136,7 @@ export class LogFactionPage {
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
                 if (result.gameId && result.featureName) {
-                    this._store.dispatch(new AddFaction(result.gameId, result.featureName));
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
                 }
             }
         });
@@ -169,7 +169,7 @@ export class LogFactionPage {
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
                 if (result.gameId && result.featureName && result.oldFeatureName) {
-                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName));
+                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName, 'factions'));
                 }
             }
         });
