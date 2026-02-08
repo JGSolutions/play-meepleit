@@ -25,7 +25,7 @@
                 style="margin: 0;"
                 [innerHTML]="$selectedLogPlay()?.gameName"></h2>
             <button mat-icon-button
-                (click)="handleAddNewFaction($selectedLogPlay()!.gameId!)">
+                (click)="handleAddNewFaction($selectedLogPlay()!.gameId!, $selectedLogPlay()?.gameName ?? '')">
                 <mat-icon>add</mat-icon>
             </button>
         </div>
@@ -51,7 +51,7 @@
                 style="margin: 0;"
                 [innerHTML]="$expansionsById()[id]?.name"></h2>
             <button mat-icon-button
-                (click)="handleAddNewFaction(id)">
+                (click)="handleAddNewFaction(id, $expansionsById()[id]?.name ?? '')">
                 <mat-icon>add</mat-icon>
             </button>
         </div>
