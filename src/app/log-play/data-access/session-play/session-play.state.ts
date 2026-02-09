@@ -118,7 +118,10 @@ export class SessionPlayState {
             return [];
         }
 
+        // get factions from base game
         const baseGameFactions = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.factions || [] : [];
+
+        // get factions from expansions
         const expFactions = selectedLogPlay.expansionIds?.length
             ? selectedLogPlay.expansionIds.flatMap(id =>
                 gameFeatureDetails[id]?.factions || []
@@ -128,6 +131,34 @@ export class SessionPlayState {
         return [
             ...baseGameFactions,
             ...expFactions,
+        ];
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        SessionPlayState.selectors.gameFeatureDetails,
+    ])
+    static combinedScenariosForGameAndExpansions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+    ): string[] {
+        if (!selectedLogPlay || !gameFeatureDetails) {
+            return [];
+        }
+
+        // get scenarios from base game
+        const baseGameScenarios = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [] : [];
+
+        // get scenarios from expansions
+        const expScenarios = selectedLogPlay.expansionIds?.length
+            ? selectedLogPlay.expansionIds.flatMap(id =>
+                gameFeatureDetails[id]?.scenarios || []
+            )
+            : [];
+
+        return [
+            ...baseGameScenarios,
+            ...expScenarios,
         ];
     }
 
