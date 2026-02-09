@@ -34,7 +34,6 @@ export class LogExpansionPage {
     private _dialog = inject(MatDialog);
 
     protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    // protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
