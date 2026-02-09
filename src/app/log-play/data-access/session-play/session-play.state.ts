@@ -69,12 +69,16 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
-    static expansionsList(expansionsById: Record<string, IGameBoardDetail>, selectedLogPlay: Partial<ILogPlay> | undefined): string {
+    static expansionsList(
+        expansionsById: Record<string, IGameBoardDetail>,
+        selectedLogPlay: Partial<ILogPlay> | undefined): string {
         if (!expansionsById || !selectedLogPlay?.expansionIds) {
             return '';
         }
 
-        return selectedLogPlay?.expansionIds?.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
+        const expIds = selectedLogPlay.expansionIds || [];
+
+        return expIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
     }
 
     @Selector([
@@ -99,6 +103,31 @@ export class SessionPlayState {
         return [
             ...baseGameScenarios,
             ...expScenarios,
+        ];
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        SessionPlayState.selectors.gameFeatureDetails,
+    ])
+    static combinedFactionsForGameAndExpansions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+    ): string[] {
+        if (!selectedLogPlay || !gameFeatureDetails) {
+            return [];
+        }
+
+        const baseGameFactions = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.factions || [] : [];
+        const expFactions = selectedLogPlay.expansionIds?.length
+            ? selectedLogPlay.expansionIds.flatMap(id =>
+                gameFeatureDetails[id]?.factions || []
+            )
+            : [];
+
+        return [
+            ...baseGameFactions,
+            ...expFactions,
         ];
     }
 

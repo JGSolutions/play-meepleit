@@ -28,12 +28,21 @@
     <app-expansion-selection [label]="$expansionsList() || ''"
         [icon]="'extension'">
     </app-expansion-selection>
+
+    <a mat-icon-button
+        [routerLink]="['/log-play/faction']">
+        <mat-icon>add</mat-icon>
+    </a>
     }
 
     @if($selectedLogPlay()?.faction) {
     <app-expansion-selection [label]="$selectedLogPlay()?.faction || ''"
         [icon]="'recent_actors'">
     </app-expansion-selection>
+    }
+    {{ $combinedFactions()}}
+    @if($selectedLogPlay()?.faction) {
+
     }
 
     @if($selectedLogPlay()?.scenario) {
