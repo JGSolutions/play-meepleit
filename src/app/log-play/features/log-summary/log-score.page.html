@@ -37,9 +37,11 @@
     }
 
     @if($combinedFactions().length === 0) {
-    <a mat-icon-button
+    <a matButton="outlined"
+        style="max-width: 320px;"
         [routerLink]="['/log-play/faction']">
-        <mat-icon>add</mat-icon>
+        <mat-icon>recent_actors</mat-icon>
+        <span>You may manually add your faction</span>
     </a>
     }
 
