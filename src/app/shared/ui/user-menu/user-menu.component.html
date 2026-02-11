@@ -1,0 +1,40 @@
+<div class="profile-wrapper">
+    <div>
+        <img [src]="photoUrl()"
+            width="55"
+            height="55"
+            style="border-radius: 50%;"
+            alt="profile picture">
+    </div>
+    <div>
+        <span class="display-name">{{ displayName() }}</span>
+    </div>
+</div>
+<mat-divider></mat-divider>
+<section style="padding-top: 6px;">
+    <a [routerLink]="['/', 'profile', userId()]"
+        [queryParams]="{filter: '7'}"
+        class="menu-item">
+        <mat-icon>person</mat-icon>
+        <span>Profile Stats</span>
+    </a>
+
+    <button (click)="onLogoutClick()"
+        class="menu-item">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+    </button>
+
+    <a href="https://ko-fi.com/meepleit"
+        target="_blank"
+        class="menu-item">
+        <img src="../../../../../assets/ko-fi-logo.svg"
+            width="32"
+            alt="support me on ko-fi">
+        <span>Support me on Ko-fi</span>
+    </a>
+
+    <div class="version">
+        <span class="version-text">Version {{ version }}</span>
+    </div>
+</section>
