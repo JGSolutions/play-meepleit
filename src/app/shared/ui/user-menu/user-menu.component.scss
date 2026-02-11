@@ -1,15 +1,14 @@
 :host {
     background: var(--mat-sys-surface-container-lowest);
     border: 1px solid var(--mat-sys-surface-container);
-    border-radius: 8px;
+    border-radius: 12px;
     min-width: 330px;
     width: 100%;
     padding: 8px 0;
     overflow: hidden;
-
-    // Animation
     animation: overlayFadeIn 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     transform-origin: top right;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
 }
 
 .menu-item {
@@ -35,6 +34,7 @@
 
     &:hover {
         background-color: var(--mat-sys-surface-container-low);
+        border-radius: 8px;
     }
 
     &:active {
@@ -46,7 +46,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 12px;
+    padding: 8px 10px;
 
     .display-name {
         font: var(--mat-sys-body-large);
@@ -55,12 +55,19 @@
 
 .version {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    color: var(--mat-sys-on-surface);
-    font: var(--mat-sys-label-medium);
+    padding: 8px 10px;
+
+    .version-text {
+        font: var(--mat-sys-label-medium);
+        background-color: var(--mat-sys-surface-container-low);
+        border-radius: 8px;
+        color: var(--mat-sys-on-surface);
+        width: 100%;
+        display: block;
+        padding: 10px 12px;
+    }
 }
+
 
 @keyframes overlayFadeIn {
     from {
