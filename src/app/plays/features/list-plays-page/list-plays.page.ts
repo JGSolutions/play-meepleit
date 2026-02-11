@@ -37,6 +37,7 @@ export class ListPlaysPage {
     private _titleService = inject(Title);
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
+    public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
     public $authUser = this._store.selectSignal(UserState.userState);
 
     public $orderedPlays = computed(() => {
