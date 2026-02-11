@@ -1,15 +1,8 @@
 <button class="item"
     (click)="itemClick()">
     <div>
-        @if (image()) {
-        <app-game-image [image]="image()"
-            [width]="45"
-            [height]="45"
-            [fill]="true"> </app-game-image>
-        } @else {
         <app-monogram [letter]="$firstLetter()"
             style="--monogram-size: 45px;" />
-        }
     </div>
     <div class="info">
         <div class="label"
