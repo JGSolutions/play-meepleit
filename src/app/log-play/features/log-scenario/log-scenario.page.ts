@@ -6,8 +6,11 @@ import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
 import { MatIconModule } from '@angular/material/icon';
-import { SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
+import { AddFaction, EditFaction, SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
+import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 
 @Component({
     selector: 'app-log-scenario',
@@ -19,11 +22,13 @@ export class LogScenarioPage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+    private _dialog = inject(MatDialog);
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     protected baseGameScenarios: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -33,7 +38,7 @@ export class LogScenarioPage {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlay.gameId].scenarios;
+        return gameFeatureDetails[selectedLogPlay.gameId].scenarios.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     });
 
     protected $expansionScenarios: Signal<Record<string, string[]>> = computed(() => {
@@ -46,7 +51,7 @@ export class LogScenarioPage {
 
         return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
             (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.scenarios || [];
+                acc[id] = gameFeatureDetails[id]?.scenarios.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
                 return acc;
             },
             {}
@@ -69,5 +74,76 @@ export class LogScenarioPage {
 
     protected onBackClickHandler() {
         window.history.back();
+    }
+
+    protected handleAddNewScenario(id: string, name: string): void {
+        this._openAddDialog('300ms', '300ms', id, name);
+    }
+
+    protected handleEditScenario(name: string, game: string, id: string): void {
+        this._openEditDialog('300ms', '300ms', name, game, id);
+    }
+
+    private _openAddDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        id: string,
+        name: string): void {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: name,
+                gameId: id,
+                inputLabel: 'Scenario Name',
+                inputPlaceholder: 'Enter scenario name',
+                applyButtonText: 'Add',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'scenarios'));
+                }
+            }
+        });
+    }
+
+    private _openEditDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        featureName: string,
+        game?: string,
+        id?: string
+    ): void {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: game,
+                gameId: id,
+                inputLabel: 'Scenario Name',
+                value: featureName,
+                inputPlaceholder: 'Enter scenario name',
+                applyButtonText: 'Edit',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName && result.oldFeatureName) {
+                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName, 'scenarios'));
+                }
+            }
+        });
     }
 }

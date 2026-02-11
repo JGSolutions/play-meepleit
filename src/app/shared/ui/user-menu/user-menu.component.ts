@@ -14,6 +14,7 @@ export class UserMenuComponent {
     userId = input.required<string>();
     photoUrl = input.required<string>();
     displayName = input.required<string>();
+    email = input.required<string | null | undefined>();
     logout = output<void>();
 
     version = APP_VERSION;

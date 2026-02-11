@@ -36,6 +36,15 @@
     </app-expansion-selection>
     }
 
+    @if($combinedFactions().length === 0) {
+    <a matButton="outlined"
+        style="max-width: 320px;"
+        [routerLink]="['/log-play/faction']">
+        <mat-icon>recent_actors</mat-icon>
+        <span>You may manually add your faction</span>
+    </a>
+    }
+
     @if($selectedLogPlay()?.scenario) {
     <app-expansion-selection [label]="$selectedLogPlay()?.scenario || ''"
         [icon]="'web_stories'">

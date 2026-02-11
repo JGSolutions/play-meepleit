@@ -31,7 +31,7 @@ export class ProfileState {
             return;
         }
 
-        return _map(_groupBy(sessionPlays, 'gameId'), group => ({
+        const groupedPlays = _map(_groupBy(sessionPlays, 'gameId'), group => ({
             id: group[0].gameId,
             game: group[0].gameName,
             gameImage: group[0].gameImage,
@@ -39,6 +39,8 @@ export class ProfileState {
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
+
+        return _orderBy(groupedPlays, e => e.played, ['desc']);
     }
 
     @Selector([ProfileState.groupedSessionPlays])
