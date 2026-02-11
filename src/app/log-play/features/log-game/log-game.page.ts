@@ -132,7 +132,7 @@ export class LogGamePage {
         this.dialogRef = this._dialog.open(LoadingDialog, {
             width: '375px',
             disableClose: true,
-            data: { label: 'Our AI is retrieving game information, as we don\'t have it yet.' },
+            data: { label: 'Fetching game data...' },
             enterAnimationDuration,
             exitAnimationDuration,
         });

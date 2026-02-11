@@ -12,7 +12,9 @@ import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { orderBy as _orderBy } from 'lodash';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
-import { APP_VERSION } from '../../../../environments/app-version';
+import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
+import { SignOut } from '../../../shared/data-access/user/user.actions';
+import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
 
 @Component({
     selector: 'app-list-plays',
@@ -25,7 +27,9 @@ import { APP_VERSION } from '../../../../environments/app-version';
     RouterModule,
     ListPlayItem,
     LogoComponent,
-    CollapsibleToolbarDirective
+    CollapsibleToolbarDirective,
+    OverlayTriggerDirective,
+    UserMenuComponent
 ],
 })
 export class ListPlaysPage {
@@ -46,5 +50,9 @@ export class ListPlaysPage {
 
     protected onItemClickHandler(id: string) {
         console.log(id);
+    }
+
+    protected onLogout() {
+        this._store.dispatch(new SignOut());
     }
 }
