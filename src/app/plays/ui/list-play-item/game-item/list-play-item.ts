@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { GameImage } from '../../../../shared/ui/game-image/game-image';
+import { MonogramComponent } from '../../../../shared/ui/monogram/monogram';
 import { Timestamp } from '@angular/fire/firestore';
 import { DatePipe } from '@angular/common';
 
@@ -9,6 +10,7 @@ import { DatePipe } from '@angular/common';
     styleUrls: ['./list-play-item.scss'],
     imports: [
         GameImage,
+        MonogramComponent,
         DatePipe
     ]
 })
@@ -17,6 +19,10 @@ export class ListPlayItem {
     public name = input<string>();
     public image = input<string>();
     public playedDate = input<Timestamp>();
+
+    protected $firstLetter = computed(() => {
+        return this.name()?.charAt(0).toUpperCase() || '';
+    });
 
     itemClickHandler = output<string>();
 
