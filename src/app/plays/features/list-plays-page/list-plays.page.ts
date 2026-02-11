@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -10,7 +10,6 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { LogoComponent } from '../../../shared/ui/logo/logo';
-import { orderBy as _orderBy } from 'lodash';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
@@ -40,9 +39,6 @@ export class ListPlaysPage {
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
     public $authUser = this._store.selectSignal(UserState.userState);
 
-    public $orderedPlays = computed(() => {
-        return _orderBy(this.$plays(), (e) => e.loggedDate, 'desc');
-    });
 
     constructor() {
         this._titleService.setTitle('Plays');

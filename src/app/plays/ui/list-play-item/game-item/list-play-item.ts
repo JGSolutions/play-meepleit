@@ -15,7 +15,7 @@ import { DatePipe } from '@angular/common';
 export class ListPlayItem {
     public id = input<string>();
     public name = input<string>();
-    public image = input<string>();
+    public secondaryLabel = input<string>();
     public playedDate = input<Timestamp>();
 
     protected $firstLetter = computed(() => {
