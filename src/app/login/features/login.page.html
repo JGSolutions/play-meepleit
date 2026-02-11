@@ -1,13 +1,10 @@
-<div class="main-container">
-    <div class="col" style="display: flex;justify-content: center; align-items: center;">
-        <div style="width: 100%; max-width: 500px;display: flex;flex-direction: column; align-items: center; gap: 16px; padding: 16px;">
-
-            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 350px;">
-                <button (click)="onLogin()" mat-stroked-button>
-                    <!-- <img src="../../../../assets/google-logo.svg" width="26" height="26" > -->
-                    Login With Google
-                </button>
-            </div>
-        </div>
+<button (click)="onLogin()"
+    mat-stroked-button>
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="../../../../assets/google-logo.svg"
+            width="26"
+            height="26"
+            alt="google logo">
+        Login With Google
     </div>
-</div>
+</button>
