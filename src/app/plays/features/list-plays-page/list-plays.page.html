@@ -30,8 +30,7 @@
         <li>
             <a [routerLink]="['/view-play', play.id, play.gameId]"
                 class="item-select-link">
-                <app-list-play-item [image]="play.gameImage"
-                    [name]="play.gameName"
+                <app-list-play-item [name]="play.gameName"
                     [id]="play.gameId"
                     [playedDate]="play.loggedDate"
                     (itemClickHandler)="onItemClickHandler($event)">
