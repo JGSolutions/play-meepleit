@@ -9,7 +9,7 @@ import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, FetchExpansionsForGame, FetchGameFeatureDetailsFromFirestore, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
-import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { IGameBoardDetail } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -44,7 +44,9 @@ export class LogGamePage {
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
+    // protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
+    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
+    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
@@ -89,23 +91,24 @@ export class LogGamePage {
 
     private _setupFlowListener() {
         const nextStep = this._resolveNextStep(
-            this.$gameFeatureDetailsForGame() as IGameFeatureDetails,
+            this.$combinedFactionsForGameAndExpansions(),
+            this.$combinedScenariosForGameAndExpansions(),
             this.$expansions() as IGameBoardDetail[]
         );
 
         this._navigateToStep(nextStep);
     }
 
-    private _resolveNextStep(details: IGameFeatureDetails, expansions: IGameBoardDetail[]) {
+    private _resolveNextStep(factions: string[], scenarios: string[], expansions: IGameBoardDetail[]) {
         if (expansions.length > 0) {
             return 'expansion';
         }
 
-        if (details.factions.length > 0) {
+        if (factions.length > 0) {
             return 'faction';
         }
 
-        if (details.scenarios.length > 0) {
+        if (scenarios.length > 0) {
             return 'scenario';
         }
 
