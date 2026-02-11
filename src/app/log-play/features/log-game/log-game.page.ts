@@ -44,7 +44,6 @@ export class LogGamePage {
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    // protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
