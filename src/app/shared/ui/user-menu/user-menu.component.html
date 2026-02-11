@@ -3,11 +3,12 @@
         <img [src]="photoUrl()"
             width="55"
             height="55"
-            style="border-radius: 50%;"
+            class="profile-picture"
             alt="profile picture">
     </div>
-    <div>
+    <div style="display: flex; flex-direction: column;">
         <span class="display-name">{{ displayName() }}</span>
+        <span class="email">{{ email() }}</span>
     </div>
 </div>
 <mat-divider></mat-divider>
