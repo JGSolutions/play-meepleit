@@ -162,20 +162,6 @@ export class SessionPlayState {
         ];
     }
 
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        SessionPlayState.selectors.gameFeatureDetails])
-    static gameFeatureDetailsForGame(
-        logPlay: Partial<ILogPlay> | undefined,
-        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
-    ) {
-        if (!logPlay || !gameFeatureDetails || !logPlay.gameId) {
-            return;
-        }
-
-        return gameFeatureDetails?.[logPlay.gameId];
-    }
-
     @Action(SearchGame)
     async searchGame(ctx: StateContext<SessionPlayStateModel>, { query }: SearchGame) {
         const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);
