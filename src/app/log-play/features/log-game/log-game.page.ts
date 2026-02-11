@@ -18,7 +18,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { MatChipsModule} from '@angular/material/chips';
-
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -71,6 +70,7 @@ export class LogGamePage {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
+            new RemoveSelectedGame(),
             new SetSelectedGame(gameId, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(gameId),
             new FetchGameFeatureDetailsFromFirestore(gameId)
