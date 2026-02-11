@@ -55,6 +55,17 @@ export const routes: Routes = [
         ],
     },
     {
+        path: 'game-profile/:id',
+        loadComponent: () => import('./plays/features/game-profile/game-profile.page').then(mod => mod.GameProfilePage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            BoardGameService,
+            SessionPlaysService,
+            // importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
+        ],
+    },
+    {
         path: 'log-play',
         loadComponent: () => import('./log-play/features/log-play-shell/log-play-shell.page').then(mod => mod.LogPlayShellPage),
         canActivate: [AuthGuard],

@@ -28,7 +28,7 @@
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
-            <a [routerLink]="['/view-play', play.id, play.id]"
+            <a [routerLink]="['/game-profile', play.id]"
                 class="item-select-link">
                 <app-list-play-item [name]="play.game"
                     [id]="play.id"

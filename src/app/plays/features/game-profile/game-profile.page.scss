@@ -1,0 +1,23 @@
+:host {
+    height: 100%;
+    display: block;
+}
+
+.add-new-button {
+    position: fixed;
+    bottom: 40px;
+    right: 16px;
+    z-index: 1000;
+}
+
+.profile-btn {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    border-radius: 50%;
+    background-color: transparent;
+    overflow: hidden;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
