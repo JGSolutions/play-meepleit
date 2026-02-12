@@ -10,12 +10,15 @@
 <div class="content fixed-header-content"
     style="display: flex; flex-direction: column; gap: 16px;">
     <section class="game-header-hero">
-        <img [src]="$gameDetails()?.gameImage"
-            [alt]="$gameDetails()?.gameName"
-            style="object-fit: cover; border-radius: 10px;"
-            width="100"
-            height="130">
-        <p class="game-title">{{ $gameDetails()?.gameName }}</p>
+        <div class="hero-background"
+            [style.background-image]="'url(\'' + $gameDetails()?.gameImage + '\')'">
+        </div>
+        <div class="hero-content">
+            <img [src]="$gameDetails()?.gameImage"
+                [alt]="$gameDetails()?.gameName"
+                class="game-avatar">
+            <p class="game-title">{{ $gameDetails()?.gameName }}</p>
+        </div>
     </section>
 
     <mat-accordion>
