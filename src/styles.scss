@@ -105,7 +105,6 @@ body {
 
 ul {
     list-style: none;
-    width: 100%;
     padding: 0;
     margin: 0;
     display: flex;
@@ -123,6 +122,11 @@ ul {
 .section-title {
     font: var(--mat-sys-title-medium);
     margin: 0 0 16px 0;
+    padding: 0;
+}
+
+.section-title-no-margin {
+    font: var(--mat-sys-title-medium);
     padding: 0;
 }
 

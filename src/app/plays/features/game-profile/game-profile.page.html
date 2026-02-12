@@ -95,20 +95,24 @@
         </div>
     </div>
 
-    <ul>
-        @for (play of $mostRecentPlays(); track play.id) {
-        <li>
-            <a [routerLink]="['/game-profile', play.id]"
-                class="item-select-link">
-                <app-list-play-item [name]="play.gameName"
-                    [id]="play.id"
-                    [secondaryLabel]="play.outcome === outcome.WIN ? 'Won' : 'Lost'"
-                    [playedDate]="play.loggedDate">
-                </app-list-play-item>
-            </a>
-        </li>
-        }
-    </ul>
+    <!-- Most recent plays -->
+    <section>
+        <h2 class="section-title-no-margin">Most Recent Plays</h2>
+        <ul>
+            @for (play of $mostRecentPlays(); track play.id) {
+            <li>
+                <a [routerLink]="['/view-play', play.id, play.gameId]"
+                    class="item-select-link">
+                    <app-list-play-item [name]="play.gameName"
+                        [id]="play.id"
+                        [secondaryLabel]="play.outcome === outcome.WIN ? 'Won' : 'Lost'"
+                        [playedDate]="play.loggedDate">
+                    </app-list-play-item>
+                </a>
+            </li>
+            }
+        </ul>
+    </section>
 </div>
 
 <a matFab
