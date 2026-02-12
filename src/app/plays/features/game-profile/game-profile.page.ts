@@ -37,6 +37,7 @@ export class GameProfilePage {
     private _titleService = inject(Title);
 
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
+    public $aiFeedback = this._store.selectSignal(GameProfileState.selectors.aiFeedback);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
     public $authUser = this._store.selectSignal(UserState.userState);
     public outcome = IOutcome;

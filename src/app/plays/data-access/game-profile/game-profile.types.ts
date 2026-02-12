@@ -5,7 +5,20 @@ export interface IAIFeedback {
         frequency: string;
         impact: string;
         pattern: string;
-    }
+    },
+    winRate: {
+        current: string;
+        trend: string;
+    },
+    positiveTrend: {
+        evidence: string;
+        pattern: string;
+    },
+    reminders: {
+        category: string;
+        text: string;
+        urgency: string;
+    }[]
 }
 
 export interface GameProfileStateModel {

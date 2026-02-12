@@ -22,7 +22,22 @@
             <mat-card-title>AI Feedback</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-            <p>AI Feedback is not available for this game yet.</p>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <mat-icon>trending_up</mat-icon>
+                Positive Trend
+            </div>
+            <p>{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <mat-icon>trending_down</mat-icon>
+                Common Pitfall
+            </div>
+            <p>{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <mat-icon>info</mat-icon>
+                Reminders
+            </div>
+            <p>{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
         </mat-card-content>
     </mat-card>
 
