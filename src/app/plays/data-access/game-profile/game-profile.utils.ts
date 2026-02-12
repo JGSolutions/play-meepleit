@@ -5,5 +5,6 @@ export const gameProfileStateDefaults: IStateSliceDefaults<GameProfileStateModel
     sliceName: StateSliceName.GAME_PROFILE,
     defaults: {
         plays: undefined,
+        aiFeedback: undefined,
     }
 });

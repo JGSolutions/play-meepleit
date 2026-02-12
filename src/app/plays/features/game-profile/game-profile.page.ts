@@ -9,7 +9,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
-import { FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
+import { FetchAIFeedback, FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -52,6 +52,7 @@ export class GameProfilePage {
             if (gameId) {
                 this._store.dispatch([
                     new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
+                    new FetchAIFeedback(this.$authUser()?.uid || '', gameId),
                     // new FetchExpansionsForGame(gameId)
                 ]);
             }

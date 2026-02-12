@@ -5,7 +5,8 @@ import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { orderBy as _orderBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
-import { FetchPlaysForGame } from './game-profile.actions';
+import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
+import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
@@ -15,6 +16,7 @@ import { FetchPlaysForGame } from './game-profile.actions';
 @Injectable()
 export class GameProfileState {
     private _sessionPlayService = inject(SessionPlaysService);
+    private _aiFeedbackService = inject(AIFeedbackService);
 
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
@@ -77,5 +79,14 @@ export class GameProfileState {
         return ctx.patchState({
             plays,
         });
+    }
+
+    @Action(FetchAIFeedback)
+    async fetchAIFeedback(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchAIFeedback) {
+        const aiFeedback = await this._aiFeedbackService.getGameInsights(authUserId, gameId);
+        console.log(aiFeedback);
+        // return ctx.patchState({
+        //     aiFeedback,
+        // });
     }
 }
