@@ -11,7 +11,6 @@ import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FetchExpansionsForGame } from '../../../log-play/data-access/session-play/session-play.actions';
 
 @Component({
     selector: 'app-game-profile',
@@ -38,18 +37,18 @@ export class GameProfilePage {
     constructor() {
         this._titleService.setTitle('Game Profile');
 
-        this._route.paramMap
-            .pipe(takeUntilDestroyed(this._destroyRef))
-            .subscribe((params) => {
-                const gameId = params.get('gameId');
+        this._route.paramMap.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((params) => {
+            const gameId = params.get('gameId');
 
-                if (gameId) {
-                    this._store.dispatch([
-                        new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
-                        new FetchExpansionsForGame(gameId)
-                    ]);
-                }
-            });
+            if (gameId) {
+                this._store.dispatch([
+                    new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
+                    // new FetchExpansionsForGame(gameId)
+                ]);
+            }
+        });
     }
 
     protected onItemClickHandler(id: string) {
