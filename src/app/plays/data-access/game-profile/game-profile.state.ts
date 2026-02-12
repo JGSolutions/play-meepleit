@@ -21,8 +21,25 @@ export class GameProfileState {
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
     @Selector([GameProfileState.selectors.plays])
+    static highestScore(plays: ILogPlay[] | undefined): number {
+        if (!plays || plays.length === 0) {
+            return 0;
+        }
+
+        const scores = plays
+            .map(play => play.score)
+            .filter((score): score is number => score !== null);
+
+        if (scores.length === 0) {
+            return 0;
+        }
+
+        return Math.max(...scores);
+    }
+
+    @Selector([GameProfileState.selectors.plays])
     static getGameDetails(plays: ILogPlay[] | undefined): ILogPlay | undefined {
-        if (!plays) {
+        if (!plays || plays.length === 0) {
             return undefined;
         }
 
@@ -84,7 +101,6 @@ export class GameProfileState {
     @Action(FetchAIFeedback)
     async fetchAIFeedback(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchAIFeedback) {
         const aiFeedback = await this._aiFeedbackService.getGameInsights(authUserId, gameId);
-        // console.log('aiFeedback', aiFeedback);
         return ctx.patchState({
             aiFeedback,
         });
