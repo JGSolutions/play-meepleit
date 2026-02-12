@@ -5,13 +5,13 @@
 
 .game-header {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     padding: 16px;
+    gap: 16px;
 
     .game-title {
-        font-size: 24px;
-        font-weight: bold;
+        font: var(--mat-sys-headline-small);
     }
 }
 

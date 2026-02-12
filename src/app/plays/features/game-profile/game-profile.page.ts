@@ -11,6 +11,7 @@ import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { IOutcome } from '../../../shared/types/plays.types';
 
 @Component({
     selector: 'app-game-profile',
@@ -34,6 +35,7 @@ export class GameProfilePage {
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
     public $authUser = this._store.selectSignal(UserState.userState);
+    public outcome = IOutcome;
 
     constructor() {
         this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');

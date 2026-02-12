@@ -8,14 +8,14 @@
 </mat-toolbar>
 
 <div class="content fixed-header-content">
-    <div class="game-header">
+    <section class="game-header">
         <img [src]="$gameDetails()?.gameImage"
             [alt]="$gameDetails()?.gameName"
             style="object-fit: contain;"
             width="128"
             height="160">
         <p class="game-title">{{ $gameDetails()?.gameName }}</p>
-    </div>
+    </section>
     <ul>
         @for (play of $plays(); track play.id) {
         <li>
@@ -23,7 +23,7 @@
                 class="item-select-link">
                 <app-list-play-item [name]="play.gameName"
                     [id]="play.id"
-                    [secondaryLabel]="play.outcome"
+                    [secondaryLabel]="play.outcome === outcome.WIN ? 'Won' : 'Lost'"
                     [playedDate]="play.loggedDate"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-list-play-item>
