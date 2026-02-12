@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
@@ -27,7 +28,8 @@ import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
     RouterModule,
     CollapsibleToolbarDirective,
     ListPlayItem,
-    StatCardComponent
+    StatCardComponent,
+    MatExpansionModule
 ],
 })
 export class GameProfilePage {

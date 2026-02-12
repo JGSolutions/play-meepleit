@@ -17,11 +17,12 @@
         <p class="game-title">{{ $gameDetails()?.gameName }}</p>
     </section>
 
-    <mat-card>
-        <mat-card-header>
-            <mat-card-title>AI Feedback</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
+    <mat-accordion>
+        <mat-expansion-panel [expanded]="true">
+            <mat-expansion-panel-header>
+                <mat-panel-title>AI Feedback</mat-panel-title>
+            </mat-expansion-panel-header>
+
             <div style="display: flex; align-items: center; gap: 8px;">
                 <mat-icon>trending_up</mat-icon>
                 Positive Trend
@@ -38,8 +39,8 @@
                 Reminders
             </div>
             <p>{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
-        </mat-card-content>
-    </mat-card>
+        </mat-expansion-panel>
+    </mat-accordion>
 
     <!-- Stat cards-->
     <div class="fluid-container">
