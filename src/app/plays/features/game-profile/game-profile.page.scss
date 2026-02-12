@@ -7,9 +7,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    border-radius: 12px;
     overflow: hidden;
     padding: 24px 16px 16px;
+    height: 165px;
+    justify-content: flex-end;
+    align-items: center;
 
     .hero-background {
         position: absolute;
@@ -19,7 +21,7 @@
         bottom: 0;
         background-size: cover;
         background-position: center;
-        // filter: blur(20px);
+        filter: blur(3px);
         transform: scale(1.1);
         z-index: 0;
         opacity: 0.34;
@@ -32,6 +34,8 @@
         flex-direction: row;
         align-items: center;
         gap: 16px;
+        width: 100%;
+        max-width: 960px;
     }
 
     .game-avatar {

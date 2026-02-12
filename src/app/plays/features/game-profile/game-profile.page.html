@@ -1,4 +1,4 @@
-<mat-toolbar appCollapsibleToolbar>
+<mat-toolbar style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent;">
     <a mat-icon-button
         [routerLink]="['/']">
         <mat-icon>arrow_back</mat-icon>
@@ -7,20 +7,20 @@
     <span class="toolbar-spacer"></span>
 </mat-toolbar>
 
-<div class="content fixed-header-content"
-    style="display: flex; flex-direction: column; gap: 16px;">
-    <section class="game-header-hero">
-        <div class="hero-background"
-            [style.background-image]="'url(\'' + $gameDetails()?.gameImage + '\')'">
-        </div>
-        <div class="hero-content">
-            <img [src]="$gameDetails()?.gameImage"
-                [alt]="$gameDetails()?.gameName"
-                class="game-avatar">
-            <p class="game-title">{{ $gameDetails()?.gameName }}</p>
-        </div>
-    </section>
+<section class="game-header-hero">
+    <div class="hero-background"
+        [style.background-image]="'url(\'' + $gameDetails()?.gameImage + '\')'">
+    </div>
+    <div class="hero-content">
+        <img [src]="$gameDetails()?.gameImage"
+            [alt]="$gameDetails()?.gameName"
+            class="game-avatar">
+        <p class="game-title">{{ $gameDetails()?.gameName }}</p>
+    </div>
+</section>
 
+<div class="content"
+    style="display: flex; flex-direction: column; gap: 16px;">
     <mat-accordion>
         <mat-expansion-panel [expanded]="false"
             class="ai-feedback-panel">
