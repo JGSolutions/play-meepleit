@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -12,6 +13,7 @@ import { FetchPlaysForGame } from '../../data-access/game-profile/game-profile.a
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
 
 @Component({
     selector: 'app-game-profile',
@@ -20,10 +22,12 @@ import { IOutcome } from '../../../shared/types/plays.types';
     imports: [
     MatButtonModule,
     MatToolbarModule,
+    MatCardModule,
     MatIconModule,
     RouterModule,
     CollapsibleToolbarDirective,
-    ListPlayItem
+    ListPlayItem,
+    StatCardComponent
 ],
 })
 export class GameProfilePage {
