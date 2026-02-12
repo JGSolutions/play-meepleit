@@ -25,6 +25,20 @@
     }
 }
 
+.ai-feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-feedback-title {
+    font: var(--mat-sys-title-medium);
+}
+
+.ai-feedback-text {
+    font: var(--mat-sys-body-medium);
+}
+
 .add-new-button {
     position: fixed;
     bottom: 40px;

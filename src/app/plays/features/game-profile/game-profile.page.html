@@ -24,22 +24,24 @@
                 <mat-panel-title>AI Feedback</mat-panel-title>
             </mat-expansion-panel-header>
 
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="ai-feedback-header">
                 <mat-icon>trending_up</mat-icon>
-                Positive Trend
+                <span class="ai-feedback-title">Positive Trend</span>
             </div>
-            <p>{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <mat-icon>trending_down</mat-icon>
-                Common Pitfall
-            </div>
-            <p>{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
 
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <mat-icon>info</mat-icon>
-                Reminders
+            <p class="ai-feedback-text">{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+
+            <div class="ai-feedback-header">
+                <mat-icon>trending_down</mat-icon>
+                <span class="ai-feedback-title">Common Pitfall</span>
             </div>
-            <p>{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
+            <p class="ai-feedback-text">{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+
+            <div class="ai-feedback-header">
+                <mat-icon>info</mat-icon>
+                <span class="ai-feedback-title">Reminders</span>
+            </div>
+            <p class="ai-feedback-text">{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
         </mat-expansion-panel>
     </mat-accordion>
 
