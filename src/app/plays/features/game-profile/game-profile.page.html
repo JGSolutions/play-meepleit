@@ -63,18 +63,18 @@
             </div>
 
             <div class="col-6 col-sm-6 gx-2 gy-2">
-                <app-stat-card [caption2]="'%'"
-                    [value]="'0'"
+                <app-stat-card [caption2]="''"
+                    [value]="`${$winPercentRate()}%`"
                     [caption]="'Win rate'">
                 </app-stat-card>
             </div>
 
-            <!-- <div class="col-6 col-sm-6 gx-2 gy-2">
-                <app-stat-card [value]="''"
-                    [caption2]="''"
-                    [caption]="'H-Index'">
+            <div class="col-6 col-sm-6 gx-2 gy-2">
+                <app-stat-card [caption]="'Lowest Score'"
+                    [value]="$lowestScore()"
+                    [caption2]="''">
                 </app-stat-card>
-            </div> -->
+            </div>
         </div>
     </div>
 

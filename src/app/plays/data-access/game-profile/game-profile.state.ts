@@ -7,6 +7,7 @@ import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
+import { calculateWinRate } from '../../../shared/utils/stats.utils';
 
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
@@ -35,6 +36,32 @@ export class GameProfileState {
         }
 
         return Math.max(...scores);
+    }
+
+    @Selector([GameProfileState.selectors.plays])
+    static lowestScore(plays: ILogPlay[] | undefined): number {
+        if (!plays || plays.length === 0) {
+            return 0;
+        }
+
+        const scores = plays
+            .map(play => play.score)
+            .filter((score): score is number => score !== null);
+
+        if (scores.length === 0) {
+            return 0;
+        }
+
+        return Math.min(...scores);
+    }
+
+    @Selector([GameProfileState.selectors.plays])
+    static winPercentRate(plays: ILogPlay[] | undefined): number {
+        if (!plays || plays.length === 0) {
+            return 0;
+        }
+
+        return calculateWinRate(plays);
     }
 
     @Selector([GameProfileState.selectors.plays])

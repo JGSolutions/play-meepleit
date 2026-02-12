@@ -42,6 +42,8 @@ export class GameProfilePage {
     public $aiFeedback = this._store.selectSignal(GameProfileState.selectors.aiFeedback);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
     public $highestScore = this._store.selectSignal(GameProfileState.highestScore);
+    public $lowestScore = this._store.selectSignal(GameProfileState.lowestScore);
+    public $winPercentRate = this._store.selectSignal(GameProfileState.winPercentRate);
     public $authUser = this._store.selectSignal(UserState.userState);
     public outcome = IOutcome;
 
