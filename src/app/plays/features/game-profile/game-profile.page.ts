@@ -8,7 +8,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { FetchAIFeedback, FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
@@ -26,7 +25,6 @@ import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
     MatCardModule,
     MatIconModule,
     RouterModule,
-    CollapsibleToolbarDirective,
     ListPlayItem,
     StatCardComponent,
     MatExpansionModule
@@ -38,6 +36,7 @@ export class GameProfilePage {
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
 
+    public $mostRecentPlays = this._store.selectSignal(GameProfileState.mostRecentPlays);
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
     public $aiFeedback = this._store.selectSignal(GameProfileState.selectors.aiFeedback);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
@@ -63,9 +62,5 @@ export class GameProfilePage {
                 ]);
             }
         });
-    }
-
-    protected onItemClickHandler(id: string) {
-        console.log(id);
     }
 }

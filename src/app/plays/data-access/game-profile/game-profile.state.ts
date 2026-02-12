@@ -22,6 +22,15 @@ export class GameProfileState {
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
     @Selector([GameProfileState.selectors.plays])
+    static mostRecentPlays(plays: ILogPlay[] | undefined): ILogPlay[] | undefined {
+        if (!plays) {
+            return undefined;
+        }
+
+        return _orderBy(plays, ['loggedDate'], ['desc']).slice(0, 5);
+    }
+
+    @Selector([GameProfileState.selectors.plays])
     static highestScore(plays: ILogPlay[] | undefined): number {
         if (!plays || plays.length === 0) {
             return 0;

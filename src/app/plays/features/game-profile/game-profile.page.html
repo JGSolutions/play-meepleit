@@ -25,7 +25,10 @@
         <mat-expansion-panel [expanded]="false"
             class="ai-feedback-panel">
             <mat-expansion-panel-header>
-                <mat-panel-title>AI Feedback</mat-panel-title>
+                <mat-panel-title style="display: flex; align-items: center; gap: 8px;">
+                    <mat-icon>feedback</mat-icon>
+                    AI Feedback
+                </mat-panel-title>
             </mat-expansion-panel-header>
 
             @if ($aiFeedback()) {
@@ -46,7 +49,12 @@
                 <mat-icon>info</mat-icon>
                 <span class="ai-feedback-title">Reminders</span>
             </div>
-            <p class="ai-feedback-text">{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
+            <ul
+                style="list-style-type: decimal; margin-block-start: 1em;margin-block-end: 1em; padding-inline-start: 40px;">
+                @for (reminder of $aiFeedback()?.reminders; track reminder) {
+                <li class="ai-feedback-text">{{ reminder.text }}</li>
+                }
+            </ul>
             } @else {
             <p class="ai-feedback-text">No AI feedback available as no events or notes were added for this
                 game.</p>
@@ -88,15 +96,14 @@
     </div>
 
     <ul>
-        @for (play of $plays(); track play.id) {
+        @for (play of $mostRecentPlays(); track play.id) {
         <li>
             <a [routerLink]="['/game-profile', play.id]"
                 class="item-select-link">
                 <app-list-play-item [name]="play.gameName"
                     [id]="play.id"
                     [secondaryLabel]="play.outcome === outcome.WIN ? 'Won' : 'Lost'"
-                    [playedDate]="play.loggedDate"
-                    (itemClickHandler)="onItemClickHandler($event)">
+                    [playedDate]="play.loggedDate">
                 </app-list-play-item>
             </a>
         </li>
