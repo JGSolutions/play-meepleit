@@ -25,6 +25,7 @@
                 <mat-panel-title>AI Feedback</mat-panel-title>
             </mat-expansion-panel-header>
 
+            @if ($aiFeedback()) {
             <div class="ai-feedback-header">
                 <mat-icon>trending_up</mat-icon>
                 <span class="ai-feedback-title">Positive Trend</span>
@@ -43,6 +44,10 @@
                 <span class="ai-feedback-title">Reminders</span>
             </div>
             <p class="ai-feedback-text">{{ $aiFeedback()?.reminders?.[0]?.text ?? 'No reminders' }}</p>
+            } @else {
+            <p class="ai-feedback-text">No AI feedback available as no events or notes were added for this
+                game.</p>
+            }
         </mat-expansion-panel>
     </mat-accordion>
 
