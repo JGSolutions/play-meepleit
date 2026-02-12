@@ -84,9 +84,8 @@ export class GameProfileState {
     @Action(FetchAIFeedback)
     async fetchAIFeedback(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchAIFeedback) {
         const aiFeedback = await this._aiFeedbackService.getGameInsights(authUserId, gameId);
-        console.log(aiFeedback);
-        // return ctx.patchState({
-        //     aiFeedback,
-        // });
+        return ctx.patchState({
+            aiFeedback,
+        });
     }
 }

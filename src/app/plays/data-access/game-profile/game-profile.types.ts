@@ -1,7 +1,11 @@
 import { ILogPlay } from "../../../shared/types/plays.types";
 
 export interface IAIFeedback {
-    summary: string;
+    commonPitfall: {
+        frequency: string;
+        impact: string;
+        pattern: string;
+    }
 }
 
 export interface GameProfileStateModel {
