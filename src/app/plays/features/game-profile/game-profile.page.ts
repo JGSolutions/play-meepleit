@@ -8,9 +8,8 @@ import { RouterModule } from '@angular/router';
 import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
-import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
-import { LogoComponent } from '../../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
+import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 
 @Component({
     selector: 'app-game-profile',
@@ -21,9 +20,8 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
     MatToolbarModule,
     MatIconModule,
     RouterModule,
-    ListPlayItem,
-    LogoComponent,
-    CollapsibleToolbarDirective
+    CollapsibleToolbarDirective,
+    ListPlayItem
 ],
 })
 export class GameProfilePage {
@@ -34,9 +32,8 @@ export class GameProfilePage {
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
     public $authUser = this._store.selectSignal(UserState.userState);
 
-
     constructor() {
-        this._titleService.setTitle('Plays');
+        this._titleService.setTitle('Game Profile');
         this._store.dispatch(new FetchPlays(this.$authUser()?.uid as string));
     }
 

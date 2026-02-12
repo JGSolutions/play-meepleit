@@ -1,0 +1,73 @@
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { inject, Injectable } from '@angular/core';
+import { SessionPlaysService } from '../../../shared/services/session-plays.service';
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { orderBy as _orderBy } from 'lodash';
+import { gameProfileStateDefaults } from './game-profile.utils';
+import { GameProfileStateModel } from './game-profile.types';
+import { FetchPlaysForGame } from './game-profile.actions';
+
+@SelectorOptions({ injectContainerState: false })
+@State<GameProfileStateModel>({
+    name: gameProfileStateDefaults.sliceName,
+    defaults: gameProfileStateDefaults.defaults
+})
+@Injectable()
+export class GameProfileState {
+    private _sessionPlayService = inject(SessionPlaysService);
+
+    public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
+
+    @Selector([GameProfileState.selectors.plays])
+    static groupedSessionPlays(plays: ILogPlay[] | undefined) {
+        if (!plays) {
+            return [];
+        }
+
+        const groupedPlays = plays.reduce((acc, play) => {
+            if (!acc[play.gameId]) {
+                acc[play.gameId] = {
+                    id: play.gameId,
+                    game: play.gameName,
+                    gameImage: play.gameImage,
+                    totalWins: 0,
+                    played: 0,
+                    lastPlayedDate: play.loggedDate
+                };
+            }
+
+            const group = acc[play.gameId];
+            group.played++;
+
+            if (play.outcome === IOutcome.WIN) {
+                group.totalWins++;
+            }
+
+            if (play.loggedDate) {
+                if (!group.lastPlayedDate || play.loggedDate.toDate() > group.lastPlayedDate.toDate()) {
+                    group.lastPlayedDate = play.loggedDate;
+                }
+            }
+
+            return acc;
+        }, {} as Record<string, {
+            id: string;
+            game: string;
+            gameImage: string;
+            totalWins: number;
+            played: number;
+            lastPlayedDate: typeof plays[0]['loggedDate']
+        }>);
+
+        return _orderBy(Object.values(groupedPlays), ['played'], ['desc']);
+    }
+
+    @Action(FetchPlaysForGame)
+    async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
+        const plays = await this._sessionPlayService.fetchSessionsPlaysForGame(authUserId, gameId);
+
+        return ctx.patchState({
+            plays,
+        });
+    }
+}

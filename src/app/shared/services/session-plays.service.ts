@@ -53,24 +53,21 @@ export class SessionPlaysService {
                 ...doc.data()
             }
         });
+    }
 
-        // return collectionData(refq, { idField: 'docid' }).pipe(
-        //     map((data) => {
-        //         return data.map((d: any) => {
-        //             return {
-        //                 game: d.game,
-        //                 expansion: d.expansion,
-        //                 isSolo: d.isSolo,
-        //                 won: d.won,
-        //                 scenario: d.scenario,
-        //                 faction: d.faction,
-        //                 loggedDate: d.loggedDate,
-        //                 uid: d.uid,
-        //                 docid: d.docid // ✅ Add this if you need the document ID
-        //             }
-        //         })
-        //     })
-        // );
+    async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const q = query(ref, where('uid', '==', uid),
+        where('gameId', '==', gameId));
+
+        const snapshot = await getDocs(q);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
     }
 
     public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
