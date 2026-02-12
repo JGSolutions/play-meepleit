@@ -56,7 +56,7 @@ export const routes: Routes = [
         ],
     },
     {
-        path: 'game-profile/:id',
+        path: 'game-profile/:gameId',
         loadComponent: () => import('./plays/features/game-profile/game-profile.page').then(mod => mod.GameProfilePage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },

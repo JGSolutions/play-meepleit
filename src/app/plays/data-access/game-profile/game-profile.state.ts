@@ -65,7 +65,6 @@ export class GameProfileState {
     @Action(FetchPlaysForGame)
     async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
         const plays = await this._sessionPlayService.fetchSessionsPlaysForGame(authUserId, gameId);
-
         return ctx.patchState({
             plays,
         });

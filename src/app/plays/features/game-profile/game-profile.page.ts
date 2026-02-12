@@ -1,15 +1,17 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
-import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
+import { FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
+import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FetchExpansionsForGame } from '../../../log-play/data-access/session-play/session-play.actions';
 
 @Component({
     selector: 'app-game-profile',
@@ -26,15 +28,28 @@ import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 })
 export class GameProfilePage {
     private _store = inject(Store);
+    private _route = inject(ActivatedRoute);
+    private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
 
-    public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
-    public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
+    public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
     public $authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Game Profile');
-        this._store.dispatch(new FetchPlays(this.$authUser()?.uid as string));
+
+        this._route.paramMap
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe((params) => {
+                const gameId = params.get('gameId');
+
+                if (gameId) {
+                    this._store.dispatch([
+                        new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
+                        new FetchExpansionsForGame(gameId)
+                    ]);
+                }
+            });
     }
 
     protected onItemClickHandler(id: string) {
