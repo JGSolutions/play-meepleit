@@ -32,10 +32,11 @@ export class GameProfilePage {
     private _titleService = inject(Title);
 
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
+    public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
     public $authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Game Profile');
+        this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
 
         this._route.paramMap.pipe(
             takeUntilDestroyed(this._destroyRef)

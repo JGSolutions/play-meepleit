@@ -19,6 +19,15 @@ export class GameProfileState {
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
     @Selector([GameProfileState.selectors.plays])
+    static getGameDetails(plays: ILogPlay[] | undefined): ILogPlay | undefined {
+        if (!plays) {
+            return undefined;
+        }
+
+        return plays[0];
+    }
+
+    @Selector([GameProfileState.selectors.plays])
     static groupedSessionPlays(plays: ILogPlay[] | undefined) {
         if (!plays) {
             return [];
