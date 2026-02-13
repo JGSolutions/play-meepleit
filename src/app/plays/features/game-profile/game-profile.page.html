@@ -7,17 +7,9 @@
     <span class="toolbar-spacer"></span>
 </mat-toolbar>
 
-<section class="game-header-hero">
-    <div class="hero-background"
-        [style.background-image]="'url(\'' + $gameDetails()?.gameImage + '\')'">
-    </div>
-    <div class="hero-content">
-        <img [src]="$gameDetails()?.gameImage"
-            [alt]="$gameDetails()?.gameName"
-            class="game-avatar">
-        <p class="game-title">{{ $gameDetails()?.gameName }}</p>
-    </div>
-</section>
+<app-section-hero [gameImage]="$gameDetails()?.gameImage"
+    [gameName]="$gameDetails()?.gameName">
+</app-section-hero>
 
 <div class="content"
     style="display: flex; flex-direction: column; gap: 16px;">
@@ -112,7 +104,7 @@
                     class="item-select-link">
                     <app-list-play-item [name]="play.gameName"
                         [id]="play.id"
-                        [secondaryLabel]="play.outcome === outcome.WIN ? 'Won' : 'Lost'"
+                        [secondaryLabel]="`${play.score}vp - ${play.outcome === outcome.WIN ? 'Won' : 'Lost'}`"
                         [playedDate]="play.loggedDate">
                     </app-list-play-item>
                 </a>

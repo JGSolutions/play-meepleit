@@ -1,0 +1,11 @@
+<section class="game-header-hero">
+    <div class="hero-background"
+        [style.background-image]="'url(' + gameImage() + ')'">
+    </div>
+    <div class="hero-content">
+        <img [src]="gameImage()"
+            [alt]="gameName()"
+            class="game-avatar">
+        <p class="game-title">{{ gameName() }}</p>
+    </div>
+</section>

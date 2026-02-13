@@ -14,6 +14,7 @@ import { GameProfileState } from '../../data-access/game-profile/game-profile.st
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
+import { SectionHero } from '../../ui/section-hero/section-hero';
 
 @Component({
     selector: 'app-game-profile',
@@ -27,7 +28,8 @@ import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
     RouterModule,
     ListPlayItem,
     StatCardComponent,
-    MatExpansionModule
+    MatExpansionModule,
+    SectionHero
 ],
 })
 export class GameProfilePage {
