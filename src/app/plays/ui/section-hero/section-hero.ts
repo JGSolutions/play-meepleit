@@ -1,12 +1,17 @@
-import { Component, input } from '@angular/core';
+import {
+    Component,
+    input
+}
 
-@Component({
-  selector: 'app-section-hero',
-  imports: [],
-  templateUrl: './section-hero.html',
-  styleUrl: './section-hero.scss',
-})
-export class SectionHero {
-  gameImage = input<string>();
-  gameName = input<string>();
+from '@angular/core';
+
+@Component( {
+        selector: 'app-section-hero',
+        templateUrl: './section-hero.html',
+        styleUrl: './section-hero.scss',
+    }
+
+) export class SectionHero {
+    gameImage = input<string>();
+    gameName = input<string>();
 }
