@@ -1,14 +1,15 @@
 <button class="item"
     (click)="itemClick()">
     <div>
-        <app-game-image [image]="image()"
-            [width]="56"
-            [height]="56"
-            [fill]="true"> </app-game-image>
+        <app-monogram [letter]="$firstLetter()"
+            style="--monogram-size: 44px;" />
     </div>
     <div class="info">
         <div class="label"
             [innerHTML]="name()"></div>
-        <div class="secondary-label">{{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}</div>
+        <div class="secondary-label">{{ secondaryLabel() }}</div>
+    </div>
+    <div style="font: var(--mat-sys-label-medium);">
+        {{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}
     </div>
 </button>

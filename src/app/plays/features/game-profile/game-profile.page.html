@@ -1,0 +1,137 @@
+<mat-toolbar style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent;">
+    <a mat-icon-button
+        [routerLink]="['/']">
+        <mat-icon>arrow_back</mat-icon>
+    </a>
+
+    <span class="toolbar-spacer"></span>
+</mat-toolbar>
+
+<app-section-hero [gameImage]="$gameDetails()?.gameImage"
+    [gameName]="$gameDetails()?.gameName"></app-section-hero>
+
+<div class="content"
+    style="display: flex; flex-direction: column; gap: 16px;">
+    <mat-accordion>
+        <mat-expansion-panel [expanded]="false"
+            class="ai-feedback-panel">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <mat-icon>feedback</mat-icon>
+                        AI Feedback
+                    </div>
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            @if ($aiFeedback()) {
+
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>trending_up</mat-icon>
+                    <span class="ai-feedback-title">Positive Trend</span>
+                </div>
+
+                <p class="ai-feedback-text">{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+            </section>
+
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>trending_down</mat-icon>
+                    <span class="ai-feedback-title">Common Pitfall</span>
+                </div>
+                <p class="ai-feedback-text">{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+            </section>
+
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>info</mat-icon>
+                    <span class="ai-feedback-title">Reminders</span>
+                </div>
+                <ul
+                    style="list-style-type: decimal; margin-block-start: 1em; margin-block-end: 1em; padding-inline-start: 20px;">
+                    @for (reminder of $aiFeedback()?.reminders; track reminder) {
+                    <li class="ai-feedback-text">{{ reminder.text }}</li>
+                    }
+                </ul>
+            </section>
+            } @else {
+            <p class="ai-feedback-text">No AI feedback available as no events or notes were added for this
+                game.</p>
+            }
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <section style="width: 100%;">
+        <h2 class="section-title-no-margin">Trending Scores</h2>
+        <div echarts
+            [options]="$chartWinLossOption()"
+            [autoResize]="true"
+            class="demo-chart">
+        </div>
+    </section>
+
+    <!-- Stat cards-->
+    <div class="fluid-container">
+        <div class="row g-0">
+            <div class="col-6 col-sm-6 gx-2 gy-2">
+                <app-stat-card [value]="$plays()?.length ?? 0"
+                    [caption2]="''"
+                    [caption]="'Plays'">
+                </app-stat-card>
+            </div>
+
+            <div class="col-6 col-sm-6 gx-2 gy-2">
+                <app-stat-card [caption]="'Highest Score'"
+                    [value]="$highestScore()"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+
+            <div class="col-6 col-sm-6 gx-2 gy-2">
+                <app-stat-card [caption2]="''"
+                    [value]="`${$winPercentRate()}%`"
+                    [caption]="'Win rate'">
+                </app-stat-card>
+            </div>
+
+            <div class="col-6 col-sm-6 gx-2 gy-2">
+                <app-stat-card [caption]="'Lowest Score'"
+                    [value]="$lowestScore()"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+        </div>
+    </div>
+
+    <!-- <section>
+        <h2 class="section-title-no-margin">Factions Played</h2>
+
+    </section> -->
+    <!-- Most recent plays -->
+    <section>
+        <h2 class="section-title-no-margin">Most Recent Plays</h2>
+        <ul>
+            @for (play of $mostRecentPlays(); track play.id) {
+            <li>
+                <a [routerLink]="['/view-play', play.id, play.gameId]"
+                    class="item-select-link">
+                    <app-list-play-item [name]="play.gameName"
+                        [id]="play.id"
+                        [secondaryLabel]="`${play.score}vp - ${play.outcome === outcome.WIN ? 'Won' : 'Lost'}`"
+                        [playedDate]="play.loggedDate">
+                    </app-list-play-item>
+                </a>
+            </li>
+            }
+        </ul>
+    </section>
+</div>
+
+<!-- <a matFab
+    extended
+    [routerLink]="['/log-play', 'search']"
+    class="add-new-button">
+    <mat-icon>play_arrow</mat-icon>
+    New Play
+</a> -->
