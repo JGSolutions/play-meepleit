@@ -56,10 +56,20 @@
     background-color: var(--mat-sys-surface-container);
     border-radius: 12px !important;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
     mat-panel-title {
         color: var(--mat-sys-primary);
     }
+}
+
+.ai-feedback-item {
+    border-radius: 12px;
+    padding: 12px;
+    background-color: var(--mat-sys-surface-container-low);
+    margin-bottom: 8px;
 }
 
 .ai-feedback-header {

@@ -32,29 +32,36 @@
             </mat-expansion-panel-header>
 
             @if ($aiFeedback()) {
-            <div class="ai-feedback-header">
-                <mat-icon>trending_up</mat-icon>
-                <span class="ai-feedback-title">Positive Trend</span>
-            </div>
 
-            <p class="ai-feedback-text">{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>trending_up</mat-icon>
+                    <span class="ai-feedback-title">Positive Trend</span>
+                </div>
 
-            <div class="ai-feedback-header">
-                <mat-icon>trending_down</mat-icon>
-                <span class="ai-feedback-title">Common Pitfall</span>
-            </div>
-            <p class="ai-feedback-text">{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+                <p class="ai-feedback-text">{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+            </section>
 
-            <div class="ai-feedback-header">
-                <mat-icon>info</mat-icon>
-                <span class="ai-feedback-title">Reminders</span>
-            </div>
-            <ul
-                style="list-style-type: decimal; margin-block-start: 1em;margin-block-end: 1em; padding-inline-start: 40px;">
-                @for (reminder of $aiFeedback()?.reminders; track reminder) {
-                <li class="ai-feedback-text">{{ reminder.text }}</li>
-                }
-            </ul>
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>trending_down</mat-icon>
+                    <span class="ai-feedback-title">Common Pitfall</span>
+                </div>
+                <p class="ai-feedback-text">{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+            </section>
+
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>info</mat-icon>
+                    <span class="ai-feedback-title">Reminders</span>
+                </div>
+                <ul
+                    style="list-style-type: decimal; margin-block-start: 1em; margin-block-end: 1em; padding-inline-start: 20px;">
+                    @for (reminder of $aiFeedback()?.reminders; track reminder) {
+                    <li class="ai-feedback-text">{{ reminder.text }}</li>
+                    }
+                </ul>
+            </section>
             } @else {
             <p class="ai-feedback-text">No AI feedback available as no events or notes were added for this
                 game.</p>
