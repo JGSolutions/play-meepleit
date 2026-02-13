@@ -15,22 +15,33 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
 import { SectionHero } from '../../ui/section-hero/section-hero';
-
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+import { EChartsCoreOption } from 'echarts/core';
+import * as echarts from 'echarts/core';
+import { BarChart } from 'echarts/charts';
+import { GridComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { LineChart } from 'echarts/charts';
+echarts.use([BarChart, GridComponent, CanvasRenderer, LineChart]);
 @Component({
     selector: 'app-game-profile',
     templateUrl: './game-profile.page.html',
     styleUrls: ['./game-profile.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatCardModule,
-    MatIconModule,
-    RouterModule,
-    ListPlayItem,
-    StatCardComponent,
-    MatExpansionModule,
-    SectionHero
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatCardModule,
+        MatIconModule,
+        RouterModule,
+        ListPlayItem,
+        StatCardComponent,
+        MatExpansionModule,
+        SectionHero,
+        NgxEchartsDirective
+    ],
+    providers: [
+        provideEchartsCore({ echarts })
+    ],
 })
 export class GameProfilePage {
     private _store = inject(Store);
@@ -47,6 +58,29 @@ export class GameProfilePage {
     public $winPercentRate = this._store.selectSignal(GameProfileState.winPercentRate);
     public $authUser = this._store.selectSignal(UserState.userState);
     public outcome = IOutcome;
+
+    chartOption: EChartsCoreOption = {
+        grid: {
+            left: '0',      // Reduce left padding
+            right: '3%',     // Reduce right padding
+            top: '0',      // Adjust top if needed
+            bottom: '5%',   // Adjust bottom for x-axis labels
+            containLabel: true  // Ensures labels fit within the grid
+        },
+        xAxis: {
+            type: 'category',
+            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        },
+        yAxis: {
+            type: 'value',
+        },
+        series: [
+            {
+                data: [820, 932, 901, 934, 1290, 1330, 1320],
+                type: 'line',
+            },
+        ],
+    };
 
     constructor() {
         this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');

@@ -60,6 +60,16 @@
         </mat-expansion-panel>
     </mat-accordion>
 
+    <div style="width: 100%;">
+        <h2 class="section-title-no-margin">Most Recent Plays</h2>
+        <div echarts
+            [options]="chartOption"
+            [autoResize]="true"
+            class="demo-chart"
+            style="width: 100%;">
+        </div>
+    </div>
+
     <!-- Stat cards-->
     <div class="fluid-container">
         <div class="row g-0">
