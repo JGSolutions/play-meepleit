@@ -32,7 +32,8 @@
                     <span class="ai-feedback-title">Positive Trend</span>
                 </div>
 
-                <p class="ai-feedback-text">{{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.positiveTrend?.pattern }}</p>
+                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.positiveTrend?.evidence }}</p>
             </section>
 
             <section class="ai-feedback-item">
@@ -40,7 +41,8 @@
                     <mat-icon>trending_down</mat-icon>
                     <span class="ai-feedback-title">Common Pitfall</span>
                 </div>
-                <p class="ai-feedback-text">{{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.commonPitfall?.pattern }}</p>
+                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.commonPitfall?.impact }}</p>
             </section>
 
             <section class="ai-feedback-item">
