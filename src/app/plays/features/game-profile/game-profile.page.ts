@@ -53,6 +53,7 @@ export class GameProfilePage {
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
     public $aiFeedback = this._store.selectSignal(GameProfileState.selectors.aiFeedback);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
+    public $dataScores = this._store.selectSignal(GameProfileState.dataScores);
     public $highestScore = this._store.selectSignal(GameProfileState.highestScore);
     public $lowestScore = this._store.selectSignal(GameProfileState.lowestScore);
     public $winPercentRate = this._store.selectSignal(GameProfileState.winPercentRate);
