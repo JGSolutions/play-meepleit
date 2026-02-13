@@ -23,6 +23,7 @@ import { GridComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
+
 echarts.use([BarChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent]);
 @Component({
     selector: 'app-game-profile',
@@ -63,6 +64,7 @@ export class GameProfilePage {
 
     protected $chartOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
+
         const chartOption: EChartsCoreOption = {
             grid: {
                 left: '0',      // Reduce left padding
@@ -77,13 +79,21 @@ export class GameProfilePage {
                 axisLabel: {
                     rotate: 45, // Rotate labels if you have many plays
                     fontSize: 10
-                }
+                },
             },
             yAxis: {
                 type: 'value',
                 name: 'Score',
                 axisLabel: {
                     formatter: '{value}'
+                },
+                splitLine: {
+                    show: true,  // Show horizontal grid lines
+                    lineStyle: {
+                        color: '#424242',  // Dark gray
+                        width: 1,
+                        type: 'solid'
+                    }
                 }
             },
             series: [
@@ -93,10 +103,10 @@ export class GameProfilePage {
                     type: 'line',
                     smooth: true, // Makes the line curved
                     lineStyle: {
-                        width: 2
+                        width: 3
                     },
                     itemStyle: {
-                        color: '#1976d2' // Material blue color
+                        color: '#c00100' // Material blue color
                     }
                 }
             ],
