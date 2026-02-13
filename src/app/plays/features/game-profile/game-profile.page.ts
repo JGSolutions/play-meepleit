@@ -68,9 +68,9 @@ export class GameProfilePage {
         const chartOption: EChartsCoreOption = {
             grid: {
                 left: '0',      // Reduce left padding
-                right: '3%',     // Reduce right padding
+                right: '0',     // Reduce right padding
                 top: '0',      // Adjust top if needed
-                bottom: '5%',   // Adjust bottom for x-axis labels
+                bottom: '2%',   // Adjust bottom for x-axis labels
                 containLabel: true  // Ensures labels fit within the grid
             },
             xAxis: {
