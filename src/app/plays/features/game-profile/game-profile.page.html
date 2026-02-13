@@ -16,7 +16,7 @@
         <mat-expansion-panel [expanded]="false"
             class="ai-feedback-panel">
             <mat-expansion-panel-header>
-                <mat-panel-title style="display: flex; align-items: center; gap: 8px;">
+                <mat-panel-title>
                     <mat-icon>feedback</mat-icon>
                     AI Feedback
                 </mat-panel-title>
@@ -65,8 +65,7 @@
         <div echarts
             [options]="$chartWinLossOption()"
             [autoResize]="true"
-            class="demo-chart"
-            style="width: 100%; height: 275px;">
+            class="demo-chart">
         </div>
     </section>
 
