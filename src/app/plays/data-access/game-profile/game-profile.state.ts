@@ -127,7 +127,7 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static dataScores(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[] } | undefined {
+    static dataScores(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], sortedPlays: ILogPlay[] } | undefined {
         if (!plays) {
             return undefined;
         }
@@ -150,7 +150,8 @@ export class GameProfileState {
 
         return {
             scores,
-            dates
+            dates,
+            sortedPlays
         };
     }
 
