@@ -65,6 +65,18 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
+    static outComeCounts(plays: ILogPlay[] | undefined): { wins: number, losses: number } {
+        if (!plays) {
+            return { wins: 0, losses: 0 };
+        }
+
+        const wins = plays.filter(play => play.outcome === IOutcome.WIN).length;
+        const losses = plays.filter(play => play.outcome === IOutcome.LOSE).length;
+
+        return { wins, losses };
+    }
+
+    @Selector([GameProfileState.selectors.plays])
     static winPercentRate(plays: ILogPlay[] | undefined): number {
         if (!plays || plays.length === 0) {
             return 0;
