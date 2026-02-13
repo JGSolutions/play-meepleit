@@ -16,7 +16,7 @@
         bottom: 0;
         background-size: cover;
         background-position: center;
-        filter: blur(3px);
+        filter: blur(1px);
         transform: scale(1.1);
         z-index: 0;
         opacity: 0.34;
@@ -34,8 +34,8 @@
     }
 
     .game-avatar {
-        width: 80px;
-        height: 100px;
+        width: 95px;
+        height: 125px;
         object-fit: cover;
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);

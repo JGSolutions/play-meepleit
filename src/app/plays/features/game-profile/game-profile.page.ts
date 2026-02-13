@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, HostListener, inject, signal, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -50,6 +50,18 @@ export class GameProfilePage {
     private _route = inject(ActivatedRoute);
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
+    public $scrollY = signal(0);
+
+    @HostListener('window:scroll')
+    onScroll() {
+        this.$scrollY.set(window.scrollY);
+    }
+
+    protected $toolbarOpacity = computed(() => {
+        const scrollY = this.$scrollY();
+        const threshold = 165; // Matches hero height
+        return Math.min(scrollY / threshold, 1);
+    });
 
     public $mostRecentPlays = this._store.selectSignal(GameProfileState.mostRecentPlays);
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
