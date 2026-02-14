@@ -269,15 +269,19 @@ export class GameProfilePage {
     protected $radarFactionOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataFactions();
 
+        if (!data || !data.factions || data.factions.length === 0) {
+            return {};
+        }
+
         // First, count how many times each faction was played
-        const factionCounts = data?.sortedPlays.reduce((acc, play) => {
+        const factionCounts = data.sortedPlays.reduce((acc, play) => {
             const faction = play.faction ?? '';
             acc[faction] = (acc[faction] || 0) + 1;
             return acc;
-        }, {} as Record<string, number>) || {};
+        }, {} as Record<string, number>);
 
         // Ensure the counts match the order of data.factions used in the radar indicators
-        const counts = data?.factions.map(name => factionCounts[name || ''] || 0) || [];
+        const counts = data.factions.map(name => factionCounts[name || ''] || 0);
         const maxCount = counts.length > 0 ? Math.max(...counts) : 0;
 
         return {
@@ -289,7 +293,7 @@ export class GameProfilePage {
                 }
             },
             radar: {
-                indicator: data?.factions.map(name => ({
+                indicator: data.factions.map(name => ({
                     name: name || 'N/A',
                     max: maxCount + 2 // Add buffer to max value
                 })),
