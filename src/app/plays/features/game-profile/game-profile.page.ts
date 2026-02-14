@@ -295,7 +295,7 @@ export class GameProfilePage {
             radar: {
                 indicator: data.factions.map(name => ({
                     name: name || 'N/A',
-                    max: maxCount + 2 // Add buffer to max value
+                    max: Math.max(maxCount + 2, 5) // Ensure at least a range of 5 for splitNumber 5
                 })),
                 radius: '75%', // Increase radius to reduce padding
                 center: ['50%', '55%'], // Adjust center to use more space
