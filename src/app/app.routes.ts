@@ -88,5 +88,14 @@ export const routes: Routes = [
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
+    {
+        path: 'factions/:gameId',
+        loadComponent: () => import('./plays/features/factions/factions.page').then(mod => mod.FactionsPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+
+        ],
+    },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },
 ];
