@@ -23,8 +23,9 @@ import { GridComponent, LegendComponent, MarkLineComponent } from 'echarts/compo
 import { CanvasRenderer } from 'echarts/renderers';
 import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
+import { RadarChart } from 'echarts/charts';
 
-echarts.use([BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
+echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
     selector: 'app-game-profile',
     templateUrl: './game-profile.page.html',
@@ -259,6 +260,90 @@ export class GameProfilePage {
                         Faction: ${faction}<br/>
                         Score: ${score}<br/>
                         Result: ${play?.outcome === this.outcome.WIN ? 'Won' : 'Lost'}
+                    `;
+                }
+            }
+        };
+    });
+
+    protected $radarFactionOption: Signal<EChartsCoreOption> = computed(() => {
+        const data = this.$dataFactions();
+
+        // First, count how many times each faction was played
+        const factionCounts = data?.sortedPlays.reduce((acc, play) => {
+            acc[play.faction || 0] = (acc[play.faction || 0] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
+
+        const factionPlayCounts = Object.values(factionCounts ?? {});
+
+        return {
+            legend: {
+                data: ['Play Count'],
+                top: '1%',
+                textStyle: {
+                    color: '#ffffff'
+                }
+            },
+            radar: {
+                indicator: data?.factions.map(name => ({
+                    name: name,
+                    max: Math.max(...factionPlayCounts) + 2 // Add buffer to max value
+                })),
+                shape: 'polygon',
+                splitNumber: 5,
+                axisName: {
+                    color: '#ffffff',
+                    fontSize: 12
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: '#424242'
+                    }
+                },
+                splitArea: {
+                    show: true,
+                    areaStyle: {
+                        color: ['rgba(66, 66, 66, 0.1)', 'rgba(66, 66, 66, 0.2)']
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: '#424242'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: 'Play Count',
+                    type: 'radar',
+                    data: [
+                        {
+                            value: factionPlayCounts,
+                            name: 'Faction Usage',
+                            areaStyle: {
+                                color: 'rgba(37, 99, 235, 0.3)'
+                            },
+                            lineStyle: {
+                                color: '#2563eb',
+                                width: 2
+                            },
+                            itemStyle: {
+                                color: '#2563eb'
+                            }
+                        }
+                    ]
+                }
+            ],
+            tooltip: {
+                trigger: 'item',
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                formatter: (params: any) => {
+                    const factionIndex = params.dimensionNames.indexOf(params.name);
+                    const count = params.value[factionIndex];
+                    return `
+                        ${params.name}<br/>
+                        Times Played: ${count}
                     `;
                 }
             }
