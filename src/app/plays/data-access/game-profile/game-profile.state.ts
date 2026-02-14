@@ -168,9 +168,9 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static dataFactions(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], factions: string[], sortedPlays: ILogPlay[] } | undefined {
+    static dataFactions(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], factions: string[], sortedPlays: ILogPlay[] } {
         if (!plays) {
-            return undefined;
+            return { scores: [], dates: [], factions: [], sortedPlays: [] };
         }
 
         const sortedPlays = [...plays].sort((a, b) => {
@@ -188,7 +188,11 @@ export class GameProfileState {
 
         const scores = sortedPlays.map(play => play.score ?? 0);
 
-        const factions = [...new Set(sortedPlays.map(play => play.faction ?? ''))];
+        const factions = [...new Set(
+            sortedPlays.flatMap(play =>
+                play.faction ? [play.faction] : []
+            )
+        )];
 
         return {
             scores,
