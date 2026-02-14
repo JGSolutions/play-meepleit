@@ -105,7 +105,7 @@ export class GameProfilePage {
             },
             yAxis: {
                 type: 'value',
-                name: 'Score',
+                // name: 'Score',
                 splitLine: {
                     show: true,
                     lineStyle: {
@@ -208,7 +208,7 @@ export class GameProfilePage {
             grid: {
                 left: '0',
                 right: '0',
-                top: '1%',
+                top: '15%',
                 bottom: '1%',
                 containLabel: true
             },
@@ -222,7 +222,7 @@ export class GameProfilePage {
             },
             yAxis: {
                 type: 'value',
-                name: 'Score',
+                // name: 'Score',
                 splitLine: {
                     show: true,
                     lineStyle: {
