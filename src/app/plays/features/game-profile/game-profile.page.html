@@ -38,6 +38,7 @@
                 <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.positiveTrend?.evidence }}</p>
             </section>
 
+            @if ($aiFeedback()?.commonPitfall) {
             <section class="ai-feedback-item">
                 <div class="ai-feedback-header">
                     <mat-icon>trending_down</mat-icon>
@@ -46,6 +47,7 @@
                 <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.commonPitfall?.pattern }}</p>
                 <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.commonPitfall?.impact }}</p>
             </section>
+            }
 
             <section class="ai-feedback-item">
                 <div class="ai-feedback-header">
@@ -126,7 +128,7 @@
         <div class="row g-0">
             <div class="col-12 col-md-6 gx-4 gy-4">
                 <section>
-                    <h2 class="section-title-no-margin">Factions Played</h2>
+                    <h2 class="section-title-no-margin">Factions Scored</h2>
                     <div echarts
                         [options]="$chartFactionOption()"
                         [autoResize]="true"
@@ -136,7 +138,7 @@
             </div>
             <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
                 <section>
-                    <h2 class="section-title-no-margin">Factions</h2>
+                    <h2 class="section-title-no-margin">Factions Played</h2>
                     <div echarts
                         [options]="$radarFactionOption()"
                         [autoResize]="true"
