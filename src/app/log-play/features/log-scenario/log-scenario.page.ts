@@ -4,7 +4,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
+import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { MatIconModule } from '@angular/material/icon';
 import { AddFaction, EditFaction, SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
@@ -16,7 +16,7 @@ import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-
     selector: 'app-log-scenario',
     templateUrl: './log-scenario.page.html',
     styleUrls: ['./log-scenario.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem, RouterModule],
+    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureList, RouterModule],
 })
 export class LogScenarioPage {
     private _titleService = inject(Title);

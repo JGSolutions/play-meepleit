@@ -4,7 +4,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
+import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { AddFaction, EditFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
@@ -17,7 +17,7 @@ import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
     styleUrls: ['./log-faction.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem, MatIconModule, RouterModule],
+    imports: [MatButtonModule, MatToolbarModule, GameFeatureList, MatIconModule, RouterModule],
 })
 export class LogFactionPage {
     private _titleService = inject(Title);

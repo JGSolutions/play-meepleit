@@ -28,19 +28,12 @@
                 <mat-icon>add</mat-icon>
             </button>
         </div>
-        <div class="fluid-container">
-            <div class="row g-2">
-                @for (game of baseGameScenarios(); track game) {
-                <div class="col-12 col-sm-6">
-                    <app-game-feature-item [selected]="game === $selectedLogPlay()?.scenario"
-                        [name]="game"
-                        (editHandler)="handleEditScenario($event, game, $selectedLogPlay()!.gameId!)"
-                        (itemClickHandler)="onItemClickHandler($event)">
-                    </app-game-feature-item>
-                </div>
-                }
-            </div>
-        </div>
+        <app-game-feature-list [items]="baseGameScenarios()"
+            [selectedItem]="$selectedLogPlay()?.scenario"
+            emptyMessage="No scenarios"
+            (itemSelect)="onItemClickHandler($event)"
+            (edit)="handleEditScenario($event, $event, $selectedLogPlay()!.gameId!)">
+        </app-game-feature-list>
     </section>
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
@@ -55,26 +48,12 @@
             </button>
         </div>
 
-        <div class="fluid-container">
-            <div class="row g-2">
-                @if($expansionScenarios()[id].length > 0) {
-                @for (scenario of $expansionScenarios()[id]; track scenario) {
-                <div class="col-12 col-sm-6">
-                    <app-game-feature-item [name]="scenario"
-                        [selected]="scenario === $selectedLogPlay()?.scenario"
-                        (editHandler)="handleEditScenario($event, scenario, id)"
-                        (itemClickHandler)="onItemClickHandler($event)">
-                    </app-game-feature-item>
-                </div>
-                }
-                } @else {
-                <div class="col-12 no-results">
-                    <mat-icon>warning_amber</mat-icon>
-                    No scenarios
-                </div>
-                }
-            </div>
-        </div>
+        <app-game-feature-list [items]="$expansionScenarios()[id]"
+            [selectedItem]="$selectedLogPlay()?.scenario"
+            emptyMessage="No scenarios"
+            (itemSelect)="onItemClickHandler($event)"
+            (edit)="handleEditScenario($event, $event, id)">
+        </app-game-feature-list>
     </section>
     }
 </div>

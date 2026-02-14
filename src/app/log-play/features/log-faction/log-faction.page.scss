@@ -3,20 +3,3 @@
     display: block;
 }
 
-.no-results {
-    text-align: center;
-    width: 100%;
-    font: var(--mat-sys-title-medium);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    justify-content: center;
-    height: 200px;
-    flex-direction: column;
-}
-
-.warning-icon {
-    font-size: 48px;
-    height: 48px;
-    width: 48px;
-}
