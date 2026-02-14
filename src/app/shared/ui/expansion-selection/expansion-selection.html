@@ -1,10 +1,16 @@
 @if (!isLoading()) {
+@if (routerParams()) {
 <a matButton
     [routerLink]="routerParams()">
     <mat-icon>{{ icon() }}</mat-icon>
     <div class="value"
         [innerHTML]="label()"></div>
 </a>
+} @else {
+<mat-icon>{{ icon() }}</mat-icon>
+<div class="value"
+    [innerHTML]="label()"></div>
+}
 } @else {
 <app-skeleton variant="circle"></app-skeleton>
 <app-skeleton width="140px"></app-skeleton>
