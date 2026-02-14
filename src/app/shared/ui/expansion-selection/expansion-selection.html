@@ -1,11 +1,11 @@
 @if (!isLoading()) {
-@if (routerParams()) {
-<a matButton
-    [routerLink]="routerParams()">
+@if (clickable()) {
+<button matButton
+    (click)="itemClick()">
     <mat-icon>{{ icon() }}</mat-icon>
     <div class="value"
         [innerHTML]="label()"></div>
-</a>
+</button>
 } @else {
 <mat-icon>{{ icon() }}</mat-icon>
 <div class="value"

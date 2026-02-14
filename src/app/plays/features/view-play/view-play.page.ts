@@ -51,7 +51,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Play Session');
+        this._titleService.setTitle('Play Session Details');
 
         effect(() => {
             const sessionPlay = this.$sessionPlay();
@@ -94,6 +94,18 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         this._router.navigate(['/', 'log-play', 'notes'], {
             state: {
                 initialValue: sessionPlay?.notes,
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToFactions() {
+        const sessionPlay = this.$sessionPlay();
+
+        this._router.navigate(['/', 'factions', sessionPlay?.gameId], {
+            state: {
+                initialValue: sessionPlay?.faction,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
             },
             replaceUrl: true

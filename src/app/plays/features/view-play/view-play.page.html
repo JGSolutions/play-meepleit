@@ -32,7 +32,8 @@
     @if (!$sessionPlay() || $sessionPlay()?.faction) {
     <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
         [icon]="'recent_actors'"
-        [routerParams]="['/factions', $sessionPlay()?.gameId ?? '']"
+        [clickable]="true"
+        (itemClickHandler)="navigateToFactions()"
         [isLoading]="!$sessionPlay()?.faction">
     </app-expansion-selection>
     }
