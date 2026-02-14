@@ -287,7 +287,7 @@ export class GameProfilePage {
         return {
             legend: {
                 data: ['Play Count'],
-                top: '1%',
+                top: '0',
                 textStyle: {
                     color: '#ffffff'
                 }
@@ -334,11 +334,11 @@ export class GameProfilePage {
                                 color: 'rgba(37, 99, 235, 0.3)'
                             },
                             lineStyle: {
-                                color: '#2563eb',
+                                color: '#c00100',
                                 width: 2
                             },
                             itemStyle: {
-                                color: '#2563eb'
+                                color: '#c00100'
                             }
                         }
                     ]
