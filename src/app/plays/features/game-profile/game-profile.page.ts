@@ -331,7 +331,7 @@ export class GameProfilePage {
                             value: counts,
                             name: 'Faction Usage',
                             areaStyle: {
-                                color: 'rgba(37, 99, 235, 0.3)'
+                                color: 'rgba(192, 1, 0, 0.3)'
                             },
                             lineStyle: {
                                 color: '#c00100',
