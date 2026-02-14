@@ -271,11 +271,14 @@ export class GameProfilePage {
 
         // First, count how many times each faction was played
         const factionCounts = data?.sortedPlays.reduce((acc, play) => {
-            acc[play.faction || 0] = (acc[play.faction || 0] || 0) + 1;
+            const faction = play.faction ?? '';
+            acc[faction] = (acc[faction] || 0) + 1;
             return acc;
-        }, {} as Record<string, number>);
+        }, {} as Record<string, number>) || {};
 
-        const factionPlayCounts = Object.values(factionCounts ?? {});
+        // Ensure the counts match the order of data.factions used in the radar indicators
+        const counts = data?.factions.map(name => factionCounts[name || ''] || 0) || [];
+        const maxCount = counts.length > 0 ? Math.max(...counts) : 0;
 
         return {
             legend: {
@@ -287,9 +290,11 @@ export class GameProfilePage {
             },
             radar: {
                 indicator: data?.factions.map(name => ({
-                    name: name,
-                    max: Math.max(...factionPlayCounts) + 2 // Add buffer to max value
+                    name: name || 'N/A',
+                    max: maxCount + 2 // Add buffer to max value
                 })),
+                radius: '75%', // Increase radius to reduce padding
+                center: ['50%', '55%'], // Adjust center to use more space
                 shape: 'polygon',
                 splitNumber: 5,
                 axisName: {
@@ -319,7 +324,7 @@ export class GameProfilePage {
                     type: 'radar',
                     data: [
                         {
-                            value: factionPlayCounts,
+                            value: counts,
                             name: 'Faction Usage',
                             areaStyle: {
                                 color: 'rgba(37, 99, 235, 0.3)'
