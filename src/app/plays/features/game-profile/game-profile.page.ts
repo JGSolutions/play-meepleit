@@ -348,11 +348,12 @@ export class GameProfilePage {
                 trigger: 'item',
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 formatter: (params: any) => {
-                    const factionIndex = params.dimensionNames.indexOf(params.name);
-                    const count = params.value[factionIndex];
+                    const factions = data?.factions || [];
+                    const values = params.value || [];
+                    const list = factions.map((name, i) => `• ${name}: ${values[i] || 0}`).join('<br/>');
                     return `
-                        ${params.name}<br/>
-                        Times Played: ${count}
+                        <strong>${params.name}</strong><br/>
+                        ${list}
                     `;
                 }
             }
