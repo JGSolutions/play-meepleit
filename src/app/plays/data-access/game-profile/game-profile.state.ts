@@ -167,6 +167,37 @@ export class GameProfileState {
         };
     }
 
+    @Selector([GameProfileState.selectors.plays])
+    static dataFactions(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], factions: string[], sortedPlays: ILogPlay[] } | undefined {
+        if (!plays) {
+            return undefined;
+        }
+
+        const sortedPlays = [...plays].sort((a, b) => {
+            const timeA = a.loggedDate?.toDate().getTime() ?? 0;
+            const timeB = b.loggedDate?.toDate().getTime() ?? 0;
+            return timeA - timeB;
+        });
+
+        const dates = sortedPlays.map(play =>
+            play.loggedDate?.toDate().toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric'
+            }) ?? ''
+        );
+
+        const scores = sortedPlays.map(play => play.score ?? 0);
+
+        const factions = [...new Set(sortedPlays.map(play => play.faction ?? ''))];
+
+        return {
+            scores,
+            dates,
+            factions,
+            sortedPlays
+        };
+    }
+
     @Action(FetchPlaysForGame)
     async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
         const plays = await this._sessionPlayService.fetchSessionsPlaysForGame(authUserId, gameId);

@@ -120,10 +120,14 @@
         </div>
     </div>
 
-    <!-- <section>
+    <section>
         <h2 class="section-title-no-margin">Factions Played</h2>
-
-    </section> -->
+        <div echarts
+            [options]="$chartFactionOption()"
+            [autoResize]="true"
+            class="demo-chart">
+        </div>
+    </section>
     <!-- Most recent plays -->
     <section>
         <h2 class="section-title-no-margin">Most Recent Plays</h2>

@@ -72,69 +72,9 @@ export class GameProfilePage {
     public $lowestScore = this._store.selectSignal(GameProfileState.lowestScore);
     public $winPercentRate = this._store.selectSignal(GameProfileState.winPercentRate);
     public $outcomeCounts = this._store.selectSignal(GameProfileState.outComeCounts);
+    public $dataFactions = this._store.selectSignal(GameProfileState.dataFactions);
     public $authUser = this._store.selectSignal(UserState.userState);
     public outcome = IOutcome;
-
-    protected $chartOption: Signal<EChartsCoreOption> = computed(() => {
-        const data = this.$dataScores();
-
-        const chartOption: EChartsCoreOption = {
-            grid: {
-                left: '0',      // Reduce left padding
-                right: '0',     // Reduce right padding
-                top: '0',      // Adjust top if needed
-                bottom: '2%',   // Adjust bottom for x-axis labels
-                containLabel: true  // Ensures labels fit within the grid
-            },
-            xAxis: {
-                type: 'category',
-                data: data?.dates,
-                axisLabel: {
-                    rotate: 45, // Rotate labels if you have many plays
-                    fontSize: 10
-                },
-            },
-            yAxis: {
-                type: 'value',
-                name: 'Score',
-                axisLabel: {
-                    formatter: '{value}'
-                },
-                splitLine: {
-                    show: true,  // Show horizontal grid lines
-                    lineStyle: {
-                        color: '#424242',  // Dark gray
-                        width: 1,
-                        type: 'solid'
-                    }
-                }
-            },
-            series: [
-                {
-                    name: 'Score',
-                    data: data?.scores,
-                    type: 'line',
-                    smooth: true,
-                    lineStyle: {
-                        width: 3
-                    },
-                    itemStyle: {
-                        color: '#c00100'
-                    }
-                }
-            ],
-            tooltip: {
-                trigger: 'axis',
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                formatter: (params: any) => {
-                    const param = params[0];
-                    return `${param.name}<br/>Score: ${param.value}`;
-                }
-            }
-        };
-
-        return chartOption;
-    });
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
@@ -248,6 +188,78 @@ export class GameProfilePage {
                 Score: ${score}<br/>
                 Result: ${play?.outcome === this.outcome.WIN ? 'Won' : 'Lost'}
             `;
+                }
+            }
+        };
+    });
+
+    protected $chartFactionOption: Signal<EChartsCoreOption> = computed(() => {
+        const data = this.$dataFactions();
+
+        return {
+            legend: {
+                data: data?.factions,
+                top: '1%',
+                textStyle: {
+                    color: '#ffffff'
+                }
+            },
+            grid: {
+                left: '0',
+                right: '0',
+                top: '1%',
+                bottom: '1%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                data: data?.dates,
+                axisLabel: {
+                    rotate: 45,
+                    fontSize: 10
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: 'Score',
+                splitLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#424242',
+                        width: 1,
+                        type: 'solid'
+                    }
+                }
+            },
+            series: data?.factions.map((factionName) => ({
+                name: factionName,
+                data: data?.dates.map((_, dateIndex) => {
+                    const play = data?.sortedPlays[dateIndex];
+                    return play?.faction === factionName ? data?.scores[dateIndex] : null;
+                }),
+                type: 'line',
+                smooth: true,
+                connectNulls: false,
+                lineStyle: {
+                    width: 3
+                },
+                symbolSize: 8
+            })),
+            tooltip: {
+                trigger: 'axis',
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                formatter: (params: any) => {
+                    const dataIndex = params[0].dataIndex;
+                    const play = data?.sortedPlays[dataIndex];
+                    const score = data?.scores[dataIndex];
+                    const faction = play?.faction;
+
+                    return `
+                        ${params[0].name}<br/>
+                        Faction: ${faction}<br/>
+                        Score: ${score}<br/>
+                        Result: ${play?.outcome === this.outcome.WIN ? 'Won' : 'Lost'}
+                    `;
                 }
             }
         };
