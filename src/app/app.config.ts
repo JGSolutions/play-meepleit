@@ -13,6 +13,7 @@ import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { provideServiceWorker } from '@angular/service-worker';
 import { SessionPlaysService } from './shared/services/session-plays.service';
 import { NotesReturnService } from './log-play/features/log-notes/notes.service';
+import { VariantState } from './shared/data-access/variants/variant.state';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -25,7 +26,7 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),
         provideRouter(routes),
-        provideStore([UserState]),
+        provideStore([UserState, VariantState]),
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {
             const firestore = getFirestore();
