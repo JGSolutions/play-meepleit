@@ -27,7 +27,7 @@ import {
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { tap } from 'rxjs';
-import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { IGameBoardDetail, IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
 import { VariantService } from '../../../shared/services/variant.service';
 import { Timestamp } from '@angular/fire/firestore';
@@ -63,6 +63,17 @@ export class SessionPlayState {
     @Selector([SessionPlayState.selectors.expansionsApi])
     static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
+    }
+
+    @Selector([SessionPlayState.selectors.selectedLogPlay, VariantState.selectors.variants])
+    static scoringType(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined): IScoringType | undefined {
+        if (!selectedLogPlay?.gameId) {
+            return undefined;
+        }
+
+        return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
     }
 
     @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
