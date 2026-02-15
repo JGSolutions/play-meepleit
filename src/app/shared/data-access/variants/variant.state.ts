@@ -32,9 +32,13 @@ export class VariantState {
 
     @Action(FetchVariants)
     fetchGameFeatureDetailsFromFirestore(
-        { setState }: StateContext<VariantStateModel>,
+        { setState, getState }: StateContext<VariantStateModel>,
         { gameId }: FetchVariants,
     ) {
+        if (getState().variants?.[gameId]) {
+            return;
+        }
+
         return this._variantService.getVariants(gameId).pipe(
             switchMap((res) => {
                 if (res === null) {
