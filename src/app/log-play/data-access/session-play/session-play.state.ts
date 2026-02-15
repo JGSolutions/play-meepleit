@@ -33,7 +33,7 @@ import { BoardGameService } from '../../../shared/services/board-game.service';
 import { of, switchMap, tap } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
-import { GameFeaturesService } from '../../../shared/services/game-features.service';
+import { VariantService } from '../../../shared/services/variant.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
@@ -48,7 +48,7 @@ import { keyBy as _keyBy } from 'lodash';
 @Injectable()
 export class SessionPlayState {
     private _boardGameService = inject(BoardGameService);
-    private _gameFeaturesService = inject(GameFeaturesService);
+    private _gameFeaturesService = inject(VariantService);
     private _logPlayService = inject(SessionPlaysService);
     private _store = inject(Store);
 
@@ -215,7 +215,7 @@ export class SessionPlayState {
         { setState }: StateContext<SessionPlayStateModel>,
         { id }: FetchGameFeatureDetailsFromFirestore,
     ) {
-        return this._gameFeaturesService.getGameFeatures(id).pipe(
+        return this._gameFeaturesService.getVariants(id).pipe(
             switchMap((res) => {
                 if (res === null) {
                     return this._store.dispatch(new FetchFeatureGameDetails(id));

@@ -14,6 +14,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { SessionPlaysService } from './shared/services/session-plays.service';
 import { NotesReturnService } from './log-play/features/log-notes/notes.service';
 import { VariantState } from './shared/data-access/variants/variant.state';
+import { VariantService } from './shared/services/variant.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -22,6 +23,7 @@ export const appConfig: ApplicationConfig = {
         SessionPlaysService,
         UserService,
         NotesReturnService,
+        VariantService,
         provideBrowserGlobalErrorListeners(),
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),

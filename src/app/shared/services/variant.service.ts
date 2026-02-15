@@ -4,11 +4,11 @@ import { IGameFeatureDetails } from '../types/board-game.types';
 import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
 
 @Injectable()
-export class GameFeaturesService {
+export class VariantService {
     private firestore = inject(Firestore);
     private _path = 'gameFeatures';
 
-    public getGameFeatures(id: string): Observable<IGameFeatureDetails | null> {
+    public getVariants(id: string): Observable<IGameFeatureDetails | null> {
         const docRef = doc(this.firestore, this._path, id);
         return from(getDoc(docRef)).pipe(
             map(snapshot =>
