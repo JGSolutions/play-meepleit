@@ -81,7 +81,7 @@ export class VariantState {
     @Action(AddFaction)
     addFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, factionName, property }: AddFaction) {
         const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._variantService.addGameFeature(gameId, factionName, prop).pipe(
+        return this._variantService.addVariantForGame(gameId, factionName, prop).pipe(
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.variants?.[gameId];
@@ -104,7 +104,7 @@ export class VariantState {
     @Action(EditFaction)
     editFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
         const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._variantService.editGameFeature(gameId, oldFactionName, newFactionName, prop).pipe(
+        return this._variantService.editVariantForGame(gameId, oldFactionName, newFactionName, prop).pipe(
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.variants?.[gameId];

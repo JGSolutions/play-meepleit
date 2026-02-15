@@ -27,14 +27,14 @@ export class VariantService {
         return from(setDoc(docRef, details));
     }
 
-    public addGameFeature(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
+    public addVariantForGame(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(updateDoc(docRef, {
             [property]: arrayUnion(feature)
         }));
     }
 
-    public editGameFeature(id: string, oldFeature: string, newFeature: string, property: 'factions' | 'scenarios'): Observable<void> {
+    public editVariantForGame(id: string, oldFeature: string, newFeature: string, property: 'factions' | 'scenarios'): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(updateDoc(docRef, {
             [property]: arrayRemove(oldFeature)
