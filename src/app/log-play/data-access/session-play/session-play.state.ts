@@ -205,7 +205,7 @@ export class SessionPlayState {
                     }),
                 );
 
-                this._gameFeaturesService.saveGameFeatures(id, res).subscribe();
+                this._gameFeaturesService.saveVariants(id, res).subscribe();
             }),
         );
     }

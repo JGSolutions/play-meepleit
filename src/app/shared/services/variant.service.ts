@@ -2,11 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
 import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
+import { environment } from '../../../environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable()
 export class VariantService {
     private firestore = inject(Firestore);
     private _path = 'gameFeatures';
+    private _http = inject(HttpClient);
 
     public getVariants(id: string): Observable<IGameFeatureDetails | null> {
         const docRef = doc(this.firestore, this._path, id);
@@ -19,7 +22,7 @@ export class VariantService {
         );
     }
 
-    public saveGameFeatures(id: string, details: IGameFeatureDetails): Observable<void> {
+    public saveVariants(id: string, details: IGameFeatureDetails): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(setDoc(docRef, details));
     }
@@ -40,5 +43,9 @@ export class VariantService {
                 [property]: arrayUnion(newFeature)
             }))
         );
+    }
+
+    public getVariantsFromAIForGame(id: string): Observable<IGameFeatureDetails> {
+        return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
     }
 }
