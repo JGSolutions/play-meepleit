@@ -5,13 +5,15 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
-import { AddFaction, EditFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { AddFaction, EditFaction } from '../../../shared/data-access/variants/variant.actions';
 
 @Component({
     selector: 'app-log-faction',
@@ -25,7 +27,7 @@ export class LogFactionPage {
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
 
-    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);

@@ -6,7 +6,8 @@ import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { of, switchMap, tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { FetchVariants, FetchVariantsFromAI } from './variant.actions';
+import { AddFaction, EditFaction, FetchVariants, FetchVariantsFromAI } from './variant.actions';
+import { IGameFeatureDetails } from '../../types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
@@ -74,6 +75,56 @@ export class VariantState {
 
                 return of(null);
             }),
+        );
+    }
+
+    @Action(AddFaction)
+    addFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, factionName, property }: AddFaction) {
+        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
+        return this._variantService.addGameFeature(gameId, factionName, prop).pipe(
+            tap(() => {
+                const state = getState();
+                const currentFeatures = state.variants?.[gameId];
+
+                if (currentFeatures) {
+                    setState(
+                        patch<VariantStateModel>({
+                            variants: patch({
+                                [gameId]: patch({
+                                    [prop]: [...currentFeatures[prop], factionName]
+                                })
+                            })
+                        })
+                    );
+                }
+            })
+        );
+    }
+
+    @Action(EditFaction)
+    editFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
+        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
+        return this._variantService.editGameFeature(gameId, oldFactionName, newFactionName, prop).pipe(
+            tap(() => {
+                const state = getState();
+                const currentFeatures = state.variants?.[gameId];
+                if (currentFeatures) {
+                    const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
+                    if (!updatedFactions.includes(newFactionName)) {
+                        updatedFactions.push(newFactionName);
+                    }
+
+                    setState(
+                        patch<VariantStateModel>({
+                            variants: patch({
+                                [gameId]: patch({
+                                    [prop]: updatedFactions
+                                })
+                            })
+                        })
+                    );
+                }
+            })
         );
     }
 }
