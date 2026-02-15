@@ -18,6 +18,8 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
 
 @Component({
     selector: 'app-view-play',
@@ -46,6 +48,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $autUser = this._store.selectSignal(UserState.userState);
@@ -79,7 +82,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 if (id && gameId) {
                     this._store.dispatch([
                         new FetchPlay(id),
-                        new FetchExpansionsForGame(gameId)
+                        new FetchExpansionsForGame(gameId),
+                        new FetchVariants(gameId)
                     ]);
                 }
             });

@@ -6,7 +6,7 @@ import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { of, switchMap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { GetVariants } from './variant.actions';
+import { FetchVariants } from './variant.actions';
 import { FetchFeatureGameDetails } from '../../../log-play/data-access/session-play/session-play.actions';
 
 @SelectorOptions({ injectContainerState: false })
@@ -30,10 +30,10 @@ export class VariantState {
     //     return _orderBy(plays, ['loggedDate'], ['desc']).slice(0, 5);
     // }
 
-    @Action(GetVariants)
+    @Action(FetchVariants)
     fetchGameFeatureDetailsFromFirestore(
         { setState }: StateContext<VariantStateModel>,
-        { gameId }: GetVariants,
+        { gameId }: FetchVariants,
     ) {
         return this._variantService.getVariants(gameId).pipe(
             switchMap((res) => {
