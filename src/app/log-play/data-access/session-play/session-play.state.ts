@@ -4,8 +4,6 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlayStateModel } from './session-play.types';
 import {
     FetchExpansionsForGame,
-    FetchGameFeatureDetailsFromFirestore,
-    FetchFeatureGameDetails,
     SearchGame,
     SetSelectedGame,
     SetSelectedExpansion,
@@ -30,7 +28,7 @@ import {
     EditFaction
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { of, switchMap, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
 import { VariantService } from '../../../shared/services/variant.service';
@@ -183,56 +181,6 @@ export class SessionPlayState {
                 return ctx.patchState({
                     expansionsApi: filtered,
                 });
-            }),
-        );
-    }
-
-    @Action(FetchFeatureGameDetails)
-    fetchFeatureGameDetails(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { id }: FetchFeatureGameDetails,
-    ) {
-        return this._boardGameService.getGameFeaturesFromAI(id).pipe(
-            tap((res) => {
-                setState(
-                    patch<SessionPlayStateModel>({
-                        gameFeatureDetails: patch({
-                            [id]: res,
-                        }),
-                        selectedLogPlay: patch({
-                            scoringType: res.scoringType,
-                        }),
-                    }),
-                );
-
-                this._gameFeaturesService.saveVariants(id, res).subscribe();
-            }),
-        );
-    }
-
-    @Action(FetchGameFeatureDetailsFromFirestore)
-    fetchGameFeatureDetailsFromFirestore(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { id }: FetchGameFeatureDetailsFromFirestore,
-    ) {
-        return this._gameFeaturesService.getVariants(id).pipe(
-            switchMap((res) => {
-                if (res === null) {
-                    return this._store.dispatch(new FetchFeatureGameDetails(id));
-                }
-
-                setState(
-                    patch<SessionPlayStateModel>({
-                        gameFeatureDetails: patch({
-                            [id]: res,
-                        }),
-                        selectedLogPlay: patch({
-                            scoringType: res.scoringType,
-                        }),
-                    }),
-                );
-
-                return of(null);
             }),
         );
     }

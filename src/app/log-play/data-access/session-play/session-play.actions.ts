@@ -22,17 +22,6 @@ export class FetchExpansionsForGame {
     static readonly type = '[LogPlay] FetchExpansionsForGame';
     constructor(public id: string) {}
 }
-
-export class FetchFeatureGameDetails {
-    static readonly type = '[LogPlay] FetchFeatureGameDetails';
-    constructor(public id: string) {}
-}
-
-export class FetchGameFeatureDetailsFromFirestore {
-    static readonly type = '[LogPlay] FetchGameFeatureDetailsFromFirestore';
-    constructor(public id: string) {}
-}
-
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(

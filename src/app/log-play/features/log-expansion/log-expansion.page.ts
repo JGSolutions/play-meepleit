@@ -6,12 +6,13 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
+import { RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep, ISelectedExpansion } from '../../data-access/session-play/session-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
+import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 
 
 @Component({
@@ -70,7 +71,7 @@ export class LogExpansionPage {
 
         this._store.dispatch([
             new SetSelectedExpansion([gameId]),
-            new FetchGameFeatureDetailsFromFirestore(gameId),
+            new FetchVariants(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();

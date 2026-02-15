@@ -4,10 +4,9 @@ import { inject, Injectable } from '@angular/core';
 import { VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
-import { of, switchMap } from 'rxjs';
+import { of, switchMap, tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { FetchVariants } from './variant.actions';
-import { FetchFeatureGameDetails } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchVariants, FetchVariantsFromAI } from './variant.actions';
 
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
@@ -30,8 +29,28 @@ export class VariantState {
     //     return _orderBy(plays, ['loggedDate'], ['desc']).slice(0, 5);
     // }
 
+        @Action(FetchVariantsFromAI)
+        fetchVariantsFromAI(
+            { setState }: StateContext<VariantStateModel>,
+            { gameId }: FetchVariantsFromAI,
+        ) {
+            return this._variantService.getVariantsFromAIForGame(gameId).pipe(
+                tap((res) => {
+                    setState(
+                        patch<VariantStateModel>({
+                            variants: patch({
+                                [gameId]: res,
+                            })
+                        }),
+                    );
+
+                    this._variantService.saveVariants(gameId, res).subscribe();
+                }),
+            );
+        }
+
     @Action(FetchVariants)
-    fetchGameFeatureDetailsFromFirestore(
+    fetchVariants(
         { setState, getState }: StateContext<VariantStateModel>,
         { gameId }: FetchVariants,
     ) {
@@ -42,7 +61,7 @@ export class VariantState {
         return this._variantService.getVariants(gameId).pipe(
             switchMap((res) => {
                 if (res === null) {
-                    return this._store.dispatch(new FetchFeatureGameDetails(gameId));
+                    return this._store.dispatch(new FetchVariantsFromAI(gameId));
                 }
 
                 setState(
