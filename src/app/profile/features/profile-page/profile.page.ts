@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -19,21 +19,38 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-filter-dialog';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
+
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+// import { EChartsCoreOption } from 'echarts/core';
+import * as echarts from 'echarts/core';
+import { BarChart, ScatterChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, MarkLineComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { LineChart } from 'echarts/charts';
+import { TooltipComponent } from 'echarts/components';
+import { RadarChart } from 'echarts/charts';
+import { EChartsCoreOption } from 'echarts/core';
+
+echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
     selector: 'app-profile-page',
     templateUrl: './profile.page.html',
     styleUrls: ['./profile.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatIconModule,
-    RouterModule,
-    RouterLink,
-    StatCardComponent,
-    GameItem,
-    CollapsibleToolbarDirective,
-    LogoComponent,
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatIconModule,
+        RouterModule,
+        RouterLink,
+        StatCardComponent,
+        GameItem,
+        CollapsibleToolbarDirective,
+        LogoComponent,
+        NgxEchartsDirective
+    ],
+    providers: [
+        provideEchartsCore({ echarts })
+    ]
 })
 export class ProfilePage {
     private _store = inject(Store);
@@ -46,6 +63,8 @@ export class ProfilePage {
     private _authUser$ = this._store.select(UserState.profile);
     private _$authUser = this._store.selectSignal(UserState.profile);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
+    private _mechanicsOverview$ = this._store.selectSignal(ProfileState.mechanicsOverview);
+    private _categoriesOverview$ = this._store.selectSignal(ProfileState.categoriesOverview);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $queryParamMonth = this._store.selectSignal(ProfileState.selectors.month);
     public $selectedDateLabel = this._store.selectSignal(ProfileState.selectedDateLabel);
@@ -63,6 +82,116 @@ export class ProfilePage {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<DateFilterDialog, any>;
+
+    protected $radarMechanics: Signal<EChartsCoreOption> = computed(() => {
+        const mechanicsOverview = this._mechanicsOverview$();
+
+        if (mechanicsOverview.length === 0) {
+            return {};
+        }
+
+        // Find the highest count across all mechanics
+        const maxCount = Math.max(...mechanicsOverview.map(m => m.max));
+
+        return {
+            legend: {
+                data: ['Mechanics'],
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            radar: {
+                indicator: mechanicsOverview.map(m => ({
+                    name: m.name,
+                    max: maxCount  // Use the same max for all axes
+                })),
+                axisName: {
+                    color: '#fff'
+                },
+                center: ['50%', '50%'],
+                radius: '60%',  // Reduce radius to make room for labels
+                // shape: 'polygon',
+                splitArea: {
+                    show: false  // Remove the grey background
+                }
+            },
+            series: [
+                {
+                    name: 'Mechanics',
+                    type: 'radar',
+                    lineStyle: {
+                        color: '#c00100',
+                        width: 2
+                    },
+                    itemStyle: {
+                        color: '#c00100'
+                    },
+                    data: [
+                        {
+                            value: mechanicsOverview.map(m => m.max),  // Actual counts
+                            name: 'Mechanics'
+                        }
+                    ]
+                }
+            ]
+        };
+    });
+
+    protected $radarCategories: Signal<EChartsCoreOption> = computed(() => {
+        const categoriesOverview = this._categoriesOverview$();
+
+        if (categoriesOverview.length === 0) {
+            return {};
+        }
+
+        // Find the highest count across all categories
+        const maxCount = Math.max(...categoriesOverview.map(m => m.max));
+
+        return {
+            legend: {
+                data: ['Categories'],
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            radar: {
+                indicator: categoriesOverview.map(m => ({
+                    name: m.name,
+                    max: maxCount  // Use the same max for all axes
+                })),
+                axisName: {
+                    color: '#fff'
+                },
+                center: ['50%', '50%'],
+                radius: '60%',  // Reduce radius to make room for labels
+                // shape: 'polygon',
+                splitArea: {
+                    show: false  // Remove the grey background
+                }
+            },
+            series: [
+                {
+                    name: 'Mechanics',
+                    type: 'radar',
+                    lineStyle: {
+                        color: '#c00100',
+                        width: 2
+                    },
+                    itemStyle: {
+                        color: '#c00100'
+                    },
+                    data: [
+                        {
+                            value: categoriesOverview.map(m => m.max),  // Actual counts
+                            name: 'Categories'
+                        }
+                    ]
+                }
+            ]
+        };
+    });
 
     constructor() {
         this.userProfile = this._route.snapshot.data['profile'];
@@ -99,6 +228,12 @@ export class ProfilePage {
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
             ]);
         });
+
+        // this._mechanicsOverview$.pipe(
+        //     takeUntilDestroyed(this._destroyRef)
+        // ).subscribe((mechanicsOverview) => {
+        //     console.log(mechanicsOverview);
+        // });
     }
 
     protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
