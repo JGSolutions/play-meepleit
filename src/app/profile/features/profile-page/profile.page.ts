@@ -86,12 +86,16 @@ export class ProfilePage {
     protected $radarMechanics: Signal<EChartsCoreOption> = computed(() => {
         const mechanicsOverview = this._mechanicsOverview$();
 
+        if (mechanicsOverview.length === 0) {
+            return {};
+        }
+
         // Find the highest count across all mechanics
         const maxCount = Math.max(...mechanicsOverview.map(m => m.max));
 
         return {
             legend: {
-                data: ['Mechanics Distribution'],
+                data: ['Mechanics'],
                 top: '0',
                 textStyle: {
                     color: '#fff'
@@ -126,7 +130,7 @@ export class ProfilePage {
                     data: [
                         {
                             value: mechanicsOverview.map(m => m.max),  // Actual counts
-                            name: 'Mechanics Distribution'
+                            name: 'Mechanics'
                         }
                     ]
                 }
