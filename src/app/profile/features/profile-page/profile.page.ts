@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -29,6 +29,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
+import { EChartsCoreOption } from 'echarts/core';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -81,6 +82,57 @@ export class ProfilePage {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<DateFilterDialog, any>;
+
+    protected $radarMechanics: Signal<EChartsCoreOption> = computed(() => {
+        const mechanicsOverview = this._mechanicsOverview$();
+
+        // Find the highest count across all mechanics
+        const maxCount = Math.max(...mechanicsOverview.map(m => m.max));
+
+        return {
+            legend: {
+                data: ['Mechanics Distribution'],
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            radar: {
+                indicator: mechanicsOverview.map(m => ({
+                    name: m.name,
+                    max: maxCount  // Use the same max for all axes
+                })),
+                axisName: {
+                    color: '#fff'
+                },
+                center: ['50%', '50%'],
+                radius: '60%',  // Reduce radius to make room for labels
+                // shape: 'polygon',
+                splitArea: {
+                    show: false  // Remove the grey background
+                }
+            },
+            series: [
+                {
+                    name: 'Mechanics',
+                    type: 'radar',
+                    lineStyle: {
+                        color: '#c00100',
+                        width: 2
+                    },
+                    itemStyle: {
+                        color: '#c00100'
+                    },
+                    data: [
+                        {
+                            value: mechanicsOverview.map(m => m.max),  // Actual counts
+                            name: 'Mechanics Distribution'
+                        }
+                    ]
+                }
+            ]
+        };
+    });
 
     constructor() {
         this.userProfile = this._route.snapshot.data['profile'];

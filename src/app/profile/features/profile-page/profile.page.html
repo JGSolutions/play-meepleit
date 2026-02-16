@@ -100,11 +100,12 @@
                 }
             </section>
 
+            <!-- Mechanics -->
             <section>
                 <h2 class="section-title">Mechanics</h2>
                 <div echarts
-                    [autoResize]="true"
-                    class="demo-chart">
+                    [options]="$radarMechanics()"
+                    [autoResize]="true">
                 </div>
             </section>
             <!-- <div class="types">
@@ -142,5 +143,4 @@
             </div> -->
         </div>
     </div>
-
 </div>

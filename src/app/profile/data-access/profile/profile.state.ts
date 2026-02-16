@@ -21,24 +21,22 @@ export class ProfileState {
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
 
     @Selector([ProfileState.selectors.sessionPlays])
-    static mechanicsOverview(sessionPlays: ILogPlay[] | undefined): string[] {
+    static mechanicsOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
         if (!sessionPlays) {
             return [];
         }
 
         const allMechanics = sessionPlays.flatMap(play => play.mechanics || []);
 
-        // Count occurrences of each mechanic
         const mechanicCounts = allMechanics.reduce((acc, mechanic) => {
             acc[mechanic] = (acc[mechanic] || 0) + 1;
             return acc;
         }, {} as Record<string, number>);
 
-        // Sort by count descending and return top 10
         return Object.entries(mechanicCounts)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 10)
-            .map(([mechanic]) => mechanic);
+            .map(([name, max]) => ({ name, max }));
     }
 
     @Selector([ProfileState.selectors.sessionPlays])
