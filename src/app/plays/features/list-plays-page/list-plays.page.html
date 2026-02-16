@@ -17,6 +17,7 @@
     <ng-template #userMenuTemplate>
         <app-user-menu [userId]="authUser.uid"
             [photoUrl]="authUser.photoURL"
+            [email]="authUser.email"
             [displayName]="authUser.displayName"
             (logout)="onLogout()" />
     </ng-template>
@@ -25,14 +26,14 @@
 
 <div class="content fixed-header-content">
     <ul>
-        @for (play of $orderedPlays(); track play.id) {
+        @for (play of $groupedPlays(); track play.id) {
         <li>
-            <a [routerLink]="['/view-play', play.id, play.gameId]"
+            <a [routerLink]="['/game-profile', play.id]"
                 class="item-select-link">
-                <app-list-play-item [image]="play.gameImage"
-                    [name]="play.gameName"
-                    [id]="play.gameId"
-                    [playedDate]="play.loggedDate"
+                <app-list-play-item [name]="play.game"
+                    [id]="play.id"
+                    [secondaryLabel]="play.played.toString() + ' plays'"
+                    [playedDate]="play.lastPlayedDate"
                     (itemClickHandler)="onItemClickHandler($event)">
                 </app-list-play-item>
             </a>

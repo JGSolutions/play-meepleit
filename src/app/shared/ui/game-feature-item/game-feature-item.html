@@ -6,4 +6,9 @@
 
     <span class="label"
         [innerHTML]="name()"></span>
+
+    <button mat-icon-button
+        (click)="$event.stopPropagation(); editHandler.emit(name()!)">
+        <mat-icon>edit</mat-icon>
+    </button>
 </button>

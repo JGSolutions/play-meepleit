@@ -99,40 +99,30 @@
                 </ul>
                 }
             </section>
-            <!-- <div class="types">
-                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Mechanics Played</h2>
-                <mat-chip-set>
-                    <mat-chip>One fish</mat-chip>
-                    <mat-chip>Two fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                </mat-chip-set>
-            </div> -->
 
-            <!-- <div class="types">
-                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Categories Played</h2>
-                <mat-chip-set>
-                    <mat-chip>One fish</mat-chip>
-                    <mat-chip>Two fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                </mat-chip-set>
-            </div> -->
+            <!-- Radar Charts -->
+            <div class="fluid-container">
+                <div class="row g-0">
+                    <div class="col-12 col-md-6 gx-4 gy-4">
+                        <section>
+                            <h2 class="section-title-no-margin">Mechanics</h2>
+                            <div echarts
+                                [options]="$radarMechanics()"
+                                [autoResize]="true">
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
+                        <section>
+                            <h2 class="section-title-no-margin">Categories/Themes</h2>
+                            <div echarts
+                                [options]="$radarCategories()"
+                                [autoResize]="true">
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
 </div>

@@ -9,7 +9,6 @@ import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchGameFeatureDetailsFromFirestore, RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep, ISelectedExpansion } from '../../data-access/session-play/session-play.types';
 import { Router, RouterLink } from '@angular/router';
-import { IGameFeatureDetails } from '../../../shared/types/board-game.types';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
@@ -35,9 +34,10 @@ export class LogExpansionPage {
     private _dialog = inject(MatDialog);
 
     protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    protected $gameFeatureDetailsForGame = this._store.selectSignal(SessionPlayState.gameFeatureDetailsForGame);
-    public $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
-    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
+    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
@@ -61,7 +61,7 @@ export class LogExpansionPage {
     }
 
     protected handleSkip(): void {
-        const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
+        const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
         this._navigateToStep(resolvedStep);
     }
 
@@ -72,22 +72,22 @@ export class LogExpansionPage {
             new SetSelectedExpansion([gameId]),
             new FetchGameFeatureDetailsFromFirestore(gameId),
         ]).subscribe(() => {
-            const resolvedStep = this._resolveNextStep(this.$gameFeatureDetailsForGame() as IGameFeatureDetails);
-
             if (this.dialogRef) {
                 this.dialogRef.close();
             }
+
+            const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
 
             this._navigateToStep(resolvedStep);
         });
     }
 
-    private _resolveNextStep(details: IGameFeatureDetails) {
-        if (details.factions.length > 0) {
+    private _resolveNextStep(factions: string[], scenarios: string[]) {
+        if (factions.length > 0) {
             return 'faction';
         }
 
-        if (details.scenarios.length > 0) {
+        if (scenarios.length > 0) {
             return 'scenario';
         }
 

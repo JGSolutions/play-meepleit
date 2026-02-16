@@ -1,9 +1,17 @@
 @if (image()) {
+@if (fill()) {
+<img [ngSrc]="image()!"
+    fill
+    style="object-fit: cover"
+    priority="high"
+    alt="image">
+} @else {
 <img [ngSrc]="image()!"
     [width]="width()"
     [height]="height()"
     priority="high"
     alt="image">
+}
 } @else {
 <div class="placeholder"
     [style.width.px]="width()"

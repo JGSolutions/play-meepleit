@@ -15,6 +15,8 @@ import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
 import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
+import { GameProfileState } from './plays/data-access/game-profile/game-profile.state';
+import { AIFeedbackService } from './shared/services/ai-feedback.service';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -52,6 +54,17 @@ export const routes: Routes = [
             SessionPlaysService,
             GameFeaturesService,
             importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
+        ],
+    },
+    {
+        path: 'game-profile/:gameId',
+        loadComponent: () => import('./plays/features/game-profile/game-profile.page').then(mod => mod.GameProfilePage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            SessionPlaysService,
+            AIFeedbackService,
+            importProvidersFrom(NgxsModule.forFeature([GameProfileState]))
         ],
     },
     {

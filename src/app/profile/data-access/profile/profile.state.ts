@@ -21,6 +21,44 @@ export class ProfileState {
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
 
     @Selector([ProfileState.selectors.sessionPlays])
+    static mechanicsOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
+        if (!sessionPlays) {
+            return [];
+        }
+
+        const allMechanics = sessionPlays.flatMap(play => play.mechanics || []);
+
+        const mechanicCounts = allMechanics.reduce((acc, mechanic) => {
+            acc[mechanic] = (acc[mechanic] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
+
+        return Object.entries(mechanicCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([name, max]) => ({ name, max }));
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays])
+    static categoriesOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
+        if (!sessionPlays) {
+            return [];
+        }
+
+        const allCategories = sessionPlays.flatMap(play => play.categories || []);
+
+        const categoryCounts = allCategories.reduce((acc, category) => {
+            acc[category] = (acc[category] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
+
+        return Object.entries(categoryCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([name, max]) => ({ name, max }));
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays])
     static totalPlaysByFilter(sessionPlays: ILogPlay[] | undefined): number {
         return sessionPlays?.length || 0;
     }
@@ -31,7 +69,7 @@ export class ProfileState {
             return;
         }
 
-        return _map(_groupBy(sessionPlays, 'gameId'), group => ({
+        const groupedPlays = _map(_groupBy(sessionPlays, 'gameId'), group => ({
             id: group[0].gameId,
             game: group[0].gameName,
             gameImage: group[0].gameImage,
@@ -39,6 +77,8 @@ export class ProfileState {
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
+
+        return _orderBy(groupedPlays, e => e.played, ['desc']);
     }
 
     @Selector([ProfileState.groupedSessionPlays])

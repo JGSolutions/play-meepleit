@@ -20,16 +20,31 @@
 
 <div class="content content-layout">
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0; padding: 24px 0;"
+                [innerHTML]="$selectedLogPlay()?.gameName"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewFaction($selectedLogPlay()!.gameId!, $selectedLogPlay()?.gameName ?? '')">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
         <div class="fluid-container">
             <div class="row g-2">
+                @if (baseGameFactions().length > 0) {
                 @for (game of baseGameFactions(); track game) {
-                <div class="col-6 col-md-4">
+                <div class="col-12 col-sm-6">
                     <app-game-feature-item [name]="game"
                         [selected]="game === $selectedLogPlay()?.faction"
+                        (editHandler)="handleEditFaction($event, game, $selectedLogPlay()!.gameId!)"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
+                </div>
+                }
+                } @else {
+                <div class="col-12 no-results">
+                    <mat-icon class="warning-icon">warning_amber</mat-icon>
+                    No factions currently but you can add one.
                 </div>
                 }
             </div>
@@ -38,24 +53,31 @@
 
     @for (id of $selectedLogPlay()?.expansionIds; track id) {
     <section>
-        <h2 class="section-title"
-            [innerHTML]="$expansionsById()[id]?.name"></h2>
+        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+            <h2 class="section-title"
+                style="margin: 0; padding: 24px 0;"
+                [innerHTML]="$expansionsById()[id]?.name"></h2>
+            <button mat-icon-button
+                (click)="handleAddNewFaction(id, $expansionsById()[id]?.name ?? '')">
+                <mat-icon>add</mat-icon>
+            </button>
+        </div>
         <div class="fluid-container">
             <div class="row g-2">
                 @if($expansionFactions()[id].length > 0) {
-                @for (faction of $expansionFactions()[id]; track faction) {
-                <div class="col-6 col-md-4">
-                    <app-game-feature-item [name]="faction"
-                        [selected]="faction === $selectedLogPlay()?.faction"
+                @for (expFaction of $expansionFactions()[id]; track expFaction) {
+                <div class="col-12 col-sm-6">
+                    <app-game-feature-item [name]="expFaction"
+                        [selected]="expFaction === $selectedLogPlay()?.faction"
+                        (editHandler)="handleEditFaction($event, expFaction, id)"
                         (itemClickHandler)="onItemClickHandler($event)">
                     </app-game-feature-item>
                 </div>
                 }
                 } @else {
-                <div class="col-12"
-                    style="text-align: center; width: 100%;font: var(--mat-sys-title-medium);display: flex;align-items: center;gap: 8px; justify-content: center">
-                    <mat-icon>warning_amber</mat-icon>
-                    No factions
+                <div class="col-12 no-results">
+                    <mat-icon class="warning-icon">warning_amber</mat-icon>
+                    No factions currently but you can add one.
                 </div>
                 }
             </div>

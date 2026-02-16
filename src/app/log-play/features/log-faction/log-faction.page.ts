@@ -5,10 +5,14 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
-import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { AddFaction, EditFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -19,12 +23,14 @@ export class LogFactionPage {
     private _titleService = inject(Title);
     private _router = inject(Router);
     private _store = inject(Store);
+    private _dialog = inject(MatDialog);
 
     protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     protected baseGameFactions: Signal<string[]> = computed(() => {
         const gameFeatureDetails = this.$gameFeatureDetails();
@@ -34,7 +40,7 @@ export class LogFactionPage {
             return [];
         }
 
-        return gameFeatureDetails[selectedLogPlay.gameId].factions;
+        return [...gameFeatureDetails[selectedLogPlay.gameId].factions].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     });
 
     protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
@@ -47,7 +53,7 @@ export class LogFactionPage {
 
         return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
             (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.factions || [];
+                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
                 return acc;
             },
             {}
@@ -79,6 +85,14 @@ export class LogFactionPage {
         });
     }
 
+    protected handleAddNewFaction(id: string, name: string): void {
+        this._openAddDialog('300ms', '300ms', id, name);
+    }
+
+    protected handleEditFaction(name: string, game: string, id: string): void {
+        this._openEditDialog('300ms', '300ms', name, game, id);
+    }
+
     protected handleSkip() {
         const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
         this._navigateToStep(resolvedStep);
@@ -100,5 +114,64 @@ export class LogFactionPage {
             default:
                 this._router.navigate(['/', 'log-play', 'summary']);
         }
+    }
+
+    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string) {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: name,
+                gameId: id,
+                inputLabel: 'Faction Name',
+                inputPlaceholder: 'Enter faction name',
+                applyButtonText: 'Add',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
+                }
+            }
+        });
+    }
+
+    private _openEditDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        featureName: string,
+        game?: string,
+        id?: string
+    ) {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: game,
+                gameId: id,
+                inputLabel: 'Faction Name',
+                value: featureName,
+                inputPlaceholder: 'Enter faction name',
+                applyButtonText: 'Edit',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName && result.oldFeatureName) {
+                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName, 'factions'));
+                }
+            }
+        });
     }
 }

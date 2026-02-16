@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<mat-dialog-content>
+    <mat-form-field style="width: 100%;">
+        <mat-label>{{ data.inputLabel }}</mat-label>
+        <input matInput
+            [(ngModel)]="featureName"
+            [placeholder]="data.inputPlaceholder">
+    </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button
+        (click)="cancel()">{{ data.cancelButtonText }}</button>
+    <button mat-button
+        [disabled]="!featureName || featureName === data.value || featureName.length < 3"
+        (click)="apply()">{{ data.applyButtonText }}</button>
+</mat-dialog-actions>

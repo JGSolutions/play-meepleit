@@ -3,18 +3,16 @@
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
-@use '@angular/material' as mat;
+@use '@angular/material'as mat;
 
 html {
     scroll-behavior: smooth;
 
-    @include mat.theme((color: (
-        primary: mat.$red-palette,
-        tertiary: mat.$rose-palette
-    ),
-        typography: Roboto,
-        density: 0,
-    ));
+    @include mat.theme((color: (primary: mat.$red-palette,
+                tertiary: mat.$rose-palette),
+            typography: Roboto,
+            density: 0,
+        ));
 }
 
 .app-collapsible-toolbar {
@@ -64,17 +62,15 @@ body {
 }
 
 :root {
-    @include mat.chips-overrides((
-        container-shape-radius: 32px,
-        label-text-color: var(--mat-sys-variant),
-        outline-color: var(--mat-sys-primary),
-    ));
+    @include mat.chips-overrides((container-shape-radius: 32px,
+            label-text-color: var(--mat-sys-variant),
+            outline-color: var(--mat-sys-primary),
+        ));
 }
 
 .app-toolbar {
-    @include mat.toolbar-overrides((
-        title-text-size: 18px,
-    ));
+    @include mat.toolbar-overrides((title-text-size: 18px,
+        ));
     box-shadow: var(--mat-sys-level0);
 }
 
@@ -109,12 +105,11 @@ body {
 
 ul {
     list-style: none;
-    width: 100%;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 6px;
 }
 
 .play-log-header {
@@ -130,6 +125,11 @@ ul {
     padding: 0;
 }
 
+.section-title-no-margin {
+    font: var(--mat-sys-title-medium);
+    padding: 0;
+}
+
 .no-results {
     display: flex;
     align-items: center;
@@ -141,4 +141,8 @@ ul {
 .item-select-link {
     text-decoration: none;
     color: inherit;
+}
+
+.mat-dialog-dark-backdrop {
+    background: rgba(0, 0, 0, 0.7) !important;
 }
