@@ -21,6 +21,48 @@ export class ProfileState {
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
 
     @Selector([ProfileState.selectors.sessionPlays])
+    static mechanicsOverview(sessionPlays: ILogPlay[] | undefined): string[] {
+        if (!sessionPlays) {
+            return [];
+        }
+
+        const allMechanics = sessionPlays.flatMap(play => play.mechanics || []);
+
+        // Count occurrences of each mechanic
+        const mechanicCounts = allMechanics.reduce((acc, mechanic) => {
+            acc[mechanic] = (acc[mechanic] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
+
+        // Sort by count descending and return top 10
+        return Object.entries(mechanicCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([mechanic]) => mechanic);
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays])
+    static categoriesOverview(sessionPlays: ILogPlay[] | undefined): string[] {
+        if (!sessionPlays) {
+            return [];
+        }
+
+        const allCategories = sessionPlays.flatMap(play => play.categories || []);
+
+        // Count occurrences of each category
+        const categoryCounts = allCategories.reduce((acc, category) => {
+            acc[category] = (acc[category] || 0) + 1;
+            return acc;
+        }, {} as Record<string, number>);
+
+        // Sort by count descending and return top 10
+        return Object.entries(categoryCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 10)
+            .map(([category]) => category);
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays])
     static totalPlaysByFilter(sessionPlays: ILogPlay[] | undefined): number {
         return sessionPlays?.length || 0;
     }
