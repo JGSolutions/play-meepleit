@@ -19,21 +19,37 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-filter-dialog';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
+
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+// import { EChartsCoreOption } from 'echarts/core';
+import * as echarts from 'echarts/core';
+import { BarChart, ScatterChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, MarkLineComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { LineChart } from 'echarts/charts';
+import { TooltipComponent } from 'echarts/components';
+import { RadarChart } from 'echarts/charts';
+
+echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
     selector: 'app-profile-page',
     templateUrl: './profile.page.html',
     styleUrls: ['./profile.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatIconModule,
-    RouterModule,
-    RouterLink,
-    StatCardComponent,
-    GameItem,
-    CollapsibleToolbarDirective,
-    LogoComponent,
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatIconModule,
+        RouterModule,
+        RouterLink,
+        StatCardComponent,
+        GameItem,
+        CollapsibleToolbarDirective,
+        LogoComponent,
+        NgxEchartsDirective
+    ],
+    providers: [
+        provideEchartsCore({ echarts })
+    ]
 })
 export class ProfilePage {
     private _store = inject(Store);
@@ -46,6 +62,8 @@ export class ProfilePage {
     private _authUser$ = this._store.select(UserState.profile);
     private _$authUser = this._store.selectSignal(UserState.profile);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
+    private _mechanicsOverview$ = this._store.selectSignal(ProfileState.mechanicsOverview);
+    private _categoriesOverview$ = this._store.selectSignal(ProfileState.categoriesOverview);
     public $dateFilter = this._store.selectSignal(ProfileState.selectors.dateFilter);
     public $queryParamMonth = this._store.selectSignal(ProfileState.selectors.month);
     public $selectedDateLabel = this._store.selectSignal(ProfileState.selectedDateLabel);
@@ -99,6 +117,12 @@ export class ProfilePage {
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
             ]);
         });
+
+        // this._mechanicsOverview$.pipe(
+        //     takeUntilDestroyed(this._destroyRef)
+        // ).subscribe((mechanicsOverview) => {
+        //     console.log(mechanicsOverview);
+        // });
     }
 
     protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
