@@ -100,24 +100,28 @@
                 }
             </section>
 
-            <!-- Mechanics -->
-            <section>
-                <h2 class="section-title">Mechanics</h2>
-                <div echarts
-                    [options]="$radarMechanics()"
-                    [autoResize]="true">
+            <div class="fluid-container">
+                <div class="row g-0">
+                    <div class="col-12 col-md-6 gx-4 gy-4">
+                        <section>
+                            <h2 class="section-title-no-margin">Mechanics</h2>
+                            <div echarts
+                                [options]="$radarMechanics()"
+                                [autoResize]="true">
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
+                        <section>
+                            <h2 class="section-title-no-margin">Categories/Themes</h2>
+                            <div echarts
+                                [options]="$radarCategories()"
+                                [autoResize]="true">
+                            </div>
+                        </section>
+                    </div>
                 </div>
-            </section>
-
-            <!-- Categories -->
-            <section>
-                <h2 class="section-title">Categories</h2>
-                <div echarts
-                    [options]="$radarCategories()"
-                    [autoResize]="true">
-                </div>
-            </section>
-
+            </div>
         </div>
     </div>
 </div>
