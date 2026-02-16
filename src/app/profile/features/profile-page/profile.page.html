@@ -108,39 +108,16 @@
                     [autoResize]="true">
                 </div>
             </section>
-            <!-- <div class="types">
-                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Mechanics Played</h2>
-                <mat-chip-set>
-                    <mat-chip>One fish</mat-chip>
-                    <mat-chip>Two fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                </mat-chip-set>
-            </div> -->
 
-            <!-- <div class="types">
-                <h2 style="font: var(--mat-sys-title-large);margin: 0;">Categories Played</h2>
-                <mat-chip-set>
-                    <mat-chip>One fish</mat-chip>
-                    <mat-chip>Two fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                    <mat-chip>Three fish</mat-chip>
-                </mat-chip-set>
-            </div> -->
+            <!-- Categories -->
+            <section>
+                <h2 class="section-title">Categories</h2>
+                <div echarts
+                    [options]="$radarCategories()"
+                    [autoResize]="true">
+                </div>
+            </section>
+
         </div>
     </div>
 </div>

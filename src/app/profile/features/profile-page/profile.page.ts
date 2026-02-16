@@ -138,6 +138,61 @@ export class ProfilePage {
         };
     });
 
+    protected $radarCategories: Signal<EChartsCoreOption> = computed(() => {
+        const categoriesOverview = this._categoriesOverview$();
+
+        if (categoriesOverview.length === 0) {
+            return {};
+        }
+
+        // Find the highest count across all categories
+        const maxCount = Math.max(...categoriesOverview.map(m => m.max));
+
+        return {
+            legend: {
+                data: ['Categories'],
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            radar: {
+                indicator: categoriesOverview.map(m => ({
+                    name: m.name,
+                    max: maxCount  // Use the same max for all axes
+                })),
+                axisName: {
+                    color: '#fff'
+                },
+                center: ['50%', '50%'],
+                radius: '60%',  // Reduce radius to make room for labels
+                // shape: 'polygon',
+                splitArea: {
+                    show: false  // Remove the grey background
+                }
+            },
+            series: [
+                {
+                    name: 'Mechanics',
+                    type: 'radar',
+                    lineStyle: {
+                        color: '#c00100',
+                        width: 2
+                    },
+                    itemStyle: {
+                        color: '#c00100'
+                    },
+                    data: [
+                        {
+                            value: categoriesOverview.map(m => m.max),  // Actual counts
+                            name: 'Categories'
+                        }
+                    ]
+                }
+            ]
+        };
+    });
+
     constructor() {
         this.userProfile = this._route.snapshot.data['profile'];
 

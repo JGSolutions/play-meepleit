@@ -40,24 +40,22 @@ export class ProfileState {
     }
 
     @Selector([ProfileState.selectors.sessionPlays])
-    static categoriesOverview(sessionPlays: ILogPlay[] | undefined): string[] {
+    static categoriesOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
         if (!sessionPlays) {
             return [];
         }
 
         const allCategories = sessionPlays.flatMap(play => play.categories || []);
 
-        // Count occurrences of each category
         const categoryCounts = allCategories.reduce((acc, category) => {
             acc[category] = (acc[category] || 0) + 1;
             return acc;
         }, {} as Record<string, number>);
 
-        // Sort by count descending and return top 10
         return Object.entries(categoryCounts)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 10)
-            .map(([category]) => category);
+            .map(([name, max]) => ({ name, max }));
     }
 
     @Selector([ProfileState.selectors.sessionPlays])
