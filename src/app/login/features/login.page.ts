@@ -2,11 +2,14 @@ import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { LoginWithGoogle } from '../../shared/data-access/user/user.actions';
 import { Title } from '@angular/platform-browser';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.page.html',
-    styleUrls: ['./login.page.scss']
+    styleUrls: ['./login.page.scss'],
+    standalone: true,
+    imports: [NgOptimizedImage]
 })
 export class LoginPage {
     private _store = inject(Store);
