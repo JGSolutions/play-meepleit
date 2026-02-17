@@ -1,49 +1,38 @@
 :host {
     height: 100%;
     width: 100%;
-    display: block;
+    display: flex;
+    align-items: center;
 }
-
 
 .container {
     max-width: 1200px;
     width: 100%;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    height: 100%;
     overflow: hidden;
     display: flex;
     flex-direction: row;
 }
 
 .header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: var(--mat-sys-surface-container-low);
     color: white;
     padding: 60px 40px;
     text-align: center;
     flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-}
 
-.header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    font-weight: 700;
-}
-
-.slogan {
-    font-size: 1.3rem;
-    margin-bottom: 30px;
-    opacity: 0.95;
-    font-weight: 500;
+    h1 {
+        font: var(--mat-sys-headline-small);
+        margin-bottom: 20px;
+    }
 }
 
 .description {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    opacity: 0.9;
+    font: var(--mat-sys-body-large);
     max-width: 700px;
     margin: 0 auto;
 }
@@ -57,15 +46,14 @@
 }
 
 .features-title {
-    font-size: 1.8rem;
+    font: var(--mat-sys-headline-medium);
     margin-bottom: 30px;
-    color: #333;
-    font-weight: 600;
     text-align: center;
 }
 
 .features {
     list-style: none;
+    padding: 0;
     margin-bottom: 40px;
 }
 
@@ -79,28 +67,24 @@
     content: "•";
     position: absolute;
     left: 0;
-    color: #667eea;
+    color: var(--mat-sys-primary);
     font-size: 2rem;
     line-height: 1;
 }
 
 .features strong {
-    color: #667eea;
-    font-weight: 600;
-    font-size: 1.1rem;
+    color: var(--mat-sys-primary);
+    font: var(--mat-sys-title-medium);
 }
 
 .features li span {
     display: block;
     margin-top: 5px;
-    color: #666;
-    font-size: 0.95rem;
+    font: var(--mat-sys-body-large);
 }
 
 .login-section {
     text-align: center;
-    padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
 }
 
 .google-login-btn {
@@ -135,10 +119,6 @@
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
-    }
-
-    .header {
-        padding: 40px 25px;
     }
 
     .header h1 {
@@ -177,6 +157,10 @@
 }
 
 @media (max-width: 480px) {
+    .header {
+        padding-top: 30px;
+    }
+
     .header h1 {
         font-size: 1.5rem;
     }
