@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { LoginWithGoogle } from '../../shared/data-access/user/user.actions';
 import { MatButtonModule } from '@angular/material/button'
@@ -16,14 +16,12 @@ import { Title } from '@angular/platform-browser';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginPage implements OnInit {
+export class LoginPage {
     private _store = inject(Store);
     private titleService = inject(Title);
 
-    ngOnInit(): void {
-        const title = `Board Game Tracker - Stats & Score Logger`;
-
-        this.titleService.setTitle(title);
+    constructor() {
+        this.titleService.setTitle(`Meepleit - Board Game Tracker`);
     }
 
     protected onLogin() {
