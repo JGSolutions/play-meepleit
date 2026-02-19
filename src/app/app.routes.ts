@@ -89,12 +89,15 @@ export const routes: Routes = [
         ],
     },
     {
-        path: 'factions/:gameId',
+        path: 'factions/:id/:gameId',
         loadComponent: () => import('./plays/features/factions/factions.page').then(mod => mod.FactionsPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-
+            BoardGameService,
+            VariantService,
+            SessionPlaysService,
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
     },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },

@@ -11,6 +11,8 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map, tap } from 'rxjs';
+import { FetchPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 
 @Component({
     selector: 'app-factions',
@@ -31,6 +33,7 @@ export class FactionsPage {
     private _store = inject(Store);
 
     private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
+    protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // Create a signal for gameId from the route parameters
     private _gameId = toSignal(
@@ -38,7 +41,10 @@ export class FactionsPage {
             map(params => params.get('gameId')),
             tap(gameId => {
                 if (gameId) {
-                    this._store.dispatch(new FetchVariants(gameId));
+                    this._store.dispatch([
+                        new FetchVariants(gameId),
+                        new FetchPlay(gameId)
+                    ]);
                 }
             })
         )

@@ -107,7 +107,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected navigateToFactions() {
         const sessionPlay = this.$sessionPlay();
 
-        this._router.navigate(['/', 'factions', sessionPlay?.gameId], {
+        this._router.navigate(['/', 'factions', sessionPlay?.id, sessionPlay?.gameId], {
             state: {
                 initialValue: sessionPlay?.faction,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
