@@ -9,8 +9,8 @@
     <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
-<div class="content no-padding fixed-header-content">
-    <section style="width: 100%; height: 265px;">
+<div class="content fixed-header-content">
+    <section class="profile-hero-container">
         <div class="profile-hero">
             <div class="profile-user">
                 <img [src]="userProfile.photoURL"
@@ -18,18 +18,22 @@
 
                 <div class="profile-info">
                     <h1 style="font: var(--mat-sys-title-large);margin: 0;padding: 0">{{ userProfile.displayName }}</h1>
-                    <!-- <span style="font: var(--mat-sys-title-small);">@meepleit</span> -->
-                    <!-- <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
-                        <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
-                            A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents and
-                            push my skills to the limit.
-                        </span> -->
                     <div style="display: flex; align-items: center; gap: 3px;">
                         <mat-icon>play_arrow</mat-icon>
                         <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} total plays</span>
                     </div>
                 </div>
             </div>
+
+            <!-- <div class="user-details">
+                <span style="font: var(--mat-sys-title-small);">@meepleit</span>
+                <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
+                <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
+                    A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents
+                    and
+                    push my skills to the limit.
+                </span>
+            </div> -->
         </div>
     </section>
 
