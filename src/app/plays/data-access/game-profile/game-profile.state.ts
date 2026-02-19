@@ -2,7 +2,7 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { orderBy as _orderBy, isEmpty as _isEmpty } from 'lodash';
+import { orderBy as _orderBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
@@ -38,9 +38,7 @@ export class GameProfileState {
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => !_isEmpty(score));
-
-        console.log(scores)
+            .filter((score): score is number => score !== null && score !== undefined);
 
         if (scores.length === 0) {
             return 'N/A';
@@ -57,7 +55,7 @@ export class GameProfileState {
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => !_isEmpty(score));
+            .filter((score): score is number => score !== null && score !== undefined);
 
         if (scores.length === 0) {
             return 'N/A';
