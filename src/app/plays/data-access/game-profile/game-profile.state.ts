@@ -2,7 +2,7 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { orderBy as _orderBy } from 'lodash';
+import { orderBy as _orderBy, isEmpty as _isEmpty } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
@@ -31,34 +31,36 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static highestScore(plays: ILogPlay[] | undefined): number {
+    static highestScore(plays: ILogPlay[] | undefined): number | string {
         if (!plays || plays.length === 0) {
             return 0;
         }
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => score !== null);
+            .filter((score): score is number => !_isEmpty(score));
+
+        console.log(scores)
 
         if (scores.length === 0) {
-            return 0;
+            return 'N/A';
         }
 
         return Math.max(...scores);
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static lowestScore(plays: ILogPlay[] | undefined): number {
+    static lowestScore(plays: ILogPlay[] | undefined): number | string {
         if (!plays || plays.length === 0) {
             return 0;
         }
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => score !== null);
+            .filter((score): score is number => !_isEmpty(score));
 
         if (scores.length === 0) {
-            return 0;
+            return 'N/A';
         }
 
         return Math.min(...scores);

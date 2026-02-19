@@ -160,7 +160,7 @@
                     class="item-select-link">
                     <app-list-play-item [name]="play.gameName"
                         [id]="play.id"
-                        [secondaryLabel]="`${play.score}vp - ${play.outcome === outcome.WIN ? 'Won' : 'Lost'}`"
+                        [secondaryLabel]="`${play.score ? play.score + 'vp - ' : ''} ${play.outcome === outcome.WIN ? 'Won' : 'Lost'}`"
                         [playedDate]="play.loggedDate">
                     </app-list-play-item>
                 </a>
