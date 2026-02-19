@@ -6,7 +6,6 @@
     <span style="display: flex; align-items: center;">
         <app-logo />
     </span>
-    <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
 <div class="content fixed-header-content"
@@ -49,30 +48,30 @@
         </div>
 
         <!-- Stat cards-->
-        <div class="container-fluid">
-            <div class="row gx-0 gy-0">
-                <div class="col-6 col-md-3 gx-2 gy-1">
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
+                <div class="col-6 col-md-3 gx-2">
                     <app-stat-card [value]="$totalPlaysByFilter()"
                         [caption2]="''"
                         [caption]="'Plays'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2 gy-1">
+                <div class="col-6 col-md-3 gx-2">
                     <app-stat-card [caption]="'Unique games'"
                         [value]="$groupedSessionPlays()?.length || 0"
                         [caption2]="''">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2 gy-1">
+                <div class="col-6 col-md-3 gx-2">
                     <app-stat-card [caption2]="'%'"
                         [value]="$winningRate()"
                         [caption]="'Win rate'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2 gy-1">
+                <div class="col-6 col-md-3 gx-2">
                     <app-stat-card [value]="$hIndex()"
                         [caption2]="''"
                         [caption]="'H-Index'">
@@ -105,8 +104,8 @@
         </section>
 
         <!-- Radar Charts -->
-        <div class="container-fluid">
-            <div class="row gx-0 gy-1">
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
                 <div class="col-12 col-md-6 gx-2">
                     <section class="charts-container">
                         <div echarts
@@ -117,7 +116,6 @@
                 </div>
                 <div class="col-12 col-md-6 gx-2">
                     <section class="charts-container">
-                        <!-- <h2 class="section-title-no-margin">Categories/Themes</h2> -->
                         <div echarts
                             [options]="$radarCategories()"
                             [autoResize]="true">
