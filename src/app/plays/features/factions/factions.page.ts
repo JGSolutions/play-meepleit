@@ -7,12 +7,15 @@ import { NotesReturnService } from '../../../log-play/features/log-notes/notes.s
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { AddFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map, tap } from 'rxjs';
 import { FetchPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
+import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 
 @Component({
     selector: 'app-factions',
@@ -31,9 +34,11 @@ export class FactionsPage {
     private notesReturnService = inject(NotesReturnService);
     private _route = inject(ActivatedRoute);
     private _store = inject(Store);
+    private _dialog = inject(MatDialog);
 
     private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     // Create a signal for gameId from the route parameters
     private _routeParams = toSignal(
@@ -77,8 +82,32 @@ export class FactionsPage {
     }
 
     protected handleAddNewFaction(gameId: string, gameName: string) {
-        console.log(gameId, gameName);
-        // this.notesReturnService.setReturnUrl(this._returnUrl);
-        // this.router.navigate(['/', 'log-play', 'add-faction', gameId, gameName]);
+        this._openAddDialog('300ms', '300ms', gameId, gameName);
+    }
+
+    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string) {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: name,
+                gameId: id,
+                inputLabel: 'Faction Name',
+                inputPlaceholder: 'Enter faction name',
+                applyButtonText: 'Add',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
+                }
+            }
+        });
     }
 }
