@@ -6,11 +6,12 @@
     <span>Factions</span>
 </mat-toolbar>
 
+@if ($sessionPlay(); as play) {
 <div class="content content-layout">
     <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
         <h2 class="section-title"
             style="margin: 0; padding: 0;"
-            [innerHTML]="$sessionPlay()?.gameName"></h2>
+            [innerHTML]="play.gameName"></h2>
         <button mat-icon-button>
             <mat-icon>add</mat-icon>
         </button>
@@ -20,3 +21,4 @@
         emptyMessage="No factions currently but you may add one.">
     </app-game-feature-list>
 </div>
+}
