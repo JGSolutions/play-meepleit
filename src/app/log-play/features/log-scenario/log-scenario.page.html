@@ -28,7 +28,7 @@
                 <mat-icon>add</mat-icon>
             </button>
         </div>
-        <div class="fluid-container">
+        <div class="container-fluid">
             <div class="row g-2">
                 @for (game of baseGameScenarios(); track game) {
                 <div class="col-12 col-sm-6">
@@ -55,7 +55,7 @@
             </button>
         </div>
 
-        <div class="fluid-container">
+        <div class="container-fluid">
             <div class="row g-2">
                 @if($expansionScenarios()[id].length > 0) {
                 @for (scenario of $expansionScenarios()[id]; track scenario) {
