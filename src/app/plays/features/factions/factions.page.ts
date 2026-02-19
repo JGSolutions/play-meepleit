@@ -36,14 +36,19 @@ export class FactionsPage {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // Create a signal for gameId from the route parameters
-    private _gameId = toSignal(
+    private _routeParams = toSignal(
         this._route.paramMap.pipe(
-            map(params => params.get('gameId')),
-            tap(gameId => {
+            map(params => {
+                const gameId = params.get('gameId');
+                const id = params.get('id');
+
+                return { gameId, id }
+            }),
+            tap(({ gameId, id }) => {
                 if (gameId) {
                     this._store.dispatch([
                         new FetchVariants(gameId),
-                        new FetchPlay(gameId)
+                        new FetchPlay(id as string)
                     ]);
                 }
             })
@@ -52,10 +57,10 @@ export class FactionsPage {
 
     // Compute the factions based on the selector and the gameId
     protected $factions = computed(() => {
-        const gameId = this._gameId();
+        const gameId = this._routeParams();
         const selector = this._factionsSelector();
         if (!gameId || !selector) return [];
-        return selector(gameId) ?? [];
+        return selector(gameId.gameId!) ?? [];
     });
 
     private _returnUrl: string;
