@@ -7,11 +7,11 @@ import { NotesReturnService } from '../../../log-play/features/log-notes/notes.s
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AddFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map, tap } from 'rxjs';
-import { FetchPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
@@ -85,6 +85,20 @@ export class FactionsPage {
         this._openAddDialog('300ms', '300ms', gameId, gameName);
     }
 
+    protected handleEditFaction(name: string, game: string, id: string): void {
+        this._openEditDialog('300ms', '300ms', name, game, id);
+    }
+
+    protected onItemClickHandler(name: string) {
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$sessionPlay()?.id as string,
+            name,
+            'faction'
+        )).subscribe(() => {
+            this.router.navigate([this._returnUrl], { replaceUrl: true });
+        });
+    }
+
     private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string) {
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
@@ -106,6 +120,39 @@ export class FactionsPage {
             if (result) {
                 if (result.gameId && result.featureName) {
                     this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
+                }
+            }
+        });
+    }
+
+    private _openEditDialog(
+        enterAnimationDuration: string,
+        exitAnimationDuration: string,
+        featureName: string,
+        game?: string,
+        id?: string
+    ) {
+        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: game,
+                gameId: id,
+                inputLabel: 'Faction Name',
+                value: featureName,
+                inputPlaceholder: 'Enter faction name',
+                applyButtonText: 'Edit',
+                cancelButtonText: 'Cancel'
+            },
+            enterAnimationDuration,
+            exitAnimationDuration,
+            backdropClass: 'mat-dialog-dark-backdrop'
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.gameId && result.featureName && result.oldFeatureName) {
+                    this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName, 'factions'));
                 }
             }
         });

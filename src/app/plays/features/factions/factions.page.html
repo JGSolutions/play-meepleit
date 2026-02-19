@@ -19,6 +19,8 @@
     </div>
 
     <app-game-feature-list [items]="$factions()"
+        (edit)="handleEditFaction($event, $event, play.gameId!)"
+        (itemSelect)="onItemClickHandler($event)"
         emptyMessage="No factions currently but you may add one.">
     </app-game-feature-list>
 </div>
