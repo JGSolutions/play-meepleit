@@ -12,7 +12,8 @@
         <h2 class="section-title"
             style="margin: 0; padding: 0;"
             [innerHTML]="play.gameName"></h2>
-        <button mat-icon-button>
+        <button mat-icon-button
+            (click)="handleAddNewFaction(play.gameId!, play.gameName!)">
             <mat-icon>add</mat-icon>
         </button>
     </div>

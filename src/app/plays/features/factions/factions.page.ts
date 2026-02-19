@@ -75,4 +75,10 @@ export class FactionsPage {
     protected onBackHandler() {
         this.router.navigate([this._returnUrl], { replaceUrl: true });
     }
+
+    protected handleAddNewFaction(gameId: string, gameName: string) {
+        console.log(gameId, gameName);
+        // this.notesReturnService.setReturnUrl(this._returnUrl);
+        // this.router.navigate(['/', 'log-play', 'add-faction', gameId, gameName]);
+    }
 }
