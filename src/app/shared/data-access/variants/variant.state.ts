@@ -1,4 +1,4 @@
-import { Action, createPropertySelectors, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 
 import { VariantStateModel } from './variant.types';
@@ -21,34 +21,47 @@ export class VariantState {
 
     public static selectors = createPropertySelectors<VariantStateModel>(VariantState);
 
-    // @Selector([VariantState.selectors.variants])
-    // static getVariants(variants: ILogPlay[] | undefined): ILogPlay[] | undefined {
-    //     if (!variants) {
-    //         return undefined;
-    //     }
+    @Selector([VariantState.selectors.variants])
+    static getFactions(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
+        return (gameId: string) => {
+            if (!variants) {
+                return undefined;
+            }
 
-    //     return _orderBy(plays, ['loggedDate'], ['desc']).slice(0, 5);
-    // }
-
-        @Action(FetchVariantsFromAI)
-        fetchVariantsFromAI(
-            { setState }: StateContext<VariantStateModel>,
-            { gameId }: FetchVariantsFromAI,
-        ) {
-            return this._variantService.getVariantsFromAIForGame(gameId).pipe(
-                tap((res) => {
-                    setState(
-                        patch<VariantStateModel>({
-                            variants: patch({
-                                [gameId]: res,
-                            })
-                        }),
-                    );
-
-                    this._variantService.saveVariants(gameId, res).subscribe();
-                }),
-            );
+            return variants[gameId].factions;
         }
+    }
+
+    @Selector([VariantState.selectors.variants])
+    static getScenarios(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
+        return (gameId: string) => {
+            if (!variants) {
+                return undefined;
+            }
+
+            return variants[gameId].scenarios;
+        }
+    }
+
+    @Action(FetchVariantsFromAI)
+    fetchVariantsFromAI(
+        { setState }: StateContext<VariantStateModel>,
+        { gameId }: FetchVariantsFromAI,
+    ) {
+        return this._variantService.getVariantsFromAIForGame(gameId).pipe(
+            tap((res) => {
+                setState(
+                    patch<VariantStateModel>({
+                        variants: patch({
+                            [gameId]: res,
+                        })
+                    }),
+                );
+
+                this._variantService.saveVariants(gameId, res).subscribe();
+            }),
+        );
+    }
 
     @Action(FetchVariants)
     fetchVariants(

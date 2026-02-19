@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -6,8 +6,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
+import { map, tap } from 'rxjs';
 
 @Component({
     selector: 'app-factions',
@@ -17,15 +20,37 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
-        RouterModule
+        RouterModule,
+        GameFeatureList
     ]
 })
 export class FactionsPage {
     private router = inject(Router);
     private notesReturnService = inject(NotesReturnService);
-    private _destroyRef = inject(DestroyRef);
     private _route = inject(ActivatedRoute);
     private _store = inject(Store);
+
+    private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
+
+    // Create a signal for gameId from the route parameters
+    private _gameId = toSignal(
+        this._route.paramMap.pipe(
+            map(params => params.get('gameId')),
+            tap(gameId => {
+                if (gameId) {
+                    this._store.dispatch(new FetchVariants(gameId));
+                }
+            })
+        )
+    );
+
+    // Compute the factions based on the selector and the gameId
+    protected $factions = computed(() => {
+        const gameId = this._gameId();
+        const selector = this._factionsSelector();
+        if (!gameId || !selector) return [];
+        return selector(gameId) ?? [];
+    });
 
     private _returnUrl: string;
     private _navigationState: NotesPageConfig | null = null;
@@ -34,18 +59,6 @@ export class FactionsPage {
         this._navigationState = history.state;
 
         this._returnUrl = this._navigationState?.returnUrl || '';
-
-        this._route.paramMap
-            .pipe(takeUntilDestroyed(this._destroyRef))
-            .subscribe((params) => {
-                const gameId = params.get('gameId');
-
-                if (gameId) {
-                    this._store.dispatch([
-                        new FetchVariants(gameId)
-                    ]);
-                }
-            });
     }
 
     protected onBackHandler() {

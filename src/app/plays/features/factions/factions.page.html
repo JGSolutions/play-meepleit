@@ -7,5 +7,17 @@
 </mat-toolbar>
 
 <div class="content content-layout">
+    <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+        <!-- <h2 class="section-title"
+            style="margin: 0; padding: 24px 0;"
+            [innerHTML]="$selectedLogPlay()?.gameName"></h2> -->
+        <!-- <button mat-icon-button
+            (click)="handleAddNewFaction($selectedLogPlay()!.gameId!, $selectedLogPlay()?.gameName ?? '')">
+            <mat-icon>add</mat-icon>
+        </button> -->
+    </div>
 
+    <app-game-feature-list [items]="$factions()"
+        emptyMessage="No factions currently but you may add one.">
+    </app-game-feature-list>
 </div>
