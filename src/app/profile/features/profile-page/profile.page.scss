@@ -16,8 +16,8 @@
             align-items: center;
 
             img {
-                width: 95px;
-                height: 95px;
+                width: 85px;
+                height: 85px;
                 border-radius: 50%;
                 border: 3px solid var(--mat-sys-surface-container-highest);
             }
@@ -59,4 +59,12 @@
 
 .filter-label {
     font: var(--mat-sys-title-large);
+}
+
+.charts-container {
+    width: 100%;
+    height: 365px;
+    background-color: var(--mat-sys-surface-container-low);
+    padding: 8px 0;
+    border-radius: 12px;
 }
