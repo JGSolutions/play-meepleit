@@ -1,4 +1,4 @@
-import { Component, inject, computed, Signal } from '@angular/core';
+import { Component, inject, computed, Signal, effect } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -37,7 +37,7 @@ export class FactionsPage {
     private _dialog = inject(MatDialog);
 
     private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
-    public $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
+    protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
@@ -95,6 +95,14 @@ export class FactionsPage {
         this._navigationState = history.state;
 
         this._returnUrl = this._navigationState?.returnUrl || '';
+
+        effect(() => {
+            const play = this.$sessionPlay();
+
+            play?.expansionIds?.map((id) => {
+                this._store.dispatch(new FetchVariants(id));
+            });
+        });
     }
 
     protected onBackHandler() {

@@ -30,12 +30,11 @@
     }
 
     @if (!$sessionPlay() || $sessionPlay()?.faction) {
-    <app-expansion-selection [label]="$sessionPlay()?.faction || ''"
-        [icon]="'recent_actors'"
-        [clickable]="true"
-        (itemClickHandler)="navigateToFactions()"
-        [isLoading]="!$sessionPlay()?.faction">
-    </app-expansion-selection>
+    <app-field-button [icon]="'recent_actors'"
+        [label]="$sessionPlay()?.faction || ''"
+        [mainLabel]="'Add Events'"
+        [isLoading]="!$sessionPlay()?.faction"
+        (itemClickHandler)="navigateToFactions()"></app-field-button>
     }
 
     @if (!$sessionPlay() || $sessionPlay()?.scenario) {
