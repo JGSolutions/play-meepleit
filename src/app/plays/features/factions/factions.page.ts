@@ -1,4 +1,4 @@
-import { Component, inject, computed, Signal, effect } from '@angular/core';
+import { Component, inject, computed, Signal, effect, DestroyRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
@@ -35,6 +35,7 @@ export class FactionsPage {
     private _route = inject(ActivatedRoute);
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
+    private _destroyRef = inject(DestroyRef);
 
     private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
     protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
@@ -64,19 +65,19 @@ export class FactionsPage {
         this._route.paramMap.pipe(
             map(params => {
                 const gameId = params.get('gameId');
-                const id = params.get('id');
+                const playId = params.get('id');
 
-                return { gameId, id }
+                return { gameId, playId }
             })
         )
     );
 
     // Compute the factions based on the selector and the gameId
     protected $factions = computed(() => {
-        const gameId = this._routeParams();
+        const params = this._routeParams();
         const selector = this._factionsSelector();
-        if (!gameId || !selector) return [];
-        return selector(gameId.gameId!) ?? [];
+        if (!params?.gameId || !selector) return [];
+        return selector(params.gameId) ?? [];
     });
 
     private _returnUrl: string;
@@ -92,7 +93,7 @@ export class FactionsPage {
             if (params?.gameId) {
                 this._store.dispatch([
                     new FetchVariants(params.gameId),
-                    new FetchPlay(params.id as string),
+                    new FetchPlay(params.playId as string),
                     new FetchExpansionsForGame(params.gameId),
                 ]);
             }
@@ -101,7 +102,7 @@ export class FactionsPage {
         effect(() => {
             const play = this.$sessionPlay();
 
-            play?.expansionIds?.map((id) => {
+            play?.expansionIds?.forEach((id) => {
                 this._store.dispatch(new FetchVariants(id));
             });
         });
@@ -112,11 +113,11 @@ export class FactionsPage {
     }
 
     protected handleAddNewFaction(gameId: string, gameName: string) {
-        this._openAddDialog('300ms', '300ms', gameId, gameName);
+        this._openManageFeatureDialog('add', { gameId, name: gameName });
     }
 
     protected handleEditFaction(name: string, game: string, id: string): void {
-        this._openEditDialog('300ms', '300ms', name, game, id);
+        this._openManageFeatureDialog('edit', { name, game, id });
     }
 
     protected onItemClickHandler(name: string) {
@@ -124,65 +125,47 @@ export class FactionsPage {
             this.$sessionPlay()?.id as string,
             name,
             'faction'
-        )).subscribe(() => {
+        )).pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe(() => {
             this.router.navigate([this._returnUrl], { replaceUrl: true });
         });
     }
 
-    private _openAddDialog(enterAnimationDuration: string, exitAnimationDuration: string, id: string, name: string) {
-        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
-            width: '375px',
-            disableClose: true,
-            data: {
-                title: name,
-                gameId: id,
-                inputLabel: 'Faction Name',
-                inputPlaceholder: 'Enter faction name',
-                applyButtonText: 'Add',
-                cancelButtonText: 'Cancel'
-            },
-            enterAnimationDuration,
-            exitAnimationDuration,
-            backdropClass: 'mat-dialog-dark-backdrop'
-        });
-
-        this.dialogRef.afterClosed().subscribe(result => {
-            if (result) {
-                if (result.gameId && result.featureName) {
-                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
-                }
-            }
-        });
-    }
-
-    private _openEditDialog(
-        enterAnimationDuration: string,
-        exitAnimationDuration: string,
-        featureName: string,
-        game?: string,
-        id?: string
+    private _openManageFeatureDialog(
+        mode: 'add' | 'edit',
+        options: { gameId?: string; name: string; game?: string; id?: string }
     ) {
+        const isEdit = mode === 'edit';
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
             data: {
-                title: game,
-                gameId: id,
+                title: isEdit ? options.game : options.name,
+                gameId: isEdit ? options.id : options.gameId,
                 inputLabel: 'Faction Name',
-                value: featureName,
+                value: isEdit ? options.name : '',
                 inputPlaceholder: 'Enter faction name',
-                applyButtonText: 'Edit',
+                applyButtonText: isEdit ? 'Edit' : 'Add',
                 cancelButtonText: 'Cancel'
             },
-            enterAnimationDuration,
-            exitAnimationDuration,
+            enterAnimationDuration: '300ms',
+            exitAnimationDuration: '300ms',
             backdropClass: 'mat-dialog-dark-backdrop'
         });
 
-        this.dialogRef.afterClosed().subscribe(result => {
-            if (result) {
+        this.dialogRef.afterClosed().pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe(result => {
+            if (!result) return;
+
+            if (isEdit) {
                 if (result.gameId && result.featureName && result.oldFeatureName) {
                     this._store.dispatch(new EditFaction(result.gameId, result.oldFeatureName, result.featureName, 'factions'));
+                }
+            } else {
+                if (result.gameId && result.featureName) {
+                    this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
                 }
             }
         });
