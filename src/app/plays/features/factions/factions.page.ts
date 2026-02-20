@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, Signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -11,7 +11,7 @@ import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-acc
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map, tap } from 'rxjs';
-import { FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchExpansionsForGame, FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
@@ -37,8 +37,27 @@ export class FactionsPage {
     private _dialog = inject(MatDialog);
 
     private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
+    public $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
+
+    protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
+        const gameFeatureDetails = this.$gameFeatureDetails();
+        const selectedLogPlay = this.$sessionPlay();
+
+        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.expansionIds) {
+            return {};
+        }
+
+        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
+            (acc, id) => {
+                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
+                return acc;
+            },
+            {}
+        );
+    });
 
     // Create a signal for gameId from the route parameters
     private _routeParams = toSignal(
@@ -53,7 +72,8 @@ export class FactionsPage {
                 if (gameId) {
                     this._store.dispatch([
                         new FetchVariants(gameId),
-                        new FetchPlay(id as string)
+                        new FetchPlay(id as string),
+                        new FetchExpansionsForGame(gameId),
                     ]);
                 }
             })
