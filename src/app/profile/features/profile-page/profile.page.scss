@@ -37,14 +37,14 @@
     gap: 24px;
     flex-direction: column;
 
-    .container-fluid {
-        padding: 0 !important;
-        --bs-gutter-x: 0;
-    }
+    // .container-fluid {
+    //     padding: 0 !important;
+    //     --bs-gutter-x: 0;
+    // }
 
-    .row {
-        --bs-gutter-x: 0;
-    }
+    // .row {
+    //     --bs-gutter-x: 0;
+    // }
 }
 
 .types {
