@@ -10,7 +10,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
-import { map, tap } from 'rxjs';
+import { map } from 'rxjs';
 import { FetchExpansionsForGame, FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -67,15 +67,6 @@ export class FactionsPage {
                 const id = params.get('id');
 
                 return { gameId, id }
-            }),
-            tap(({ gameId, id }) => {
-                if (gameId) {
-                    this._store.dispatch([
-                        new FetchVariants(gameId),
-                        new FetchPlay(id as string),
-                        new FetchExpansionsForGame(gameId),
-                    ]);
-                }
             })
         )
     );
@@ -95,6 +86,17 @@ export class FactionsPage {
         this._navigationState = history.state;
 
         this._returnUrl = this._navigationState?.returnUrl || '';
+
+        effect(() => {
+            const params = this._routeParams();
+            if (params?.gameId) {
+                this._store.dispatch([
+                    new FetchVariants(params.gameId),
+                    new FetchPlay(params.id as string),
+                    new FetchExpansionsForGame(params.gameId),
+                ]);
+            }
+        });
 
         effect(() => {
             const play = this.$sessionPlay();
