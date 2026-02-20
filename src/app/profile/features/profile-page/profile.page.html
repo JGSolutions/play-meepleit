@@ -6,11 +6,11 @@
     <span style="display: flex; align-items: center;">
         <app-logo />
     </span>
-    <!-- <span class="toolbar-spacer"></span> -->
 </mat-toolbar>
 
-<div class="content no-padding fixed-header-content">
-    <section style="width: 100%; height: 265px;">
+<div class="content fixed-header-content"
+    style="display: flex; flex-direction: column; gap: 24px;">
+    <section class="profile-hero-container">
         <div class="profile-hero">
             <div class="profile-user">
                 <img [src]="userProfile.photoURL"
@@ -18,109 +18,109 @@
 
                 <div class="profile-info">
                     <h1 style="font: var(--mat-sys-title-large);margin: 0;padding: 0">{{ userProfile.displayName }}</h1>
-                    <!-- <span style="font: var(--mat-sys-title-small);">@meepleit</span> -->
-                    <!-- <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
-                        <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
-                            A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents and
-                            push my skills to the limit.
-                        </span> -->
                     <div style="display: flex; align-items: center; gap: 3px;">
                         <mat-icon>play_arrow</mat-icon>
                         <span style="font: var(--mat-sys-body-large)">{{ $totalSessionPlaysCount() }} total plays</span>
                     </div>
                 </div>
             </div>
+
+            <!-- <div class="user-details">
+                <span style="font: var(--mat-sys-title-small);">@meepleit</span>
+                <span style="font: var(--mat-sys-body-medium);">Joined on Jun, 2025</span>
+                <span style="font: var(--mat-sys-body-medium);margin-top: 4px;">
+                    A hardcore gamer with a passion for strategy and competition. Always ready to challenge my opponents
+                    and
+                    push my skills to the limit.
+                </span>
+            </div> -->
         </div>
     </section>
 
-    <div class="sub-content">
-        <div class="profile-stats">
-            <div class="date-filter">
-                <div class="filter-label">{{ $selectedDateLabel() }}</div>
-                <button matButton="outlined"
-                    (click)="openDateFilterDialog('200ms', '200ms')">
-                    <mat-icon>calendar_today</mat-icon>
-                    Filter
-                </button>
-            </div>
+    <div class="profile-stats">
+        <div class="date-filter">
+            <div class="filter-label">{{ $selectedDateLabel() }}</div>
+            <button matButton="outlined"
+                (click)="openDateFilterDialog('200ms', '200ms')">
+                <mat-icon>calendar_today</mat-icon>
+                Filter
+            </button>
+        </div>
 
-            <!-- Stat cards-->
-            <div class="fluid-container">
-                <div class="row">
-                    <div class="col-6 col-sm-6 gx-2 gy-2">
-                        <app-stat-card [value]="$totalPlaysByFilter()"
-                            [caption2]="''"
-                            [caption]="'Plays'">
-                        </app-stat-card>
-                    </div>
+        <!-- Stat cards-->
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
+                <div class="col-6 col-md-3 gx-2">
+                    <app-stat-card [value]="$totalPlaysByFilter()"
+                        [caption2]="''"
+                        [caption]="'Plays'">
+                    </app-stat-card>
+                </div>
 
-                    <div class="col-6 col-sm-6 gx-2 gy-2">
-                        <app-stat-card [caption]="'Unique games'"
-                            [value]="$groupedSessionPlays()?.length || 0"
-                            [caption2]="''">
-                        </app-stat-card>
-                    </div>
+                <div class="col-6 col-md-3 gx-2">
+                    <app-stat-card [caption]="'Unique games'"
+                        [value]="$groupedSessionPlays()?.length || 0"
+                        [caption2]="''">
+                    </app-stat-card>
+                </div>
 
-                    <div class="col-6 col-sm-6 gx-2 gy-2">
-                        <app-stat-card [caption2]="'%'"
-                            [value]="$winningRate()"
-                            [caption]="'Win rate'">
-                        </app-stat-card>
-                    </div>
+                <div class="col-6 col-md-3 gx-2">
+                    <app-stat-card [caption2]="'%'"
+                        [value]="$winningRate()"
+                        [caption]="'Win rate'">
+                    </app-stat-card>
+                </div>
 
-                    <div class="col-6 col-sm-6 gx-2 gy-2">
-                        <app-stat-card [value]="$hIndex()"
-                            [caption2]="''"
-                            [caption]="'H-Index'">
-                        </app-stat-card>
-                    </div>
+                <div class="col-6 col-md-3 gx-2">
+                    <app-stat-card [value]="$hIndex()"
+                        [caption2]="''"
+                        [caption]="'H-Index'">
+                    </app-stat-card>
                 </div>
             </div>
+        </div>
 
-            <!-- List of games played -->
-            <section>
-                <h2 class="section-title">Games Played</h2>
-                @if($groupedSessionPlays()?.length === 0) {
-                <div class="no-results">
-                    <mat-icon class="no-results-icon">casino</mat-icon>
-                    <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
+        <!-- List of games played -->
+        <section>
+            <h2 class="section-title">Games Played</h2>
+            @if($groupedSessionPlays()?.length === 0) {
+            <div class="no-results">
+                <mat-icon class="no-results-icon">casino</mat-icon>
+                <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
+            </div>
+            } @else {
+            <ul>
+                <li>
+                    @for (session of $groupedSessionPlays(); track session.id) {
+                    <app-game-item [name]="session.game"
+                        [id]="session.id"
+                        [image]="session.gameImage"
+                        [secondaryLabel]="`${session.played} plays`">
+                    </app-game-item>
+                    }
+                </li>
+            </ul>
+            }
+        </section>
+
+        <!-- Radar Charts -->
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
+                <div class="col-12 col-md-6 gx-2">
+                    <section class="charts-container">
+                        <div echarts
+                            [options]="$radarMechanics()"
+                            [autoResize]="true">
+                        </div>
+                    </section>
                 </div>
-                } @else {
-                <ul>
-                    <li>
-                        @for (session of $groupedSessionPlays(); track session.id) {
-                        <app-game-item [name]="session.game"
-                            [id]="session.id"
-                            [image]="session.gameImage"
-                            [secondaryLabel]="`${session.played} plays`">
-                        </app-game-item>
-                        }
-                    </li>
-                </ul>
-                }
-            </section>
-
-            <!-- Radar Charts -->
-            <div class="fluid-container">
-                <div class="row g-0">
-                    <div class="col-12 col-md-6 gx-4 gy-4">
-                        <section>
-                            <h2 class="section-title-no-margin">Mechanics</h2>
-                            <div echarts
-                                [options]="$radarMechanics()"
-                                [autoResize]="true">
-                            </div>
-                        </section>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
-                        <section>
-                            <h2 class="section-title-no-margin">Categories/Themes</h2>
-                            <div echarts
-                                [options]="$radarCategories()"
-                                [autoResize]="true">
-                            </div>
-                        </section>
-                    </div>
+                <div class="col-12 col-md-6 gx-2">
+                    <section class="charts-container">
+                        <div echarts
+                            [options]="$radarCategories()"
+                            [autoResize]="true">
+                        </div>
+                    </section>
                 </div>
             </div>
         </div>

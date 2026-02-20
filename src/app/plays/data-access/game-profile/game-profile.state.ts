@@ -31,34 +31,34 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static highestScore(plays: ILogPlay[] | undefined): number {
+    static highestScore(plays: ILogPlay[] | undefined): number | string {
         if (!plays || plays.length === 0) {
             return 0;
         }
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => score !== null);
+            .filter((score): score is number => score !== null && score !== undefined);
 
         if (scores.length === 0) {
-            return 0;
+            return 'N/A';
         }
 
         return Math.max(...scores);
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static lowestScore(plays: ILogPlay[] | undefined): number {
+    static lowestScore(plays: ILogPlay[] | undefined): number | string {
         if (!plays || plays.length === 0) {
             return 0;
         }
 
         const scores = plays
             .map(play => play.score)
-            .filter((score): score is number => score !== null);
+            .filter((score): score is number => score !== null && score !== undefined);
 
         if (scores.length === 0) {
-            return 0;
+            return 'N/A';
         }
 
         return Math.min(...scores);
