@@ -8,7 +8,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, FetchExpansionsForGame, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
+import { FetchedRecentPlayedGames, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
 import { IGameBoardDetail } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
@@ -19,6 +19,7 @@ import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',

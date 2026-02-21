@@ -35,11 +35,6 @@ export class ExpansionState {
                         }),
                     })
                 );
-                // return ctx.setState(
-                //     patch<ExpansionStateModel>({
-                //         expansionsByGameId: patch(_keyBy(filtered, e => e.id))
-                //     })
-                // );
             }),
         );
     }
