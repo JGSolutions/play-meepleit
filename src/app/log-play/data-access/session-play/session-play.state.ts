@@ -170,6 +170,42 @@ export class SessionPlayState {
         ];
     }
 
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.selectors.variants,
+    ])
+    static expansionFactions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
+    ): Record<string, string[]> {
+        if (!variants || !selectedLogPlay || !selectedLogPlay.expansionIds) {
+            return {};
+        }
+
+        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
+            (acc, id) => {
+                acc[id] = [...(variants[id]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+                return acc;
+            },
+            {}
+        );
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.selectors.variants,
+    ])
+    static baseGameFactions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
+    ): string[] {
+        if (!variants || !selectedLogPlay || !selectedLogPlay.gameId) {
+            return [];
+        }
+
+        return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    }
+
     @Action(SearchGame)
     async searchGame(ctx: StateContext<SessionPlayStateModel>, { query }: SearchGame) {
         const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);

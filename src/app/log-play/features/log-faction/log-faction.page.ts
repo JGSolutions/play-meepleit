@@ -34,33 +34,9 @@ export class LogFactionPage {
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
-    protected baseGameFactions: Signal<string[]> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$selectedLogPlay();
+    protected baseGameFactions = this._store.selectSignal(SessionPlayState.baseGameFactions);
 
-        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.gameId) {
-            return [];
-        }
-
-        return [...gameFeatureDetails[selectedLogPlay.gameId].factions].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-    });
-
-    protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$selectedLogPlay();
-
-        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.expansionIds) {
-            return {};
-        }
-
-        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
-            (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
-                return acc;
-            },
-            {}
-        );
-    });
+    protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
 
     protected $backRoute: Signal<string[]> = computed(() => {
         const expansions = this.$expansionsApi();

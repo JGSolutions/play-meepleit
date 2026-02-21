@@ -1,4 +1,4 @@
-import { Component, inject, computed, Signal, effect, DestroyRef } from '@angular/core';
+import { Component, inject, effect, DestroyRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -7,7 +7,6 @@ import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.type
 import { Store } from '@ngxs/store';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map } from 'rxjs';
 import { FetchExpansionsForGame, FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
@@ -35,28 +34,11 @@ export class FactionsPage {
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
 
-    private _factionsSelector = this._store.selectSignal(VariantState.getFactions);
-    protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
-
-    protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$sessionPlay();
-
-        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.expansionIds) {
-            return {};
-        }
-
-        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
-            (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
-                return acc;
-            },
-            {}
-        );
-    });
+    protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
+    protected $factions = this._store.selectSignal(SessionPlayState.baseGameFactions);
 
     // Create a signal for gameId from the route parameters
     private _routeParams = toSignal(
@@ -70,20 +52,11 @@ export class FactionsPage {
         )
     );
 
-    // Compute the factions based on the selector and the gameId
-    protected $factions = computed(() => {
-        const params = this._routeParams();
-        const selector = this._factionsSelector();
-        if (!params?.gameId || !selector) return [];
-        return selector(params.gameId) ?? [];
-    });
-
     private _returnUrl: string;
     private _navigationState: NotesPageConfig | null = null;
 
     constructor() {
         this._navigationState = history.state;
-
         this._returnUrl = this._navigationState?.returnUrl || '';
 
         effect(() => {
