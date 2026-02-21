@@ -4,20 +4,22 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
-import { AddFaction, EditFaction, SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
+import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { AddFaction, EditFaction } from '../../../shared/data-access/variants/variant.actions';
 
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
     styleUrls: ['./log-faction.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, GameFeatureItem, MatIconModule, RouterModule],
+    imports: [MatButtonModule, MatToolbarModule, GameFeatureList, MatIconModule, RouterModule],
 })
 export class LogFactionPage {
     private _titleService = inject(Title);
@@ -25,40 +27,16 @@ export class LogFactionPage {
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
 
-    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
-    protected baseGameFactions: Signal<string[]> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$selectedLogPlay();
+    protected baseGameFactions = this._store.selectSignal(SessionPlayState.baseGameFactions);
 
-        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.gameId) {
-            return [];
-        }
-
-        return [...gameFeatureDetails[selectedLogPlay.gameId].factions].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-    });
-
-    protected $expansionFactions: Signal<Record<string, string[]>> = computed(() => {
-        const gameFeatureDetails = this.$gameFeatureDetails();
-        const selectedLogPlay = this.$selectedLogPlay();
-
-        if (!gameFeatureDetails || !selectedLogPlay || !selectedLogPlay.expansionIds) {
-            return {};
-        }
-
-        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
-            (acc, id) => {
-                acc[id] = gameFeatureDetails[id]?.factions.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())) || [];
-                return acc;
-            },
-            {}
-        );
-    });
+    protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
 
     protected $backRoute: Signal<string[]> = computed(() => {
         const expansions = this.$expansionsApi();

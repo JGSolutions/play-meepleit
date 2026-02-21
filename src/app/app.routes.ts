@@ -9,7 +9,7 @@ import { LogFactionPage } from './log-play/features/log-faction/log-faction.page
 import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
 import { LogScorePage } from './log-play/features/log-summary/log-score.page';
 import { SessionPlaysService } from './shared/services/session-plays.service';
-import { GameFeaturesService } from './shared/services/game-features.service';
+import { VariantService } from './shared/services/variant.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/user-profile.resolver';
@@ -52,7 +52,7 @@ export const routes: Routes = [
         providers: [
             BoardGameService,
             SessionPlaysService,
-            GameFeaturesService,
+            VariantService,
             importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
     },
@@ -75,7 +75,7 @@ export const routes: Routes = [
         providers: [
             BoardGameService,
             SessionPlaysService,
-            GameFeaturesService,
+            VariantService,
             importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
         children: [
@@ -86,6 +86,18 @@ export const routes: Routes = [
             { path: 'faction', component: LogFactionPage },
             { path: 'scenario', component: LogScenarioPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
+        ],
+    },
+    {
+        path: 'factions/:id/:gameId',
+        loadComponent: () => import('./plays/features/factions/factions.page').then(mod => mod.FactionsPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            BoardGameService,
+            VariantService,
+            SessionPlaysService,
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
     },
     { path: '', redirectTo: 'plays', pathMatch: 'full' },

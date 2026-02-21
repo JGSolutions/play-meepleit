@@ -2,14 +2,14 @@
     (click)="itemClick()">
     <div>
         <app-monogram [letter]="$firstLetter()"
-            style="--monogram-size: 44px;" />
+            style="--monogram-size: 42px;" />
     </div>
     <div class="info">
         <div class="label"
             [innerHTML]="name()"></div>
         <div class="secondary-label">{{ secondaryLabel() }}</div>
     </div>
-    <div style="font: var(--mat-sys-label-medium);">
+    <div class="third-label">
         {{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}
     </div>
 </button>

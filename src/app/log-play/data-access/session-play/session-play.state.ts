@@ -4,8 +4,6 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlayStateModel } from './session-play.types';
 import {
     FetchExpansionsForGame,
-    FetchGameFeatureDetailsFromFirestore,
-    FetchFeatureGameDetails,
     SearchGame,
     SetSelectedGame,
     SetSelectedExpansion,
@@ -25,20 +23,19 @@ import {
     FetchPlay,
     SetScoreType,
     FetchPersonalBestScoreForGame,
-    ResetExpansionApiState,
-    AddFaction,
-    EditFaction
+    ResetExpansionApiState
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { of, switchMap, tap } from 'rxjs';
-import { IGameBoardDetail, IGameFeatureDetails } from '../../../shared/types/board-game.types';
+import { tap } from 'rxjs';
+import { IGameBoardDetail, IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
-import { GameFeaturesService } from '../../../shared/services/game-features.service';
+import { VariantService } from '../../../shared/services/variant.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { keyBy as _keyBy } from 'lodash';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
 
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
@@ -48,7 +45,7 @@ import { keyBy as _keyBy } from 'lodash';
 @Injectable()
 export class SessionPlayState {
     private _boardGameService = inject(BoardGameService);
-    private _gameFeaturesService = inject(GameFeaturesService);
+    private _gameFeaturesService = inject(VariantService);
     private _logPlayService = inject(SessionPlaysService);
     private _store = inject(Store);
 
@@ -68,6 +65,17 @@ export class SessionPlayState {
         return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
+    @Selector([SessionPlayState.selectors.selectedLogPlay, VariantState.selectors.variants])
+    static scoringType(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined): IScoringType | undefined {
+        if (!selectedLogPlay?.gameId) {
+            return undefined;
+        }
+
+        return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
+    }
+
     @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
     static expansionsList(
         expansionsById: Record<string, IGameBoardDetail>,
@@ -83,20 +91,20 @@ export class SessionPlayState {
 
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
-        SessionPlayState.selectors.gameFeatureDetails,
+        VariantState.selectors.variants
     ])
     static scenariosForSelectedGame(
         selectedLogPlay: Partial<ILogPlay> | undefined,
-        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
-        if (!selectedLogPlay || !gameFeatureDetails) {
+        if (!selectedLogPlay || !variants) {
             return [];
         }
 
-        const baseGameScenarios = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [] : [];
+        const baseGameScenarios = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.scenarios || [] : [];
         const expScenarios = selectedLogPlay.expansionIds?.length
             ? selectedLogPlay.expansionIds.flatMap(id =>
-                gameFeatureDetails[id]?.scenarios || []
+                variants[id]?.scenarios || []
             )
             : [];
 
@@ -108,23 +116,23 @@ export class SessionPlayState {
 
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
-        SessionPlayState.selectors.gameFeatureDetails,
+        VariantState.selectors.variants,
     ])
     static combinedFactionsForGameAndExpansions(
         selectedLogPlay: Partial<ILogPlay> | undefined,
-        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
-        if (!selectedLogPlay || !gameFeatureDetails) {
+        if (!selectedLogPlay || !variants) {
             return [];
         }
 
         // get factions from base game
-        const baseGameFactions = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.factions || [] : [];
+        const baseGameFactions = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.factions || [] : [];
 
         // get factions from expansions
         const expFactions = selectedLogPlay.expansionIds?.length
             ? selectedLogPlay.expansionIds.flatMap(id =>
-                gameFeatureDetails[id]?.factions || []
+                variants[id]?.factions || []
             )
             : [];
 
@@ -136,23 +144,23 @@ export class SessionPlayState {
 
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
-        SessionPlayState.selectors.gameFeatureDetails,
+        VariantState.selectors.variants,
     ])
     static combinedScenariosForGameAndExpansions(
         selectedLogPlay: Partial<ILogPlay> | undefined,
-        gameFeatureDetails: Record<string, IGameFeatureDetails> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
     ): string[] {
-        if (!selectedLogPlay || !gameFeatureDetails) {
+        if (!selectedLogPlay || !variants) {
             return [];
         }
 
         // get scenarios from base game
-        const baseGameScenarios = selectedLogPlay.gameId ? gameFeatureDetails[selectedLogPlay.gameId]?.scenarios || [] : [];
+        const baseGameScenarios = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.scenarios || [] : [];
 
         // get scenarios from expansions
         const expScenarios = selectedLogPlay.expansionIds?.length
             ? selectedLogPlay.expansionIds.flatMap(id =>
-                gameFeatureDetails[id]?.scenarios || []
+                variants[id]?.scenarios || []
             )
             : [];
 
@@ -160,6 +168,42 @@ export class SessionPlayState {
             ...baseGameScenarios,
             ...expScenarios,
         ];
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.selectors.variants,
+    ])
+    static expansionFactions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
+    ): Record<string, string[]> {
+        if (!variants || !selectedLogPlay || !selectedLogPlay.expansionIds) {
+            return {};
+        }
+
+        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
+            (acc, id) => {
+                acc[id] = [...(variants[id]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+                return acc;
+            },
+            {}
+        );
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.selectors.variants,
+    ])
+    static baseGameFactions(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        variants: Record<string, IGameFeatureDetails> | undefined,
+    ): string[] {
+        if (!variants || !selectedLogPlay || !selectedLogPlay.gameId) {
+            return [];
+        }
+
+        return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     }
 
     @Action(SearchGame)
@@ -183,56 +227,6 @@ export class SessionPlayState {
                 return ctx.patchState({
                     expansionsApi: filtered,
                 });
-            }),
-        );
-    }
-
-    @Action(FetchFeatureGameDetails)
-    fetchFeatureGameDetails(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { id }: FetchFeatureGameDetails,
-    ) {
-        return this._boardGameService.getGameFeaturesFromAI(id).pipe(
-            tap((res) => {
-                setState(
-                    patch<SessionPlayStateModel>({
-                        gameFeatureDetails: patch({
-                            [id]: res,
-                        }),
-                        selectedLogPlay: patch({
-                            scoringType: res.scoringType,
-                        }),
-                    }),
-                );
-
-                this._gameFeaturesService.saveGameFeatures(id, res).subscribe();
-            }),
-        );
-    }
-
-    @Action(FetchGameFeatureDetailsFromFirestore)
-    fetchGameFeatureDetailsFromFirestore(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { id }: FetchGameFeatureDetailsFromFirestore,
-    ) {
-        return this._gameFeaturesService.getGameFeatures(id).pipe(
-            switchMap((res) => {
-                if (res === null) {
-                    return this._store.dispatch(new FetchFeatureGameDetails(id));
-                }
-
-                setState(
-                    patch<SessionPlayStateModel>({
-                        gameFeatureDetails: patch({
-                            [id]: res,
-                        }),
-                        selectedLogPlay: patch({
-                            scoringType: res.scoringType,
-                        }),
-                    }),
-                );
-
-                return of(null);
             }),
         );
     }
@@ -285,56 +279,6 @@ export class SessionPlayState {
                     faction: name,
                 }),
             }),
-        );
-    }
-
-    @Action(AddFaction)
-    addFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, factionName, property }: AddFaction) {
-        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._gameFeaturesService.addGameFeature(gameId, factionName, prop).pipe(
-            tap(() => {
-                const state = getState();
-                const currentFeatures = state.gameFeatureDetails?.[gameId];
-
-                if (currentFeatures) {
-                    setState(
-                        patch<SessionPlayStateModel>({
-                            gameFeatureDetails: patch({
-                                [gameId]: patch({
-                                    [prop]: [...currentFeatures[prop], factionName]
-                                })
-                            })
-                        })
-                    );
-                }
-            })
-        );
-    }
-
-    @Action(EditFaction)
-    editFaction({ getState, setState }: StateContext<SessionPlayStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
-        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._gameFeaturesService.editGameFeature(gameId, oldFactionName, newFactionName, prop).pipe(
-            tap(() => {
-                const state = getState();
-                const currentFeatures = state.gameFeatureDetails?.[gameId];
-                if (currentFeatures) {
-                    const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
-                    if (!updatedFactions.includes(newFactionName)) {
-                        updatedFactions.push(newFactionName);
-                    }
-
-                    setState(
-                        patch<SessionPlayStateModel>({
-                            gameFeatureDetails: patch({
-                                [gameId]: patch({
-                                    [prop]: updatedFactions
-                                })
-                            })
-                        })
-                    );
-                }
-            })
         );
     }
 

@@ -41,13 +41,14 @@ export class LogScorePage implements OnInit {
     public outcome = IOutcome;
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
     public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
     public $combinedFactions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Log Score');
+        this._titleService.setTitle('Log Play Session');
     }
 
     ngOnInit(): void {

@@ -1,0 +1,20 @@
+<div class="container-fluid px-0">
+    <div class="row g-2 gx-0 gy-2">
+        @if (items().length > 0) {
+        @for (item of items(); track item) {
+        <div class="col-12 col-sm-6 gx-2">
+            <app-game-feature-item [name]="item"
+                [selected]="item === selectedItem()"
+                (editHandler)="onEdit($event)"
+                (itemClickHandler)="onItemClick($event)">
+            </app-game-feature-item>
+        </div>
+        }
+        } @else {
+        <div class="col-12 no-results">
+            <mat-icon class="warning-icon">warning_amber</mat-icon>
+            {{ emptyMessage() }}
+        </div>
+        }
+    </div>
+</div>

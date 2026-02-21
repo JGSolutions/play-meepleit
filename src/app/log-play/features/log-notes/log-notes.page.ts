@@ -8,11 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from './notes.service';
+import { NotesPageConfig } from './notes.types';
 
-export interface NotesPageConfig {
-    initialValue?: string;
-    returnUrl?: string;
-}
 
 @Component({
     selector: 'app-log-notes',

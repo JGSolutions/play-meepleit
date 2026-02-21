@@ -1,7 +1,16 @@
 @if (!isLoading()) {
+@if (clickable()) {
+<button matButton
+    (click)="itemClick()">
+    <mat-icon>{{ icon() }}</mat-icon>
+    <div class="value"
+        [innerHTML]="label()"></div>
+</button>
+} @else {
 <mat-icon>{{ icon() }}</mat-icon>
 <div class="value"
     [innerHTML]="label()"></div>
+}
 } @else {
 <app-skeleton variant="circle"></app-skeleton>
 <app-skeleton width="140px"></app-skeleton>

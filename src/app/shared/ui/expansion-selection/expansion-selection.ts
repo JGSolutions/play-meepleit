@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Skeleton } from '../skeleton/skeleton';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
     selector: 'app-expansion-selection',
@@ -8,17 +9,19 @@ import { Skeleton } from '../skeleton/skeleton';
     styleUrls: ['./expansion-selection.scss'],
     imports: [
         MatIconModule,
-        Skeleton
+        Skeleton,
+        MatButtonModule
     ]
 })
 export class ExpansionSelection {
     public label = input<string>();
     public icon = input<string>();
+    public clickable = input<boolean>(false);
     public isLoading = input<boolean>(false);
 
-    itemClickHandler = output<string>();
+    itemClickHandler = output<void>();
 
     protected itemClick() {
-        // this.itemClickHandler.emit(this.id() as string);
+        this.itemClickHandler.emit();
     }
 }

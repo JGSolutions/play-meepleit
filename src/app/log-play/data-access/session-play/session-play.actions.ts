@@ -22,17 +22,6 @@ export class FetchExpansionsForGame {
     static readonly type = '[LogPlay] FetchExpansionsForGame';
     constructor(public id: string) {}
 }
-
-export class FetchFeatureGameDetails {
-    static readonly type = '[LogPlay] FetchFeatureGameDetails';
-    constructor(public id: string) {}
-}
-
-export class FetchGameFeatureDetailsFromFirestore {
-    static readonly type = '[LogPlay] FetchGameFeatureDetailsFromFirestore';
-    constructor(public id: string) {}
-}
-
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(
@@ -63,19 +52,6 @@ export class SetSelectFaction {
     static readonly type = '[LogPlay] SetSelectFaction';
     constructor(public name: string) {}
 }
-
-
-export class AddFaction {
-    static readonly type = '[SessionPlay] AddFaction';
-    constructor(public gameId: string, public factionName: string, public property: string) {}
-}
-
-export class EditFaction {
-    static readonly type = '[SessionPlay] EditFaction';
-    constructor(public gameId: string, public oldFactionName: string, public newFactionName: string, public property: string) {}
-}
-
-
 export class SetSelectedScenario {
     static readonly type = '[LogPlay] SetSelectedScenario';
     constructor(public name: string) {}

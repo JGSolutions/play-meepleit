@@ -4,19 +4,21 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { GameFeatureItem } from '../../../shared/ui/game-feature-item/game-feature-item';
+import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { MatIconModule } from '@angular/material/icon';
-import { AddFaction, EditFaction, SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
+import { SetSelectedScenario } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { AddFaction, EditFaction } from '../../../shared/data-access/variants/variant.actions';
 
 @Component({
     selector: 'app-log-scenario',
     templateUrl: './log-scenario.page.html',
     styleUrls: ['./log-scenario.page.scss'],
-    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureItem, RouterModule],
+    imports: [MatButtonModule, MatToolbarModule, MatIconModule, GameFeatureList, RouterModule],
 })
 export class LogScenarioPage {
     private _titleService = inject(Title);
@@ -25,7 +27,7 @@ export class LogScenarioPage {
     private _dialog = inject(MatDialog);
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $gameFeatureDetails = this._store.selectSignal(SessionPlayState.selectors.gameFeatureDetails);
+    protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
