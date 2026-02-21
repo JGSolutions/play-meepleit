@@ -1,5 +1,5 @@
-import { IGameFeatureDetails } from "../../types/board-game.types";
+import { IGameBoardDetail } from "../../types/board-game.types";
 
 export interface ExpansionStateModel {
-    expansionsApi: Record<string, IGameFeatureDetails[]>;
+    expansionsByGameId: Record<string, IGameBoardDetail[]>;
 }

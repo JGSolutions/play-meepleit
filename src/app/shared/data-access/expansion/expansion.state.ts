@@ -1,7 +1,11 @@
-import { createPropertySelectors, SelectorOptions, State } from '@ngxs/store';
-import { Injectable } from '@angular/core';
+import { Action, createPropertySelectors, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { inject, Injectable } from '@angular/core';
 import { ExpansionStateModel } from './expansion.types';
 import { expansionStateDefaults } from './expansion.utils';
+import { tap } from 'rxjs';
+import { BoardGameService } from '../../services/board-game.service';
+import { patch } from '@ngxs/store/operators';
+import { FetchExpansionsForGame } from './expansion.actions';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ExpansionStateModel>({
@@ -10,34 +14,33 @@ import { expansionStateDefaults } from './expansion.utils';
 })
 @Injectable()
 export class ExpansionState {
+    private readonly _boardGameService = inject(BoardGameService);
 
     public static selectors = createPropertySelectors<ExpansionStateModel>(ExpansionState);
 
-    // @Action(FetchVariants)
-    // fetchVariants(
-    //     { setState, getState }: StateContext<VariantStateModel>,
-    //     { gameId }: FetchVariants,
-    // ) {
-    //     if (getState().variants?.[gameId]) {
-    //         return;
-    //     }
+    @Action(FetchExpansionsForGame)
+    fetchExpansionsForGame(ctx: StateContext<ExpansionStateModel>, { gameId }: FetchExpansionsForGame) {
+        return this._boardGameService.getExpansionsForGame(gameId).pipe(
+            tap((res) => {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const filtered = res.results.filter((expansion: any) => {
+                    const name = expansion.name?.toLowerCase() || '';
+                    return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
+                });
 
-    //     return this._variantService.getVariants(gameId).pipe(
-    //         switchMap((res) => {
-    //             if (res === null) {
-    //                 return this._store.dispatch(new FetchVariantsFromAI(gameId));
-    //             }
-
-    //             setState(
-    //                 patch<VariantStateModel>({
-    //                     variants: patch({
-    //                         [gameId]: res,
-    //                     }),
-    //                 }),
-    //             );
-
-    //             return of(null);
-    //         }),
-    //     );
-    // }
+                return ctx.setState(
+                    patch<ExpansionStateModel>({
+                        expansionsByGameId: patch({
+                            [gameId]: filtered,
+                        }),
+                    })
+                );
+                // return ctx.setState(
+                //     patch<ExpansionStateModel>({
+                //         expansionsByGameId: patch(_keyBy(filtered, e => e.id))
+                //     })
+                // );
+            }),
+        );
+    }
 }

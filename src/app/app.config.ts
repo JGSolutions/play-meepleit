@@ -16,12 +16,14 @@ import { NotesReturnService } from './log-play/features/log-notes/notes.service'
 import { VariantState } from './shared/data-access/variants/variant.state';
 import { VariantService } from './shared/services/variant.service';
 import { ExpansionState } from './shared/data-access/expansion/expansion.state';
+import { BoardGameService } from './shared/services/board-game.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         ScreenTrackingService,
         UserTrackingService,
         SessionPlaysService,
+        BoardGameService,
         UserService,
         NotesReturnService,
         VariantService,

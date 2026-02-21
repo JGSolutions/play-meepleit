@@ -4,6 +4,6 @@ import { ExpansionStateModel } from "./expansion.types";
 export const expansionStateDefaults: IStateSliceDefaults<ExpansionStateModel> = Object.freeze({
     sliceName: StateSliceName.EXPANSIONS,
     defaults: {
-        expansionsApi: {},
+        expansionsByGameId: {},
     }
 });
