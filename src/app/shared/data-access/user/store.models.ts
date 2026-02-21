@@ -3,7 +3,8 @@ export enum StateSliceName {
     SESSION_PLAY = 'sessionPlay',
     PROFILE = 'profile',
     GAME_PROFILE = 'gameProfile',
-    VARIANTS = 'variants'
+    VARIANTS = 'variants',
+    EXPANSIONS = 'expansions'
 }
 export interface IStateSliceDefaults<T> {
     sliceName: StateSliceName;

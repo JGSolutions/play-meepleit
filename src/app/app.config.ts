@@ -15,6 +15,7 @@ import { SessionPlaysService } from './shared/services/session-plays.service';
 import { NotesReturnService } from './log-play/features/log-notes/notes.service';
 import { VariantState } from './shared/data-access/variants/variant.state';
 import { VariantService } from './shared/services/variant.service';
+import { ExpansionState } from './shared/data-access/expansion/expansion.state';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -28,7 +29,7 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),
         provideRouter(routes),
-        provideStore([UserState, VariantState]),
+        provideStore([UserState, VariantState, ExpansionState]),
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {
             const firestore = getFirestore();
