@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -31,7 +30,6 @@ import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-
 })
 export class FactionsPage {
     private router = inject(Router);
-    private notesReturnService = inject(NotesReturnService);
     private _route = inject(ActivatedRoute);
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
