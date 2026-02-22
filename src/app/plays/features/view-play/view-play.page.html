@@ -4,7 +4,7 @@
         <mat-icon>close</mat-icon>
     </a>
 
-    <span>Details</span>
+    <span>SessionDetails</span>
 </mat-toolbar>
 
 <div class="content content-layout"
@@ -29,13 +29,10 @@
     </app-expansion-selection>
     }
 
-    @if (!$sessionPlay() || $sessionPlay()?.faction) {
     <app-field-button [icon]="'recent_actors'"
         [label]="$sessionPlay()?.faction || ''"
-        [mainLabel]="'Add Events'"
-        [isLoading]="!$sessionPlay()?.faction"
+        [mainLabel]="'Select Faction'"
         (itemClickHandler)="navigateToFactions()"></app-field-button>
-    }
 
     @if (!$sessionPlay() || $sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
