@@ -15,8 +15,6 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-
 @Component({
     selector: 'app-factions',
     templateUrl: './factions.page.html',
@@ -40,7 +38,7 @@ export class FactionsPage {
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
     protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
     protected $factions = this._store.selectSignal(SessionPlayState.baseGameFactions);
-    protected $expansionForGame = this._store.selectSignal(ExpansionState.expansionsById);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
 
     // Create a signal for gameId from the route parameters
     private _routeParams = toSignal(

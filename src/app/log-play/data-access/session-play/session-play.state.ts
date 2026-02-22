@@ -54,7 +54,20 @@ export class SessionPlayState {
         return [selectedLogPlay.gameName];
     }
 
-    @Selector([SessionPlayState.selectors.selectedLogPlay, VariantState.selectors.variants])
+    @Selector([
+        ExpansionState.expansionsById,
+        SessionPlayState.selectors.selectedLogPlay
+    ])
+    static expansionsForGameById(
+        expansionsById: (gameId: string) => Record<string, IExpansion>,
+        selectedLogPlay: Partial<ILogPlay> | undefined
+    ): Record<string, IExpansion> {
+        return expansionsById(selectedLogPlay?.gameId || '');
+    }
+
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.selectors.variants])
     static scoringType(
         selectedLogPlay: Partial<ILogPlay> | undefined,
         variants: Record<string, IGameFeatureDetails> | undefined): IScoringType | undefined {
