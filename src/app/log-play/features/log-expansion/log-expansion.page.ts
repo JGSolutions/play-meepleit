@@ -7,16 +7,13 @@ import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
-import { PlayFlowStep, ISelectedExpansion } from '../../data-access/session-play/session-play.types';
+import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { keyBy as _keyBy } from 'lodash';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-
-
 @Component({
     selector: 'app-log-expansion',
     templateUrl: './log-expansion.page.html',
@@ -36,23 +33,22 @@ export class LogExpansionPage {
     private _titleService = inject(Title);
     private _dialog = inject(MatDialog);
 
-    protected $expansionsByGameId = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $expansionsByGameId = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
+    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
-        const gameId = this.$selectedLogPlay()?.gameId || '';
+        const expansionsById = this.$expansionsForGameById();
 
         if (!selectedExpansions) {
             return [];
         }
-
-        const expansionsById = _keyBy(this.$expansionsByGameId()[gameId] || [], 'id');
 
         return selectedExpansions.map((id) => ({
             id,
@@ -67,7 +63,10 @@ export class LogExpansionPage {
     }
 
     protected handleSkip(): void {
-        const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
+        const resolvedStep = this._resolveNextStep(
+            this.$combinedFactionsForGameAndExpansions(),
+            this.$combinedScenariosForGameAndExpansions()
+        );
         this._navigateToStep(resolvedStep);
     }
 

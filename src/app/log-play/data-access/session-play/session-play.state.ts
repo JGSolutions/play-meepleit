@@ -223,7 +223,6 @@ export class SessionPlayState {
         });
     }
 
-
     @Action(SetSelectedGame)
     async setSelectedGame(
         { setState }: StateContext<SessionPlayStateModel>,
