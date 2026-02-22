@@ -1,11 +1,12 @@
-import { Action, createPropertySelectors, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { ExpansionStateModel } from './expansion.types';
+import { ExpansionStateModel, IExpansion } from './expansion.types';
 import { expansionStateDefaults } from './expansion.utils';
 import { tap } from 'rxjs';
 import { BoardGameService } from '../../services/board-game.service';
 import { patch } from '@ngxs/store/operators';
 import { FetchExpansionsForGame } from './expansion.actions';
+import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ExpansionStateModel>({
@@ -18,6 +19,14 @@ export class ExpansionState {
 
     public static selectors = createPropertySelectors<ExpansionStateModel>(ExpansionState);
 
+    @Selector([ExpansionState.selectors.expansionsByGameId])
+    static expansionsForGame(expansionsByGameId: Record<string, IExpansion[]>): (gameId: string) => Record<string, IExpansion> {
+        return (gameId: string) => {
+            const expansions = expansionsByGameId[gameId] || [];
+            return _keyBy(expansions, (e: IExpansion) => e.id);
+        }
+    }
+
     @Action(FetchExpansionsForGame)
     fetchExpansionsForGame(ctx: StateContext<ExpansionStateModel>, { gameId }: FetchExpansionsForGame) {
         return this._boardGameService.getExpansionsForGame(gameId).pipe(
@@ -28,10 +37,19 @@ export class ExpansionState {
                     return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
                 });
 
+                const expansions = filtered.map((expansion) => {
+                    return {
+                        id: expansion.id,
+                        name: expansion.name,
+                        image: expansion.image,
+                        yearPublished: expansion.yearPublished,
+                    };
+                });
+
                 return ctx.setState(
                     patch<ExpansionStateModel>({
                         expansionsByGameId: patch({
-                            [gameId]: filtered,
+                            [gameId]: expansions,
                         }),
                     })
                 );
