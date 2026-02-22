@@ -18,10 +18,7 @@ export class SearchGame {
     static readonly type = '[LogPlay] SearchGame';
     constructor(public query: string | null) {}
 }
-export class FetchExpansionsForGame {
-    static readonly type = '[LogPlay] FetchExpansionsForGame';
-    constructor(public id: string) {}
-}
+
 export class SetSelectedGame {
     static readonly type = '[LogPlay] SetSelectedGame';
     constructor(
@@ -93,9 +90,6 @@ export class ResetLogPlayState {
 
 export class ResetSearchResults {
     static readonly type = '[LogPlay] ResetSearchResults';
-}
-export class ResetExpansionApiState {
-    static readonly type = '[SessionPlay] ResetExpansionApiState';
 }
 
 export class FetchPersonalBestScoreForGame {

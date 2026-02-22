@@ -13,6 +13,8 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { keyBy as _keyBy } from 'lodash';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 
 @Component({
@@ -34,25 +36,28 @@ export class LogExpansionPage {
     private _titleService = inject(Title);
     private _dialog = inject(MatDialog);
 
-    protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
+    protected $expansionsByGameId = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
-        const expansionsById = this.$expansionsById();
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
+        const gameId = this.$selectedLogPlay()?.gameId || '';
 
         if (!selectedExpansions) {
             return [];
         }
 
+        const expansionsById = _keyBy(this.$expansionsByGameId()[gameId] || [], 'id');
+
         return selectedExpansions.map((id) => ({
             id,
+            yearPublished: expansionsById[id].yearPublished,
+            image: expansionsById[id].image,
             name: expansionsById[id].name
         }));
     });

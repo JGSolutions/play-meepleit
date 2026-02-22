@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { SessionPlayStateModel } from './session-play.types';
 import {
-    FetchExpansionsForGame,
     SearchGame,
     SetSelectedGame,
     SetSelectedExpansion,
@@ -22,21 +21,18 @@ import {
     SetSessionPlayByProperty,
     FetchPlay,
     SetScoreType,
-    FetchPersonalBestScoreForGame,
-    ResetExpansionApiState
+    FetchPersonalBestScoreForGame
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { tap } from 'rxjs';
 import { IGameBoardDetail, IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
-import { VariantService } from '../../../shared/services/variant.service';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
-import { keyBy as _keyBy } from 'lodash';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { keyBy as _keyBy } from 'lodash';
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
     name: sessionPlayStateDefaults.sliceName,
@@ -45,9 +41,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 @Injectable()
 export class SessionPlayState {
     private _boardGameService = inject(BoardGameService);
-    private _gameFeaturesService = inject(VariantService);
     private _logPlayService = inject(SessionPlaysService);
-    private _store = inject(Store);
 
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
@@ -58,11 +52,6 @@ export class SessionPlayState {
         }
 
         return [selectedLogPlay.gameName];
-    }
-
-    @Selector([SessionPlayState.selectors.expansionsApi])
-    static expansionsById(expansionsApi: IGameBoardDetail[] | undefined): Record<string, IGameBoardDetail> {
-        return _keyBy(expansionsApi || [], (expansion) => expansion.id);
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay, VariantState.selectors.variants])
@@ -76,14 +65,20 @@ export class SessionPlayState {
         return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
     }
 
-    @Selector([SessionPlayState.expansionsById, SessionPlayState.selectors.selectedLogPlay])
+    @Selector([
+        ExpansionState.selectors.expansionsByGameId,
+        SessionPlayState.selectors.selectedLogPlay
+    ])
     static expansionsList(
-        expansionsById: Record<string, IGameBoardDetail>,
+        expansionsByGameId: Record<string, IGameBoardDetail[]>,
         selectedLogPlay: Partial<ILogPlay> | undefined): string {
-        if (!expansionsById || !selectedLogPlay?.expansionIds) {
+
+        if (!expansionsByGameId || !selectedLogPlay?.expansionIds || !selectedLogPlay) {
             return '';
         }
 
+        const gameId = selectedLogPlay.gameId || '';
+        const expansionsById = _keyBy(expansionsByGameId[gameId] || [], 'id');
         const expIds = selectedLogPlay.expansionIds || [];
 
         return expIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
@@ -215,21 +210,6 @@ export class SessionPlayState {
         });
     }
 
-    @Action(FetchExpansionsForGame)
-    fetchExpansionsForGame(ctx: StateContext<SessionPlayStateModel>, { id }: FetchExpansionsForGame) {
-        return this._boardGameService.getExpansionsForGame(id).pipe(
-            tap((res) => {
-                const filtered = res.results.filter((expansion: any) => {
-                    const name = expansion.name?.toLowerCase() || '';
-                    return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
-                });
-
-                return ctx.patchState({
-                    expansionsApi: filtered,
-                });
-            }),
-        );
-    }
 
     @Action(SetSelectedGame)
     async setSelectedGame(
@@ -414,13 +394,6 @@ export class SessionPlayState {
                 personalBestScore: data?.score || 0,
             }),
         );
-    }
-
-    @Action(ResetExpansionApiState)
-    resetExpansionApiState(ctx: StateContext<SessionPlayStateModel>) {
-        return ctx.patchState({
-            expansionsApi: undefined
-        });
     }
 
     @Action(ResetLogPlayState)

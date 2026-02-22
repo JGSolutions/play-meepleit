@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchExpansionsForGame, FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -20,6 +20,7 @@ import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 
 @Component({
     selector: 'app-view-play',
@@ -50,7 +51,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
-    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {

@@ -6,7 +6,6 @@ export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel
     sliceName: StateSliceName.SESSION_PLAY,
     defaults: {
         searchedGameResults: undefined,
-        expansionsApi: undefined,
         personalBestScore: null,
         selectedLogPlay: {
             // score: null,
