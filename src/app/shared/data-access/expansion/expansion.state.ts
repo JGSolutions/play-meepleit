@@ -20,7 +20,7 @@ export class ExpansionState {
     public static selectors = createPropertySelectors<ExpansionStateModel>(ExpansionState);
 
     @Selector([ExpansionState.selectors.expansionsByGameId])
-    static expansionsForGame(expansionsByGameId: Record<string, IExpansion[]>): (gameId: string) => Record<string, IExpansion> {
+    static expansionsById(expansionsByGameId: Record<string, IExpansion[]>): (gameId: string) => Record<string, IExpansion> {
         return (gameId: string) => {
             const expansions = expansionsByGameId[gameId] || [];
             return _keyBy(expansions, (e: IExpansion) => e.id);

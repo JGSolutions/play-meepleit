@@ -24,7 +24,7 @@ import {
     FetchPersonalBestScoreForGame
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { IGameBoardDetail, IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
+import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
@@ -32,7 +32,7 @@ import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { keyBy as _keyBy } from 'lodash';
+import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
     name: sessionPlayStateDefaults.sliceName,
@@ -66,19 +66,19 @@ export class SessionPlayState {
     }
 
     @Selector([
-        ExpansionState.selectors.expansionsByGameId,
+        ExpansionState.expansionsById,
         SessionPlayState.selectors.selectedLogPlay
     ])
     static expansionsList(
-        expansionsByGameId: Record<string, IGameBoardDetail[]>,
+        expansionsForGame: (gameId: string) => Record<string, IExpansion>,
         selectedLogPlay: Partial<ILogPlay> | undefined): string {
 
-        if (!expansionsByGameId || !selectedLogPlay?.expansionIds || !selectedLogPlay) {
+        if (!selectedLogPlay?.expansionIds || !selectedLogPlay) {
             return '';
         }
 
         const gameId = selectedLogPlay.gameId || '';
-        const expansionsById = _keyBy(expansionsByGameId[gameId] || [], 'id');
+        const expansionsById = expansionsForGame(gameId);
         const expIds = selectedLogPlay.expansionIds || [];
 
         return expIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');

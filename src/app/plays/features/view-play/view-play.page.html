@@ -22,10 +22,9 @@
         [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
-    @if (!$expansionsApi() || $expansionList()) {
+    @if ($expansionList()) {
     <app-expansion-selection [label]="$expansionList()"
-        [icon]="'extension'"
-        [isLoading]="!$expansionsApi()">
+        [icon]="'extension'">
     </app-expansion-selection>
     }
 
