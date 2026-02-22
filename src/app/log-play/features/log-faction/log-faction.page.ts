@@ -14,7 +14,7 @@ import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-feature
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { AddFaction, EditFaction } from '../../../shared/data-access/variants/variant.actions';
-
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 @Component({
     selector: 'app-log-faction',
     templateUrl: './log-faction.page.html',
@@ -30,8 +30,8 @@ export class LogFactionPage {
     protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $scenariosForSelectedGame = this._store.selectSignal(SessionPlayState.scenariosForSelectedGame);
-    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
+    protected $allExpansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     protected baseGameFactions = this._store.selectSignal(SessionPlayState.baseGameFactions);
@@ -39,7 +39,8 @@ export class LogFactionPage {
     protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
 
     protected $backRoute: Signal<string[]> = computed(() => {
-        const expansions = this.$expansionsApi();
+        const gameId = this.$selectedLogPlay()!.gameId!;
+        const expansions = this.$allExpansions()[gameId];
 
         if (!expansions) {
             return ['/', 'log-play', 'search'];
