@@ -31,7 +31,8 @@
 
     <app-field-button [icon]="'recent_actors'"
         [label]="$sessionPlay()?.faction || ''"
-        [mainLabel]="'Select Faction'"
+        [mainLabel]="'No Faction'"
+        [secondaryLabel]="'Select here to add a faction'"
         (itemClickHandler)="navigateToFactions()"></app-field-button>
 
     @if (!$sessionPlay() || $sessionPlay()?.scenario) {
