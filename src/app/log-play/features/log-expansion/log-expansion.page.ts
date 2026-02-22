@@ -13,7 +13,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+
 @Component({
     selector: 'app-log-expansion',
     templateUrl: './log-expansion.page.html',
@@ -36,8 +36,8 @@ export class LogExpansionPage {
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsByGameId = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
+    protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;

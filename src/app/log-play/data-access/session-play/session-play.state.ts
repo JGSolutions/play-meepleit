@@ -66,6 +66,17 @@ export class SessionPlayState {
     }
 
     @Selector([
+        ExpansionState.selectors.expansionsByGameId,
+        SessionPlayState.selectors.selectedLogPlay
+    ])
+    static expansionsForGame(
+        expansionsByGameId: Record<string, IExpansion[]>,
+        selectedLogPlay: Partial<ILogPlay> | undefined
+    ): IExpansion[] {
+        return expansionsByGameId[selectedLogPlay?.gameId || ''] || [];
+    }
+
+    @Selector([
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.selectors.variants])
     static scoringType(
