@@ -103,9 +103,9 @@ export class SessionPlayState {
 
         const gameId = selectedLogPlay.gameId || '';
         const expansionsById = expansionsForGame(gameId);
-        const expIds = selectedLogPlay.expansionIds || [];
+        const selectedExpIds = selectedLogPlay.expansionIds || [];
 
-        return expIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
+        return selectedExpIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
     }
 
     @Selector([
