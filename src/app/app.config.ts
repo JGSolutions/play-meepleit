@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection, isDevMode } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
         provideBrowserGlobalErrorListeners(),
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),
-        provideRouter(routes),
+        provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
         provideStore([UserState, VariantState]),
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {

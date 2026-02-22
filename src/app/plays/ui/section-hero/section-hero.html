@@ -6,6 +6,9 @@
         <img [src]="gameImage()"
             [alt]="gameName()"
             class="game-avatar">
-        <p class="game-title">{{ gameName() }}</p>
+        <div>
+            <p class="game-title">{{ gameName() }}</p>
+            <p class="first-play">First play: {{ firstPlayed()?.toDate() | date }}</p>
+        </div>
     </div>
 </section>
