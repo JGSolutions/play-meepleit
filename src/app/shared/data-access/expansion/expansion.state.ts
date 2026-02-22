@@ -29,6 +29,10 @@ export class ExpansionState {
 
     @Action(FetchExpansionsForGame)
     fetchExpansionsForGame(ctx: StateContext<ExpansionStateModel>, { gameId }: FetchExpansionsForGame) {
+        if (ctx.getState().expansionsByGameId?.[gameId]) {
+            return;
+        }
+
         return this._boardGameService.getExpansionsForGame(gameId).pipe(
             tap((res) => {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
