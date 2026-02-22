@@ -31,8 +31,6 @@ export interface ILogPlayGame {
 export interface ISelectedExpansion {
     id: string;
     name: string;
-    yearPublished: number;
-    image: string;
 }
 
 export type PlayFlowStep =

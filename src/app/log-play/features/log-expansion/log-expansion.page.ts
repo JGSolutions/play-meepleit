@@ -52,8 +52,6 @@ export class LogExpansionPage {
 
         return selectedExpansions.map((id) => ({
             id,
-            yearPublished: expansionsById[id].yearPublished,
-            image: expansionsById[id].image,
             name: expansionsById[id].name
         }));
     });
