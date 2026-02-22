@@ -41,9 +41,9 @@
         <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
             <h2 class="section-title"
                 style="margin: 0;"
-                [innerHTML]="$expansionsById()[id]?.name"></h2>
+                [innerHTML]="$expansionsForGameById()[id]?.name"></h2>
             <button mat-icon-button
-                (click)="handleAddNewScenario(id, $expansionsById()[id]?.name ?? '')">
+                (click)="handleAddNewScenario(id, $expansionsForGameById()[id]?.name ?? '')">
                 <mat-icon>add</mat-icon>
             </button>
         </div>

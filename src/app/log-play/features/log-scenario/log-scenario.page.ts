@@ -28,8 +28,8 @@ export class LogScenarioPage {
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
-    protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
+    // protected $expansionsApi = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
+    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
 
     protected baseGameScenarios: Signal<string[]> = computed(() => {
