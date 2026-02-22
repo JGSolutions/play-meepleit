@@ -9,7 +9,6 @@ import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
-import { IGameBoardDetail } from '../../../shared/types/board-game.types';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -20,6 +19,8 @@ import { DatePipe } from '@angular/common';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -45,7 +46,7 @@ export class LogGamePage {
     readonly templateKeywords = signal(['Terraforming Mars']);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
-    protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
+    protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
@@ -82,7 +83,7 @@ export class LogGamePage {
                 this.dialogRef.close();
             }
 
-            this._setupFlowListener();
+            this._setupFlowListener(gameId);
         });
     }
 
@@ -90,17 +91,17 @@ export class LogGamePage {
         this._store.dispatch(new SearchGame(this.searchControl.value ?? ''));
     }
 
-    private _setupFlowListener() {
+    private _setupFlowListener(gameId: string) {
         const nextStep = this._resolveNextStep(
             this.$combinedFactionsForGameAndExpansions(),
             this.$combinedScenariosForGameAndExpansions(),
-            this.$expansions() as IGameBoardDetail[]
+            this.$expansions()[gameId] ?? []
         );
 
         this._navigateToStep(nextStep);
     }
 
-    private _resolveNextStep(factions: string[], scenarios: string[], expansions: IGameBoardDetail[]) {
+    private _resolveNextStep(factions: string[], scenarios: string[], expansions: IExpansion[]) {
         if (expansions.length > 0) {
             return 'expansion';
         }
