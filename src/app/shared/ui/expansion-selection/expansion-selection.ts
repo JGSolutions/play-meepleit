@@ -18,6 +18,7 @@ export class ExpansionSelection {
     public icon = input<string>();
     public clickable = input<boolean>(false);
     public isLoading = input<boolean>(false);
+    public noLabelText = input<string>('');
 
     itemClickHandler = output<void>();
 

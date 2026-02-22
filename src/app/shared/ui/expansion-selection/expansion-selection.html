@@ -4,12 +4,12 @@
     (click)="itemClick()">
     <mat-icon>{{ icon() }}</mat-icon>
     <div class="value"
-        [innerHTML]="label()"></div>
+        [innerHTML]="label() || noLabelText()"></div>
 </button>
 } @else {
 <mat-icon>{{ icon() }}</mat-icon>
 <div class="value"
-    [innerHTML]="label()"></div>
+    [innerHTML]="label() || noLabelText()"></div>
 }
 } @else {
 <app-skeleton variant="circle"></app-skeleton>
