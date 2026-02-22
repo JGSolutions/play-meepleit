@@ -72,8 +72,8 @@ export class SessionPlayState {
     static expansionsForGame(
         expansionsByGameId: Record<string, IExpansion[]>,
         selectedLogPlay: Partial<ILogPlay> | undefined
-    ): IExpansion[] {
-        return expansionsByGameId[selectedLogPlay?.gameId || ''] || [];
+    ): IExpansion[] | undefined {
+        return expansionsByGameId[selectedLogPlay?.gameId || ''] || undefined;
     }
 
     @Selector([

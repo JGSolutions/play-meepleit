@@ -22,11 +22,12 @@
         [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
-    @if ($expansionList()) {
+    <!-- @if ($expansionList()) { -->
     <app-expansion-selection [label]="$expansionList()"
+        [isLoading]="!$ff()"
         [icon]="'extension'">
     </app-expansion-selection>
-    }
+    <!-- } -->
 
     @if (!$sessionPlay() || $sessionPlay()?.faction) {
     <app-field-button [icon]="'recent_actors'"
