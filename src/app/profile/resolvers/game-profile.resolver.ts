@@ -12,11 +12,20 @@ export class GameProfileResolver implements Resolve<any> {
     private _store = inject(Store);
 
     resolve(route: ActivatedRouteSnapshot): Observable<IProfile> {
-        this._store.dispatch(new FetchUserProfile(route.paramMap.get('userId') as string));
+        const userId = route.paramMap.get('userId');
 
-        return this._store.select(UserState.profile).pipe(
-            filter(profile => !!profile),
+        if (userId) {
+            this._store.dispatch(new FetchUserProfile(userId));
+
+            return this._store.select(UserState.profile).pipe(
+                filter(profile => !!profile),
+                take(1)
+            ) as Observable<IProfile>;
+        }
+
+        return this._store.select(UserState.userState).pipe(
+            filter(user => !!user),
             take(1)
-        );
+        ) as unknown as Observable<IProfile>;
     }
 }
