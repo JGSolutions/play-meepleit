@@ -37,7 +37,7 @@ export class GameProfileState {
             return undefined;
         }
 
-        return _orderBy(plays, ['loggedDate'], ['desc']);
+        return _orderBy(plays, (play) => play.loggedDate, ['desc']);
     }
 
     @Selector([GameProfileState.selectors.plays])
