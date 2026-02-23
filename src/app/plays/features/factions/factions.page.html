@@ -8,7 +8,7 @@
 
 @if ($sessionPlay(); as play) {
 <div class="content content-layout">
-    <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+    <div class="section-header">
         <h2 class="section-title"
             style="margin: 0; padding: 0;"
             [innerHTML]="play.gameName"></h2>
@@ -26,12 +26,12 @@
 
     @for (id of play?.expansionIds; track id) {
     <section>
-        <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between;">
+        <div class="section-header">
             <h2 class="section-title"
                 style="margin: 0; padding: 24px 0;"
-                [innerHTML]="$expansionsById()[id]?.name"></h2>
+                [innerHTML]="$expansionsById()[id].name"></h2>
             <button mat-icon-button
-                (click)="handleAddNewFaction(id, $expansionsById()[id]?.name ?? '')">
+                (click)="handleAddNewFaction(id, $expansionsById()[id].name)">
                 <mat-icon>add</mat-icon>
             </button>
         </div>

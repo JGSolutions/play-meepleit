@@ -31,7 +31,7 @@
     }
 
     <ul class="search-result-list">
-        @for (game of $expansions(); track game.id) {
+        @for (game of $expansionsForGame(); track game.id) {
         <li>
             <app-game-item [name]="game.name"
                 [id]="game.id"

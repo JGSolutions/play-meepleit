@@ -1,11 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Timestamp } from "@angular/fire/firestore";
-import { IGameBoardDetail } from "../../../shared/types/board-game.types";
 import { ILogPlay } from "../../../shared/types/plays.types";
 
 export interface SessionPlayStateModel {
     searchedGameResults: any[] | undefined;
-    expansionsApi: IGameBoardDetail[] | undefined;
     selectedLogPlay: Partial<ILogPlay> | undefined;
     recentPlays: IRecentPlay[] | undefined;
     personalBestScore: number | null;

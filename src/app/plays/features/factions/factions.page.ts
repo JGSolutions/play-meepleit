@@ -9,12 +9,12 @@ import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map } from 'rxjs';
-import { FetchExpansionsForGame, FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
-
+import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 @Component({
     selector: 'app-factions',
     templateUrl: './factions.page.html',
@@ -35,10 +35,10 @@ export class FactionsPage {
     private _destroyRef = inject(DestroyRef);
 
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
     protected $expansionFactions = this._store.selectSignal(SessionPlayState.expansionFactions);
     protected $factions = this._store.selectSignal(SessionPlayState.baseGameFactions);
+    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
 
     // Create a signal for gameId from the route parameters
     private _routeParams = toSignal(

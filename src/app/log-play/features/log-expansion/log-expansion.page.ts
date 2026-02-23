@@ -7,13 +7,12 @@ import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
-import { PlayFlowStep, ISelectedExpansion } from '../../data-access/session-play/session-play.types';
+import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterLink } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-
 
 @Component({
     selector: 'app-log-expansion',
@@ -34,18 +33,18 @@ export class LogExpansionPage {
     private _titleService = inject(Title);
     private _dialog = inject(MatDialog);
 
-    protected $expansions = this._store.selectSignal(SessionPlayState.selectors.expansionsApi);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
-    protected $expansionsById = this._store.selectSignal(SessionPlayState.expansionsById);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
+    protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
-        const expansionsById = this.$expansionsById();
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
+        const expansionsById = this.$expansionsForGameById();
 
         if (!selectedExpansions) {
             return [];
@@ -62,7 +61,10 @@ export class LogExpansionPage {
     }
 
     protected handleSkip(): void {
-        const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
+        const resolvedStep = this._resolveNextStep(
+            this.$combinedFactionsForGameAndExpansions(),
+            this.$combinedScenariosForGameAndExpansions()
+        );
         this._navigateToStep(resolvedStep);
     }
 
