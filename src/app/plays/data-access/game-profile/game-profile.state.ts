@@ -8,6 +8,7 @@ import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRate } from '../../../shared/utils/stats.utils';
+import { Timestamp } from '@angular/fire/firestore';
 
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
@@ -22,12 +23,21 @@ export class GameProfileState {
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
     @Selector([GameProfileState.selectors.plays])
+    static firstPlayed(plays: ILogPlay[] | undefined): Timestamp | undefined {
+        if (!plays) {
+            return undefined;
+        }
+
+        return _orderBy(plays, (play) => play.loggedDate, ['asc']).slice(0, 1)[0].loggedDate;
+    }
+
+    @Selector([GameProfileState.selectors.plays])
     static mostRecentPlays(plays: ILogPlay[] | undefined): ILogPlay[] | undefined {
         if (!plays) {
             return undefined;
         }
 
-        return _orderBy(plays, ['loggedDate'], ['desc']).slice(0, 5);
+        return _orderBy(plays, (play) => play.loggedDate, ['desc']);
     }
 
     @Selector([GameProfileState.selectors.plays])

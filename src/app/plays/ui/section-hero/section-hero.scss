@@ -8,6 +8,10 @@
     justify-content: flex-end;
     align-items: center;
 
+    .first-play {
+        font: var(--mat-sys-body-large);
+    }
+
     .hero-background {
         position: absolute;
         top: 0;

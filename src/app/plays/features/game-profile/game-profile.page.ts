@@ -75,6 +75,7 @@ export class GameProfilePage {
     public $outcomeCounts = this._store.selectSignal(GameProfileState.outComeCounts);
     public $dataFactions = this._store.selectSignal(GameProfileState.dataFactions);
     public $authUser = this._store.selectSignal(UserState.userState);
+    public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public outcome = IOutcome;
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
