@@ -24,6 +24,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
+import { IProfile } from '../../../shared/data-access/user/user.types';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -77,6 +78,7 @@ export class GameProfilePage {
     public $authUser = this._store.selectSignal(UserState.userState);
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public outcome = IOutcome;
+    public profile: IProfile;
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
@@ -363,6 +365,7 @@ export class GameProfilePage {
 
     constructor() {
         this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+        this.profile = this._route.snapshot.data['profile'];
 
         this._route.paramMap.pipe(
             takeUntilDestroyed(this._destroyRef)
@@ -371,8 +374,8 @@ export class GameProfilePage {
 
             if (gameId) {
                 this._store.dispatch([
-                    new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
-                    new FetchAIFeedback(this.$authUser()?.uid || '', gameId),
+                    new FetchPlaysForGame(this.profile.uid || '', gameId),
+                    new FetchAIFeedback(this.profile.uid || '', gameId),
                     // new FetchExpansionsForGame(gameId)
                 ]);
             }
