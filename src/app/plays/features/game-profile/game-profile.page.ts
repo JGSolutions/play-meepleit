@@ -396,7 +396,7 @@ export class GameProfilePage {
 
         if (navigator.share && this._mobileService.isMobile()) {
             navigator.share({
-                title: 'Plays!',
+                title: 'Share MeepleIt Stats',
                 text: `Check out my ${this.$gameDetails()?.gameName} stats!`,
                 url,
             })
@@ -406,9 +406,9 @@ export class GameProfilePage {
             this.dialog.open(SocialShareDialogComponent, {
                 width: '600px',
                 data: {
-                    title: `Check out my ${this.$gameDetails()?.gameName} stats!`,
+                    title: `Share MeepleIt Stats`,
                     url,
-                    message: ''
+                    message: `Check out my ${this.$gameDetails()?.gameName} stats!`
                 }
             });
         }
