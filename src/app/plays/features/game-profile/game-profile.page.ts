@@ -25,6 +25,10 @@ import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
 import { IProfile } from '../../../shared/data-access/user/user.types';
+import { environment } from '../../../../environments/environment';
+import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dialog/social-share-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MobileService } from '../../../shared/services/mobile.service';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -53,6 +57,7 @@ export class GameProfilePage {
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
     public $scrollY = signal(0);
+    private _mobileService = inject(MobileService);
 
     @HostListener('window:scroll')
     onScroll() {
@@ -79,6 +84,7 @@ export class GameProfilePage {
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public outcome = IOutcome;
     public profile: IProfile;
+    readonly dialog = inject(MatDialog);
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
@@ -383,5 +389,28 @@ export class GameProfilePage {
                 ]);
             }
         });
+    }
+
+    protected shareClick() {
+        const url = `${environment.domainApi}/game-profile/${this.$gameDetails()?.gameId}/${this.profile.uid}`;
+
+        if (navigator.share && this._mobileService.isMobile()) {
+            navigator.share({
+                title: 'Plays!',
+                text: `Check out my ${this.$gameDetails()?.gameName} stats!`,
+                url,
+            })
+                .then(() => console.log('Successful share'))
+                .catch(error => console.error('Error sharing:', error));
+        } else {
+            this.dialog.open(SocialShareDialogComponent, {
+                width: '600px',
+                data: {
+                    title: `Check out my ${this.$gameDetails()?.gameName} stats!`,
+                    url,
+                    message: ''
+                }
+            });
+        }
     }
 }

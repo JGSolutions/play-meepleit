@@ -14,6 +14,11 @@
         Log Your Plays
     </a>
     }
+
+    <button mat-icon-button
+        (click)="shareClick()">
+        <mat-icon>share</mat-icon>
+    </button>
 </mat-toolbar>
 
 <app-section-hero [gameImage]="$gameDetails()?.gameImage"

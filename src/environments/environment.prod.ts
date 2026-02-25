@@ -14,6 +14,6 @@ export const environment = {
     production: true,
     // cloudServerApi: 'http://127.0.0.1:5001/board-games-315b9/us-central1/widgets',
     cloudServerApi: 'https://apiwidget-6czzgjavda-uc.a.run.app',
-    domainApi: 'https://meepleit.com/',
+    domainApi: 'https://plays.meepleit.com/',
     useEmulators: false
 };
