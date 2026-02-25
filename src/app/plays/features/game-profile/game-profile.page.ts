@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, HostListener, inject, signal, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, HostListener, inject, signal, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -24,6 +24,11 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
+import { IProfile } from '../../../shared/data-access/user/user.types';
+import { environment } from '../../../../environments/environment';
+import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dialog/social-share-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+import { MobileService } from '../../../shared/services/mobile.service';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -52,6 +57,7 @@ export class GameProfilePage {
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
     public $scrollY = signal(0);
+    private _mobileService = inject(MobileService);
 
     @HostListener('window:scroll')
     onScroll() {
@@ -77,6 +83,8 @@ export class GameProfilePage {
     public $authUser = this._store.selectSignal(UserState.userState);
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public outcome = IOutcome;
+    public profile: IProfile;
+    readonly dialog = inject(MatDialog);
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
@@ -362,7 +370,11 @@ export class GameProfilePage {
     });
 
     constructor() {
-        this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+        effect(() => {
+            this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+        });
+
+        this.profile = this._route.snapshot.data['profile'];
 
         this._route.paramMap.pipe(
             takeUntilDestroyed(this._destroyRef)
@@ -371,11 +383,34 @@ export class GameProfilePage {
 
             if (gameId) {
                 this._store.dispatch([
-                    new FetchPlaysForGame(this.$authUser()?.uid || '', gameId),
-                    new FetchAIFeedback(this.$authUser()?.uid || '', gameId),
+                    new FetchPlaysForGame(this.profile.uid || '', gameId),
+                    new FetchAIFeedback(this.profile.uid || '', gameId),
                     // new FetchExpansionsForGame(gameId)
                 ]);
             }
         });
+    }
+
+    protected shareClick() {
+        const url = `${environment.domainApi}/game-profile/${this.$gameDetails()?.gameId}/${this.profile.uid}`;
+
+        if (navigator.share && this._mobileService.isMobile()) {
+            navigator.share({
+                title: 'Share MeepleIt Stats',
+                text: `Check out my ${this.$gameDetails()?.gameName} stats!`,
+                url,
+            })
+                .then(() => console.log('Successful share'))
+                .catch(error => console.error('Error sharing:', error));
+        } else {
+            this.dialog.open(SocialShareDialogComponent, {
+                width: '600px',
+                data: {
+                    title: `Share MeepleIt Stats`,
+                    url,
+                    message: `Check out my ${this.$gameDetails()?.gameName} stats!`
+                }
+            });
+        }
     }
 }

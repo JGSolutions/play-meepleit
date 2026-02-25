@@ -17,6 +17,8 @@ import { VariantState } from './shared/data-access/variants/variant.state';
 import { VariantService } from './shared/services/variant.service';
 import { ExpansionState } from './shared/data-access/expansion/expansion.state';
 import { BoardGameService } from './shared/services/board-game.service';
+import { provideShareButtonsOptions } from 'ngx-sharebuttons';
+import { shareIcons } from 'ngx-sharebuttons/icons';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -27,6 +29,9 @@ export const appConfig: ApplicationConfig = {
         UserService,
         NotesReturnService,
         VariantService,
+        provideShareButtonsOptions(
+            shareIcons()
+        ),
         provideBrowserGlobalErrorListeners(),
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),

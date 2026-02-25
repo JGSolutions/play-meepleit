@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<mat-dialog-content>
+    <div [innerHTML]="data.message"
+        style="margin-bottom: 12px;"></div>
+    <share-buttons [include]="['copy']"
+        [url]="data.url"
+        [showText]="true">
+    </share-buttons>
+</mat-dialog-content>
