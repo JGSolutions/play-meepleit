@@ -1,27 +1,29 @@
 <mat-toolbar appCollapsibleToolbar>
-    <span style="display: flex; align-items: center;">
-        <app-logo />
-    </span>
-    <span class="toolbar-spacer"></span>
+    <div class="toolbar-content">
+        <span style="display: flex; align-items: center;">
+            <app-logo />
+        </span>
+        <span class="toolbar-spacer"></span>
 
-    @if($authUser(); as authUser) {
-    <button [appOverlayTrigger]="userMenuTemplate"
-        class="profile-btn">
-        <img [src]="authUser.photoURL"
-            width="32"
-            height="32"
-            style="border-radius: 50%;"
-            alt="">
-    </button>
+        @if($authUser(); as authUser) {
+        <button [appOverlayTrigger]="userMenuTemplate"
+            class="profile-btn">
+            <img [src]="authUser.photoURL"
+                width="32"
+                height="32"
+                style="border-radius: 50%;"
+                alt="">
+        </button>
 
-    <ng-template #userMenuTemplate>
-        <app-user-menu [userId]="authUser.uid"
-            [photoUrl]="authUser.photoURL"
-            [email]="authUser.email"
-            [displayName]="authUser.displayName"
-            (logout)="onLogout()" />
-    </ng-template>
-    }
+        <ng-template #userMenuTemplate>
+            <app-user-menu [userId]="authUser.uid"
+                [photoUrl]="authUser.photoURL"
+                [email]="authUser.email"
+                [displayName]="authUser.displayName"
+                (logout)="onLogout()" />
+        </ng-template>
+        }
+    </div>
 </mat-toolbar>
 
 <div class="content fixed-header-content">
