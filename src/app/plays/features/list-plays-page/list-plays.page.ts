@@ -9,7 +9,7 @@ import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
-import { LogoComponent } from '../../../shared/ui/logo/logo';
+import { Logo } from '../../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
@@ -25,7 +25,7 @@ import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.compon
     MatIconModule,
     RouterModule,
     ListPlayItem,
-    LogoComponent,
+    Logo,
     CollapsibleToolbarDirective,
     OverlayTriggerDirective,
     UserMenuComponent

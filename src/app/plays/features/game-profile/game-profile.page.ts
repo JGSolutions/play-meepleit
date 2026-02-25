@@ -29,7 +29,7 @@ import { environment } from '../../../../environments/environment';
 import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dialog/social-share-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
-import { LogoComponent } from "../../../shared/ui/logo/logo";
+import { Logo } from "../../../shared/ui/logo/logo";
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -47,7 +47,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     MatExpansionModule,
     SectionHero,
     NgxEchartsDirective,
-    LogoComponent
+    Logo
 ],
     providers: [
         provideEchartsCore({ echarts })

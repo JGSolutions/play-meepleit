@@ -14,7 +14,7 @@ import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '.
 import { combineLatest, map, Observable, shareReplay, take, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { LogoComponent } from '../../../shared/ui/logo/logo';
+import { Logo } from '../../../shared/ui/logo/logo';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { DateFilterDialog } from '../../../shared/ui/date-filter-dialog/date-filter-dialog';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
@@ -45,7 +45,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         StatCardComponent,
         GameItem,
         CollapsibleToolbarDirective,
-        LogoComponent,
+        Logo,
         NgxEchartsDirective
     ],
     providers: [
