@@ -29,6 +29,7 @@ import { environment } from '../../../../environments/environment';
 import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dialog/social-share-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
+import { LogoComponent } from "../../../shared/ui/logo/logo";
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -36,17 +37,18 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     templateUrl: './game-profile.page.html',
     styleUrls: ['./game-profile.page.scss'],
     imports: [
-        MatButtonModule,
-        MatToolbarModule,
-        MatCardModule,
-        MatIconModule,
-        RouterModule,
-        ListPlayItem,
-        StatCardComponent,
-        MatExpansionModule,
-        SectionHero,
-        NgxEchartsDirective
-    ],
+    MatButtonModule,
+    MatToolbarModule,
+    MatCardModule,
+    MatIconModule,
+    RouterModule,
+    ListPlayItem,
+    StatCardComponent,
+    MatExpansionModule,
+    SectionHero,
+    NgxEchartsDirective,
+    LogoComponent
+],
     providers: [
         provideEchartsCore({ echarts })
     ],

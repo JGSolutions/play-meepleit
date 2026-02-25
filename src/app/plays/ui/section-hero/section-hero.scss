@@ -4,7 +4,7 @@
     flex-direction: column;
     overflow: hidden;
     padding: 24px 16px 16px;
-    height: 165px;
+    height: 200px;
     justify-content: flex-end;
     align-items: center;
 
@@ -46,7 +46,7 @@
     }
 
     .game-title {
-        font: var(--mat-sys-headline-small);
+        font: var(--mat-sys-title-large);
         margin: 0;
     }
 }

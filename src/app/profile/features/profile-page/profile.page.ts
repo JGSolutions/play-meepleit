@@ -61,6 +61,7 @@ export class ProfilePage {
     private _dialog = inject(MatDialog);
 
     private _authUser$ = this._store.select(UserState.profile);
+    public $userLoggedIn = this._store.selectSignal(UserState.userState);
     private _$authUser = this._store.selectSignal(UserState.profile);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     private _mechanicsOverview$ = this._store.selectSignal(ProfileState.mechanicsOverview);
