@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, HostListener, inject, signal, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, HostListener, inject, signal, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -364,7 +364,10 @@ export class GameProfilePage {
     });
 
     constructor() {
-        this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+        effect(() => {
+            this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+        });
+
         this.profile = this._route.snapshot.data['profile'];
 
         this._route.paramMap.pipe(

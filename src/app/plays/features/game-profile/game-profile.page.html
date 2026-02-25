@@ -7,6 +7,13 @@
     </a>
 
     <span class="toolbar-spacer"></span>
+
+    @if ($authUser() === null) {
+    <a mat-button
+        [routerLink]="['/login']">
+        Log Your Plays
+    </a>
+    }
 </mat-toolbar>
 
 <app-section-hero [gameImage]="$gameDetails()?.gameImage"
@@ -17,17 +24,15 @@
     style="display: flex; flex-direction: column; gap: 16px;">
 
     @if ($authUser() === null) {
-    <div class="profile-hero">
-        <div class="profile-user">
-            <img [src]="profile.photoURL"
-                alt="user avatar">
+    <div class="profile-user">
+        <img [src]="profile.photoURL"
+            alt="user avatar">
 
-            <div class="profile-info">
-                <h1 style="font: var(--mat-sys-title-large);margin: 0;padding: 0">{{ profile.displayName }}</h1>
-                <div style="display: flex; align-items: center; gap: 3px;">
-                    <!-- <mat-icon>play_arrow</mat-icon>
+        <div class="profile-info">
+            <h1 style="font: var(--mat-sys-title-medium);">{{ profile.displayName }}'s Game Profile</h1>
+            <div style="display: flex; align-items: center; gap: 3px;">
+                <!-- <mat-icon>play_arrow</mat-icon>
                     <span style="font: var(--mat-sys-body-large)"> total plays</span> -->
-                </div>
             </div>
         </div>
     </div>
@@ -40,7 +45,7 @@
                 <mat-panel-title>
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <mat-icon>feedback</mat-icon>
-                        AI Feedback
+                        AI Insights
                     </div>
                 </mat-panel-title>
             </mat-expansion-panel-header>
