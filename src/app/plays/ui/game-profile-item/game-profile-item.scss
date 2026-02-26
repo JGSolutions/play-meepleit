@@ -3,10 +3,9 @@
 }
 
 .play-card {
-    background: #222222;
+    background: var(--mat-sys-surface-container-lowest);
     border-radius: 12px;
     padding: 14px;
-    border: 1px solid #2a2a2a;
     display: grid;
     grid-template-columns: auto 1fr auto;
     gap: 12px;
@@ -122,7 +121,7 @@
 .play-score {
     font-size: 24px;
     font-weight: 700;
-    color: #e8855a;
+    color: var(--mat-sys-primary);
     line-height: 1;
 }
 
