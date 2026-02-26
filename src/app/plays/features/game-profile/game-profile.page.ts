@@ -30,6 +30,7 @@ import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dial
 import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
+import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -47,7 +48,8 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     MatExpansionModule,
     SectionHero,
     NgxEchartsDirective,
-    Logo
+    Logo,
+    BaseGameComparison
 ],
     providers: [
         provideEchartsCore({ echarts })
@@ -84,6 +86,8 @@ export class GameProfilePage {
     public $dataFactions = this._store.selectSignal(GameProfileState.dataFactions);
     public $authUser = this._store.selectSignal(UserState.userState);
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
+    public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
+
     public outcome = IOutcome;
     public profile: IProfile;
     readonly dialog = inject(MatDialog);
