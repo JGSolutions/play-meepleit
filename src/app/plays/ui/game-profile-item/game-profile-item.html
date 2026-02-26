@@ -1,0 +1,63 @@
+<!-- <button class="item"
+    (click)="itemClick()">
+
+</button> -->
+
+<div class="play-card"
+    [class.win]="isWin()"
+    [class.loss]="isLoss()">
+
+    <!-- Outcome indicator -->
+    <div class="outcome-dot"
+        [class]="outcomeClass()"></div>
+
+    <!-- Main content -->
+    <div class="play-main">
+        <div class="play-date">{{ play().loggedDate.toDate() | date:'mediumDate' }}</div>
+
+        <div class="play-tags">
+            <!-- Base game tag -->
+            @if (isBaseGame()) {
+            <span class="tag base">Base Game</span>
+            }
+
+            <!-- Expansion tags -->
+            @for (expId of play().expansions; track expId) {
+            <span class="tag expansion">{{ expId }}</span>
+            }
+
+            <!-- Faction tag -->
+            @if (play().faction) {
+            <span class="tag faction">{{ play().faction }}</span>
+            }
+
+            <!-- Scenario tag -->
+            <!-- @if (play().scenario) {
+            <span class="tag scenario">{{ play().scenario }}</span>
+            } -->
+        </div>
+
+        <!-- Player count -->
+        @if (play().playerCount > 0) {
+        <div class="play-meta">
+            <span class="meta-item">
+                <span class="meta-icon">👤</span>
+                {{ play().playerCount }}
+            </span>
+        </div>
+        }
+    </div>
+
+    <!-- Score block -->
+    <div class="play-score-block">
+        @if (displayScore() !== null) {
+        <div class="play-score">{{ displayScore() }}</div>
+        <div class="play-score-label">{{ scoreLabel() }}</div>
+        }
+        <div class="play-outcome-label"
+            [class]="outcomeClass()">
+            {{ outcomeLabel() }}
+        </div>
+    </div>
+
+</div>

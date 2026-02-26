@@ -1,0 +1,63 @@
+@if (stats(); as stats) {
+<section class="expansion-stats">
+    <h3>Base Game vs Expansions</h3>
+
+    <div class="comparison-grid">
+        <div class="stat-column">
+            <h4>Base Game</h4>
+            <div class="stat-item">
+                <span class="label">Plays</span>
+                <span class="value">{{ stats.baseGame.plays }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Win Rate</span>
+                <span class="value">{{ stats.baseGame.winRate }}%</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Avg Score</span>
+                <span class="value">{{ stats.baseGame.avgScore }}</span>
+            </div>
+        </div>
+
+        <div class="divider">vs</div>
+
+        <div class="stat-column">
+            <h4>With Expansions</h4>
+            <div class="stat-item">
+                <span class="label">Plays</span>
+                <span class="value">{{ stats.withExpansions.plays }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Win Rate</span>
+                <span class="value">{{ stats.withExpansions.winRate }}%</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Avg Score</span>
+                <span class="value">{{ stats.withExpansions.avgScore }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visual win rate bar comparison -->
+    <div class="bar-comparison">
+        <div class="bar-row">
+            <span class="bar-label">Base</span>
+            <div class="bar-track">
+                <div class="bar-fill base"
+                    [style.width.%]="stats.baseGame.winRate">
+                </div>
+            </div>
+            <span class="bar-value">{{ stats.baseGame.winRate }}%</span>
+        </div>
+        <div class="bar-row">
+            <span class="bar-label">Expansions</span>
+            <div class="bar-track">
+                <div class="bar-fill expansions"
+                    [style.width.%]="stats.withExpansions.winRate">
+                </div>
+            </div>
+            <span class="bar-value">{{ stats.withExpansions.winRate }}%</span>
+        </div>
+    </div>
+</section>
+}
