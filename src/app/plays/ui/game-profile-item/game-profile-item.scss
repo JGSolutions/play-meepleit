@@ -1,0 +1,93 @@
+.item {
+    background: none;
+}
+
+.outcome-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.outcome-dot.win {
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+}
+
+.outcome-dot.loss {
+    background: var(--red);
+    box-shadow: 0 0 6px var(--red);
+}
+
+.play-main {}
+
+.play-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.play-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.tag.base {
+    background: rgba(100, 149, 237, 0.12);
+    color: #6495ed;
+    border: 1px solid rgba(100, 149, 237, 0.2);
+}
+
+.tag.expansion {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(232, 133, 90, 0.25);
+}
+
+.tag.faction {
+    background: rgba(180, 120, 220, 0.12);
+    color: #c084fc;
+    border: 1px solid rgba(180, 120, 220, 0.2);
+}
+
+.play-score-block {
+    text-align: right;
+}
+
+.play-score {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.play-score-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.play-outcome-label {
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.play-outcome-label.win {
+    color: var(--green);
+}
+
+.play-outcome-label.loss {
+    color: var(--red);
+}
