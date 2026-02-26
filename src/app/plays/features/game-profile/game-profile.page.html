@@ -50,6 +50,49 @@
     </div>
     }
 
+    <!-- Stat cards-->
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [value]="$plays()?.length ?? 0"
+                    [caption2]="''"
+                    [caption]="'Plays'">
+                </app-stat-card>
+            </div>
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [caption]="'Highest Score'"
+                    [value]="$highestScore()"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [caption2]="''"
+                    [value]="`${$winPercentRate()}%`"
+                    [caption]="'Win rate'">
+                </app-stat-card>
+            </div>
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [caption]="'Lowest Score'"
+                    [value]="$lowestScore()"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [caption]="'Wins'"
+                    [value]="$outcomeCounts().wins"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
+                <app-stat-card [caption]="'Losses'"
+                    [value]="$outcomeCounts().losses"
+                    [caption2]="''">
+                </app-stat-card>
+            </div>
+        </div>
+    </div>
+
+    <!---->
     <mat-accordion>
         <mat-expansion-panel [expanded]="false"
             class="ai-feedback-panel">
@@ -113,48 +156,6 @@
             class="demo-chart">
         </div>
     </section>
-
-    <!-- Stat cards-->
-    <div class="container-fluid px-0">
-        <div class="row g-0">
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [value]="$plays()?.length ?? 0"
-                    [caption2]="''"
-                    [caption]="'Plays'">
-                </app-stat-card>
-            </div>
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [caption]="'Highest Score'"
-                    [value]="$highestScore()"
-                    [caption2]="''">
-                </app-stat-card>
-            </div>
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [caption2]="''"
-                    [value]="`${$winPercentRate()}%`"
-                    [caption]="'Win rate'">
-                </app-stat-card>
-            </div>
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [caption]="'Lowest Score'"
-                    [value]="$lowestScore()"
-                    [caption2]="''">
-                </app-stat-card>
-            </div>
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [caption]="'Wins'"
-                    [value]="$outcomeCounts().wins"
-                    [caption2]="''">
-                </app-stat-card>
-            </div>
-            <div class="col-6 col-sm-6 col-md-4 gx-1 gy-1">
-                <app-stat-card [caption]="'Losses'"
-                    [value]="$outcomeCounts().losses"
-                    [caption2]="''">
-                </app-stat-card>
-            </div>
-        </div>
-    </div>
 
     <!-- Faction stats -->
     @if ($dataFactions().factions.length > 3) {
