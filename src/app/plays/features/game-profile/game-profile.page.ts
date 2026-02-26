@@ -138,18 +138,18 @@ export class GameProfilePage {
                     type: 'line',
                     smooth: true,
                     lineStyle: {
-                        width: 3,
-                        color: '#424242'
+                        width: 1,
+                        color: '#6c6c6cff'
                     },
                     showSymbol: false,  // Hide the dots on this series
                     markLine: {
                         silent: false,
                         symbol: 'circle',
-                        symbolSize: 8,
+                        symbolSize: 4,
                         lineStyle: {
                             type: 'solid',
                             color: '#c00100',
-                            width: 2
+                            width: 1
                         },
                         label: {
                             show: true,
