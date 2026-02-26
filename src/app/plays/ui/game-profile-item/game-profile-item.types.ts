@@ -6,7 +6,7 @@ export interface IGameProfileItem {
     id: string;
     gameId: string;
     gameName: string;
-    score: number;
+    score: number | null;
     outcome: IOutcome;
     loggedDate: Timestamp;
     playerCount: number;

@@ -232,7 +232,7 @@ export class GameProfileState {
                 id: play.id as string,
                 gameId: play.gameId,
                 gameName: play.gameName,
-                score: play.score || 0,
+                score: play.score || null,
                 outcome: play.outcome || IOutcome.LOSE,
                 loggedDate: play.loggedDate || Timestamp.now(),
                 playerCount: play.playerCount,
