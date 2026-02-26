@@ -1,23 +1,56 @@
-import { Component, input, output } from '@angular/core';
-import { Timestamp } from '@angular/fire/firestore';
-// import { DatePipe } from '@angular/common';
+import { Component, input, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { IScoringType } from '../../../shared/types/board-game.types';
 
 @Component({
     selector: 'app-game-profile-item',
+    imports: [CommonModule],
     templateUrl: './game-profile-item.html',
-    styleUrls: ['./game-profile-item.scss'],
-    // imports: [
-    //     DatePipe
-    // ]
+    styleUrl: './game-profile-item.scss'
 })
 export class GameProfileItem {
-    public id = input<string>();
-    public name = input<string>();
-    public playedDate = input<Timestamp>();
+    play = input.required<ILogPlay>();
 
-    itemClickHandler = output<string>();
+    readonly IOutcome = IOutcome;
+    readonly IScoringType = IScoringType;
 
-    protected itemClick() {
-        this.itemClickHandler.emit(this.id() as string);
-    }
+    isWin = computed(() => this.play().outcome === IOutcome.WIN);
+    isLoss = computed(() => this.play().outcome === IOutcome.LOSE);
+
+    isBaseGame = computed(() => !this.play().expansionIds?.length);
+
+    hasExpansions = computed(() => (this.play().expansionIds?.length ?? 0) > 0);
+
+    formattedDate = computed(() => {
+        const date = this.play().loggedDate?.toDate();
+        if (!date) return '';
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    });
+
+    outcomeLabel = computed(() => {
+        const outcome = this.play().outcome;
+        if (outcome === IOutcome.WIN) return 'WIN';
+        if (outcome === IOutcome.LOSE) return 'LOSS';
+        return '—';
+    });
+
+    outcomeClass = computed(() => {
+        if (this.isWin()) return 'win';
+        if (this.isLoss()) return 'loss';
+        return 'neutral';
+    });
+
+    displayScore = computed(() => {
+        const score = this.play().score;
+        if (score === null || score === undefined) return null;
+        return score;
+    });
+
+    scoreLabel = computed(() => {
+        const type = this.play().scoringType;
+        if (type === IScoringType.POINTS  ) return 'Score';
+        if (type === IScoringType.NO_POINTS) return 'Score ↓';
+        return 'Score';
+    });
 }

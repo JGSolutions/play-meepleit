@@ -193,11 +193,7 @@
             <li>
                 <a [routerLink]="['/view-play', play.id, play.gameId]"
                     class="item-select-link">
-                    <app-list-play-item [name]="play.gameName"
-                        [id]="play.id"
-                        [secondaryLabel]="`${play.score ? play.score : 'No Score'} - ${play.outcome === outcome.WIN ? 'Won' : 'Lost'}`"
-                        [playedDate]="play.loggedDate">
-                    </app-list-play-item>
+                    <app-game-profile-item [play]="play"></app-game-profile-item>
                 </a>
             </li>
             }

@@ -8,7 +8,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { FetchAIFeedback, FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -31,6 +30,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
 import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
+import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -43,13 +43,13 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     MatCardModule,
     MatIconModule,
     RouterModule,
-    ListPlayItem,
     StatCardComponent,
     MatExpansionModule,
     SectionHero,
     NgxEchartsDirective,
     Logo,
-    BaseGameComparison
+    BaseGameComparison,
+    GameProfileItem
 ],
     providers: [
         provideEchartsCore({ echarts })

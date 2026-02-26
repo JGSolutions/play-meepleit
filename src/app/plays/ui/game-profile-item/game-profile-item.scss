@@ -1,32 +1,60 @@
-.item {
-    background: none;
+:host {
+    display: block;
 }
 
+.play-card {
+    background: #222222;
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #2a2a2a;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:active {
+        background: #272727;
+    }
+}
+
+// Outcome dot
 .outcome-dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
+
+    &.win {
+        background: #4caf72;
+        box-shadow: 0 0 6px #4caf72;
+    }
+
+    &.loss {
+        background: #e05252;
+        box-shadow: 0 0 6px #e05252;
+    }
+
+    &.neutral {
+        background: #888;
+    }
 }
 
-.outcome-dot.win {
-    background: var(--green);
-    box-shadow: 0 0 6px var(--green);
+// Main content
+.play-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
 }
-
-.outcome-dot.loss {
-    background: var(--red);
-    box-shadow: 0 0 6px var(--red);
-}
-
-.play-main {}
 
 .play-date {
     font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 4px;
+    color: #888;
+    letter-spacing: 0.2px;
 }
 
+// Tags row
 .play-tags {
     display: flex;
     flex-wrap: wrap;
@@ -39,55 +67,89 @@
     border-radius: 20px;
     font-weight: 500;
     letter-spacing: 0.3px;
+    white-space: nowrap;
+
+    &.base {
+        background: rgba(100, 149, 237, 0.12);
+        color: #6495ed;
+        border: 1px solid rgba(100, 149, 237, 0.2);
+    }
+
+    &.expansion {
+        background: rgba(232, 133, 90, 0.15);
+        color: #e8855a;
+        border: 1px solid rgba(232, 133, 90, 0.25);
+    }
+
+    &.faction {
+        background: rgba(180, 120, 220, 0.12);
+        color: #c084fc;
+        border: 1px solid rgba(180, 120, 220, 0.2);
+    }
+
+    &.scenario {
+        background: rgba(99, 200, 180, 0.12);
+        color: #63c8b4;
+        border: 1px solid rgba(99, 200, 180, 0.2);
+    }
 }
 
-.tag.base {
-    background: rgba(100, 149, 237, 0.12);
-    color: #6495ed;
-    border: 1px solid rgba(100, 149, 237, 0.2);
+// Player count meta
+.play-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 1px;
 }
 
-.tag.expansion {
-    background: var(--accent-dim);
-    color: var(--accent);
-    border: 1px solid rgba(232, 133, 90, 0.25);
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: #666;
 }
 
-.tag.faction {
-    background: rgba(180, 120, 220, 0.12);
-    color: #c084fc;
-    border: 1px solid rgba(180, 120, 220, 0.2);
+.meta-icon {
+    font-size: 10px;
 }
 
+// Score block
 .play-score-block {
     text-align: right;
+    flex-shrink: 0;
 }
 
 .play-score {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 22px;
+    font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+    font-size: 24px;
     font-weight: 700;
-    color: var(--accent);
+    color: #e8855a;
     line-height: 1;
 }
 
 .play-score-label {
     font-size: 10px;
-    color: var(--muted);
+    color: #666;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-top: 1px;
 }
 
 .play-outcome-label {
     font-size: 10px;
     font-weight: 600;
-    margin-top: 2px;
-}
+    margin-top: 3px;
+    letter-spacing: 0.5px;
 
-.play-outcome-label.win {
-    color: var(--green);
-}
+    &.win {
+        color: #4caf72;
+    }
 
-.play-outcome-label.loss {
-    color: var(--red);
+    &.loss {
+        color: #e05252;
+    }
+
+    &.neutral {
+        color: #888;
+    }
 }
