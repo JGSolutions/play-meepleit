@@ -13,7 +13,7 @@
 
     <!-- Main content -->
     <div class="play-main">
-        <div class="play-date">{{ formattedDate() }}</div>
+        <div class="play-date">{{ play().loggedDate.toDate() | date:'mediumDate' }}</div>
 
         <div class="play-tags">
             <!-- Base game tag -->

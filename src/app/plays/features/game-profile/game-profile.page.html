@@ -191,10 +191,10 @@
         <ul>
             @for (play of $gameProfileItems(); track play.id) {
             <li>
-                <a [routerLink]="['/view-play', play.id, play.gameId]"
-                    class="item-select-link">
-                    <app-game-profile-item [play]="play"></app-game-profile-item>
-                </a>
+                <!-- <a [routerLink]="['/view-play', play.id, play.gameId]"
+                    class="item-select-link"> -->
+                <app-game-profile-item [play]="play"></app-game-profile-item>
+                <!-- </a> -->
             </li>
             }
         </ul>

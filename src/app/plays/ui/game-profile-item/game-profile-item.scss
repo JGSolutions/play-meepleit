@@ -48,9 +48,8 @@
 }
 
 .play-date {
-    font-size: 11px;
-    color: #888;
-    letter-spacing: 0.2px;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface-variant);
 }
 
 // Tags row
