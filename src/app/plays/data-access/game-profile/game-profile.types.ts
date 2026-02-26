@@ -25,3 +25,16 @@ export interface GameProfileStateModel {
     plays: ILogPlay[] | undefined;
     aiFeedback: IAIFeedback | undefined;
 }
+
+export interface IBaseAndExpansionStats {
+    baseGame: {
+        winRate: number;
+        avgScore: number;
+        plays: number
+    };
+    withExpansions: {
+        winRate: number;
+        avgScore: number;
+        plays: number
+    };
+}
