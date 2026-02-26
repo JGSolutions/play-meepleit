@@ -240,7 +240,7 @@ export class GameProfileState {
                 faction: play.faction ?? undefined,
                 expansions: play.expansionIds?.map(id => gameExpansionsApi[id].name) || []
             }
-        });
+        }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
     }
 
     // Returns plays split into base game vs expansion plays
