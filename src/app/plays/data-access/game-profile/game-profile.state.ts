@@ -9,6 +9,9 @@ import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRate } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
+import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
@@ -210,6 +213,34 @@ export class GameProfileState {
             factions,
             sortedPlays
         };
+    }
+
+    @Selector([
+        GameProfileState.selectors.plays,
+        ExpansionState.expansionsById
+    ])
+    static gameProfileItems(
+        plays: ILogPlay[] | undefined,
+        expansionsById: (gameId: string) => Record<string, IExpansion>
+    ): IGameProfileItem[] {
+        if (!plays) return [];
+
+        return plays.map(play => {
+            const gameExpansionsApi = expansionsById(play.gameId);
+
+            return {
+                id: play.id as string,
+                gameId: play.gameId,
+                gameName: play.gameName,
+                score: play.score || 0,
+                outcome: play.outcome || IOutcome.LOSE,
+                loggedDate: play.loggedDate || Timestamp.now(),
+                playerCount: play.playerCount,
+                scoringType: play.scoringType,
+                faction: play.faction ?? undefined,
+                expansions: play.expansionIds?.map(id => gameExpansionsApi[id].name) || []
+            }
+        });
     }
 
     // Returns plays split into base game vs expansion plays

@@ -1,7 +1,8 @@
 import { Component, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { IOutcome } from '../../../shared/types/plays.types';
 import { IScoringType } from '../../../shared/types/board-game.types';
+import { IGameProfileItem } from './game-profile-item.types';
 
 @Component({
     selector: 'app-game-profile-item',
@@ -10,7 +11,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
     styleUrl: './game-profile-item.scss'
 })
 export class GameProfileItem {
-    play = input.required<ILogPlay>();
+    play = input.required<IGameProfileItem>();
 
     readonly IOutcome = IOutcome;
     readonly IScoringType = IScoringType;
@@ -18,9 +19,9 @@ export class GameProfileItem {
     isWin = computed(() => this.play().outcome === IOutcome.WIN);
     isLoss = computed(() => this.play().outcome === IOutcome.LOSE);
 
-    isBaseGame = computed(() => !this.play().expansionIds?.length);
+    isBaseGame = computed(() => !this.play().expansions?.length);
 
-    hasExpansions = computed(() => (this.play().expansionIds?.length ?? 0) > 0);
+    hasExpansions = computed(() => (this.play().expansions?.length ?? 0) > 0);
 
     formattedDate = computed(() => {
         const date = this.play().loggedDate?.toDate();

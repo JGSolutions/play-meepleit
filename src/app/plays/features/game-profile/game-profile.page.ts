@@ -31,6 +31,7 @@ import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
 import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
+import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -87,6 +88,7 @@ export class GameProfilePage {
     public $authUser = this._store.selectSignal(UserState.userState);
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
+    public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
 
     public outcome = IOutcome;
     public profile: IProfile;
@@ -391,7 +393,7 @@ export class GameProfilePage {
                 this._store.dispatch([
                     new FetchPlaysForGame(this.profile.uid || '', gameId),
                     new FetchAIFeedback(this.profile.uid || '', gameId),
-                    // new FetchExpansionsForGame(gameId)
+                    new FetchExpansionsForGame(gameId)
                 ]);
             }
         });

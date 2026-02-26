@@ -22,7 +22,7 @@
             }
 
             <!-- Expansion tags -->
-            @for (expId of play().expansionIds; track expId) {
+            @for (expId of play().expansions; track expId) {
             <span class="tag expansion">{{ expId }}</span>
             }
 
@@ -32,9 +32,9 @@
             }
 
             <!-- Scenario tag -->
-            @if (play().scenario) {
+            <!-- @if (play().scenario) {
             <span class="tag scenario">{{ play().scenario }}</span>
-            }
+            } -->
         </div>
 
         <!-- Player count -->
