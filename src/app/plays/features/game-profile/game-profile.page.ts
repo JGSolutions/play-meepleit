@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, HostListener, inject, signal, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -8,7 +8,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { FetchAIFeedback, FetchPlaysForGame } from '../../data-access/game-profile/game-profile.actions';
+import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -56,7 +56,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         provideEchartsCore({ echarts })
     ],
 })
-export class GameProfilePage {
+export class GameProfilePage implements OnDestroy {
     private _store = inject(Store);
     private _route = inject(ActivatedRoute);
     private _destroyRef = inject(DestroyRef);
@@ -397,6 +397,10 @@ export class GameProfilePage {
                 ]);
             }
         });
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetGameProfileState());
     }
 
     protected shareClick() {

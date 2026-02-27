@@ -5,7 +5,7 @@ import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { orderBy as _orderBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
-import { FetchAIFeedback, FetchPlaysForGame } from './game-profile.actions';
+import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRate } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
@@ -377,5 +377,10 @@ export class GameProfileState {
         return ctx.patchState({
             aiFeedback,
         });
+    }
+
+    @Action(ResetGameProfileState)
+    resetGameProfileState(ctx: StateContext<GameProfileStateModel>) {
+        return ctx.patchState(gameProfileStateDefaults.defaults);
     }
 }
