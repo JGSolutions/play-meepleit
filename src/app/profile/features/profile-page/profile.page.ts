@@ -91,10 +91,12 @@ export class ProfilePage {
             return {};
         }
 
-        // Find the highest count across all mechanics
         const maxCount = Math.max(...mechanicsOverview.map(m => m.max));
 
         return {
+            tooltip: {
+                trigger: 'item'
+            },
             legend: {
                 data: ['Mechanics'],
                 top: '0',
@@ -105,16 +107,30 @@ export class ProfilePage {
             radar: {
                 indicator: mechanicsOverview.map(m => ({
                     name: m.name,
-                    max: maxCount  // Use the same max for all axes
+                    max: maxCount
                 })),
                 axisName: {
                     color: '#fff'
                 },
-                center: ['50%', '50%'],
-                radius: '60%',  // Reduce radius to make room for labels
-                // shape: 'polygon',
+                center: ['50%', '55%'],
+                radius: '65%',
+                splitNumber: 4,
                 splitArea: {
-                    show: false  // Remove the grey background
+                    areaStyle: {
+                        color: ['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.1)'],
+                        shadowColor: 'rgba(0, 0, 0, 0.3)',
+                        shadowBlur: 10
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
                 }
             },
             series: [
@@ -128,9 +144,14 @@ export class ProfilePage {
                     itemStyle: {
                         color: '#c00100'
                     },
+                    areaStyle: {
+                        color: 'rgba(192, 1, 0, 0.3)'
+                    },
+                    symbol: 'circle',
+                    symbolSize: 4,
                     data: [
                         {
-                            value: mechanicsOverview.map(m => m.max),  // Actual counts
+                            value: mechanicsOverview.map(m => m.max),
                             name: 'Mechanics'
                         }
                     ]
@@ -146,35 +167,51 @@ export class ProfilePage {
             return {};
         }
 
-        // Find the highest count across all categories
         const maxCount = Math.max(...categoriesOverview.map(m => m.max));
 
         return {
+            title: {
+                text: 'Categories Overview'
+            },
+            tooltip: {
+                trigger: 'item'
+            },
             legend: {
                 data: ['Categories'],
-                top: '0',
-                textStyle: {
-                    color: '#fff'
-                }
+                top: '0'
             },
             radar: {
                 indicator: categoriesOverview.map(m => ({
                     name: m.name,
-                    max: maxCount  // Use the same max for all axes
+                    max: maxCount
                 })),
                 axisName: {
-                    color: '#fff'
+                    color: '#eee'
                 },
-                center: ['50%', '50%'],
-                radius: '60%',  // Reduce radius to make room for labels
-                // shape: 'polygon',
+                center: ['50%', '55%'],  // shift down slightly to make room for legend/title
+                radius: '65%',
+                splitNumber: 4,
                 splitArea: {
-                    show: false  // Remove the grey background
+                    areaStyle: {
+                        color: ['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.1)'],
+                        shadowColor: 'rgba(0, 0, 0, 0.3)',
+                        shadowBlur: 10
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    }
                 }
             },
             series: [
                 {
-                    name: 'Mechanics',
+                    name: 'Categories',
                     type: 'radar',
                     lineStyle: {
                         color: '#c00100',
@@ -183,9 +220,14 @@ export class ProfilePage {
                     itemStyle: {
                         color: '#c00100'
                     },
+                    areaStyle: {
+                        color: 'rgba(192, 1, 0, 0.3)'  // semi-transparent fill
+                    },
+                    symbol: 'circle',
+                    symbolSize: 4,
                     data: [
                         {
-                            value: categoriesOverview.map(m => m.max),  // Actual counts
+                            value: categoriesOverview.map(m => m.max),
                             name: 'Categories'
                         }
                     ]

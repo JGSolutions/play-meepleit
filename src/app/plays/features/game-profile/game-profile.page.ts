@@ -319,7 +319,7 @@ export class GameProfilePage implements OnDestroy {
                 shape: 'polygon',
                 splitNumber: 5,
                 axisName: {
-                    color: '#ffffff',
+                    color: '#eee',
                     fontSize: 12
                 },
                 splitLine: {
