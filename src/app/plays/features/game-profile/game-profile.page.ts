@@ -1,4 +1,6 @@
 import { Component, computed, DestroyRef, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -6,7 +8,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
@@ -62,8 +64,11 @@ export class GameProfilePage implements OnDestroy {
     private _route = inject(ActivatedRoute);
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
+    private _router = inject(Router);
     public $scrollY = signal(0);
     private _mobileService = inject(MobileService);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     @HostListener('window:scroll')
     onScroll() {
@@ -373,6 +378,9 @@ export class GameProfilePage implements OnDestroy {
     });
 
     constructor() {
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/plays';
+
         effect(() => {
             this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
         });
@@ -420,4 +428,23 @@ export class GameProfilePage implements OnDestroy {
             });
         }
     }
+
+    protected navGameDetails(playId: string, gameId: string) {
+        this._router.navigate(['/', 'view-play', playId, gameId], {
+            state: {
+                initialValue: 'test',
+                returnUrl: `/game-profile/${gameId}/${this.profile.uid}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
+            }
+        });
+    }
+
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
+    }
 }
+
+

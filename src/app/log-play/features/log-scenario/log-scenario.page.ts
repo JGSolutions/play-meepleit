@@ -1,4 +1,6 @@
 import { Component, computed, inject, Signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
@@ -25,6 +27,8 @@ export class LogScenarioPage {
     private _store = inject(Store);
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
@@ -62,20 +66,33 @@ export class LogScenarioPage {
 
     constructor() {
         this._titleService.setTitle('Select Scenario');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
     }
 
     protected onItemClickHandler(name: string) {
+        const state = {
+            returnUrl: '/log-play/scenario',
+            previousReturnUrl: this._navigationState?.returnUrl
+        };
         this._store.dispatch(new SetSelectedScenario(name)).subscribe(() => {
-            this._router.navigate(['/', 'log-play', 'summary']);
+            this._router.navigate(['/', 'log-play', 'summary'], { state });
         });
     }
 
     protected handleSkip() {
-        this._router.navigate(['/', 'log-play', 'summary']);
+        const state = {
+            returnUrl: '/log-play/scenario',
+            previousReturnUrl: this._navigationState?.returnUrl
+        };
+        this._router.navigate(['/', 'log-play', 'summary'], { state });
     }
 
-    protected onBackClickHandler() {
-        window.history.back();
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
     }
 
     protected handleAddNewScenario(id: string, name: string): void {

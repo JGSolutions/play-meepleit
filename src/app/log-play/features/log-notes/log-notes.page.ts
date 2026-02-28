@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -41,7 +42,7 @@ export class LogNotesPage implements AfterViewInit {
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     constructor() {
-        this._navigationState = history.state;
+        this._navigationState = injectNavigationState<NotesPageConfig>();
 
         this.frmPlay = this.fb.group({
             comments: [this._navigationState?.initialValue || '', []]
@@ -60,10 +61,13 @@ export class LogNotesPage implements AfterViewInit {
         const notes = this.frmPlay.value.comments;
         this.notesReturnService.setNotes(notes);
 
-        this.onBackClickHandler();
+        this.onBackHandler();
     }
 
-    protected onBackClickHandler() {
-        this.router.navigate([this._returnUrl], { replaceUrl: true });
+    protected onBackHandler() {
+        this.router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
     }
 }

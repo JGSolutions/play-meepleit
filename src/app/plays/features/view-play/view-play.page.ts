@@ -1,10 +1,11 @@
 import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
@@ -21,6 +22,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 
 @Component({
     selector: 'app-view-play',
@@ -30,7 +32,6 @@ import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/ex
     MatButtonModule,
     MatToolbarModule,
     MatIconModule,
-    RouterLink,
     ExpansionSelection,
     DatePicker,
     FieldButton,
@@ -45,6 +46,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _route = inject(ActivatedRoute);
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
+    private _returnUrl: string;
+    private _navigationState: NotesPageConfig | null = null;
 
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
@@ -56,6 +59,9 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     constructor() {
         this._titleService.setTitle('Play Session Details');
+
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '';
 
         effect(() => {
             const sessionPlay = this.$sessionPlay();
@@ -100,6 +106,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             state: {
                 initialValue: sessionPlay?.notes,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
@@ -112,9 +119,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             state: {
                 initialValue: sessionPlay?.faction,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
+    }
+
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], { replaceUrl: true });
     }
 
     protected addDateEvent(event: Date) {
