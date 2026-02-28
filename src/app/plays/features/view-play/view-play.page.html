@@ -1,8 +1,13 @@
 <mat-toolbar class="app-toolbar">
-    <a mat-icon-button
+    <!-- <a mat-icon-button
         [routerLink]="['/', 'game-profile', $sessionPlay()?.gameId]">
         <mat-icon>close</mat-icon>
-    </a>
+    </a> -->
+
+    <button mat-icon-button
+        (click)="onBackHandler()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
 
     <span>Session Details</span>
 </mat-toolbar>

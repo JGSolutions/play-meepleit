@@ -6,7 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
@@ -62,6 +62,7 @@ export class GameProfilePage implements OnDestroy {
     private _route = inject(ActivatedRoute);
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
+    private _router = inject(Router);
     public $scrollY = signal(0);
     private _mobileService = inject(MobileService);
 
@@ -419,5 +420,15 @@ export class GameProfilePage implements OnDestroy {
                 }
             });
         }
+    }
+
+    protected navGameDetails(playId: string, gameId: string) {
+        this._router.navigate(['/', 'view-play', playId, gameId], {
+            state: {
+                initialValue: 'test',
+                returnUrl: `/game-profile/${gameId}/${this.profile.uid}`,
+            },
+            replaceUrl: true
+        });
     }
 }
