@@ -10,8 +10,6 @@ import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from './notes.service';
 import { NotesPageConfig } from './notes.types';
-
-
 @Component({
     selector: 'app-log-notes',
     templateUrl: './log-notes.page.html',
