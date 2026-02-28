@@ -35,7 +35,7 @@ export class ProfileState {
 
         return Object.entries(mechanicCounts)
             .sort((a, b) => b[1] - a[1])
-            .slice(0, 10)
+            .slice(0, 7)
             .map(([name, max]) => ({ name, max }));
     }
 
@@ -54,7 +54,7 @@ export class ProfileState {
 
         return Object.entries(categoryCounts)
             .sort((a, b) => b[1] - a[1])
-            .slice(0, 10)
+            .slice(0, 7)
             .map(([name, max]) => ({ name, max }));
     }
 

@@ -32,6 +32,7 @@ import { Logo } from "../../../shared/ui/logo/logo";
 import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
+import { wrapLabel } from '../../../shared/utils/chart.utils';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -314,21 +315,7 @@ export class GameProfilePage implements OnDestroy {
                 axisName: {
                     color: '#eee',
                     fontSize: 12,
-                    formatter: (value: string) => {
-                        const words = value.split(' ');
-                        let result = '';
-                        let line = '';
-                        words.forEach((word) => {
-                            if ((line + word).length > 10) {
-                                result += line.trim() + '\n';
-                                line = word + ' ';
-                            } else {
-                                line += word + ' ';
-                            }
-                        });
-                        result += line.trim();
-                        return result;
-                    },
+                    formatter: (value: string) => wrapLabel(value),
                 },
                 splitLine: {
                     lineStyle: {

@@ -30,6 +30,7 @@ import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
 import { EChartsCoreOption } from 'echarts/core';
+import { wrapLabel } from '../../../shared/utils/chart.utils';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -110,7 +111,8 @@ export class ProfilePage {
                     max: maxCount
                 })),
                 axisName: {
-                    color: '#fff'
+                    color: '#fff',
+                    formatter: (value: string) => wrapLabel(value)
                 },
                 center: ['50%', '55%'],
                 radius: '65%',
@@ -170,15 +172,15 @@ export class ProfilePage {
         const maxCount = Math.max(...categoriesOverview.map(m => m.max));
 
         return {
-            title: {
-                text: 'Categories Overview'
-            },
             tooltip: {
                 trigger: 'item'
             },
             legend: {
                 data: ['Categories'],
-                top: '0'
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
             },
             radar: {
                 indicator: categoriesOverview.map(m => ({
@@ -186,7 +188,8 @@ export class ProfilePage {
                     max: maxCount
                 })),
                 axisName: {
-                    color: '#eee'
+                    color: '#eee',
+                    formatter: (value: string) => wrapLabel(value)
                 },
                 center: ['50%', '55%'],  // shift down slightly to make room for legend/title
                 radius: '65%',
