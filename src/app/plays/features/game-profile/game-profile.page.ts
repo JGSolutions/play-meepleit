@@ -306,7 +306,7 @@ export class GameProfilePage implements OnDestroy {
             radar: {
                 indicator: data.factions.map(name => ({
                     name: name || 'N/A',
-                    max: getNiceMax(maxCount, 4)
+                    max: getNiceMax(maxCount, 5)
                 })),
                 radius: '75%', // Increase radius to reduce padding
                 center: ['50%', '55%'], // Adjust center to use more space
