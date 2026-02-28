@@ -238,7 +238,7 @@ export class GameProfileState {
                 playerCount: play.playerCount,
                 scoringType: play.scoringType,
                 faction: play.faction ?? undefined,
-                expansions: play.expansionIds?.map(id => gameExpansionsApi[id].name) || []
+                expansions: play.expansionIds?.map(id => gameExpansionsApi[id]?.name).filter((name): name is string => !!name) || []
             }
         }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
     }
