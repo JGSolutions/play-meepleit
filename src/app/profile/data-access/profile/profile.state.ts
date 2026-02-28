@@ -99,6 +99,20 @@ export class ProfileState {
         return Math.round((_sumBy(sessionPlays, e => e.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
     }
 
+    @Selector([ProfileState.selectors.sessionPlays])
+    static expansionPlays(sessionPlays: ILogPlay[] | undefined): ILogPlay[] {
+        return sessionPlays?.filter(play => (play.expansionIds?.length ?? 0) > 0) || [];
+    }
+
+    @Selector([ProfileState.selectors.sessionPlays, ProfileState.expansionPlays])
+    static expansionPlaysStats(sessionPlays: ILogPlay[] | undefined, expansionPlays: ILogPlay[]): { percentage: number; count: number; total: number } {
+        const total = sessionPlays?.length || 0;
+        const count = expansionPlays.length;
+        const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        return { percentage, count, total };
+    }
+
     @Selector([
         ProfileState.selectors.dateFilter,
         ProfileState.selectors.month

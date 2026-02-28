@@ -63,28 +63,35 @@
         <!-- Stat cards-->
         <div class="container-fluid px-0">
             <div class="row gx-0 gy-2">
-                <div class="col-6 col-md-3 gx-2">
+                <div class="col-6 col-md-4 col-lg-2 gx-2">
                     <app-stat-card [value]="$totalPlaysByFilter()"
                         [caption2]="''"
                         [caption]="'Plays'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2">
+                <div class="col-6 col-md-4 col-lg-2 gx-2">
                     <app-stat-card [caption]="'Unique games'"
                         [value]="$groupedSessionPlays()?.length || 0"
                         [caption2]="''">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2">
+                <div class="col-6 col-md-4 col-lg-2 gx-2">
                     <app-stat-card [caption2]="'%'"
                         [value]="$winningRate()"
                         [caption]="'Win rate'">
                     </app-stat-card>
                 </div>
 
-                <div class="col-6 col-md-3 gx-2">
+                <div class="col-6 col-md-4 col-lg-2 gx-2">
+                    <app-stat-card [caption2]="'%'"
+                        [value]="$expansionPlaysStats().percentage"
+                        [caption]="'Expansion Rate'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2 gx-2">
                     <app-stat-card [value]="$hIndex()"
                         [caption2]="''"
                         [caption]="'H-Index'">
@@ -131,6 +138,20 @@
                     <section class="charts-container">
                         <div echarts
                             [options]="$radarCategories()"
+                            [autoResize]="true">
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expansion Stats Bar Chart -->
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
+                <div class="col-12 gx-2">
+                    <section class="charts-container">
+                        <div echarts
+                            [options]="$barExpansionStats()"
                             [autoResize]="true">
                         </div>
                     </section>

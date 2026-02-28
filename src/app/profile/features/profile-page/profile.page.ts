@@ -62,8 +62,8 @@ export class ProfilePage {
     private _dialog = inject(MatDialog);
 
     private _authUser$ = this._store.select(UserState.profile);
-    public $userLoggedIn = this._store.selectSignal(UserState.userState);
     private _$authUser = this._store.selectSignal(UserState.profile);
+    public $userLoggedIn = this._store.selectSignal(UserState.userState);
     private _startEndDatesFilter$ = this._store.select(ProfileState.startEndDatesFilter);
     private _mechanicsOverview$ = this._store.selectSignal(ProfileState.mechanicsOverview);
     private _categoriesOverview$ = this._store.selectSignal(ProfileState.categoriesOverview);
@@ -75,6 +75,7 @@ export class ProfilePage {
     public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
     public $groupedSessionPlays = this._store.selectSignal(ProfileState.groupedSessionPlays);
     public $winningRate = this._store.selectSignal(ProfileState.winningRate);
+    public $expansionPlaysStats = this._store.selectSignal(ProfileState.expansionPlaysStats);
     public $hIndex = this._store.selectSignal(ProfileState.hIndex);
 
     protected userProfile: IProfile;
@@ -239,6 +240,67 @@ export class ProfilePage {
         };
     });
 
+    protected $barExpansionStats: Signal<EChartsCoreOption> = computed(() => {
+        const stats = this.$expansionPlaysStats();
+
+        if (!stats || stats.total === 0) {
+            return {};
+        }
+
+        return {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' }
+            },
+            legend: {
+                data: ['Base vs Expansions'],
+                top: '0',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '3%',
+                top: '40',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'value',
+                axisLabel: { color: '#fff' },
+                splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } }
+            },
+            yAxis: {
+                type: 'category',
+                data: ['Expansions', 'Base Only'],
+                axisLabel: { color: '#fff' }
+            },
+            series: [
+                {
+                    name: 'Plays',
+                    type: 'bar',
+                    barWidth: '60%',
+                    data: [
+                        {
+                            value: stats.count,
+                            itemStyle: { color: '#c00100' }
+                        },
+                        {
+                            value: stats.total - stats.count,
+                            itemStyle: { color: 'rgba(255, 255, 255, 0.3)' }
+                        }
+                    ],
+                    label: {
+                        show: true,
+                        position: 'right',
+                        color: '#fff'
+                    }
+                }
+            ]
+        };
+    });
+
     constructor() {
         this.userProfile = this._route.snapshot.data['profile'];
 
@@ -274,12 +336,6 @@ export class ProfilePage {
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
             ]);
         });
-
-        // this._mechanicsOverview$.pipe(
-        //     takeUntilDestroyed(this._destroyRef)
-        // ).subscribe((mechanicsOverview) => {
-        //     console.log(mechanicsOverview);
-        // });
     }
 
     protected openDateFilterDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
