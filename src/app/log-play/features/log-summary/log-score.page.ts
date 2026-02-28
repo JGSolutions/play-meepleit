@@ -100,8 +100,7 @@ export class LogScorePage implements OnInit {
                 initialValue: this.$selectedLogPlay()?.notes,
                 returnUrl: '/log-play/summary',
                 previousReturnUrl: this._navigationState?.returnUrl,
-            },
-            replaceUrl: true
+            }
         });
     }
 

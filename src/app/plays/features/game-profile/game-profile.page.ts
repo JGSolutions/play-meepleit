@@ -435,8 +435,7 @@ export class GameProfilePage implements OnDestroy {
                 initialValue: 'test',
                 returnUrl: `/game-profile/${gameId}/${this.profile.uid}`,
                 previousReturnUrl: this._navigationState?.returnUrl,
-            },
-            replaceUrl: true
+            }
         });
     }
 
