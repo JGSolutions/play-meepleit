@@ -262,8 +262,8 @@ export class ProfilePage {
             grid: {
                 left: '3%',
                 right: '4%',
-                bottom: '3%',
-                top: '40',
+                bottom: '20%',
+                top: '60',
                 containLabel: true
             },
             xAxis: {
@@ -278,9 +278,9 @@ export class ProfilePage {
             },
             series: [
                 {
-                    name: 'Plays',
+                    name: 'Base vs Expansions',
                     type: 'bar',
-                    barWidth: '60%',
+                    barWidth: '20%',
                     data: [
                         {
                             value: stats.count,
