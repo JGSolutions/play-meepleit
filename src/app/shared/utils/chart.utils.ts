@@ -13,3 +13,7 @@ export const wrapLabel = (value: string, maxLength = 10): string => {
     result += line.trim();
     return result;
 };
+export const getNiceMax = (value: number, splitNumber: number): number => {
+    if (value === 0) return splitNumber;
+    return Math.ceil(value / splitNumber) * splitNumber;
+};

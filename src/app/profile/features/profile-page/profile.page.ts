@@ -30,7 +30,7 @@ import { LineChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
 import { EChartsCoreOption } from 'echarts/core';
-import { wrapLabel } from '../../../shared/utils/chart.utils';
+import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -108,7 +108,7 @@ export class ProfilePage {
             radar: {
                 indicator: mechanicsOverview.map(m => ({
                     name: m.name,
-                    max: maxCount
+                    max: getNiceMax(maxCount, 4)
                 })),
                 axisName: {
                     color: '#fff',
@@ -185,7 +185,7 @@ export class ProfilePage {
             radar: {
                 indicator: categoriesOverview.map(m => ({
                     name: m.name,
-                    max: maxCount
+                    max: getNiceMax(maxCount, 4)
                 })),
                 axisName: {
                     color: '#eee',

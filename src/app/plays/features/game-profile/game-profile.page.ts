@@ -32,7 +32,7 @@ import { Logo } from "../../../shared/ui/logo/logo";
 import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
-import { wrapLabel } from '../../../shared/utils/chart.utils';
+import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -306,7 +306,7 @@ export class GameProfilePage implements OnDestroy {
             radar: {
                 indicator: data.factions.map(name => ({
                     name: name || 'N/A',
-                    max: Math.max(maxCount + 2, 5) // Ensure at least a range of 5 for splitNumber 5
+                    max: getNiceMax(maxCount, 4)
                 })),
                 radius: '75%', // Increase radius to reduce padding
                 center: ['50%', '55%'], // Adjust center to use more space
