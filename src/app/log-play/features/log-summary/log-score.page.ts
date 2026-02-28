@@ -1,4 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -36,7 +38,9 @@ export class LogScorePage implements OnInit {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
-    private notesReturnService = inject(NotesReturnService);
+    private _notesReturnService = inject(NotesReturnService);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     public outcome = IOutcome;
     public scoringType = IScoringType;
@@ -49,10 +53,12 @@ export class LogScorePage implements OnInit {
 
     constructor() {
         this._titleService.setTitle('Log Play Session');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/plays';
     }
 
     ngOnInit(): void {
-        const notes = this.notesReturnService.getNotes();
+        const notes = this._notesReturnService.getNotes();
 
         // if (notes !== null) {
         this._store.dispatch([
@@ -82,7 +88,10 @@ export class LogScorePage implements OnInit {
     }
 
     protected onBackClickHandler() {
-        window.history.back();
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
     }
 
     protected navigateToNotes() {
@@ -90,6 +99,7 @@ export class LogScorePage implements OnInit {
             state: {
                 initialValue: this.$selectedLogPlay()?.notes,
                 returnUrl: '/log-play/summary',
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });

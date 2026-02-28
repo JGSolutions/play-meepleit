@@ -58,7 +58,7 @@ export class NavigationService {
                 this._router.navigate([url]);
             }
         } else {
-            this._router.navigate(defaultUrl ? [`/${defaultUrl}`] : ['/home']);
+            this._router.navigate(defaultUrl ? [`/${defaultUrl}`] : ['/plays']);
         }
     }
 }

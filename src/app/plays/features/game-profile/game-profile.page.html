@@ -3,10 +3,10 @@
         [style.opacity]="$toolbarOpacity()"></div>
     <div class="toolbar-content">
         @if ($authUser() !== null) {
-        <a mat-icon-button
-            [routerLink]="['/']">
+        <button mat-icon-button
+            (click)="onBackHandler()">
             <mat-icon>arrow_back</mat-icon>
-        </a>
+        </button>
         }
 
         @if ($authUser() === null) {

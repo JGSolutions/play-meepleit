@@ -1,4 +1,6 @@
 import { Component, computed, DestroyRef, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -65,6 +67,8 @@ export class GameProfilePage implements OnDestroy {
     private _router = inject(Router);
     public $scrollY = signal(0);
     private _mobileService = inject(MobileService);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     @HostListener('window:scroll')
     onScroll() {
@@ -374,6 +378,9 @@ export class GameProfilePage implements OnDestroy {
     });
 
     constructor() {
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/plays';
+
         effect(() => {
             this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
         });
@@ -427,8 +434,18 @@ export class GameProfilePage implements OnDestroy {
             state: {
                 initialValue: 'test',
                 returnUrl: `/game-profile/${gameId}/${this.profile.uid}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
     }
+
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
+    }
 }
+
+

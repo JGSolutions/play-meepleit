@@ -1,4 +1,5 @@
 import { Component, inject, effect, DestroyRef } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -56,7 +57,7 @@ export class FactionsPage {
     private _navigationState: NotesPageConfig | null = null;
 
     constructor() {
-        this._navigationState = history.state;
+        this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
 
         effect(() => {
@@ -80,7 +81,10 @@ export class FactionsPage {
     }
 
     protected onBackHandler() {
-        this.router.navigate([this._returnUrl], { replaceUrl: true });
+        this.router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
     }
 
     protected handleAddNewFaction(gameId: string, gameName: string) {
@@ -99,7 +103,10 @@ export class FactionsPage {
         )).pipe(
             takeUntilDestroyed(this._destroyRef)
         ).subscribe(() => {
-            this.router.navigate([this._returnUrl], { replaceUrl: true });
+            this.router.navigate([this._returnUrl], {
+                state: { returnUrl: this._navigationState?.previousReturnUrl },
+                replaceUrl: true
+            });
         });
     }
 

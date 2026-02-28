@@ -1,4 +1,5 @@
 import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
@@ -59,11 +60,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     constructor() {
         this._titleService.setTitle('Play Session Details');
 
-        const navigation = this._router.currentNavigation() as { extras?: { state?: NotesPageConfig } } | null;
-        if (navigation?.extras?.state) {
-            this._navigationState = navigation.extras.state;
-        }
-
+        this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
 
         effect(() => {
@@ -109,6 +106,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             state: {
                 initialValue: sessionPlay?.notes,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
@@ -121,6 +119,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             state: {
                 initialValue: sessionPlay?.faction,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
