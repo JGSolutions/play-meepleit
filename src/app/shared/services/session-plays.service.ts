@@ -7,8 +7,23 @@ export class SessionPlaysService {
     private firestore = inject(Firestore);
     private _firestorePath = 'sessionPlays';
 
-    async addLogPlay(data: ILogPlay): Promise<DocumentReference<DocumentData, DocumentData>> {
+    async addLogPlay(data: Partial<ILogPlay>): Promise<DocumentReference<DocumentData, DocumentData>> {
         return addDoc(collection(this.firestore, this._firestorePath), data);
+    }
+
+    async fetchSessionPlayDraft(): Promise<ILogPlay | undefined> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const q = query(ref, where('isDraft', '==', true), limit(1));
+
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) return undefined;
+
+        const doc = snapshot.docs[0];
+        return {
+            id: doc.id,
+            ...doc.data()
+        } as ILogPlay;
     }
 
     async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {

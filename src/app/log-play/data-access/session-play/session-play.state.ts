@@ -4,7 +4,7 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
-    SetSelectedGame,
+    StartDraftSessionPlay,
     SetSelectedExpansion,
     SetSelectFaction,
     SetSelectedScenario,
@@ -28,7 +28,7 @@ import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-g
 import { patch, removeItem } from '@ngxs/store/operators';
 import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { ILogPlay } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
@@ -41,7 +41,7 @@ import { IExpansion } from '../../../shared/data-access/expansion/expansion.type
 @Injectable()
 export class SessionPlayState {
     private _boardGameService = inject(BoardGameService);
-    private _logPlayService = inject(SessionPlaysService);
+    private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
@@ -234,28 +234,32 @@ export class SessionPlayState {
         });
     }
 
-    @Action(SetSelectedGame)
+    @Action(StartDraftSessionPlay)
     async setSelectedGame(
         { setState }: StateContext<SessionPlayStateModel>,
-        { gameId, uid }: SetSelectedGame,
+        { gameId, uid }: StartDraftSessionPlay,
     ) {
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
 
+        const selectedLogPlay: Partial<ILogPlay> = {
+            gameId,
+            gameName: gameDetails[0].gameName,
+            gameImage: gameDetails[0].gameImage,
+            categories: gameDetails[0].categories,
+            mechanics: gameDetails[0].mechanics,
+            yearPublished: gameDetails[0].yearPublished,
+            designer: gameDetails[0].designer,
+            publisher: gameDetails[0].publisher,
+            // loggedDate: Timestamp.now(),
+            uid,
+            isDraft: true,
+        };
+
+        await this._sessionPlayService.addLogPlay(selectedLogPlay);
+
         return setState(
             patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    gameId,
-                    gameName: gameDetails[0].gameName,
-                    gameImage: gameDetails[0].gameImage,
-                    categories: gameDetails[0].categories,
-                    mechanics: gameDetails[0].mechanics,
-                    yearPublished: gameDetails[0].yearPublished,
-                    designer: gameDetails[0].designer,
-                    publisher: gameDetails[0].publisher,
-                    loggedDate: Timestamp.now(),
-                    outcome: IOutcome.WIN,
-                    uid
-                }),
+                selectedLogPlay: patch(selectedLogPlay),
             }),
         );
     }
@@ -365,7 +369,7 @@ export class SessionPlayState {
             }),
         );
 
-        return this._logPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
+        return this._sessionPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
     }
 
     @Action(SetScoreType)
@@ -381,7 +385,7 @@ export class SessionPlayState {
 
     @Action(FetchedRecentPlayedGames)
     async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
-        const data = await this._logPlayService.fetchRecentPlays(uid, limit);
+        const data = await this._sessionPlayService.fetchRecentPlays(uid, limit);
 
         const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
             const existing = acc.find(item => item.game === d.gameName);
@@ -410,7 +414,7 @@ export class SessionPlayState {
 
     @Action(FetchPersonalBestScoreForGame)
     async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
-        const data = await this._logPlayService.getHighestScoreForGameByUser(gameId, uid);
+        const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
 
         return setState(
             patch<SessionPlayStateModel>({
@@ -462,7 +466,7 @@ export class SessionPlayState {
 
     @Action(FetchPlay)
     async fetchPlay(ctx: StateContext<SessionPlayStateModel>, { id }: FetchPlay) {
-        const play = await this._logPlayService.getSessionPlayForId(id);
+        const play = await this._sessionPlayService.getSessionPlayForId(id);
 
         return ctx.patchState({
             selectedLogPlay: play,
@@ -471,7 +475,7 @@ export class SessionPlayState {
 
     @Action(SetSessionPlayByProperty)
     async setSessionPlayByProperty(ctx: StateContext<SessionPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
-        await this._logPlayService.updateSessionPlay(id, {
+        await this._sessionPlayService.updateSessionPlay(id, {
             [property]: value
         });
 

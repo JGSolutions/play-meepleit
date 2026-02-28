@@ -19,8 +19,8 @@ export class SearchGame {
     constructor(public query: string | null) {}
 }
 
-export class SetSelectedGame {
-    static readonly type = '[LogPlay] SetSelectedGame';
+export class StartDraftSessionPlay {
+    static readonly type = '[SessionPlay] StartDraftSessionPlay';
     constructor(
         public gameId: string,
         public uid: string

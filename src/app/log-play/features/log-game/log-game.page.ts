@@ -10,7 +10,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
+import { FetchedRecentPlayedGames, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -81,7 +81,7 @@ export class LogGamePage {
 
         this._store.dispatch([
             new RemoveSelectedGame(),
-            new SetSelectedGame(gameId, this._$authUser()?.uid as string),
+            new StartDraftSessionPlay(gameId, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(gameId),
             new FetchVariants(gameId)
         ]).subscribe(() => {
