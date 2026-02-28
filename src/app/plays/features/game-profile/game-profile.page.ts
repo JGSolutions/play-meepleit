@@ -302,13 +302,6 @@ export class GameProfilePage implements OnDestroy {
         const maxCount = counts.length > 0 ? Math.max(...counts) : 0;
 
         return {
-            legend: {
-                data: ['Play Count'],
-                top: '0',
-                textStyle: {
-                    color: '#ffffff'
-                }
-            },
             radar: {
                 indicator: data.factions.map(name => ({
                     name: name || 'N/A',
@@ -320,7 +313,22 @@ export class GameProfilePage implements OnDestroy {
                 splitNumber: 5,
                 axisName: {
                     color: '#eee',
-                    fontSize: 12
+                    fontSize: 12,
+                    formatter: (value: string) => {
+                        const words = value.split(' ');
+                        let result = '';
+                        let line = '';
+                        words.forEach((word) => {
+                            if ((line + word).length > 10) {
+                                result += line.trim() + '\n';
+                                line = word + ' ';
+                            } else {
+                                line += word + ' ';
+                            }
+                        });
+                        result += line.trim();
+                        return result;
+                    },
                 },
                 splitLine: {
                     lineStyle: {
@@ -341,7 +349,7 @@ export class GameProfilePage implements OnDestroy {
             },
             series: [
                 {
-                    name: 'Play Count',
+                    // name: 'Factions Played With',
                     type: 'radar',
                     data: [
                         {
