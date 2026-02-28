@@ -1,11 +1,17 @@
-<section class="game-header-hero">
+<section class="game-header-hero"
+    [class.is-loading]="$loading()">
     <div class="hero-background"
         [style.background-image]="'url(\'' + gameImage() + '\')'">
     </div>
     <div class="hero-content">
+        @if (gameImage()) {
         <img [src]="gameImage()"
             [alt]="gameName()"
+            (load)="onImageLoad()"
             class="game-avatar">
+        } @else {
+        <div class="game-avatar skeleton"></div>
+        }
         <div>
             <p class="game-title">{{ gameName() }}</p>
             <p class="first-play">First play: {{ firstPlayed()?.toDate() | date }}</p>

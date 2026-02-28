@@ -1,11 +1,23 @@
-import { DatePipe } from '@angular/common';
+import {
+    DatePipe
+}
+
+from '@angular/common';
+
 import {
     Component,
-    input
+    effect,
+    input,
+    signal
 }
 
 from '@angular/core';
-import { Timestamp } from '@angular/fire/firestore';
+
+import {
+    Timestamp
+}
+
+from '@angular/fire/firestore';
 
 @Component( {
         selector: 'app-section-hero',
@@ -15,7 +27,23 @@ import { Timestamp } from '@angular/fire/firestore';
     }
 
 ) export class SectionHero {
-    gameImage = input<string>();
-    gameName = input<string>();
-    firstPlayed = input<Timestamp>();
+    gameImage=input<string>();
+    gameName=input<string>();
+    firstPlayed=input<Timestamp>();
+
+    $loading=signal(true);
+
+    constructor() {
+        effect(()=> {
+                // Reset loading state when the image URL changes
+                this.gameImage();
+                this.$loading.set(true);
+            }
+
+        );
+    }
+
+    onImageLoad() {
+        this.$loading.set(false);
+    }
 }
