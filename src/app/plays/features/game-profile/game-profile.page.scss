@@ -81,13 +81,15 @@
     pointer-events: none;
 }
 
-.profile-user {
+a.profile-user {
     width: fit-content;
     max-width: 100%;
     height: 55px;
     display: flex;
     padding: 0 24px 0 5px;
     align-items: center;
+    text-decoration: none;
+    color: inherit;
     gap: 12px;
     background-color: var(--mat-sys-surface-container-low);
     border-radius: 30px 30px 30px 30px;

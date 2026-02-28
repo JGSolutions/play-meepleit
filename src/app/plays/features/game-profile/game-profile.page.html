@@ -36,7 +36,8 @@
     style="display: flex; flex-direction: column; gap: 16px;">
 
     @if ($authUser() === null) {
-    <div class="profile-user">
+    <a class="profile-user"
+        [routerLink]="['/profile', profile.uid]">
         <img [src]="profile.photoURL"
             alt="user avatar">
 
@@ -47,7 +48,7 @@
                     <span style="font: var(--mat-sys-body-large)"> total plays</span> -->
             </div>
         </div>
-    </div>
+    </a>
     }
 
     <!-- Stat cards-->
