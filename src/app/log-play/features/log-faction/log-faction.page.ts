@@ -1,4 +1,6 @@
 import { Component, computed, inject, Signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
@@ -26,6 +28,8 @@ export class LogFactionPage {
     private _router = inject(Router);
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     protected $gameFeatureDetails = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
@@ -55,12 +59,21 @@ export class LogFactionPage {
 
     constructor() {
         this._titleService.setTitle('Select Faction');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
     }
 
     protected onItemClickHandler(name: string) {
         this._store.dispatch(new SetSelectFaction(name)).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
             this._navigateToStep(resolvedStep);
+        });
+    }
+
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
         });
     }
 
@@ -86,12 +99,17 @@ export class LogFactionPage {
     }
 
     private _navigateToStep(step: PlayFlowStep) {
+        const state = {
+            returnUrl: '/log-play/faction',
+            previousReturnUrl: this._navigationState?.returnUrl
+        };
+
         switch (step) {
             case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario']);
+                this._router.navigate(['/', 'log-play', 'scenario'], { state });
                 break;
             default:
-                this._router.navigate(['/', 'log-play', 'summary']);
+                this._router.navigate(['/', 'log-play', 'summary'], { state });
         }
     }
 

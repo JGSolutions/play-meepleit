@@ -1,4 +1,6 @@
 import { Component, computed, inject, Signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon';
@@ -8,7 +10,7 @@ import { SessionPlayState } from '../../data-access/session-play/session-play.st
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
 import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
@@ -23,7 +25,6 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
     MatIconModule,
     GameItem,
     MatToolbarModule,
-    RouterLink,
     MatChipsModule
 ]
 })
@@ -32,6 +33,8 @@ export class LogExpansionPage {
     private _router = inject(Router);
     private _titleService = inject(Title);
     private _dialog = inject(MatDialog);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
@@ -58,6 +61,8 @@ export class LogExpansionPage {
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
     }
 
     protected handleSkip(): void {
@@ -85,6 +90,13 @@ export class LogExpansionPage {
         });
     }
 
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
+    }
+
     private _resolveNextStep(factions: string[], scenarios: string[]) {
         if (factions.length > 0) {
             return 'faction';
@@ -98,15 +110,20 @@ export class LogExpansionPage {
     }
 
     private _navigateToStep(step: PlayFlowStep) {
+        const state = {
+            returnUrl: '/log-play/expansion',
+            previousReturnUrl: this._navigationState?.returnUrl
+        };
+
         switch (step) {
             case 'faction':
-                this._router.navigate(['/', 'log-play', 'faction']);
+                this._router.navigate(['/', 'log-play', 'faction'], { state });
                 break;
             case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario']);
+                this._router.navigate(['/', 'log-play', 'scenario'], { state });
                 break;
             default:
-                this._router.navigate(['/', 'log-play', 'summary']);
+                this._router.navigate(['/', 'log-play', 'summary'], { state });
         }
     }
 

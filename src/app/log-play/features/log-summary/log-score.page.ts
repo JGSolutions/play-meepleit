@@ -87,7 +87,7 @@ export class LogScorePage implements OnInit {
         this._store.dispatch(new SetSelectedDate(event as Date));
     }
 
-    protected onBackClickHandler() {
+    protected onBackHandler() {
         this._router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
             replaceUrl: true

@@ -1,8 +1,8 @@
 <mat-toolbar class="app-toolbar">
-    <a mat-icon-button
-        [routerLink]="['/', 'log-play', 'search']">
+    <button mat-icon-button
+        (click)="onBackHandler()">
         <mat-icon>arrow_back</mat-icon>
-    </a>
+    </button>
 
     <span>Expansions</span>
     <span class="toolbar-spacer"></span>

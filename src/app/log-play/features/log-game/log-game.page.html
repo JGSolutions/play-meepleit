@@ -1,9 +1,8 @@
 <mat-toolbar class="app-toolbar">
-    <a mat-icon-button
-        [routerLink]="['/', 'plays']"
-        (click)="resetLogPlayState()">
+    <button mat-icon-button
+        (click)="onBackHandler()">
         <mat-icon>close</mat-icon>
-    </a>
+    </button>
 
     <span>Select Game</span>
 </mat-toolbar>

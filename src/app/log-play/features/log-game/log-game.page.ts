@@ -1,9 +1,11 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
@@ -16,25 +18,25 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { DatePipe } from '@angular/common';
-import { MatChipsModule} from '@angular/material/chips';
+import { MatChipsModule } from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
+
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
     styleUrls: ['./log-game.page.scss'],
     imports: [
-    MatButtonModule,
-    ReactiveFormsModule,
-    MatToolbarModule,
-    MatIcon,
-    GameItem,
-    RouterLink,
-    DatePipe,
-    MatChipsModule
-],
+        MatButtonModule,
+        ReactiveFormsModule,
+        MatToolbarModule,
+        MatIcon,
+        GameItem,
+        DatePipe,
+        MatChipsModule
+    ],
 })
 export class LogGamePage {
     private _titleService = inject(Title);
@@ -42,6 +44,8 @@ export class LogGamePage {
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
 
     readonly templateKeywords = signal(['Terraforming Mars']);
 
@@ -60,6 +64,8 @@ export class LogGamePage {
 
     constructor() {
         this._titleService.setTitle('Select Game');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/plays';
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
 
         this.searchControl.valueChanges.pipe(
@@ -84,6 +90,14 @@ export class LogGamePage {
             }
 
             this._setupFlowListener(gameId);
+        });
+    }
+
+    protected onBackHandler() {
+        this.resetLogPlayState();
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
         });
     }
 
@@ -118,18 +132,23 @@ export class LogGamePage {
     }
 
     private _navigateToStep(step: PlayFlowStep): void {
+        const state = {
+            returnUrl: '/log-play/search',
+            previousReturnUrl: this._navigationState?.returnUrl
+        };
+
         switch (step) {
             case 'expansion':
-                this._router.navigate(['/', 'log-play', 'expansion']);
+                this._router.navigate(['/', 'log-play', 'expansion'], { state });
                 break;
             case 'faction':
-                this._router.navigate(['/', 'log-play', 'faction']);
+                this._router.navigate(['/', 'log-play', 'faction'], { state });
                 break;
             case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario']);
+                this._router.navigate(['/', 'log-play', 'scenario'], { state });
                 break;
             default:
-                this._router.navigate(['/', 'log-play', 'summary']);
+                this._router.navigate(['/', 'log-play', 'summary'], { state });
         }
     }
 

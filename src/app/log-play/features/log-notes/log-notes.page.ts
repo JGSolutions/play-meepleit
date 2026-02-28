@@ -61,10 +61,10 @@ export class LogNotesPage implements AfterViewInit {
         const notes = this.frmPlay.value.comments;
         this.notesReturnService.setNotes(notes);
 
-        this.onBackClickHandler();
+        this.onBackHandler();
     }
 
-    protected onBackClickHandler() {
+    protected onBackHandler() {
         this.router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
             replaceUrl: true
