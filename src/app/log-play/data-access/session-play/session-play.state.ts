@@ -243,14 +243,14 @@ export class SessionPlayState {
     @Action(FetchSessionPlayDraft)
     async fetchSessionPlayDraft(ctx: StateContext<SessionPlayStateModel>, { uid }: FetchSessionPlayDraft) {
         const sessionPlayDraft = await this._sessionPlayService.fetchSessionPlayDraft(uid);
-
+        await this._sessionPlayService.migrateLegacyDraftStatus();
         return ctx.patchState({
             selectedLogPlay: sessionPlayDraft,
         });
     }
 
     @Action(StartDraftSessionPlay)
-    async setSelectedGame(
+    async startDraftSessionPlay(
         { setState }: StateContext<SessionPlayStateModel>,
         { gameId, uid }: StartDraftSessionPlay,
     ) {

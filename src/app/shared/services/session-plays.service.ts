@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, writeBatch } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -45,6 +45,7 @@ export class SessionPlaysService {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
+            where('isDraft', '==', false),
             orderBy('loggedDate', 'desc'),
             limit(limitNumber)
         );
@@ -61,7 +62,10 @@ export class SessionPlaysService {
 
     async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref, where('uid', '==', uid));
+        const q = query(ref,
+            where('uid', '==', uid),
+            where('isDraft', '==', false)
+        );
 
         const snapshot = await getDocs(q);
 
@@ -138,5 +142,28 @@ export class SessionPlaysService {
             id: doc.id,
             ...doc.data()
         } as ILogPlay;
+    }
+
+    /**
+     * Migration utility to backfill isDraft: false for legacy documents.
+     */
+    async migrateLegacyDraftStatus(): Promise<void> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const snapshot = await getDocs(ref);
+        const batch = writeBatch(this.firestore);
+        let count = 0;
+
+        snapshot.docs.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data['isDraft'] === undefined) {
+                batch.update(docSnap.ref, { isDraft: false });
+                count++;
+            }
+        });
+
+        if (count > 0) {
+            await batch.commit();
+            console.log(`Migrated ${count} legacy documents.`);
+        }
     }
 }
