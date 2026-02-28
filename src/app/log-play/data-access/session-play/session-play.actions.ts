@@ -26,6 +26,12 @@ export class StartDraftSessionPlay {
         public uid: string
     ) {}
 }
+export class FetchSessionPlayDraft {
+    static readonly type = '[SessionPlay] FetchSessionPlayDraft';
+    constructor(
+        public uid: string
+    ) {}
+}
 
 export class RemoveSelectedGame {
     static readonly type = '[LogPlay] RemoveSelectedGame';

@@ -14,6 +14,9 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
+import { FetchSessionPlayDraft } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-list-plays',
@@ -28,7 +31,8 @@ import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.compon
     Logo,
     CollapsibleToolbarDirective,
     OverlayTriggerDirective,
-    UserMenuComponent
+    UserMenuComponent,
+    AsyncPipe
 ],
 })
 export class ListPlaysPage {
@@ -37,12 +41,15 @@ export class ListPlaysPage {
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
+    public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
     public $authUser = this._store.selectSignal(UserState.userState);
-
 
     constructor() {
         this._titleService.setTitle('Plays');
-        this._store.dispatch(new FetchPlays(this.$authUser()?.uid as string));
+        this._store.dispatch([
+            new FetchPlays(this.$authUser()?.uid as string),
+            new FetchSessionPlayDraft(this.$authUser()?.uid as string)
+        ]);
     }
 
     protected onItemClickHandler(id: string) {

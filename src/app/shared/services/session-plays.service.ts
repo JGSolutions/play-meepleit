@@ -11,9 +11,12 @@ export class SessionPlaysService {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
-    async fetchSessionPlayDraft(): Promise<ILogPlay | undefined> {
+    async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref, where('isDraft', '==', true), limit(1));
+        const q = query(ref,
+            where('isDraft', '==', true),
+            where('uid', '==', uid),
+            limit(1));
 
         const snapshot = await getDocs(q);
 

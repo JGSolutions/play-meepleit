@@ -21,7 +21,8 @@ import {
     SetSessionPlayByProperty,
     FetchPlay,
     SetScoreType,
-    FetchPersonalBestScoreForGame
+    FetchPersonalBestScoreForGame,
+    FetchSessionPlayDraft
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
@@ -74,6 +75,11 @@ export class SessionPlayState {
         selectedLogPlay: Partial<ILogPlay> | undefined
     ): IExpansion[] | undefined {
         return expansionsByGameId[selectedLogPlay?.gameId || ''] || undefined;
+    }
+
+    @Selector([SessionPlayState.selectors.selectedLogPlay])
+    static hasDraftSessionPlay(selectedLogPlay: Partial<ILogPlay> | undefined): boolean {
+        return selectedLogPlay?.isDraft || false;
     }
 
     @Selector([
@@ -231,6 +237,15 @@ export class SessionPlayState {
 
         return ctx.patchState({
             searchedGameResults,
+        });
+    }
+
+    @Action(FetchSessionPlayDraft)
+    async fetchSessionPlayDraft(ctx: StateContext<SessionPlayStateModel>, { uid }: FetchSessionPlayDraft) {
+        const sessionPlayDraft = await this._sessionPlayService.fetchSessionPlayDraft(uid);
+
+        return ctx.patchState({
+            selectedLogPlay: sessionPlayDraft,
         });
     }
 

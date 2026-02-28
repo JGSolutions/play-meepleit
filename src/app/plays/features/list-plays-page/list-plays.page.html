@@ -44,10 +44,16 @@
     </ul>
 </div>
 
+@if(hasDraftSessionPlay$ | async) {
+<button mat-fab
+    [routerLink]="['/log-play', 'search']"
+    class="add-new-button">
+    <mat-icon>drafts</mat-icon>
+</button>
+} @else {
 <a matFab
-    extended
     [routerLink]="['/log-play', 'search']"
     class="add-new-button">
     <mat-icon>play_arrow</mat-icon>
-    New Play
 </a>
+}
