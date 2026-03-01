@@ -45,15 +45,6 @@ export class SetSelectedScenario {
     constructor(public name: string) {}
 }
 
-export class SetSelectedDate {
-    static readonly type = '[LogPlay] SetSelectedDate';
-    constructor(public date: Date) {}
-}
-
-export class SetNotes {
-    static readonly type = '[LogPlay] SetNotes';
-    constructor(public notes: string) {}
-}
 export class FetchedRecentPlayedGames {
     static readonly type = '[LogPlay] FetchedRecentPlayedGames';
     constructor(public uid: string, public limit?: number) {}

@@ -8,12 +8,10 @@ import {
     SetSelectedScenario,
     LogPlay,
     ResetLogPlayState,
-    SetSelectedDate,
     FetchedRecentPlayedGames,
     ResetSearchResults,
     RemoveSelectedGame,
     RemoveSelectedExpansion,
-    SetNotes,
     SetSessionPlayByProperty,
     FetchPlay,
     FetchPersonalBestScoreForGame,
@@ -22,7 +20,6 @@ import {
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
-import { Timestamp } from '@angular/fire/firestore';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
@@ -303,34 +300,6 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     scenario: name,
-                }),
-            }),
-        );
-    }
-
-    @Action(SetSelectedDate)
-    setSelectedDate(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { date }: SetSelectedDate,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    loggedDate: Timestamp.fromDate(date),
-                }),
-            }),
-        );
-    }
-
-    @Action(SetNotes)
-    setNotes(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { notes }: SetNotes,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    notes,
                 }),
             }),
         );

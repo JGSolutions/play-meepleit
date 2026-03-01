@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -61,7 +62,7 @@ export class LogScorePage implements OnInit {
 
         // if (notes !== null) {
         this._store.dispatch([
-            new SetNotes(notes?.notes ?? ''),
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', notes?.notes ?? '', 'notes'),
             new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', this.$selectedLogPlay()?.gameId ?? '')
         ]);
         // }
@@ -83,7 +84,7 @@ export class LogScorePage implements OnInit {
     }
 
     protected addDateEvent(event: Date) {
-        this._store.dispatch(new SetSelectedDate(event as Date));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
     }
 
     protected onBackHandler() {
