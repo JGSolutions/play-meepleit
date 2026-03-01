@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -77,7 +77,7 @@ export class LogScorePage implements OnInit {
     }
 
     protected handleLogPlay() {
-        this._store.dispatch(new LogPlay()).subscribe(() => {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
@@ -108,14 +108,14 @@ export class LogScorePage implements OnInit {
         if (event.value === this.scoringType.NO_POINTS) {
             this._store.dispatch([
                 new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', null, 'score'),
-                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoreType')
+                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
             ]);
 
             return;
         }
 
         this._store.dispatch(
-            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoreType')
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
         );
     }
 }

@@ -26,6 +26,7 @@ import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
+import { Timestamp } from '@angular/fire/firestore';
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
     name: sessionPlayStateDefaults.sliceName,
@@ -259,7 +260,7 @@ export class SessionPlayState {
             yearPublished: gameDetails[0].yearPublished,
             designer: gameDetails[0].designer,
             publisher: gameDetails[0].publisher,
-            // loggedDate: Timestamp.now(),
+            loggedDate: Timestamp.now(),
             uid,
             isDraft: true,
         };
@@ -276,20 +277,6 @@ export class SessionPlayState {
             }),
         );
     }
-
-    // @Action(SetSelectedExpansion)
-    // setSelectedExpansion(
-    //     { setState }: StateContext<SessionPlayStateModel>,
-    //     { data }: SetSelectedExpansion,
-    // ) {
-    //     return setState(
-    //         patch<SessionPlayStateModel>({
-    //             selectedLogPlay: patch({
-    //                 expansionIds: data
-    //             }),
-    //         }),
-    //     );
-    // }
 
     @Action(SetSelectedScenario)
     setSelectedScenario(
