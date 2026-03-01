@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -35,7 +35,7 @@ import { IOutcome } from '../../../shared/types/plays.types';
         PlayerItem
     ],
 })
-export class LogScorePage implements OnInit {
+export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -52,20 +52,30 @@ export class LogScorePage implements OnInit {
     public $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
+        let notesRedeemed = false;
+        const returnedNotes = this._notesReturnService.getNotes();
+        effect(() => {
+            const selectedLogPlay = this.$selectedLogPlay();
+
+            if (!selectedLogPlay?.id || !selectedLogPlay?.gameId) {
+                return;
+            }
+
+            const actions: (FetchPersonalBestScoreForGame | SetSessionPlayByProperty)[] = [
+                new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
+            ];
+
+            if (returnedNotes && !notesRedeemed) {
+                actions.push(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
+                notesRedeemed = true;
+            }
+
+            this._store.dispatch(actions);
+        });
+
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
-    }
-
-    ngOnInit(): void {
-        const notes = this._notesReturnService.getNotes();
-
-        // if (notes !== null) {
-        this._store.dispatch([
-            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', notes?.notes ?? '', 'notes'),
-            new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', this.$selectedLogPlay()?.gameId ?? '')
-        ]);
-        // }
     }
 
     protected handleScoreChange(score: number) {
