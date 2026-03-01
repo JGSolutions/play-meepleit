@@ -79,8 +79,11 @@ export class SessionPlaysService {
 
     async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref, where('uid', '==', uid),
-        where('gameId', '==', gameId));
+        const q = query(ref,
+            where('uid', '==', uid),
+            where('isDraft', '==', false),
+            where('gameId', '==', gameId)
+        );
 
         const snapshot = await getDocs(q);
 
@@ -96,6 +99,7 @@ export class SessionPlaysService {
         const ref = collection(this.firestore, this._firestorePath);
         const refq = query(ref, where('uid', '==', uid),
             where("loggedDate", ">=", Timestamp.fromDate(dates.start)),
+            where('isDraft', '==', false),
             where("loggedDate", "<", Timestamp.fromDate(dates.end)),
             orderBy('loggedDate', 'desc')
         );
@@ -111,7 +115,10 @@ export class SessionPlaysService {
 
     async getTotalSessionPlaysCount(uid: string): Promise<number> {
         const collectionRef = collection(this.firestore, this._firestorePath);
-        const q = query(collectionRef, where('uid', '==', uid));
+        const q = query(collectionRef,
+            where('uid', '==', uid),
+            where('isDraft', '==', false)
+        );
         const snapshot = await getCountFromServer(q);
         const count = snapshot.data().count;
 
@@ -128,6 +135,7 @@ export class SessionPlaysService {
         const q = query(ref,
             where('gameId', '==', gameId),
             where('uid', '==', uid),
+            where('isDraft', '==', false),
             orderBy('score', 'desc'),
             limit(1)
         );
