@@ -6,9 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetSelectedDate, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
-import { IOutcome } from '../../../shared/types/plays.types';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -18,6 +17,7 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { IOutcome } from '../../../shared/types/plays.types';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -42,7 +42,6 @@ export class LogScorePage implements OnInit {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    public outcome = IOutcome;
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
@@ -69,11 +68,11 @@ export class LogScorePage implements OnInit {
     }
 
     protected handleScoreChange(score: number) {
-        this._store.dispatch(new SetSelectedScore(score));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', score, 'score'));
     }
 
     protected toggleOutcome(evt: IOutcome) {
-        this._store.dispatch(new SetSelectedOutcome(evt));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt, 'outcome'));
     }
 
     protected handleLogPlay() {
@@ -106,9 +105,16 @@ export class LogScorePage implements OnInit {
 
     protected toggleScoringType(event: MatChipListboxChange) {
         if (event.value === this.scoringType.NO_POINTS) {
-            this._store.dispatch(new SetSelectedScore(null));
+            this._store.dispatch([
+                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', null, 'score'),
+                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoreType')
+            ]);
+
+            return;
         }
 
-        this._store.dispatch(new SetScoreType(event.value));
+        this._store.dispatch(
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoreType')
+        );
     }
 }

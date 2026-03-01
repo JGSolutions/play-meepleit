@@ -1,6 +1,3 @@
-import { IScoringType } from "../../../shared/types/board-game.types";
-import { IOutcome } from "../../../shared/types/plays.types";
-
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
     constructor(public id: string) { }
@@ -43,26 +40,9 @@ export class RemoveSelectedExpansion {
         public keyword: string
     ) {}
 }
-
-export class SetSelectedExpansion {
-    static readonly type = '[LogPlay] SetSelectedExpansion';
-    constructor(
-        public data: string[]
-    ) {}
-}
-
-export class SetSelectFaction {
-    static readonly type = '[LogPlay] SetSelectFaction';
-    constructor(public name: string) {}
-}
 export class SetSelectedScenario {
     static readonly type = '[LogPlay] SetSelectedScenario';
     constructor(public name: string) {}
-}
-
-export class SetSelectedOutcome {
-    static readonly type = '[LogPlay] SetSelectedOutcome';
-    constructor(public outcome: IOutcome) {}
 }
 
 export class SetSelectedDate {
@@ -74,17 +54,6 @@ export class SetNotes {
     static readonly type = '[LogPlay] SetNotes';
     constructor(public notes: string) {}
 }
-
-export class SetSelectedScore {
-    static readonly type = '[LogPlay] SetSelectedScore';
-    constructor(public score: number | null) {}
-}
-
-export class SetScoreType {
-    static readonly type = '[LogPlay] SetScoreType';
-    constructor(public scoreType: IScoringType) {}
-}
-
 export class FetchedRecentPlayedGames {
     static readonly type = '[LogPlay] FetchedRecentPlayedGames';
     constructor(public uid: string, public limit?: number) {}

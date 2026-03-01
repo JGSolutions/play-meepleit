@@ -5,14 +5,10 @@ import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
-    SetSelectedExpansion,
-    SetSelectFaction,
     SetSelectedScenario,
-    SetSelectedOutcome,
     LogPlay,
     ResetLogPlayState,
     SetSelectedDate,
-    SetSelectedScore,
     FetchedRecentPlayedGames,
     ResetSearchResults,
     RemoveSelectedGame,
@@ -20,7 +16,6 @@ import {
     SetNotes,
     SetSessionPlayByProperty,
     FetchPlay,
-    SetScoreType,
     FetchPersonalBestScoreForGame,
     FetchSessionPlayDraft
 } from './session-play.actions';
@@ -285,30 +280,19 @@ export class SessionPlayState {
         );
     }
 
-    @Action(SetSelectedExpansion)
-    setSelectedExpansion(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { data }: SetSelectedExpansion,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    expansionIds: data
-                }),
-            }),
-        );
-    }
-
-    @Action(SetSelectFaction)
-    setSelectFaction({ setState }: StateContext<SessionPlayStateModel>, { name }: SetSelectFaction) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    faction: name,
-                }),
-            }),
-        );
-    }
+    // @Action(SetSelectedExpansion)
+    // setSelectedExpansion(
+    //     { setState }: StateContext<SessionPlayStateModel>,
+    //     { data }: SetSelectedExpansion,
+    // ) {
+    //     return setState(
+    //         patch<SessionPlayStateModel>({
+    //             selectedLogPlay: patch({
+    //                 expansionIds: data
+    //             }),
+    //         }),
+    //     );
+    // }
 
     @Action(SetSelectedScenario)
     setSelectedScenario(
@@ -319,34 +303,6 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     scenario: name,
-                }),
-            }),
-        );
-    }
-
-    @Action(SetSelectedOutcome)
-    selectedOutcome(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { outcome }: SetSelectedOutcome,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    outcome,
-                }),
-            }),
-        );
-    }
-
-    @Action(SetSelectedScore)
-    setSelectedScore(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { score }: SetSelectedScore,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    score,
                 }),
             }),
         );
@@ -391,17 +347,6 @@ export class SessionPlayState {
         );
 
         return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ILogPlay);
-    }
-
-    @Action(SetScoreType)
-    setScoreType({ setState }: StateContext<SessionPlayStateModel>, { scoreType }: SetScoreType) {
-        setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    scoringType: scoreType,
-                }),
-            }),
-        );
     }
 
     @Action(FetchedRecentPlayedGames)
