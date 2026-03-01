@@ -17,7 +17,8 @@
     padding: 12px;
     background-color: var(--mat-sys-surface-container-low);
     border-radius: 12px;
-    margin-bottom: 16px;
+    max-width: 450px;
+    margin: 16px 0;
 }
 
 .profile-btn {

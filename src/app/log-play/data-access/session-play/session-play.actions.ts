@@ -62,3 +62,8 @@ export class FetchPersonalBestScoreForGame {
     static readonly type = '[SessionPlay] FetchPersonalBestScoreForGame';
     constructor(public uid: string, public gameId: string) {}
 }
+
+export class RemoveSessionPlay {
+    static readonly type = '[SessionPlay] RemoveSessionPlay';
+    constructor(public id: string) {}
+}

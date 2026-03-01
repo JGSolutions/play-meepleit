@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, writeBatch } from '@angular/fire/firestore';
+import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, writeBatch } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -9,6 +9,11 @@ export class SessionPlaysService {
 
     async addSessionPlay(data: Partial<ILogPlay>): Promise<DocumentReference<DocumentData, DocumentData>> {
         return addDoc(collection(this.firestore, this._firestorePath), data);
+    }
+
+    async removeSessionPlay(id: string): Promise<void> {
+        const ref = doc(this.firestore, `sessionPlays/${id}`);
+        return deleteDoc(ref);
     }
 
     public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {

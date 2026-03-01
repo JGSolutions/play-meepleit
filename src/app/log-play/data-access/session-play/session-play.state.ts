@@ -15,7 +15,8 @@ import {
     SetSessionPlayByProperty,
     FetchPlay,
     FetchPersonalBestScoreForGame,
-    FetchSessionPlayDraft
+    FetchSessionPlayDraft,
+    RemoveSessionPlay
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
@@ -384,6 +385,13 @@ export class SessionPlayState {
                 }),
             }),
         );
+    }
+
+    @Action(RemoveSessionPlay)
+    async removeSessionPlay(ctx: StateContext<SessionPlayStateModel>, { id }: RemoveSessionPlay) {
+        await this._sessionPlayService.removeSessionPlay(id);
+
+        return ctx.patchState(sessionPlayStateDefaults.defaults);
     }
 
     @Action(FetchPlay)

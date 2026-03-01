@@ -14,7 +14,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
-import { FetchSessionPlayDraft } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
 
@@ -42,6 +42,7 @@ export class ListPlaysPage {
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
     public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
+    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
@@ -54,6 +55,14 @@ export class ListPlaysPage {
 
     protected onItemClickHandler(id: string) {
         console.log(id);
+    }
+
+    protected onRemoveDraftSessionPlay() {
+        const selectedLogPlay = this.$selectedLogPlay();
+        if (!selectedLogPlay?.id) {
+            return;
+        }
+        this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
     }
 
     protected onLogout() {
