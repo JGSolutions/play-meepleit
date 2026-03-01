@@ -27,6 +27,19 @@
 </mat-toolbar>
 
 <div class="content fixed-header-content">
+    @if(hasDraftSessionPlay$ | async) {
+    <div class="draft-session-play-banner">
+        <a matButton
+            [routerLink]="['/log-play', 'search']">
+            <mat-icon>drafts</mat-icon>
+            Incomplete Session Play
+        </a>
+
+        <button mat-icon-button>
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+    }
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
