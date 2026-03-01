@@ -243,7 +243,7 @@ export class SessionPlayState {
     @Action(FetchSessionPlayDraft)
     async fetchSessionPlayDraft(ctx: StateContext<SessionPlayStateModel>, { uid }: FetchSessionPlayDraft) {
         const sessionPlayDraft = await this._sessionPlayService.fetchSessionPlayDraft(uid);
-        await this._sessionPlayService.migrateLegacyDraftStatus();
+
         return ctx.patchState({
             selectedLogPlay: sessionPlayDraft,
         });
@@ -251,9 +251,11 @@ export class SessionPlayState {
 
     @Action(StartDraftSessionPlay)
     async startDraftSessionPlay(
-        { setState }: StateContext<SessionPlayStateModel>,
+        { setState, getState }: StateContext<SessionPlayStateModel>,
         { gameId, uid }: StartDraftSessionPlay,
     ) {
+        const playState = getState().selectedLogPlay;
+
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
 
         const selectedLogPlay: Partial<ILogPlay> = {
@@ -270,7 +272,11 @@ export class SessionPlayState {
             isDraft: true,
         };
 
-        await this._sessionPlayService.addLogPlay(selectedLogPlay);
+        if (playState) {
+            await this._sessionPlayService.updateSessionPlay(playState.id as string, selectedLogPlay);
+        } else {
+            await this._sessionPlayService.addSessionPlay(selectedLogPlay);
+        }
 
         return setState(
             patch<SessionPlayStateModel>({
@@ -384,7 +390,7 @@ export class SessionPlayState {
             }),
         );
 
-        return this._sessionPlayService.addLogPlay(getState().selectedLogPlay as ILogPlay);
+        return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ILogPlay);
     }
 
     @Action(SetScoreType)

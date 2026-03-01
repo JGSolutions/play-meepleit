@@ -7,10 +7,14 @@ export class SessionPlaysService {
     private firestore = inject(Firestore);
     private _firestorePath = 'sessionPlays';
 
-    async addLogPlay(data: Partial<ILogPlay>): Promise<DocumentReference<DocumentData, DocumentData>> {
+    async addSessionPlay(data: Partial<ILogPlay>): Promise<DocumentReference<DocumentData, DocumentData>> {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
+    public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {
+        const ref = doc(this.firestore, `sessionPlays/${id}`);
+        return setDoc(ref, payload, { merge: true });
+    }
     async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
@@ -123,11 +127,6 @@ export class SessionPlaysService {
         const count = snapshot.data().count;
 
         return count;
-    }
-
-    public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {
-        const ref = doc(this.firestore, `sessionPlays/${id}`);
-        return setDoc(ref, payload, { merge: true });
     }
 
     public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay | undefined> {
