@@ -266,10 +266,12 @@ export class SessionPlayState {
             isDraft: true,
         };
 
-        if (playState) {
+        if (playState?.id) {
             await this._sessionPlayService.updateSessionPlay(playState.id as string, selectedLogPlay);
+            selectedLogPlay.id = playState.id;
         } else {
-            await this._sessionPlayService.addSessionPlay(selectedLogPlay);
+            const docRef = await this._sessionPlayService.addSessionPlay(selectedLogPlay);
+            selectedLogPlay.id = docRef.id;
         }
 
         return setState(
