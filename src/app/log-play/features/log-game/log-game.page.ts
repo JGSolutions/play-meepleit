@@ -23,7 +23,9 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
-
+import {
+    MatSnackBar
+} from '@angular/material/snack-bar';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -45,6 +47,8 @@ export class LogGamePage {
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
+    private _snackBar = inject(MatSnackBar);
+
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
@@ -187,5 +191,12 @@ export class LogGamePage {
         }
 
         this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
+        this._openSnackBar();
+    }
+
+    private _openSnackBar() {
+        this._snackBar.open('Session play has been removed from your drafts', undefined, {
+            duration: 5000
+        });
     }
 }

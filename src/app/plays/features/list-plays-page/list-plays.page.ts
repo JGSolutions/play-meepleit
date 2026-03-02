@@ -17,6 +17,7 @@ import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.compon
 import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-list-plays',
@@ -38,6 +39,8 @@ import { AsyncPipe } from '@angular/common';
 export class ListPlaysPage {
     private _store = inject(Store);
     private _titleService = inject(Title);
+    private _snackBar = inject(MatSnackBar);
+
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
@@ -66,9 +69,17 @@ export class ListPlaysPage {
         }
 
         this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
+
+        this._openSnackBar();
     }
 
     protected onLogout() {
         this._store.dispatch(new SignOut());
+    }
+
+    private _openSnackBar() {
+        this._snackBar.open('Session play has been removed from your drafts', undefined, {
+            duration: 5000
+        });
     }
 }
