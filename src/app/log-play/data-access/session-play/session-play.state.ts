@@ -10,7 +10,6 @@ import {
     ResetLogPlayState,
     FetchedRecentPlayedGames,
     ResetSearchResults,
-    RemoveSelectedGame,
     RemoveSelectedExpansion,
     SetSessionPlayByProperty,
     FetchPlay,
@@ -262,6 +261,7 @@ export class SessionPlayState {
             designer: gameDetails[0].designer,
             publisher: gameDetails[0].publisher,
             loggedDate: Timestamp.now(),
+            scoringType: IScoringType.POINTS,
             uid,
             isDraft: true,
         };
@@ -358,23 +358,6 @@ export class SessionPlayState {
         });
     }
 
-    @Action(RemoveSelectedGame)
-    removeSelectedGame(ctx: StateContext<SessionPlayStateModel>) {
-        return ctx.setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    gameName: undefined,
-                    gameImage: undefined,
-                    categories: undefined,
-                    mechanics: undefined,
-                    yearPublished: undefined,
-                    designer: undefined,
-                    publisher: undefined,
-                    expansionIds: undefined
-                }),
-            }),
-        );
-    }
 
     @Action(RemoveSelectedExpansion)
     removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {

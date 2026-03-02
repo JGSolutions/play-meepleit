@@ -47,6 +47,7 @@ export class ListPlaysPage {
 
     constructor() {
         this._titleService.setTitle('Plays');
+
         this._store.dispatch([
             new FetchPlays(this.$authUser()?.uid as string),
             new FetchSessionPlayDraft(this.$authUser()?.uid as string)
@@ -59,9 +60,11 @@ export class ListPlaysPage {
 
     protected onRemoveDraftSessionPlay() {
         const selectedLogPlay = this.$selectedLogPlay();
+
         if (!selectedLogPlay?.id) {
             return;
         }
+
         this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
     }
 

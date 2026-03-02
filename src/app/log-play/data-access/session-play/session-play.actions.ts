@@ -30,10 +30,6 @@ export class FetchSessionPlayDraft {
     ) {}
 }
 
-export class RemoveSelectedGame {
-    static readonly type = '[LogPlay] RemoveSelectedGame';
-}
-
 export class RemoveSelectedExpansion {
     static readonly type = '[LogPlay] RemoveSelectedExpansion';
     constructor(
