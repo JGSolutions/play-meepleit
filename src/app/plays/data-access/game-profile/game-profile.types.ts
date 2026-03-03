@@ -6,6 +6,7 @@ export interface IAIFeedback {
         impact: string;
         pattern: string;
     },
+    factionInsight?: string;
     winRate: {
         current: string;
         trend: string;

@@ -128,6 +128,17 @@
             </section>
             }
 
+            @if ($aiFeedback()?.factionInsight) {
+            <section class="ai-feedback-item">
+                <div class="ai-feedback-header">
+                    <mat-icon>recent_actors</mat-icon>
+                    <span class="ai-feedback-title">Faction Insight</span>
+                </div>
+
+                <p class="ai-feedback-text"> {{ $aiFeedback()?.factionInsight }}</p>
+            </section>
+            }
+
             <section class="ai-feedback-item">
                 <div class="ai-feedback-header">
                     <mat-icon>info</mat-icon>
@@ -140,6 +151,7 @@
                     }
                 </ul>
             </section>
+
             } @else {
             <p class="ai-feedback-text">No AI feedback available as no events or notes were added for this
                 game.</p>
