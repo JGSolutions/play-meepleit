@@ -21,7 +21,7 @@ import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
 import { patch, removeItem } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
@@ -262,6 +262,7 @@ export class SessionPlayState {
             publisher: gameDetails[0].publisher,
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
+            outcome: IOutcome.WIN,
             uid,
             isDraft: true,
         };
