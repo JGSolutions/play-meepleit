@@ -27,6 +27,20 @@
 </mat-toolbar>
 
 <div class="content fixed-header-content">
+    @if(hasDraftSessionPlay$ | async) {
+    <div class="draft-session-play-banner">
+        <a matButton
+            [routerLink]="['/log-play', 'search']">
+            <mat-icon>drafts</mat-icon>
+            Incomplete Session Play
+        </a>
+
+        <button mat-icon-button
+            (click)="onRemoveDraftSessionPlay()">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+    }
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
@@ -44,10 +58,16 @@
     </ul>
 </div>
 
+@if(hasDraftSessionPlay$ | async) {
+<button mat-fab
+    [routerLink]="['/log-play', 'search']"
+    class="add-new-button">
+    <mat-icon>drafts</mat-icon>
+</button>
+} @else {
 <a matFab
-    extended
     [routerLink]="['/log-play', 'search']"
     class="add-new-button">
     <mat-icon>play_arrow</mat-icon>
-    New Play
 </a>
+}

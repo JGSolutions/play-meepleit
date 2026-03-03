@@ -16,8 +16,8 @@
     <mat-chip-listbox (change)="toggleScoringType($event)"
         [selectable]="true"
         [value]="$selectedLogPlay()?.scoringType">
-        <mat-chip-option [value]="scoringType.POINTS">Scoring</mat-chip-option>
-        <mat-chip-option [value]="scoringType.NO_POINTS">Cooperate</mat-chip-option>
+        <mat-chip-option [value]="scoringType.POINTS">Points</mat-chip-option>
+        <mat-chip-option [value]="scoringType.NO_POINTS">Win/Lose</mat-chip-option>
     </mat-chip-listbox>
 
     <app-expansion-selection [label]="$selectedLogPlay()?.gameName || ''"

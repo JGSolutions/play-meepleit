@@ -10,20 +10,22 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, RemoveSelectedGame, ResetLogPlayState, ResetSearchResults, SearchGame, SetSelectedGame } from '../../data-access/session-play/session-play.actions';
+import { FetchedRecentPlayedGames, RemoveSessionPlay, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
-import { DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
-
+import {
+    MatSnackBar
+} from '@angular/material/snack-bar';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -35,7 +37,8 @@ import { IExpansion } from '../../../shared/data-access/expansion/expansion.type
         MatIcon,
         GameItem,
         DatePipe,
-        MatChipsModule
+        MatChipsModule,
+        AsyncPipe
     ],
 })
 export class LogGamePage {
@@ -44,6 +47,8 @@ export class LogGamePage {
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
+    private _snackBar = inject(MatSnackBar);
+
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
@@ -56,6 +61,8 @@ export class LogGamePage {
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
+    protected hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
@@ -76,12 +83,27 @@ export class LogGamePage {
         });
     }
 
+    protected skip(): void {
+        this._openDialog('200ms', '200ms');
+        const selectedGame = this.$selectedLogPlay();
+
+        this._store.dispatch([
+            new FetchExpansionsForGame(selectedGame?.gameId ?? ''),
+            new FetchVariants(selectedGame?.gameId ?? '')
+        ]).subscribe(() => {
+            if (this.dialogRef) {
+                this.dialogRef.close();
+            }
+
+            this._setupFlowListener(selectedGame?.gameId ?? '');
+        });
+    }
+
     protected handleItem(gameId: string): void {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new RemoveSelectedGame(),
-            new SetSelectedGame(gameId, this._$authUser()?.uid as string),
+            new StartDraftSessionPlay(gameId, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(gameId),
             new FetchVariants(gameId)
         ]).subscribe(() => {
@@ -94,7 +116,6 @@ export class LogGamePage {
     }
 
     protected onBackHandler() {
-        this.resetLogPlayState();
         this._router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
             replaceUrl: true
@@ -162,11 +183,20 @@ export class LogGamePage {
         });
     }
 
-    protected resetLogPlayState(): void {
-        this._store.dispatch(new ResetLogPlayState());
+    protected removeTemplateKeyword() {
+        const selectedLogPlay = this.$selectedLogPlay();
+
+        if (!selectedLogPlay?.id) {
+            return;
+        }
+
+        this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
+        this._openSnackBar();
     }
 
-    protected removeTemplateKeyword() {
-        this._store.dispatch(new RemoveSelectedGame());
+    private _openSnackBar() {
+        this._snackBar.open('Session play has been removed from your drafts', undefined, {
+            duration: 5000
+        });
     }
 }

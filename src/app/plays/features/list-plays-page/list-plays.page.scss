@@ -10,6 +10,17 @@
     z-index: 1000;
 }
 
+.draft-session-play-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: var(--mat-sys-surface-container-low);
+    border-radius: 12px;
+    max-width: 450px;
+    margin: 16px 0;
+}
+
 .profile-btn {
     display: flex;
     height: 100%;

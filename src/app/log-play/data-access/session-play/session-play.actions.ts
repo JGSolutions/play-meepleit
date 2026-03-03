@@ -1,6 +1,3 @@
-import { IScoringType } from "../../../shared/types/board-game.types";
-import { IOutcome } from "../../../shared/types/plays.types";
-
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
     constructor(public id: string) { }
@@ -19,16 +16,18 @@ export class SearchGame {
     constructor(public query: string | null) {}
 }
 
-export class SetSelectedGame {
-    static readonly type = '[LogPlay] SetSelectedGame';
+export class StartDraftSessionPlay {
+    static readonly type = '[SessionPlay] StartDraftSessionPlay';
     constructor(
         public gameId: string,
         public uid: string
     ) {}
 }
-
-export class RemoveSelectedGame {
-    static readonly type = '[LogPlay] RemoveSelectedGame';
+export class FetchSessionPlayDraft {
+    static readonly type = '[SessionPlay] FetchSessionPlayDraft';
+    constructor(
+        public uid: string
+    ) {}
 }
 
 export class RemoveSelectedExpansion {
@@ -37,46 +36,9 @@ export class RemoveSelectedExpansion {
         public keyword: string
     ) {}
 }
-
-export class SetSelectedExpansion {
-    static readonly type = '[LogPlay] SetSelectedExpansion';
-    constructor(
-        public data: string[]
-    ) {}
-}
-
-export class SetSelectFaction {
-    static readonly type = '[LogPlay] SetSelectFaction';
-    constructor(public name: string) {}
-}
 export class SetSelectedScenario {
     static readonly type = '[LogPlay] SetSelectedScenario';
     constructor(public name: string) {}
-}
-
-export class SetSelectedOutcome {
-    static readonly type = '[LogPlay] SetSelectedOutcome';
-    constructor(public outcome: IOutcome) {}
-}
-
-export class SetSelectedDate {
-    static readonly type = '[LogPlay] SetSelectedDate';
-    constructor(public date: Date) {}
-}
-
-export class SetNotes {
-    static readonly type = '[LogPlay] SetNotes';
-    constructor(public notes: string) {}
-}
-
-export class SetSelectedScore {
-    static readonly type = '[LogPlay] SetSelectedScore';
-    constructor(public score: number | null) {}
-}
-
-export class SetScoreType {
-    static readonly type = '[LogPlay] SetScoreType';
-    constructor(public scoreType: IScoringType) {}
 }
 
 export class FetchedRecentPlayedGames {
@@ -95,4 +57,9 @@ export class ResetSearchResults {
 export class FetchPersonalBestScoreForGame {
     static readonly type = '[SessionPlay] FetchPersonalBestScoreForGame';
     constructor(public uid: string, public gameId: string) {}
+}
+
+export class RemoveSessionPlay {
+    static readonly type = '[SessionPlay] RemoveSessionPlay';
+    constructor(public id: string) {}
 }

@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
+import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,9 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, LogPlay, ResetLogPlayState, SetNotes, SetScoreType, SetSelectedDate, SetSelectedOutcome, SetSelectedScore } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
-import { IOutcome } from '../../../shared/types/plays.types';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -18,6 +18,7 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { IOutcome } from '../../../shared/types/plays.types';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -34,7 +35,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
         PlayerItem
     ],
 })
-export class LogScorePage implements OnInit {
+export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -42,7 +43,6 @@ export class LogScorePage implements OnInit {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    public outcome = IOutcome;
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
@@ -52,39 +52,49 @@ export class LogScorePage implements OnInit {
     public $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
+        let notesRedeemed = false;
+        const returnedNotes = this._notesReturnService.getNotes();
+        effect(() => {
+            const selectedLogPlay = this.$selectedLogPlay();
+
+            if (!selectedLogPlay?.id || !selectedLogPlay?.gameId) {
+                return;
+            }
+
+            const actions: (FetchPersonalBestScoreForGame | SetSessionPlayByProperty)[] = [
+                new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
+            ];
+
+            if (returnedNotes && !notesRedeemed) {
+                actions.push(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
+                notesRedeemed = true;
+            }
+
+            this._store.dispatch(actions);
+        });
+
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
     }
 
-    ngOnInit(): void {
-        const notes = this._notesReturnService.getNotes();
-
-        // if (notes !== null) {
-        this._store.dispatch([
-            new SetNotes(notes?.notes ?? ''),
-            new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', this.$selectedLogPlay()?.gameId ?? '')
-        ]);
-        // }
-    }
-
     protected handleScoreChange(score: number) {
-        this._store.dispatch(new SetSelectedScore(score));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', score, 'score'));
     }
 
     protected toggleOutcome(evt: IOutcome) {
-        this._store.dispatch(new SetSelectedOutcome(evt));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt, 'outcome'));
     }
 
     protected handleLogPlay() {
-        this._store.dispatch(new LogPlay()).subscribe(() => {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
     }
 
     protected addDateEvent(event: Date) {
-        this._store.dispatch(new SetSelectedDate(event as Date));
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
     }
 
     protected onBackHandler() {
@@ -106,9 +116,16 @@ export class LogScorePage implements OnInit {
 
     protected toggleScoringType(event: MatChipListboxChange) {
         if (event.value === this.scoringType.NO_POINTS) {
-            this._store.dispatch(new SetSelectedScore(null));
+            this._store.dispatch([
+                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', null, 'score'),
+                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
+            ]);
+
+            return;
         }
 
-        this._store.dispatch(new SetScoreType(event.value));
+        this._store.dispatch(
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
+        );
     }
 }

@@ -5,6 +5,14 @@
     </button>
 
     <span>Select Game</span>
+    <span class="toolbar-spacer"></span>
+
+    @if(hasDraftSessionPlay$ | async) {
+    <button mat-icon-button
+        (click)="skip()">
+        <mat-icon>skip_next</mat-icon>
+    </button>
+    }
 </mat-toolbar>
 
 <div class="content content-layout">

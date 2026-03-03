@@ -8,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { RemoveSelectedExpansion, SetSelectedExpansion } from '../../data-access/session-play/session-play.actions';
+import { RemoveSelectedExpansion, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -49,13 +49,13 @@ export class LogExpansionPage {
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
         const expansionsById = this.$expansionsForGameById();
 
-        if (!selectedExpansions) {
+        if (!selectedExpansions || !expansionsById) {
             return [];
         }
 
         return selectedExpansions.map((id) => ({
             id,
-            name: expansionsById[id].name
+            name: expansionsById[id]?.name
         }));
     });
 
@@ -77,7 +77,7 @@ export class LogExpansionPage {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new SetSelectedExpansion([gameId]),
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
             new FetchVariants(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {

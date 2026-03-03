@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
-import { SetSelectFaction } from '../../data-access/session-play/session-play.actions';
+import { SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -64,7 +64,9 @@ export class LogFactionPage {
     }
 
     protected onItemClickHandler(name: string) {
-        this._store.dispatch(new SetSelectFaction(name)).subscribe(() => {
+        this._store.dispatch(
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', name, 'faction')
+        ).subscribe(() => {
             const resolvedStep = this._resolveNextStep(this.$scenariosForSelectedGame());
             this._navigateToStep(resolvedStep);
         });

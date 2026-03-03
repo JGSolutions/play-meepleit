@@ -14,6 +14,10 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
+import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { AsyncPipe } from '@angular/common';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-list-plays',
@@ -28,28 +32,54 @@ import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.compon
     Logo,
     CollapsibleToolbarDirective,
     OverlayTriggerDirective,
-    UserMenuComponent
+    UserMenuComponent,
+    AsyncPipe
 ],
 })
 export class ListPlaysPage {
     private _store = inject(Store);
     private _titleService = inject(Title);
+    private _snackBar = inject(MatSnackBar);
+
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
+    public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
+    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $authUser = this._store.selectSignal(UserState.userState);
-
 
     constructor() {
         this._titleService.setTitle('Plays');
-        this._store.dispatch(new FetchPlays(this.$authUser()?.uid as string));
+
+        this._store.dispatch([
+            new FetchPlays(this.$authUser()?.uid as string),
+            new FetchSessionPlayDraft(this.$authUser()?.uid as string)
+        ]);
     }
 
     protected onItemClickHandler(id: string) {
         console.log(id);
     }
 
+    protected onRemoveDraftSessionPlay() {
+        const selectedLogPlay = this.$selectedLogPlay();
+
+        if (!selectedLogPlay?.id) {
+            return;
+        }
+
+        this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
+
+        this._openSnackBar();
+    }
+
     protected onLogout() {
         this._store.dispatch(new SignOut());
+    }
+
+    private _openSnackBar() {
+        this._snackBar.open('Session play has been removed from your drafts', undefined, {
+            duration: 5000
+        });
     }
 }
