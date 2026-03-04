@@ -14,8 +14,8 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <app-game-search (searchHandler)="searchHander($event)"
-        (searchClear)="onSearchClear()"></app-game-search>
+    <app-search-input (searchHandler)="searchHander($event)"
+        (searchClear)="onSearchClear()"></app-search-input>
 
     @if($expansionList().length > 0) {
     <section>

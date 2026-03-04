@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { GameSearch } from '../../../shared/ui/game-search/game-search';
+import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
@@ -32,7 +32,7 @@ import {
         MatToolbarModule,
         MatIcon,
         GameItem,
-        GameSearch,
+        SearchInput,
         DatePipe,
         MatChipsModule,
         AsyncPipe

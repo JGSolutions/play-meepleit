@@ -15,7 +15,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { GameSearch } from '../../../shared/ui/game-search/game-search';
+import { SearchInput } from '../../../shared/ui/search-input/search-input';
 
 @Component({
     selector: 'app-log-expansion',
@@ -25,7 +25,7 @@ import { GameSearch } from '../../../shared/ui/game-search/game-search';
     MatButtonModule,
     MatIconModule,
     GameItem,
-    GameSearch,
+    SearchInput,
     MatToolbarModule,
     MatChipsModule
 ]

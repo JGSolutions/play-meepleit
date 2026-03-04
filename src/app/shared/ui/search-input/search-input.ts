@@ -5,15 +5,15 @@ import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'app-game-search',
-    templateUrl: './game-search.html',
-    styleUrls: ['./game-search.scss'],
+    selector: 'app-search-input',
+    templateUrl: './search-input.html',
+    styleUrls: ['./search-input.scss'],
     imports: [
         MatIcon,
         ReactiveFormsModule
     ]
 })
-export class GameSearch {
+export class SearchInput {
     private _destroyRef = inject(DestroyRef);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
