@@ -8,13 +8,14 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { RemoveSelectedExpansion, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { RemoveSelectedExpansion, ResetSearchResults, SearchGame, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { GameSearch } from '../../../shared/ui/game-search/game-search';
 
 @Component({
     selector: 'app-log-expansion',
@@ -24,6 +25,7 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
     MatButtonModule,
     MatIconModule,
     GameItem,
+    GameSearch,
     MatToolbarModule,
     MatChipsModule
 ]
@@ -41,7 +43,8 @@ export class LogExpansionPage {
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
-
+    protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+    // protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
@@ -71,6 +74,14 @@ export class LogExpansionPage {
             this.$combinedScenariosForGameAndExpansions()
         );
         this._navigateToStep(resolvedStep);
+    }
+
+    protected searchHander(query: string): void {
+        this._store.dispatch(new SearchGame(query, 'boardgameexpansion'));
+    }
+
+    protected onSearchClear(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected handleItem(gameId: string): void {

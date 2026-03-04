@@ -14,6 +14,9 @@
 </mat-toolbar>
 
 <div class="content content-layout">
+    <app-game-search (searchHandler)="searchHander($event)"
+        (searchClear)="onSearchClear()"></app-game-search>
+
     @if($expansionList().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
@@ -30,6 +33,35 @@
     </section>
     }
 
+    @if($searchedGameResults(); as results) {
+    @if(results.length > 0) {
+    <section>
+        <h2 class="section-title">Search Results</h2>
+        <ul>
+            @for (game of results; track game.id) {
+            <li>
+                <app-game-item [name]="game.rawName"
+                    [id]="game.id"
+                    [image]="game.image"
+                    [secondaryLabel]="game.yearPublished"
+                    (itemClickHandler)="handleItem($event)">
+                </app-game-item>
+            </li>
+            }
+        </ul>
+    </section>
+    } @else {
+    <!-- <h2 class="section-title">No Results</h2>
+    <div class="no-results">
+        <img src="../../../../assets/no-results.svg"
+            alt="no results"
+            width="300"
+            height="300">
+    </div> -->
+    }
+    }
+
+    @if(!$searchedGameResults()) {
     <ul class="search-result-list">
         @for (game of $expansionsForGame(); track game.id) {
         <li>
@@ -42,4 +74,5 @@
         </li>
         }
     </ul>
+    }
 </div>

@@ -11,7 +11,6 @@ import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, RemoveSessionPlay, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
-import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -20,7 +19,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
+
 import {
     MatSnackBar
 } from '@angular/material/snack-bar';
@@ -53,8 +52,6 @@ export class LogGamePage {
 
 
     protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
-    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
-    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
@@ -85,7 +82,7 @@ export class LogGamePage {
                 this.dialogRef.close();
             }
 
-            this._setupFlowListener(selectedGame?.gameId ?? '');
+            this._setupFlowListener();
         });
     }
 
@@ -101,7 +98,7 @@ export class LogGamePage {
                 this.dialogRef.close();
             }
 
-            this._setupFlowListener(gameId);
+            this._setupFlowListener();
         });
     }
 
@@ -120,51 +117,17 @@ export class LogGamePage {
         this._store.dispatch(new ResetSearchResults());
     }
 
-    private _setupFlowListener(gameId: string) {
-        const nextStep = this._resolveNextStep(
-            this.$combinedFactionsForGameAndExpansions(),
-            this.$combinedScenariosForGameAndExpansions(),
-            this.$expansions()[gameId] ?? []
-        );
-
-        this._navigateToStep(nextStep);
+    private _setupFlowListener() {
+        this._navigateToStep();
     }
 
-    private _resolveNextStep(factions: string[], scenarios: string[], expansions: IExpansion[]) {
-        if (expansions.length > 0) {
-            return 'expansion';
-        }
-
-        if (factions.length > 0) {
-            return 'faction';
-        }
-
-        if (scenarios.length > 0) {
-            return 'scenario';
-        }
-
-        return 'summary';
-    }
-
-    private _navigateToStep(step: PlayFlowStep): void {
+    private _navigateToStep(): void {
         const state = {
             returnUrl: '/log-play/search',
             previousReturnUrl: this._navigationState?.returnUrl
         };
 
-        switch (step) {
-            case 'expansion':
-                this._router.navigate(['/', 'log-play', 'expansion'], { state });
-                break;
-            case 'faction':
-                this._router.navigate(['/', 'log-play', 'faction'], { state });
-                break;
-            case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario'], { state });
-                break;
-            default:
-                this._router.navigate(['/', 'log-play', 'summary'], { state });
-        }
+        this._router.navigate(['/', 'log-play', 'expansion'], { state });
     }
 
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
