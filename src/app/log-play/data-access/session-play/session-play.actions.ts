@@ -12,8 +12,8 @@ export class LogPlay {
 }
 
 export class SearchGame {
-    static readonly type = '[LogPlay] SearchGame';
-    constructor(public query: string | null) {}
+    static readonly type = '[SessionPlay] SearchGame';
+    constructor(public query: string | null, public type = 'boardgame') {}
 }
 
 export class StartDraftSessionPlay {

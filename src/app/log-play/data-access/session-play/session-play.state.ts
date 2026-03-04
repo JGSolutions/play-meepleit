@@ -225,8 +225,8 @@ export class SessionPlayState {
     }
 
     @Action(SearchGame)
-    async searchGame(ctx: StateContext<SessionPlayStateModel>, { query }: SearchGame) {
-        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);
+    async searchGame(ctx: StateContext<SessionPlayStateModel>, { query, type = 'boardgame' }: SearchGame) {
+        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string, type);
 
         return ctx.patchState({
             searchedGameResults,

@@ -54,11 +54,11 @@ export class BoardGameService {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    async fullTextSearch(query: string): Promise<any[]> {
+    async fullTextSearch(query: string, type = 'boardgame'): Promise<any[]> {
         let filterQuery = '';
 
         // filterQuery = `yearPublished > 2000 AND rating > 4 AND rank > 0 AND type:"boardgame"`;
-        filterQuery = `type:"boardgame"`;
+        filterQuery = `type:"${ type }"`;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { results }: any = await this._clientAlgoliasearch.search({
             requests: [
