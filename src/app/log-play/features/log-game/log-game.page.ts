@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { GameSearch } from '../../../shared/ui/game-search/game-search';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
@@ -15,8 +15,6 @@ import { PlayFlowStep } from '../../data-access/session-play/session-play.types'
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { filter } from 'rxjs';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
@@ -32,10 +30,10 @@ import {
     styleUrls: ['./log-game.page.scss'],
     imports: [
         MatButtonModule,
-        ReactiveFormsModule,
         MatToolbarModule,
         MatIcon,
         GameItem,
+        GameSearch,
         DatePipe,
         MatChipsModule,
         AsyncPipe
@@ -46,7 +44,6 @@ export class LogGamePage {
     private _store = inject(Store);
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
-    private _destroyRef = inject(DestroyRef);
     private _snackBar = inject(MatSnackBar);
 
     private _navigationState: NotesPageConfig | null = null;
@@ -54,7 +51,7 @@ export class LogGamePage {
 
     readonly templateKeywords = signal(['Terraforming Mars']);
 
-    protected searchControl = new FormControl<string>('', { nonNullable: true });
+
     protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
@@ -74,13 +71,6 @@ export class LogGamePage {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
-
-        this.searchControl.valueChanges.pipe(
-            filter((value) => value === ''),
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe(() => {
-            this._store.dispatch(new ResetSearchResults());
-        });
     }
 
     protected skip(): void {
@@ -122,8 +112,12 @@ export class LogGamePage {
         });
     }
 
-    protected searchHander(): void {
-        this._store.dispatch(new SearchGame(this.searchControl.value ?? ''));
+    protected searchHander(query: string): void {
+        this._store.dispatch(new SearchGame(query));
+    }
+
+    protected onSearchClear(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     private _setupFlowListener(gameId: string) {
