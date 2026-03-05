@@ -5,7 +5,7 @@ import { expansionStateDefaults } from './expansion.utils';
 import { tap } from 'rxjs';
 import { BoardGameService } from '../../services/board-game.service';
 import { patch } from '@ngxs/store/operators';
-import { FetchExpansionsForGame } from './expansion.actions';
+import { FetchExpansionById, FetchExpansionsForGame } from './expansion.actions';
 import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
@@ -58,6 +58,32 @@ export class ExpansionState {
                     })
                 );
             }),
+        );
+    }
+
+    @Action(FetchExpansionById)
+    async fetchExpansionById(ctx: StateContext<ExpansionStateModel>, { gameId }: FetchExpansionById) {
+        if (ctx.getState().expansionsByGameId?.[gameId]) {
+            return;
+        }
+
+        const data = await this._boardGameService.getBoardGameDetails(gameId);
+
+        const expansions = data.map((expansion) => {
+            return {
+                id: expansion.gameId,
+                name: expansion.gameName,
+                image: expansion.gameImage,
+                yearPublished: expansion.yearPublished,
+            };
+        });
+
+        return ctx.setState(
+            patch<ExpansionStateModel>({
+                expansionsByGameId: patch({
+                    [gameId]: expansions,
+                }),
+            })
         );
     }
 }
