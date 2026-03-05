@@ -44,7 +44,7 @@ export class LogExpansionPage {
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
-    protected $gg = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
+    protected $gg = this._store.selectSignal(ExpansionState.expansionsById);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,7 +57,8 @@ export class LogExpansionPage {
         if (!selectedExpansions || !expansionsById) {
             return [];
         }
-        console.log(this.$gg());
+        console.log('gg', this.$gg());
+        console.log('expansionsById', expansionsById);
         return selectedExpansions.map((id) => ({
             id,
             name: expansionsById[id]?.name
