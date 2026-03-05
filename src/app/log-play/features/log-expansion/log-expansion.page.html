@@ -17,11 +17,11 @@
     <app-search-input (searchHandler)="searchHander($event)"
         (searchClear)="onSearchClear()"></app-search-input>
 
-    @if($expansionList().length > 0) {
+    @if($selectedExpansionList().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
         <mat-chip-grid>
-            @for (item of $expansionList(); track item.id) {
+            @for (item of $selectedExpansionList(); track item.id) {
             <mat-chip-row (removed)="removeSelectedExpansion(item.id)">
                 {{item.name}}
                 <button matChipRemove>

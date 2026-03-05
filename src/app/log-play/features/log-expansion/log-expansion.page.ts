@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, effect, inject, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -17,6 +17,7 @@ import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { FetchExpansionById } from '../../../shared/data-access/expansion/expansion.actions';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 @Component({
     selector: 'app-log-expansion',
@@ -43,27 +44,20 @@ export class LogExpansionPage {
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
+    protected $gg = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
-    // protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
-    protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
+    protected $selectedExpansionList: Signal<ISelectedExpansion[]> = computed(() => {
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
         const expansionsById = this.$expansionsForGameById();
 
         if (!selectedExpansions || !expansionsById) {
             return [];
         }
-
-        if (selectedExpansions.length > 0) {
-            console.log(selectedExpansions[0]);
-            this._store.dispatch(new FetchExpansionById(selectedExpansions[0]));
-
-            return []
-        }
-
+        console.log(this.$gg());
         return selectedExpansions.map((id) => ({
             id,
             name: expansionsById[id]?.name
@@ -74,6 +68,19 @@ export class LogExpansionPage {
         this._titleService.setTitle('Select Expansion');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
+
+        effect(() => {
+            const expansionIds = this.$selectedLogPlay()?.expansionIds;
+            const expansionsById = this.$gg();
+
+            if (expansionIds) {
+                expansionIds.forEach((id) => {
+                    if (!expansionsById[id]) {
+                        this._store.dispatch(new FetchExpansionById(id));
+                    }
+                });
+            }
+        });
     }
 
     protected handleSkip(): void {
