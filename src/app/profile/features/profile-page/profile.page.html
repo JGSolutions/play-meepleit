@@ -12,6 +12,12 @@
         </span>
         }
         <span class="toolbar-spacer"></span>
+
+        <button mat-icon-button
+            (click)="shareClick()">
+            <mat-icon>share</mat-icon>
+        </button>
+
         @if ($userLoggedIn() === null) {
         <a mat-button
             [routerLink]="['/login']">

@@ -407,11 +407,11 @@ export class GameProfilePage implements OnDestroy {
     }
 
     protected shareClick() {
-        const url = `${environment.domainApi}/game-profile/${this.$gameDetails()?.gameId}/${this.profile.uid}`;
+        const url = `${environment.domainApi}game-profile/${this.$gameDetails()?.gameId}/${this.profile.uid}`;
 
         if (navigator.share && this._mobileService.isMobile()) {
             navigator.share({
-                title: 'Share MeepleIt Stats',
+                title: `MeepleIt Stats`,
                 text: `Check out my ${this.$gameDetails()?.gameName} stats!`,
                 url,
             })
@@ -421,7 +421,7 @@ export class GameProfilePage implements OnDestroy {
             this.dialog.open(SocialShareDialogComponent, {
                 width: '600px',
                 data: {
-                    title: `Share MeepleIt Stats`,
+                    title: `MeepleIt Stats`,
                     url,
                     message: `Check out my ${this.$gameDetails()?.gameName} stats!`
                 }
