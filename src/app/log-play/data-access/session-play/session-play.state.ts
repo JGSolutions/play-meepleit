@@ -258,6 +258,7 @@ export class SessionPlayState {
             categories: gameDetails[0].categories,
             mechanics: gameDetails[0].mechanics,
             yearPublished: gameDetails[0].yearPublished,
+            expansionIds: [],
             designer: gameDetails[0].designer ?? '',
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),
