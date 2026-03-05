@@ -31,6 +31,9 @@ import { TooltipComponent } from 'echarts/components';
 import { RadarChart } from 'echarts/charts';
 import { EChartsCoreOption } from 'echarts/core';
 import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
+import { environment } from '../../../../environments/environment';
+import { MobileService } from '../../../shared/services/mobile.service';
+import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dialog/social-share-dialog.component';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -55,6 +58,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
 })
 export class ProfilePage {
     private _store = inject(Store);
+    private _mobileService = inject(MobileService);
     private _titleService = inject(Title);
     private _route = inject(ActivatedRoute);
     private _router = inject(Router);
@@ -373,5 +377,36 @@ export class ProfilePage {
                 });
             }
         });
+    }
+
+    protected shareClick() {
+        const queryParams = this._route.snapshot.queryParams;
+        const queryString = Object.keys(queryParams).length > 0
+            ? '?' + new URLSearchParams(queryParams).toString()
+            : '';
+        const url = `${environment.domainApi}profile/${this.userProfile.uid}${queryString}`;
+
+        const isOwnProfile = this._$authUser()?.uid === this.userProfile.uid;
+        const title = isOwnProfile ? 'My MeepleIt Stats' : `${this.userProfile.displayName}'s MeepleIt Stats`;
+        const message = `${isOwnProfile ? 'Check out my' : `Check out ${this.userProfile.displayName}'s`} board game stats for the ${this.$selectedDateLabel()}!`;
+
+        if (navigator.share && this._mobileService.isMobile()) {
+            navigator.share({
+                title,
+                text: message,
+                url,
+            })
+                .then(() => console.log('Successful share'))
+                .catch(error => console.error('Error sharing:', error));
+        } else {
+            this._dialog.open(SocialShareDialogComponent, {
+                width: '600px',
+                data: {
+                    title: `Share ${title}`,
+                    message,
+                    url,
+                }
+            });
+        }
     }
 }

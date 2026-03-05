@@ -16,6 +16,6 @@ export const environment = {
     production: false,
     cloudServerApi: 'http://127.0.0.1:5001/board-games-315b9/us-central1/apiWidget',
     // cloudServerApi: 'https://apiwidget-6czzgjavda-uc.a.run.app',
-    domainApi: 'http://localhost:4200',
+    domainApi: 'http://localhost:4200/',
     useEmulators: true
 };
