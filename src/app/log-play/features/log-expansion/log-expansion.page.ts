@@ -16,6 +16,7 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
+import { FetchExpansionById } from '../../../shared/data-access/expansion/expansion.actions';
 
 @Component({
     selector: 'app-log-expansion',
@@ -56,6 +57,13 @@ export class LogExpansionPage {
             return [];
         }
 
+        if (selectedExpansions.length > 0) {
+            console.log(selectedExpansions[0]);
+            this._store.dispatch(new FetchExpansionById(selectedExpansions[0]));
+
+            return []
+        }
+
         return selectedExpansions.map((id) => ({
             id,
             name: expansionsById[id]?.name
@@ -89,13 +97,17 @@ export class LogExpansionPage {
 
         this._store.dispatch([
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
-            new FetchVariants(gameId)
+            new FetchVariants(gameId),
+            new FetchExpansionById(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
             }
 
-            const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
+            const resolvedStep = this._resolveNextStep(
+                this.$combinedFactionsForGameAndExpansions(),
+                this.$combinedScenariosForGameAndExpansions()
+            );
 
             this._navigateToStep(resolvedStep);
         });
