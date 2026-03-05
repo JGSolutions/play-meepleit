@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -38,7 +38,7 @@ import {
         AsyncPipe
     ],
 })
-export class LogGamePage {
+export class LogGamePage implements OnDestroy {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -49,7 +49,6 @@ export class LogGamePage {
     private _returnUrl: string;
 
     readonly templateKeywords = signal(['Terraforming Mars']);
-
 
     protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
@@ -67,7 +66,12 @@ export class LogGamePage {
         this._titleService.setTitle('Select Game');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
+
         this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected skip(): void {
