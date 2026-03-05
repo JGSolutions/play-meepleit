@@ -86,7 +86,6 @@ export class ProfilePage {
     protected eDateFilter = EDateFilter;
     protected _queryFilterDate$: Observable<EDateFilter>;
     protected _queryMonth$: Observable<string | null>;
-    readonly dialog = inject(MatDialog);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<DateFilterDialog, any>;
@@ -400,7 +399,7 @@ export class ProfilePage {
                 .then(() => console.log('Successful share'))
                 .catch(error => console.error('Error sharing:', error));
         } else {
-            this.dialog.open(SocialShareDialogComponent, {
+            this._dialog.open(SocialShareDialogComponent, {
                 width: '600px',
                 data: {
                     title: `Share ${title}`,
