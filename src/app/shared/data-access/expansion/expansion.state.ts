@@ -35,10 +35,10 @@ export class ExpansionState {
 
         return this._boardGameService.getExpansionsForGame(gameId).pipe(
             tap((res) => {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const filtered = res.results.filter((expansion: any) => {
+
+                const filtered = res.results.filter((expansion: IExpansion) => {
                     const name = expansion.name?.toLowerCase() || '';
-                    return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
+                    return !name.includes('promo');
                 });
 
                 const expansions = filtered.map((expansion) => {
