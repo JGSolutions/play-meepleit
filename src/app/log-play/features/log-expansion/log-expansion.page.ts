@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy } from '@angular/core';
+import { Component, computed, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -17,6 +17,7 @@ import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
+import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 
 @Component({
     selector: 'app-log-expansion',
@@ -54,13 +55,7 @@ export class LogExpansionPage implements OnDestroy {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
 
-        effect(() => {
-            const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
-
-            if (selectedExpansionIds && selectedExpansionIds.length > 0) {
-                this._store.dispatch(new FetchExpansionByIds(selectedExpansionIds));
-            }
-        });
+        registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
     }
 
     ngOnDestroy(): void {

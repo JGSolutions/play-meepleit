@@ -19,8 +19,9 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
+
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -85,12 +86,9 @@ export class LogScorePage {
 
             this._store.dispatch(actions);
 
-            const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
-
-            if (selectedExpansionIds && selectedExpansionIds.length > 0) {
-                this._store.dispatch(new FetchExpansionByIds(selectedExpansionIds));
-            }
         });
+
+        registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
 
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
