@@ -217,29 +217,29 @@ export class GameProfileState {
 
     @Selector([
         GameProfileState.selectors.plays,
-        ExpansionState.expansionsById
+        ExpansionState.selectors.expansionsByGameId
     ])
     static gameProfileItems(
         plays: ILogPlay[] | undefined,
-        expansionsById: (gameId: string) => Record<string, IExpansion>
+        expansionsByGameId: Record<string, IExpansion[]> | undefined
     ): IGameProfileItem[] {
         if (!plays) return [];
+        const expansions = expansionsByGameId ?? {};
 
         return plays.map(play => {
-            const gameExpansionsApi = expansionsById(play.gameId);
-
+            const loggedDate = play.loggedDate ?? Timestamp.now();
             return {
                 id: play.id as string,
                 gameId: play.gameId,
                 gameName: play.gameName,
-                score: play.score || null,
-                outcome: play.outcome || IOutcome.LOSE,
-                loggedDate: play.loggedDate || Timestamp.now(),
+                score: play.score ?? null,
+                outcome: play.outcome ?? IOutcome.LOSE,
+                loggedDate,
                 playerCount: play.playerCount,
                 scoringType: play.scoringType,
                 faction: play.faction ?? undefined,
-                expansions: play.expansionIds?.map(id => gameExpansionsApi[id]?.name).filter((name): name is string => !!name) || []
-            }
+                expansions: play.expansionIds?.map(id => expansions[id]?.[0]?.name).filter((name): name is string => !!name) ?? []
+            };
         }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
     }
 
@@ -257,6 +257,13 @@ export class GameProfileState {
         };
     }
 
+    /** Unique array of all expansion IDs referenced in plays. */
+    @Selector([GameProfileState.selectors.plays])
+    static allExpansionIds(plays: ILogPlay[] | undefined): string[] {
+        if (!plays) return [];
+        return [...new Set(plays.flatMap(p => p.expansionIds ?? []))];
+    }
+
     // Returns win rate and avg score for base game vs expansions
     @Selector([GameProfileState.selectors.plays])
     static expansionVsBaseStats(plays: ILogPlay[] | undefined): {
@@ -266,6 +273,7 @@ export class GameProfileState {
         if (!plays || plays.length === 0) return undefined;
 
         const hasAnyExpansions = plays.some(p => p.expansionIds?.length > 0);
+
         if (!hasAnyExpansions) return undefined;
 
         const calcStats = (subset: ILogPlay[]) => {
