@@ -1,0 +1,8 @@
+<div class="search-inner">
+    <mat-icon>search</mat-icon>
+    <input type="search"
+        class="search-input"
+        (keydown.enter)="onSearch()"
+        [formControl]="searchControl"
+        placeholder="Search">
+</div>

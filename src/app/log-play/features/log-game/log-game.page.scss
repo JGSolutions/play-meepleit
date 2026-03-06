@@ -2,27 +2,3 @@
     height: 100%;
     display: block;
 }
-
-.search-container {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--mat-sys-surface-container-lowest);
-    padding: 0 12px;
-    border-radius: 12px;
-}
-
-.search-input {
-    padding: 12px;
-    width: 100%;
-    height: 56px;
-    caret-color: var(--mat-sys-primary);
-    font: var(--mat-sys-body-large);
-    background-color: transparent;
-    border: none;
-    outline: none;
-}
-
-.no-results {
-    display: flex;
-    justify-content: center;
-}

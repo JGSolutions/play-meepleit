@@ -16,16 +16,8 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <div class="search-container">
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <mat-icon>search</mat-icon>
-            <input type="search"
-                class="search-input"
-                (keydown.enter)="searchHander()"
-                [formControl]="searchControl"
-                placeholder="Search for BoardGame">
-        </div>
-    </div>
+    <app-search-input (searchHandler)="searchHander($event)"
+        (searchClear)="onSearchClear()"></app-search-input>
 
     @if($selectedGame().length > 0) {
     <section>

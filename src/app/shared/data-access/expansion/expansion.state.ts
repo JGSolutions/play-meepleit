@@ -5,7 +5,7 @@ import { expansionStateDefaults } from './expansion.utils';
 import { tap } from 'rxjs';
 import { BoardGameService } from '../../services/board-game.service';
 import { patch } from '@ngxs/store/operators';
-import { FetchExpansionsForGame } from './expansion.actions';
+import { FetchExpansionsForGame, FetchExpansionByIds } from './expansion.actions';
 import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
@@ -35,10 +35,10 @@ export class ExpansionState {
 
         return this._boardGameService.getExpansionsForGame(gameId).pipe(
             tap((res) => {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const filtered = res.results.filter((expansion: any) => {
+
+                const filtered = res.results.filter((expansion: IExpansion) => {
                     const name = expansion.name?.toLowerCase() || '';
-                    return !name.includes('promo') && !name.includes('cards') && !name.includes('pack');
+                    return !name.includes('promo');
                 });
 
                 const expansions = filtered.map((expansion) => {
@@ -58,6 +58,34 @@ export class ExpansionState {
                     })
                 );
             }),
+        );
+    }
+
+    @Action(FetchExpansionByIds)
+    async fetchExpansionByIds(ctx: StateContext<ExpansionStateModel>, { gameIds }: FetchExpansionByIds) {
+        const state = ctx.getState();
+        const idsToFetch = gameIds.filter((id: string) => !state.expansionsByGameId?.[id]);
+
+        if (idsToFetch.length === 0) {
+            return;
+        }
+
+        const data = await this._boardGameService.getBoardGamesByIds(idsToFetch);
+
+        const patches: Record<string, IExpansion[]> = {};
+        data.forEach((expansion) => {
+            patches[expansion.gameId] = [{
+                id: expansion.gameId,
+                name: expansion.gameName,
+                image: expansion.gameImage,
+                yearPublished: expansion.yearPublished,
+            }];
+        });
+
+        return ctx.setState(
+            patch<ExpansionStateModel>({
+                expansionsByGameId: patch(patches),
+            })
         );
     }
 }

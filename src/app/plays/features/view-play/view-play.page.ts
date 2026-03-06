@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -23,6 +23,7 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
+import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 
 @Component({
     selector: 'app-view-play',
@@ -53,7 +54,14 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected readonly scoringType = IScoringType;
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
-    protected $expansionList = this._store.selectSignal(SessionPlayState.expansionsList);
+    protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+
+    protected $expansionListNames = computed(() => {
+        const list = this.$expansionList();
+        if (!list) return '';
+        return list.map(e => e.name).filter(Boolean).join(',');
+    });
+
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $autUser = this._store.selectSignal(UserState.userState);
 
@@ -77,6 +85,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 ));
             }
         });
+
+        registerFetchExpansionsEffect(computed(() => this.$sessionPlay()?.expansionIds));
     }
 
     ngOnInit(): void {

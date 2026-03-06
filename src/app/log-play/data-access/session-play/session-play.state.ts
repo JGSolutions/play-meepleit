@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlayStateModel } from './session-play.types';
+import { ISelectedExpansion, SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
@@ -86,25 +86,6 @@ export class SessionPlayState {
         }
 
         return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
-    }
-
-    @Selector([
-        ExpansionState.expansionsById,
-        SessionPlayState.selectors.selectedLogPlay
-    ])
-    static expansionsList(
-        expansionsForGame: (gameId: string) => Record<string, IExpansion>,
-        selectedLogPlay: Partial<ILogPlay> | undefined): string {
-
-        if (!selectedLogPlay?.expansionIds || !selectedLogPlay) {
-            return '';
-        }
-
-        const gameId = selectedLogPlay.gameId || '';
-        const expansionsById = expansionsForGame(gameId);
-        const selectedExpIds = selectedLogPlay.expansionIds || [];
-
-        return selectedExpIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
     }
 
     @Selector([
@@ -224,9 +205,31 @@ export class SessionPlayState {
         return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     }
 
+    @Selector([
+        ExpansionState.expansionsById,
+        SessionPlayState.selectors.selectedLogPlay
+    ])
+    static selectedExpansionList(
+        expansionsById: (gameId: string) => Record<string, IExpansion>,
+        selectedLogPlay: Partial<ILogPlay> | undefined
+    ): ISelectedExpansion[] {
+        const selectedExpansions = selectedLogPlay?.expansionIds;
+
+        if (!selectedExpansions) {
+            return [];
+        }
+
+        return selectedExpansions.map((id) => {
+            return {
+                id,
+                name: expansionsById(id)[id]?.name
+            }
+        });
+    }
+
     @Action(SearchGame)
-    async searchGame(ctx: StateContext<SessionPlayStateModel>, { query }: SearchGame) {
-        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string);
+    async searchGame(ctx: StateContext<SessionPlayStateModel>, { query, type = 'boardgame' }: SearchGame) {
+        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string, type);
 
         return ctx.patchState({
             searchedGameResults,
@@ -258,6 +261,7 @@ export class SessionPlayState {
             categories: gameDetails[0].categories,
             mechanics: gameDetails[0].mechanics,
             yearPublished: gameDetails[0].yearPublished,
+            expansionIds: [],
             designer: gameDetails[0].designer ?? '',
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),

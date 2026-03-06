@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -6,23 +6,20 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { FetchedRecentPlayedGames, RemoveSessionPlay, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
-import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { filter } from 'rxjs';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
+
 import {
     MatSnackBar
 } from '@angular/material/snack-bar';
@@ -32,21 +29,20 @@ import {
     styleUrls: ['./log-game.page.scss'],
     imports: [
         MatButtonModule,
-        ReactiveFormsModule,
         MatToolbarModule,
         MatIcon,
         GameItem,
+        SearchInput,
         DatePipe,
         MatChipsModule,
         AsyncPipe
     ],
 })
-export class LogGamePage {
+export class LogGamePage implements OnDestroy {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
     private _dialog = inject(MatDialog);
-    private _destroyRef = inject(DestroyRef);
     private _snackBar = inject(MatSnackBar);
 
     private _navigationState: NotesPageConfig | null = null;
@@ -54,10 +50,7 @@ export class LogGamePage {
 
     readonly templateKeywords = signal(['Terraforming Mars']);
 
-    protected searchControl = new FormControl<string>('', { nonNullable: true });
     protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
-    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
-    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
@@ -73,14 +66,12 @@ export class LogGamePage {
         this._titleService.setTitle('Select Game');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
-        this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
 
-        this.searchControl.valueChanges.pipe(
-            filter((value) => value === ''),
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe(() => {
-            this._store.dispatch(new ResetSearchResults());
-        });
+        this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected skip(): void {
@@ -95,7 +86,7 @@ export class LogGamePage {
                 this.dialogRef.close();
             }
 
-            this._setupFlowListener(selectedGame?.gameId ?? '');
+            this._setupFlowListener();
         });
     }
 
@@ -111,7 +102,7 @@ export class LogGamePage {
                 this.dialogRef.close();
             }
 
-            this._setupFlowListener(gameId);
+            this._setupFlowListener();
         });
     }
 
@@ -122,55 +113,25 @@ export class LogGamePage {
         });
     }
 
-    protected searchHander(): void {
-        this._store.dispatch(new SearchGame(this.searchControl.value ?? ''));
+    protected searchHander(query: string): void {
+        this._store.dispatch(new SearchGame(query));
     }
 
-    private _setupFlowListener(gameId: string) {
-        const nextStep = this._resolveNextStep(
-            this.$combinedFactionsForGameAndExpansions(),
-            this.$combinedScenariosForGameAndExpansions(),
-            this.$expansions()[gameId] ?? []
-        );
-
-        this._navigateToStep(nextStep);
+    protected onSearchClear(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
-    private _resolveNextStep(factions: string[], scenarios: string[], expansions: IExpansion[]) {
-        if (expansions.length > 0) {
-            return 'expansion';
-        }
-
-        if (factions.length > 0) {
-            return 'faction';
-        }
-
-        if (scenarios.length > 0) {
-            return 'scenario';
-        }
-
-        return 'summary';
+    private _setupFlowListener() {
+        this._navigateToStep();
     }
 
-    private _navigateToStep(step: PlayFlowStep): void {
+    private _navigateToStep(): void {
         const state = {
             returnUrl: '/log-play/search',
             previousReturnUrl: this._navigationState?.returnUrl
         };
 
-        switch (step) {
-            case 'expansion':
-                this._router.navigate(['/', 'log-play', 'expansion'], { state });
-                break;
-            case 'faction':
-                this._router.navigate(['/', 'log-play', 'faction'], { state });
-                break;
-            case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario'], { state });
-                break;
-            default:
-                this._router.navigate(['/', 'log-play', 'summary'], { state });
-        }
+        this._router.navigate(['/', 'log-play', 'expansion'], { state });
     }
 
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {

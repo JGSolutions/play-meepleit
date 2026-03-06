@@ -14,11 +14,14 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    @if($expansionList().length > 0) {
+    <app-search-input (searchHandler)="searchHander($event)"
+        (searchClear)="onSearchClear()"></app-search-input>
+
+    @if($selectedExpansionList().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
         <mat-chip-grid>
-            @for (item of $expansionList(); track item.id) {
+            @for (item of $selectedExpansionList(); track item.id) {
             <mat-chip-row (removed)="removeSelectedExpansion(item.id)">
                 {{item.name}}
                 <button matChipRemove>
@@ -30,6 +33,35 @@
     </section>
     }
 
+    @if($searchedGameResults(); as results) {
+    @if(results.length > 0) {
+    <section>
+        <h2 class="section-title">Search Results</h2>
+        <ul>
+            @for (game of results; track game.id) {
+            <li>
+                <app-game-item [name]="game.rawName"
+                    [id]="game.id"
+                    [image]="game.image"
+                    [secondaryLabel]="game.yearPublished"
+                    (itemClickHandler)="handleItem($event)">
+                </app-game-item>
+            </li>
+            }
+        </ul>
+    </section>
+    } @else {
+    <h2 class="section-title">No Results</h2>
+    <div class="no-results">
+        <img src="../../../../assets/no-results.svg"
+            alt="no results"
+            width="300"
+            height="300">
+    </div>
+    }
+    }
+
+    @if(!$searchedGameResults()) {
     <ul class="search-result-list">
         @for (game of $expansionsForGame(); track game.id) {
         <li>
@@ -42,4 +74,5 @@
         </li>
         }
     </ul>
+    }
 </div>

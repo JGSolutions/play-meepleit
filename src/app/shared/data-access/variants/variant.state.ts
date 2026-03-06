@@ -4,9 +4,9 @@ import { inject, Injectable } from '@angular/core';
 import { VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
-import { of, switchMap, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddFaction, EditFaction, FetchVariants, FetchVariantsFromAI } from './variant.actions';
+import { AddFaction, EditFaction, FetchVariants } from './variant.actions';
 import { IGameFeatureDetails } from '../../types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
@@ -43,26 +43,6 @@ export class VariantState {
         }
     }
 
-    @Action(FetchVariantsFromAI)
-    fetchVariantsFromAI(
-        { setState }: StateContext<VariantStateModel>,
-        { gameId }: FetchVariantsFromAI,
-    ) {
-        return this._variantService.getVariantsFromAIForGame(gameId).pipe(
-            tap((res) => {
-                setState(
-                    patch<VariantStateModel>({
-                        variants: patch({
-                            [gameId]: res,
-                        })
-                    }),
-                );
-
-                this._variantService.saveVariants(gameId, res).subscribe();
-            }),
-        );
-    }
-
     @Action(FetchVariants)
     fetchVariants(
         { setState, getState }: StateContext<VariantStateModel>,
@@ -73,20 +53,14 @@ export class VariantState {
         }
 
         return this._variantService.getVariants(gameId).pipe(
-            switchMap((res) => {
-                if (res === null) {
-                    return this._store.dispatch(new FetchVariantsFromAI(gameId));
-                }
-
+            tap((res) => {
                 setState(
                     patch<VariantStateModel>({
                         variants: patch({
-                            [gameId]: res,
+                            [gameId]: res || undefined,
                         }),
                     }),
                 );
-
-                return of(null);
             }),
         );
     }
@@ -121,6 +95,7 @@ export class VariantState {
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.variants?.[gameId];
+
                 if (currentFeatures) {
                     const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
                     if (!updatedFactions.includes(newFactionName)) {

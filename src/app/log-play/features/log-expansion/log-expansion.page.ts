@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -8,13 +8,14 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { RemoveSelectedExpansion, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
-import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
+import { RemoveSelectedExpansion, ResetSearchResults, SearchGame, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { SearchInput } from '../../../shared/ui/search-input/search-input';
+import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
+import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 
 @Component({
     selector: 'app-log-expansion',
@@ -24,11 +25,12 @@ import { FetchVariants } from '../../../shared/data-access/variants/variant.acti
     MatButtonModule,
     MatIconModule,
     GameItem,
+    SearchInput,
     MatToolbarModule,
     MatChipsModule
 ]
 })
-export class LogExpansionPage {
+export class LogExpansionPage implements OnDestroy {
     private _store = inject(Store);
     private _router = inject(Router);
     private _titleService = inject(Title);
@@ -36,41 +38,36 @@ export class LogExpansionPage {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
-    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
+    protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+    protected $selectedExpansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
-
-    protected $expansionList: Signal<ISelectedExpansion[]> = computed(() => {
-        const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
-        const expansionsById = this.$expansionsForGameById();
-
-        if (!selectedExpansions || !expansionsById) {
-            return [];
-        }
-
-        return selectedExpansions.map((id) => ({
-            id,
-            name: expansionsById[id]?.name
-        }));
-    });
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
+
+        registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected handleSkip(): void {
-        const resolvedStep = this._resolveNextStep(
-            this.$combinedFactionsForGameAndExpansions(),
-            this.$combinedScenariosForGameAndExpansions()
-        );
-        this._navigateToStep(resolvedStep);
+        this._navigateToStep();
+    }
+
+    protected searchHander(query: string): void {
+        this._store.dispatch(new SearchGame(query, 'boardgameexpansion'));
+    }
+
+    protected onSearchClear(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected handleItem(gameId: string): void {
@@ -78,15 +75,13 @@ export class LogExpansionPage {
 
         this._store.dispatch([
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
-            new FetchVariants(gameId)
+            new FetchExpansionByIds([gameId])
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
             }
 
-            const resolvedStep = this._resolveNextStep(this.$combinedFactionsForGameAndExpansions(), this.$combinedScenariosForGameAndExpansions());
-
-            this._navigateToStep(resolvedStep);
+            this._navigateToStep();
         });
     }
 
@@ -97,19 +92,7 @@ export class LogExpansionPage {
         });
     }
 
-    private _resolveNextStep(factions: string[], scenarios: string[]) {
-        if (factions.length > 0) {
-            return 'faction';
-        }
-
-        if (scenarios.length > 0) {
-            return 'scenario';
-        }
-
-        return 'summary';
-    }
-
-    private _navigateToStep(step: PlayFlowStep) {
+    private _navigateToStep(step = 'summary') {
         const state = {
             returnUrl: '/log-play/expansion',
             previousReturnUrl: this._navigationState?.returnUrl
