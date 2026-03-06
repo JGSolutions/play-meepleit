@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, Signal } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -19,6 +19,8 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { FetchExpansionsByIds } from '../../../shared/data-access/expansion/expansion.actions';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -46,14 +48,25 @@ export class LogScorePage {
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
-    public $expansionsList = this._store.selectSignal(SessionPlayState.expansionsList);
     public $combinedFactions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
+    protected $expIds = this._store.selectSignal(ExpansionState.expansionsById);
+
+    protected $selectedExpansionList: Signal<string> = computed(() => {
+        const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
+
+        if (!selectedExpansions) {
+            return '';
+        }
+
+        return selectedExpansions.map((e: string) => this.$expIds()(e)[e]?.name).filter(Boolean).join(',');
+    });
 
     constructor() {
         let notesRedeemed = false;
         const returnedNotes = this._notesReturnService.getNotes();
+
         effect(() => {
             const selectedLogPlay = this.$selectedLogPlay();
 
@@ -71,6 +84,12 @@ export class LogScorePage {
             }
 
             this._store.dispatch(actions);
+
+            const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
+
+            if (selectedExpansionIds && selectedExpansionIds.length > 0) {
+                this._store.dispatch(new FetchExpansionsByIds(selectedExpansionIds));
+            }
         });
 
         this._titleService.setTitle('Log Play Session');

@@ -45,6 +45,37 @@ export class BoardGameService {
         });
     }
 
+    /**
+     * Get multiple board game details from firestore
+     *
+     * @param ids
+     * @returns
+     */
+    public async getBoardGamesByIds(ids: string[]): Promise<ILogPlayGame[]> {
+        if (!ids || ids.length === 0) {
+            return [];
+        }
+
+        const ref = collection(this.firestore, this._firestorePath);
+        const q = query(ref, where('id', 'in', ids));
+
+        const snapshot = await getDocs(q);
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return snapshot.docs.map((doc: any) => {
+            return {
+                gameId: doc.id,
+                gameName: doc.data().name,
+                gameImage: doc.data().image,
+                categories: doc.data().categories,
+                mechanics: doc.data().mechanics,
+                yearPublished: doc.data().yearPublished,
+                publisher: doc.data().publisher,
+                designer: doc.data().designer,
+            }
+        });
+    }
+
     public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
         return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
     }

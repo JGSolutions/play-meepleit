@@ -5,7 +5,7 @@ import { expansionStateDefaults } from './expansion.utils';
 import { tap } from 'rxjs';
 import { BoardGameService } from '../../services/board-game.service';
 import { patch } from '@ngxs/store/operators';
-import { FetchExpansionById, FetchExpansionsForGame } from './expansion.actions';
+import { FetchExpansionById, FetchExpansionsForGame, FetchExpansionsByIds } from './expansion.actions';
 import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
@@ -82,6 +82,34 @@ export class ExpansionState {
                 expansionsByGameId: patch({
                     [gameId]: expansions,
                 }),
+            })
+        );
+    }
+
+    @Action(FetchExpansionsByIds)
+    async fetchExpansionsByIds(ctx: StateContext<ExpansionStateModel>, { gameIds }: FetchExpansionsByIds) {
+        const state = ctx.getState();
+        const idsToFetch = gameIds.filter(id => !state.expansionsByGameId?.[id]);
+
+        if (idsToFetch.length === 0) {
+            return;
+        }
+
+        const data = await this._boardGameService.getBoardGamesByIds(idsToFetch);
+
+        const patches: Record<string, IExpansion[]> = {};
+        data.forEach((expansion) => {
+            patches[expansion.gameId] = [{
+                id: expansion.gameId,
+                name: expansion.gameName,
+                image: expansion.gameImage,
+                yearPublished: expansion.yearPublished,
+            }];
+        });
+
+        return ctx.setState(
+            patch<ExpansionStateModel>({
+                expansionsByGameId: patch(patches),
             })
         );
     }

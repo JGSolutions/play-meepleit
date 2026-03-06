@@ -7,3 +7,8 @@ export class FetchExpansionById {
     static readonly type = '[Expansion] FetchExpansionById';
     constructor(public gameId: string) { }
 }
+
+export class FetchExpansionsByIds {
+    static readonly type = '[Expansion] FetchExpansionsByIds';
+    constructor(public gameIds: string[]) { }
+}
