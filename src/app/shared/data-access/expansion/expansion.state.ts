@@ -77,7 +77,6 @@ export class ExpansionState {
                 yearPublished: expansion.yearPublished,
             };
         });
-
         return ctx.setState(
             patch<ExpansionStateModel>({
                 expansionsByGameId: patch({

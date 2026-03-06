@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, Signal } from '@angular/core';
+import { Component, computed, effect, inject, OnDestroy, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -32,7 +32,7 @@ import { ExpansionState } from '../../../shared/data-access/expansion/expansion.
     MatChipsModule
 ]
 })
-export class LogExpansionPage {
+export class LogExpansionPage implements OnDestroy {
     private _store = inject(Store);
     private _router = inject(Router);
     private _titleService = inject(Title);
@@ -43,26 +43,26 @@ export class LogExpansionPage {
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsForGameById = this._store.selectSignal(SessionPlayState.expansionsForGameById);
-    protected $gg = this._store.selectSignal(ExpansionState.expansionsById);
+    protected $expIds = this._store.selectSignal(ExpansionState.expansionsById);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
 
     protected $selectedExpansionList: Signal<ISelectedExpansion[]> = computed(() => {
         const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
-        const expansionsById = this.$expansionsForGameById();
 
-        if (!selectedExpansions || !expansionsById) {
+        if (!selectedExpansions) {
             return [];
         }
-        console.log('gg', this.$gg());
-        console.log('expansionsById', expansionsById);
-        return selectedExpansions.map((id) => ({
-            id,
-            name: expansionsById[id]?.name
-        }));
+
+        return selectedExpansions.map((id) => {
+            return {
+                id,
+                name: this.$expIds()(id)[id]?.name
+            }
+        });
     });
 
     constructor() {
@@ -71,17 +71,18 @@ export class LogExpansionPage {
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
 
         effect(() => {
-            const expansionIds = this.$selectedLogPlay()?.expansionIds;
-            const expansionsById = this.$gg();
+            const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
 
-            if (expansionIds) {
-                expansionIds.forEach((id) => {
-                    if (!expansionsById[id]) {
-                        this._store.dispatch(new FetchExpansionById(id));
-                    }
+            if (selectedExpansionIds) {
+                selectedExpansionIds.forEach((id) => {
+                    this._store.dispatch(new FetchExpansionById(id));
                 });
             }
         });
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetSearchResults());
     }
 
     protected handleSkip(): void {
