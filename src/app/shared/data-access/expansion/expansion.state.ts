@@ -5,7 +5,7 @@ import { expansionStateDefaults } from './expansion.utils';
 import { tap } from 'rxjs';
 import { BoardGameService } from '../../services/board-game.service';
 import { patch } from '@ngxs/store/operators';
-import { FetchExpansionById, FetchExpansionsForGame, FetchExpansionsByIds } from './expansion.actions';
+import { FetchExpansionsForGame, FetchExpansionByIds } from './expansion.actions';
 import { keyBy as _keyBy } from 'lodash';
 
 @SelectorOptions({ injectContainerState: false })
@@ -61,35 +61,10 @@ export class ExpansionState {
         );
     }
 
-    @Action(FetchExpansionById)
-    async fetchExpansionById(ctx: StateContext<ExpansionStateModel>, { gameId }: FetchExpansionById) {
-        if (ctx.getState().expansionsByGameId?.[gameId]) {
-            return;
-        }
-
-        const data = await this._boardGameService.getBoardGameDetails(gameId);
-
-        const expansions = data.map((expansion) => {
-            return {
-                id: expansion.gameId,
-                name: expansion.gameName,
-                image: expansion.gameImage,
-                yearPublished: expansion.yearPublished,
-            };
-        });
-        return ctx.setState(
-            patch<ExpansionStateModel>({
-                expansionsByGameId: patch({
-                    [gameId]: expansions,
-                }),
-            })
-        );
-    }
-
-    @Action(FetchExpansionsByIds)
-    async fetchExpansionsByIds(ctx: StateContext<ExpansionStateModel>, { gameIds }: FetchExpansionsByIds) {
+    @Action(FetchExpansionByIds)
+    async fetchExpansionByIds(ctx: StateContext<ExpansionStateModel>, { gameIds }: FetchExpansionByIds) {
         const state = ctx.getState();
-        const idsToFetch = gameIds.filter(id => !state.expansionsByGameId?.[id]);
+        const idsToFetch = gameIds.filter((id: string) => !state.expansionsByGameId?.[id]);
 
         if (idsToFetch.length === 0) {
             return;

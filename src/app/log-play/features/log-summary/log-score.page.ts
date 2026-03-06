@@ -19,7 +19,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { FetchExpansionsByIds } from '../../../shared/data-access/expansion/expansion.actions';
+import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 @Component({
     selector: 'app-log-score',
@@ -88,7 +88,7 @@ export class LogScorePage {
             const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
 
             if (selectedExpansionIds && selectedExpansionIds.length > 0) {
-                this._store.dispatch(new FetchExpansionsByIds(selectedExpansionIds));
+                this._store.dispatch(new FetchExpansionByIds(selectedExpansionIds));
             }
         });
 

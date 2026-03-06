@@ -3,12 +3,7 @@ export class FetchExpansionsForGame {
     constructor(public gameId: string) { }
 }
 
-export class FetchExpansionById {
-    static readonly type = '[Expansion] FetchExpansionById';
-    constructor(public gameId: string) { }
-}
-
-export class FetchExpansionsByIds {
-    static readonly type = '[Expansion] FetchExpansionsByIds';
+export class FetchExpansionByIds {
+    static readonly type = '[Expansion] FetchExpansionByIds';
     constructor(public gameIds: string[]) { }
 }

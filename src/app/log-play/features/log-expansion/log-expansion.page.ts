@@ -16,7 +16,7 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
-import { FetchExpansionById } from '../../../shared/data-access/expansion/expansion.actions';
+import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 @Component({
@@ -73,10 +73,8 @@ export class LogExpansionPage implements OnDestroy {
         effect(() => {
             const selectedExpansionIds = this.$selectedLogPlay()?.expansionIds;
 
-            if (selectedExpansionIds) {
-                selectedExpansionIds.forEach((id) => {
-                    this._store.dispatch(new FetchExpansionById(id));
-                });
+            if (selectedExpansionIds && selectedExpansionIds.length > 0) {
+                this._store.dispatch(new FetchExpansionByIds(selectedExpansionIds));
             }
         });
     }
@@ -107,7 +105,7 @@ export class LogExpansionPage implements OnDestroy {
         this._store.dispatch([
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
             new FetchVariants(gameId),
-            new FetchExpansionById(gameId)
+            new FetchExpansionByIds([gameId])
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
