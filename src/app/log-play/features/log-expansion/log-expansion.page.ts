@@ -9,12 +9,10 @@ import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { RemoveSelectedExpansion, ResetSearchResults, SearchGame, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
-import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
 import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
@@ -40,8 +38,6 @@ export class LogExpansionPage implements OnDestroy {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
-    protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
@@ -63,11 +59,7 @@ export class LogExpansionPage implements OnDestroy {
     }
 
     protected handleSkip(): void {
-        const resolvedStep = this._resolveNextStep(
-            this.$combinedFactionsForGameAndExpansions(),
-            this.$combinedScenariosForGameAndExpansions()
-        );
-        this._navigateToStep(resolvedStep);
+        this._navigateToStep();
     }
 
     protected searchHander(query: string): void {
@@ -83,19 +75,14 @@ export class LogExpansionPage implements OnDestroy {
 
         this._store.dispatch([
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
-            new FetchVariants(gameId),
+            // new FetchVariants(gameId),
             new FetchExpansionByIds([gameId])
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
             }
 
-            const resolvedStep = this._resolveNextStep(
-                this.$combinedFactionsForGameAndExpansions(),
-                this.$combinedScenariosForGameAndExpansions()
-            );
-
-            this._navigateToStep(resolvedStep);
+            this._navigateToStep();
         });
     }
 
@@ -106,19 +93,7 @@ export class LogExpansionPage implements OnDestroy {
         });
     }
 
-    private _resolveNextStep(factions: string[], scenarios: string[]) {
-        if (factions.length > 0) {
-            return 'faction';
-        }
-
-        if (scenarios.length > 0) {
-            return 'scenario';
-        }
-
-        return 'summary';
-    }
-
-    private _navigateToStep(step: PlayFlowStep) {
+    private _navigateToStep(step = 'summary') {
         const state = {
             returnUrl: '/log-play/expansion',
             previousReturnUrl: this._navigationState?.returnUrl
