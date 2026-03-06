@@ -22,7 +22,7 @@
         [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
-    <app-expansion-selection [label]="$expansionList()"
+    <app-expansion-selection [label]="$expansionListNames()"
         [isLoading]="!$expansionsForGame()"
         [noLabelText]="'No expansions selected'"
         [icon]="'extension'">

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, Signal } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -19,8 +19,6 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 @Component({
     selector: 'app-log-score',
@@ -52,16 +50,12 @@ export class LogScorePage {
     public $combinedFactions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
-    protected $expIds = this._store.selectSignal(ExpansionState.expansionsById);
+    protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
 
-    protected $selectedExpansionList: Signal<string> = computed(() => {
-        const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
-
-        if (!selectedExpansions) {
-            return '';
-        }
-
-        return selectedExpansions.map((e: string) => this.$expIds()(e)[e]?.name).filter(Boolean).join(',');
+    protected $expansionListNames = computed(() => {
+        const list = this.$expansionList();
+        if (!list) return '';
+        return list.map(e => e.name).filter(Boolean).join(',');
     });
 
     constructor() {

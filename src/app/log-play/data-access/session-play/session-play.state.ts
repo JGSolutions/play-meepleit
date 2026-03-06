@@ -89,25 +89,6 @@ export class SessionPlayState {
     }
 
     @Selector([
-        ExpansionState.expansionsById,
-        SessionPlayState.selectors.selectedLogPlay
-    ])
-    static expansionsList(
-        expansionsForGame: (gameId: string) => Record<string, IExpansion>,
-        selectedLogPlay: Partial<ILogPlay> | undefined): string {
-
-        if (!selectedLogPlay?.expansionIds || !selectedLogPlay) {
-            return '';
-        }
-
-        const gameId = selectedLogPlay.gameId || '';
-        const expansionsById = expansionsForGame(gameId);
-        const selectedExpIds = selectedLogPlay.expansionIds || [];
-
-        return selectedExpIds.map((e: string) => expansionsById[e]?.name).filter(Boolean).join(',');
-    }
-
-    @Selector([
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.selectors.variants
     ])
