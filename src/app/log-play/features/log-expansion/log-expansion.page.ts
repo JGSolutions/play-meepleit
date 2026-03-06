@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, OnDestroy, Signal } from '@angular/core';
+import { Component, effect, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -9,7 +9,7 @@ import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
 import { RemoveSelectedExpansion, ResetSearchResults, SearchGame, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
-import { ISelectedExpansion, PlayFlowStep } from '../../data-access/session-play/session-play.types';
+import { PlayFlowStep } from '../../data-access/session-play/session-play.types';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -17,7 +17,6 @@ import { MatChipsModule} from '@angular/material/chips';
 import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 @Component({
     selector: 'app-log-expansion',
@@ -43,27 +42,12 @@ export class LogExpansionPage implements OnDestroy {
     protected $combinedFactionsForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     protected $combinedScenariosForGameAndExpansions = this._store.selectSignal(SessionPlayState.combinedScenariosForGameAndExpansions);
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expIds = this._store.selectSignal(ExpansionState.expansionsById);
     protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+    protected $selectedExpansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
-
-    protected $selectedExpansionList: Signal<ISelectedExpansion[]> = computed(() => {
-        const selectedExpansions = this.$selectedLogPlay()?.expansionIds;
-
-        if (!selectedExpansions) {
-            return [];
-        }
-
-        return selectedExpansions.map((id) => {
-            return {
-                id,
-                name: this.$expIds()(id)[id]?.name
-            }
-        });
-    });
 
     constructor() {
         this._titleService.setTitle('Select Expansion');

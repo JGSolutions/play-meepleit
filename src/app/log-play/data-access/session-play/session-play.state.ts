@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlayStateModel } from './session-play.types';
+import { ISelectedExpansion, SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
@@ -222,6 +222,28 @@ export class SessionPlayState {
         }
 
         return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    }
+
+    @Selector([
+        ExpansionState.expansionsById,
+        SessionPlayState.selectors.selectedLogPlay
+    ])
+    static selectedExpansionList(
+        expansionsById: (gameId: string) => Record<string, IExpansion>,
+        selectedLogPlay: Partial<ILogPlay> | undefined
+    ): ISelectedExpansion[] {
+        const selectedExpansions = selectedLogPlay?.expansionIds;
+
+        if (!selectedExpansions) {
+            return [];
+        }
+
+        return selectedExpansions.map((id) => {
+            return {
+                id,
+                name: expansionsById(id)[id]?.name
+            }
+        });
     }
 
     @Action(SearchGame)
