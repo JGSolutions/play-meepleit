@@ -75,7 +75,6 @@ export class LogExpansionPage implements OnDestroy {
 
         this._store.dispatch([
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
-            // new FetchVariants(gameId),
             new FetchExpansionByIds([gameId])
         ]).subscribe(() => {
             if (this.dialogRef) {

@@ -6,7 +6,7 @@ import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddFaction, EditFaction, FetchVariants, FetchVariantsFromAI } from './variant.actions';
+import { AddFaction, EditFaction, FetchVariants } from './variant.actions';
 import { IGameFeatureDetails } from '../../types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
@@ -41,26 +41,6 @@ export class VariantState {
 
             return variants[gameId].scenarios;
         }
-    }
-
-    @Action(FetchVariantsFromAI)
-    fetchVariantsFromAI(
-        { setState }: StateContext<VariantStateModel>,
-        { gameId }: FetchVariantsFromAI,
-    ) {
-        return this._variantService.getVariantsFromAIForGame(gameId).pipe(
-            tap((res) => {
-                setState(
-                    patch<VariantStateModel>({
-                        variants: patch({
-                            [gameId]: res,
-                        })
-                    }),
-                );
-
-                this._variantService.saveVariants(gameId, res).subscribe();
-            }),
-        );
     }
 
     @Action(FetchVariants)
@@ -115,6 +95,7 @@ export class VariantState {
             tap(() => {
                 const state = getState();
                 const currentFeatures = state.variants?.[gameId];
+
                 if (currentFeatures) {
                     const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
                     if (!updatedFactions.includes(newFactionName)) {
