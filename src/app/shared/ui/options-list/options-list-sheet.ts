@@ -8,6 +8,22 @@ import { IOptionsListContent } from './options-list-content.types';
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
     imports: [MatBottomSheetModule, MatListModule, OptionsListContent],
+    styles: [
+        `
+            :host {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+            app-options-list-content {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+        `,
+    ],
 })
 export class OptionsListSheet {
     public readonly data = inject<{ list: IOptionsListContent[] }>(MAT_BOTTOM_SHEET_DATA);
