@@ -1,7 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { SearchInput } from '../search-input/search-input';
 import { IOptionsListContent } from './options-list-content.types';
+import { Store } from '@ngxs/store';
+import { ResetSearchResults, SearchGame } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 
 @Component({
     selector: 'app-options-list-content',
@@ -59,6 +62,10 @@ export class OptionsListContent {
     public avatarShape = input<'circle' | 'rounded' | 'square'>('square');
     readonly itemClick = output<IOptionsListContent>();
 
+    private readonly _store = inject(Store);
+    
+    protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+
     onSelectionChange(event: { options: { value: unknown }[] }): void {
         if (event.options.length > 0) {
             const selectedId = event.options[0].value as string;
@@ -70,10 +77,10 @@ export class OptionsListContent {
     }
 
     protected onSearchClear(): void {
-        // this.searchClear.emit();
+        this._store.dispatch(new ResetSearchResults());
     }
 
-    protected searchHander(event: string): void {
-        console.log(event);
+    protected searchHander(query: string): void {
+        this._store.dispatch(new SearchGame(query, 'boardgameexpansion'));
     }
 }
