@@ -24,6 +24,11 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
+import {
+    MatBottomSheet,
+    MatBottomSheetModule,
+} from '@angular/material/bottom-sheet';
+import { OptionsList } from '../../../shared/ui/options-list/options-list';
 
 @Component({
     selector: 'app-view-play',
@@ -32,6 +37,7 @@ import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.u
     imports: [
     MatButtonModule,
     MatToolbarModule,
+    MatBottomSheetModule,
     MatIconModule,
     ExpansionSelection,
     DatePicker,
@@ -45,6 +51,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
+    private _bottomSheet = inject(MatBottomSheet);
+
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
     private _returnUrl: string;
@@ -169,5 +177,11 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             event.value,
             'scoringType'
         ));
+    }
+
+    protected selectExpansion() {
+        this._bottomSheet.open(OptionsList, {
+            height: '500px',
+        });
     }
 }
