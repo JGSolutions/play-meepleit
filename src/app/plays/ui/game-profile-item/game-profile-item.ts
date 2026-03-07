@@ -24,14 +24,14 @@ export class GameProfileItem {
 
     hasExpansions = computed(() => (this.play().expansions?.length ?? 0) > 0);
 
-    outcomeLabel = computed(() => {
+    outComeLabel = computed(() => {
         const outcome = this.play().outcome;
         if (outcome === IOutcome.WIN) return 'WIN';
         if (outcome === IOutcome.LOSE) return 'LOSS';
         return '—';
     });
 
-    outcomeClass = computed(() => {
+    outComeClass = computed(() => {
         if (this.isWin()) return 'win';
         if (this.isLoss()) return 'loss';
         return 'neutral';

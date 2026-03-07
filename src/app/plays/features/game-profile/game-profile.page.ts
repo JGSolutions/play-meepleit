@@ -96,6 +96,7 @@ export class GameProfilePage implements OnDestroy {
     public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
     public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
     public $allExpansionIds = this._store.selectSignal(GameProfileState.allExpansionIds);
+    private _fetchExpansionsEffect = registerFetchExpansionsEffect(this.$allExpansionIds);
 
     public outcome = IOutcome;
     public profile: IProfile;
