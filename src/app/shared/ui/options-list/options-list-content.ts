@@ -15,6 +15,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
             :host {
                 display: flex;
                 flex-direction: column;
+                gap: 24px;
                 min-height: 0;
                 overflow: hidden;
             }
@@ -27,6 +28,12 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
             }
             .list-scroll .mat-mdc-list {
                 overflow: visible;
+            }
+            .list-scroll .mat-mdc-list-option {
+                margin-bottom: 12px;
+            }
+            .list-scroll .mat-mdc-list-option:last-child {
+                margin-bottom: 0;
             }
             .avatar-fallback,
             .avatar-img,
@@ -44,6 +51,12 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
                 justify-content: center;
                 font-weight: 500;
                 font-size: 16px;
+            }
+            .list-item-title {
+                white-space: normal;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                min-width: 0; /* allow flex item to shrink so text can wrap */
             }
         `,
     ],
