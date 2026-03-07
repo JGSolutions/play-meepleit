@@ -10,7 +10,7 @@
             } @else {
                 <div matListItemAvatar class="avatar-fallback">{{ item.name.charAt(0) }}</div>
             }
-            <span matListItemTitle>{{ item.name }}</span>
+            <span matListItemTitle [innerHTML]="item.name">{{ item.name }}</span>
         </mat-list-option>
     }
 </mat-selection-list>
