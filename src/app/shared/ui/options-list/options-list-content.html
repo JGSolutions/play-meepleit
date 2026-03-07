@@ -3,20 +3,10 @@
 
 <mat-selection-list [multiple]="false"
     (selectionChange)="onSelectionChange($event)">
-    <mat-list-option value="keep">
-        <span matListItemTitle>Google Keep</span>
-        <span matLine>Add to a note</span>
-    </mat-list-option>
-    <mat-list-option value="docs">
-        <span matListItemTitle>Google Docs</span>
-        <span matLine>Embed in a document</span>
-    </mat-list-option>
-    <mat-list-option value="plus">
-        <span matListItemTitle>Google Plus</span>
-        <span matLine>Share with your friends</span>
-    </mat-list-option>
-    <mat-list-option value="hangouts">
-        <span matListItemTitle>Google Hangouts</span>
-        <span matLine>Show to your coworkers</span>
-    </mat-list-option>
+    @for (item of list(); track item.id) {
+        <mat-list-option [value]="item.id">
+            <span matListItemTitle>{{ item.name }}</span>
+            <!-- <span matLine>{{ item.image }}</span> -->
+        </mat-list-option>
+    }
 </mat-selection-list>

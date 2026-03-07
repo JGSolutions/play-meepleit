@@ -10,7 +10,8 @@ import { IOptionsListContent } from './options-list-content.types';
     imports: [MatBottomSheetModule, MatListModule, OptionsListContent],
 })
 export class OptionsListSheet {
-    public readonly data = inject<IOptionsListContent[]>(MAT_BOTTOM_SHEET_DATA);
+    public readonly data = inject<{ list: IOptionsListContent[] }>(MAT_BOTTOM_SHEET_DATA);
+    
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);
 
