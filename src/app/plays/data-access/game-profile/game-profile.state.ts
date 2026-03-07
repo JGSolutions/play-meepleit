@@ -2,7 +2,7 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { orderBy as _orderBy } from 'lodash';
+import { orderBy as _orderBy, isEmpty as _isEmpty } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
@@ -27,11 +27,17 @@ export class GameProfileState {
 
     @Selector([GameProfileState.selectors.plays])
     static firstPlayed(plays: ILogPlay[] | undefined): Timestamp | undefined {
-        if (!plays) {
-            return undefined;
+        if (!plays?.length) return undefined;
+        let earliest: ILogPlay | undefined;
+        let earliestTime = Infinity;
+        for (const play of plays) {
+            const t = play.loggedDate?.toDate().getTime();
+            if (t != null && t < earliestTime) {
+                earliestTime = t;
+                earliest = play;
+            }
         }
-
-        return _orderBy(plays, (play) => play.loggedDate, ['asc']).slice(0, 1)[0].loggedDate;
+        return earliest?.loggedDate;
     }
 
     @Selector([GameProfileState.selectors.plays])
@@ -45,47 +51,43 @@ export class GameProfileState {
 
     @Selector([GameProfileState.selectors.plays])
     static highestScore(plays: ILogPlay[] | undefined): number | string {
-        if (!plays || plays.length === 0) {
-            return 0;
+        if (!plays?.length) return 0;
+        let max = -Infinity;
+        let hasScore = false;
+        for (const play of plays) {
+            const s = play.score;
+            if (s != null && typeof s === 'number') {
+                hasScore = true;
+                if (s > max) max = s;
+            }
         }
-
-        const scores = plays
-            .map(play => play.score)
-            .filter((score): score is number => score !== null && score !== undefined);
-
-        if (scores.length === 0) {
-            return 'N/A';
-        }
-
-        return Math.max(...scores);
+        return hasScore ? max : 'N/A';
     }
 
     @Selector([GameProfileState.selectors.plays])
     static lowestScore(plays: ILogPlay[] | undefined): number | string {
-        if (!plays || plays.length === 0) {
-            return 0;
+        if (!plays?.length) return 0;
+        let min = Infinity;
+        let hasScore = false;
+        for (const play of plays) {
+            const s = play.score;
+            if (s != null && typeof s === 'number') {
+                hasScore = true;
+                if (s < min) min = s;
+            }
         }
-
-        const scores = plays
-            .map(play => play.score)
-            .filter((score): score is number => score !== null && score !== undefined);
-
-        if (scores.length === 0) {
-            return 'N/A';
-        }
-
-        return Math.min(...scores);
+        return hasScore ? min : 'N/A';
     }
 
     @Selector([GameProfileState.selectors.plays])
     static outComeCounts(plays: ILogPlay[] | undefined): { wins: number, losses: number } {
-        if (!plays) {
-            return { wins: 0, losses: 0 };
+        if (!plays) return { wins: 0, losses: 0 };
+        let wins = 0;
+        let losses = 0;
+        for (const play of plays) {
+            if (play.outcome === IOutcome.WIN) wins++;
+            else if (play.outcome === IOutcome.LOSE) losses++;
         }
-
-        const wins = plays.filter(play => play.outcome === IOutcome.WIN).length;
-        const losses = plays.filter(play => play.outcome === IOutcome.LOSE).length;
-
         return { wins, losses };
     }
 
@@ -223,9 +225,9 @@ export class GameProfileState {
         plays: ILogPlay[] | undefined,
         expansionsByGameId: Record<string, IExpansion[]> | undefined
     ): IGameProfileItem[] {
-        if (!plays) return [];
-        const expansions = expansionsByGameId ?? {};
+        if (!plays || _isEmpty(expansionsByGameId)) return [];
 
+        const expansions = expansionsByGameId ?? {};
         return plays.map(play => {
             const loggedDate = play.loggedDate ?? Timestamp.now();
             return {
@@ -250,11 +252,13 @@ export class GameProfileState {
         withExpansions: ILogPlay[];
     } {
         if (!plays) return { baseGame: [], withExpansions: [] };
-
-        return {
-            baseGame: plays.filter(play => !play.expansionIds?.length),
-            withExpansions: plays.filter(play => play.expansionIds?.length > 0)
-        };
+        const baseGame: ILogPlay[] = [];
+        const withExpansions: ILogPlay[] = [];
+        for (const play of plays) {
+            if (play.expansionIds?.length) withExpansions.push(play);
+            else baseGame.push(play);
+        }
+        return { baseGame, withExpansions };
     }
 
     /** Unique array of all expansion IDs referenced in plays. */
@@ -270,30 +274,33 @@ export class GameProfileState {
         baseGame: { winRate: number; avgScore: number; plays: number };
         withExpansions: { winRate: number; avgScore: number; plays: number };
     } | undefined {
-        if (!plays || plays.length === 0) return undefined;
+        if (!plays?.length) return undefined;
 
-        const hasAnyExpansions = plays.some(p => p.expansionIds?.length > 0);
-
-        if (!hasAnyExpansions) return undefined;
+        const base: ILogPlay[] = [];
+        const withExp: ILogPlay[] = [];
+        for (const p of plays) {
+            if (p.expansionIds?.length) withExp.push(p);
+            else base.push(p);
+        }
+        if (withExp.length === 0) return undefined;
 
         const calcStats = (subset: ILogPlay[]) => {
             if (subset.length === 0) return { winRate: 0, avgScore: 0, plays: 0 };
-
-            const winRate = calculateWinRate(subset);
-
-            const scores = subset
-                .map(p => p.score)
-                .filter((s): s is number => s !== null && s !== undefined);
-
-            const avgScore = scores.length
-                ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-                : 0;
-
-            return { winRate, avgScore, plays: subset.length };
+            let sum = 0;
+            let scoreCount = 0;
+            for (const p of subset) {
+                const s = p.score;
+                if (s != null && typeof s === 'number') {
+                    sum += s;
+                    scoreCount++;
+                }
+            }
+            return {
+                winRate: calculateWinRate(subset),
+                avgScore: scoreCount ? Math.round(sum / scoreCount) : 0,
+                plays: subset.length
+            };
         };
-
-        const base = plays.filter(p => !p.expansionIds?.length);
-        const withExp = plays.filter(p => p.expansionIds?.length > 0);
 
         return {
             baseGame: calcStats(base),
@@ -361,8 +368,14 @@ export class GameProfileState {
 
         if (comboMap.size === 0) return undefined;
 
-        const [topKey, topPlays] = [...comboMap.entries()]
-            .sort((a, b) => b[1].length - a[1].length)[0];
+        let topKey = '';
+        let topPlays: ILogPlay[] = [];
+        for (const [key, arr] of comboMap.entries()) {
+            if (arr.length > topPlays.length) {
+                topKey = key;
+                topPlays = arr;
+            }
+        }
 
         return {
             combo: topKey.split('|'),
