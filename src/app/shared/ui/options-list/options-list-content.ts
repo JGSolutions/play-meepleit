@@ -12,6 +12,22 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
     imports: [MatListModule, SearchInput],
     styles: [
         `
+            :host {
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                overflow: hidden;
+            }
+            .list-scroll {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            .list-scroll .mat-mdc-list {
+                overflow: visible;
+            }
             .avatar-fallback,
             .avatar-img,
             [matListItemAvatar].avatar-fallback,

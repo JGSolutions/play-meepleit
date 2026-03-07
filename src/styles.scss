@@ -161,3 +161,9 @@ ul {
 .mat-dialog-dark-backdrop {
     background: rgba(0, 0, 0, 0.7) !important;
 }
+
+.options-list-dialog-panel .mat-mdc-dialog-surface {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}

@@ -8,6 +8,29 @@ import { IOptionsListContent } from './options-list-content.types';
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
     imports: [MatDialogModule, MatButtonModule, OptionsListContent],
+    styles: [
+        `
+            :host {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+            mat-dialog-content {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden !important;
+                display: flex;
+                flex-direction: column;
+            }
+            app-options-list-content {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+        `,
+    ],
 })
 export class OptionsListDialog {
     public readonly data = inject<{ list: IOptionsListContent[], title: string }>(MAT_DIALOG_DATA);

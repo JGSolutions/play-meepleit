@@ -219,6 +219,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     width: '550px',
                     height: '650px',
                     maxWidth: '95vw',
+                    panelClass: 'options-list-dialog-panel',
                     data: { list, title: 'Select an expansion' },
                 })
                 .afterClosed()

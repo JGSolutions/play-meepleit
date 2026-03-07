@@ -1,16 +1,18 @@
 <app-search-input (searchHandler)="searchHander($event)"
 (searchClear)="onSearchClear()"></app-search-input>
 
-<mat-selection-list [multiple]="false"
-    (selectionChange)="onSelectionChange($event)">
-    @for (item of $displayList(); track item.id) {
-        <mat-list-option [value]="item.id">
-            @if (item.image) {
-                <img matListItemAvatar class="avatar-img" [src]="item.image" [alt]="item.name" />
-            } @else {
-                <div matListItemAvatar class="avatar-fallback">{{ item.name.charAt(0) }}</div>
-            }
-            <span matListItemTitle [innerHTML]="item.name">{{ item.name }}</span>
-        </mat-list-option>
-    }
-</mat-selection-list>
+<div class="list-scroll">
+    <mat-selection-list [multiple]="false"
+        (selectionChange)="onSelectionChange($event)">
+        @for (item of $displayList(); track item.id) {
+            <mat-list-option [value]="item.id">
+                @if (item.image) {
+                    <img matListItemAvatar class="avatar-img" [src]="item.image" [alt]="item.name" />
+                } @else {
+                    <div matListItemAvatar class="avatar-fallback">{{ item.name.charAt(0) }}</div>
+                }
+                <span matListItemTitle [innerHTML]="item.name">{{ item.name }}</span>
+            </mat-list-option>
+        }
+    </mat-selection-list>
+</div>
