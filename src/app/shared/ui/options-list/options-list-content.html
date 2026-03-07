@@ -5,8 +5,12 @@
     (selectionChange)="onSelectionChange($event)">
     @for (item of list(); track item.id) {
         <mat-list-option [value]="item.id">
+            @if (item.image) {
+                <img matListItemAvatar class="avatar-img" [src]="item.image" [alt]="item.name" />
+            } @else {
+                <div matListItemAvatar class="avatar-fallback">{{ item.name.charAt(0) }}</div>
+            }
             <span matListItemTitle>{{ item.name }}</span>
-            <!-- <span matLine>{{ item.image }}</span> -->
         </mat-list-option>
     }
 </mat-selection-list>

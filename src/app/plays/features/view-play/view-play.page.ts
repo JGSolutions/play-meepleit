@@ -203,7 +203,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             });
         } else {
             this._dialog.open(OptionsListDialog, {
-                width: '400px',
+                width: '550px',
                 maxWidth: '95vw',
                 data: {
                     list
