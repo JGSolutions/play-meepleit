@@ -197,10 +197,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         const handleSelected = (selected: { id: string; name: string } | undefined) => {
             if (!selected) return;
             const playId = this.$sessionPlay()?.id as string;
-            const currentIds = this.$sessionPlay()?.expansionIds ?? [];
-            if (currentIds.includes(selected.id)) return;
             this._store.dispatch(
-                new SetSessionPlayByProperty(playId, [...currentIds, selected.id], 'expansionIds')
+                new SetSessionPlayByProperty(playId, [selected.id], 'expansionIds')
             );
         };
 
