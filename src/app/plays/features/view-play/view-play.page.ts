@@ -32,6 +32,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 @Component({
     selector: 'app-view-play',
@@ -65,18 +66,18 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
+
+    protected $autUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+    protected $expansionsForGame = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
 
     protected $expansionListNames = computed(() => {
         const list = this.$expansionList();
         if (!list) return '';
         return list.map(e => e.name).filter(Boolean).join(',');
     });
-
-    protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
-    protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Play Session Details');
@@ -185,14 +186,28 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
+        const expansions = this.$expansionsForGame()[this.$sessionPlay()?.gameId || ''];
+
+        const list = expansions.map((expansion) => ({
+            id: expansion.id,
+            name: expansion.name,
+            image: expansion.image,
+        }));
+
         if (this._mobileService.isMobile()) {
             this._bottomSheet.open(OptionsListSheet, {
                 height: '500px',
+                data: {
+                    list
+                },
             });
         } else {
             this._dialog.open(OptionsListDialog, {
                 width: '400px',
                 maxWidth: '95vw',
+                data: {
+                    list
+                },
             });
         }
     }
