@@ -28,23 +28,26 @@ import {
     MatBottomSheet,
     MatBottomSheetModule,
 } from '@angular/material/bottom-sheet';
-import { OptionsList } from '../../../shared/ui/options-list/options-list';
+import { MatDialog } from '@angular/material/dialog';
+import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
+import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
+import { MobileService } from '../../../shared/services/mobile.service';
 
 @Component({
     selector: 'app-view-play',
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatBottomSheetModule,
-    MatIconModule,
-    ExpansionSelection,
-    DatePicker,
-    FieldButton,
-    MatChipsModule,
-    PlayerItem
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatBottomSheetModule,
+        MatIconModule,
+        ExpansionSelection,
+        DatePicker,
+        FieldButton,
+        MatChipsModule,
+        PlayerItem,
+    ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _titleService = inject(Title);
@@ -52,6 +55,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
     private _bottomSheet = inject(MatBottomSheet);
+    private _dialog = inject(MatDialog);
+    private _mobileService = inject(MobileService);
 
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
@@ -180,8 +185,15 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        this._bottomSheet.open(OptionsList, {
-            height: '500px',
-        });
+        if (this._mobileService.isMobile()) {
+            this._bottomSheet.open(OptionsListSheet, {
+                height: '500px',
+            });
+        } else {
+            this._dialog.open(OptionsListDialog, {
+                width: '400px',
+                maxWidth: '95vw',
+            });
+        }
     }
 }
