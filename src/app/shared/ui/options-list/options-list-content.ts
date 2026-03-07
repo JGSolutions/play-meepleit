@@ -26,15 +26,19 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
                 overflow-x: hidden;
                 -webkit-overflow-scrolling: touch;
             }
+            
             .list-scroll .mat-mdc-list {
                 overflow: visible;
             }
+
             .list-scroll .mat-mdc-list-option {
                 margin-bottom: 12px;
             }
+
             .list-scroll .mat-mdc-list-option:last-child {
                 margin-bottom: 0;
             }
+
             .avatar-fallback,
             .avatar-img,
             [matListItemAvatar].avatar-fallback,
