@@ -217,8 +217,9 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this._dialog
                 .open(OptionsListDialog, {
                     width: '550px',
+                    height: '650px',
                     maxWidth: '95vw',
-                    data: { list },
+                    data: { list, title: 'Select an expansion' },
                 })
                 .afterClosed()
                 .pipe(takeUntilDestroyed(this._destroyRef))

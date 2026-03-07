@@ -10,7 +10,7 @@ import { IOptionsListContent } from './options-list-content.types';
     imports: [MatDialogModule, MatButtonModule, OptionsListContent],
 })
 export class OptionsListDialog {
-    public readonly data = inject<{ list: IOptionsListContent[] }>(MAT_DIALOG_DATA);
+    public readonly data = inject<{ list: IOptionsListContent[], title: string }>(MAT_DIALOG_DATA);
     
     private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
 

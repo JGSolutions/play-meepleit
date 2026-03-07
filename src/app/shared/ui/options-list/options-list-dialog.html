@@ -1,8 +1,6 @@
-<h2 mat-dialog-title>Select an option</h2>
+<h2 mat-dialog-title>{{ data.title }}</h2>
 <mat-dialog-content>
     <app-options-list-content 
-        [avatarSize]="'large'"
-        [avatarShape]="'square'"
         (itemClick)="onItemSelected($event)"
         [list]="data.list" />
 </mat-dialog-content>
