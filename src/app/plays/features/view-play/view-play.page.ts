@@ -207,7 +207,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         if (this._mobileService.isMobile()) {
             this._bottomSheet
                 .open(OptionsListSheet, {
-                    height: '500px',
+                    height: '650px',
                     data: { list },
                 })
                 .afterDismissed()

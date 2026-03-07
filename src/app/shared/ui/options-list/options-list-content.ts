@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { SearchInput } from '../search-input/search-input';
 import { IOptionsListContent } from './options-list-content.types';
@@ -63,13 +63,20 @@ export class OptionsListContent {
     readonly itemClick = output<IOptionsListContent>();
 
     private readonly _store = inject(Store);
-    
+
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
+
+    /** When list input is provided (e.g. sheet/dialog), use it; otherwise use search results. */
+    protected $displayList = computed<IOptionsListContent[]>(() => {
+        const list = this.list();
+        if (list?.length) return list;
+        return this.$searchedGameResults() ?? [];
+    });
 
     onSelectionChange(event: { options: { value: unknown }[] }): void {
         if (event.options.length > 0) {
             const selectedId = event.options[0].value as string;
-            const item = this.list()?.find((i) => i.id === selectedId);
+            const item = this.$displayList().find((i) => i.id === selectedId);
             if (item) {
                 this.itemClick.emit(item);
             }
