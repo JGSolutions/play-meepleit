@@ -194,21 +194,35 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             image: expansion.image,
         }));
 
+        const handleSelected = (selected: { id: string; name: string } | undefined) => {
+            if (!selected) return;
+            const playId = this.$sessionPlay()?.id as string;
+            const currentIds = this.$sessionPlay()?.expansionIds ?? [];
+            if (currentIds.includes(selected.id)) return;
+            this._store.dispatch(
+                new SetSessionPlayByProperty(playId, [...currentIds, selected.id], 'expansionIds')
+            );
+        };
+
         if (this._mobileService.isMobile()) {
-            this._bottomSheet.open(OptionsListSheet, {
-                height: '500px',
-                data: {
-                    list
-                },
-            });
+            this._bottomSheet
+                .open(OptionsListSheet, {
+                    height: '500px',
+                    data: { list },
+                })
+                .afterDismissed()
+                .pipe(takeUntilDestroyed(this._destroyRef))
+                .subscribe(handleSelected);
         } else {
-            this._dialog.open(OptionsListDialog, {
-                width: '550px',
-                maxWidth: '95vw',
-                data: {
-                    list
-                },
-            });
+            this._dialog
+                .open(OptionsListDialog, {
+                    width: '550px',
+                    maxWidth: '95vw',
+                    data: { list },
+                })
+                .afterClosed()
+                .pipe(takeUntilDestroyed(this._destroyRef))
+                .subscribe(handleSelected);
         }
     }
 }

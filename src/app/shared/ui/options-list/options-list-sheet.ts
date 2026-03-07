@@ -18,4 +18,8 @@ export class OptionsListSheet {
     protected onClose(): void {
         this._bottomSheetRef.dismiss();
     }
+
+    protected onItemSelected(item: IOptionsListContent): void {
+        this._bottomSheetRef.dismiss(item);
+    }
 }

@@ -17,4 +17,8 @@ export class OptionsListDialog {
     protected onClose(): void {
         this._dialogRef.close();
     }
+
+    protected onItemSelected(item: IOptionsListContent): void {
+        this._dialogRef.close(item);
+    }
 }

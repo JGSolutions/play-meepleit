@@ -3,7 +3,7 @@
     <app-options-list-content 
         [avatarSize]="'large'"
         [avatarShape]="'square'"
-        (itemClick)="onClose()"
+        (itemClick)="onItemSelected($event)"
         [list]="data.list" />
 </mat-dialog-content>
 <mat-dialog-actions align="end">

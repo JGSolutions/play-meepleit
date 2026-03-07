@@ -57,11 +57,15 @@ export class OptionsListContent {
     public avatarSize = input<'small' | 'medium' | 'large'>('medium');
     /** Avatar shape: circle, rounded (4px), or square. */
     public avatarShape = input<'circle' | 'rounded' | 'square'>('square');
-    readonly itemClick = output<void>();
+    readonly itemClick = output<IOptionsListContent>();
 
     onSelectionChange(event: { options: { value: unknown }[] }): void {
         if (event.options.length > 0) {
-            this.itemClick.emit();
+            const selectedId = event.options[0].value as string;
+            const item = this.list()?.find((i) => i.id === selectedId);
+            if (item) {
+                this.itemClick.emit(item);
+            }
         }
     }
 
