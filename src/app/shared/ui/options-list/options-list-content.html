@@ -1,21 +1,22 @@
-<mat-nav-list>
-    <a href="https://keep.google.com/" mat-list-item (click)="onItemClick($event)">
+<app-search-input (searchHandler)="searchHander($event)"
+(searchClear)="onSearchClear()"></app-search-input>
+
+<mat-selection-list [multiple]="false"
+    (selectionChange)="onSelectionChange($event)">
+    <mat-list-option value="keep">
         <span matListItemTitle>Google Keep</span>
         <span matLine>Add to a note</span>
-    </a>
-
-    <a href="https://docs.google.com/" mat-list-item (click)="onItemClick($event)">
+    </mat-list-option>
+    <mat-list-option value="docs">
         <span matListItemTitle>Google Docs</span>
         <span matLine>Embed in a document</span>
-    </a>
-
-    <a href="https://plus.google.com/" mat-list-item (click)="onItemClick($event)">
+    </mat-list-option>
+    <mat-list-option value="plus">
         <span matListItemTitle>Google Plus</span>
         <span matLine>Share with your friends</span>
-    </a>
-
-    <a href="https://hangouts.google.com/" mat-list-item (click)="onItemClick($event)">
+    </mat-list-option>
+    <mat-list-option value="hangouts">
         <span matListItemTitle>Google Hangouts</span>
         <span matLine>Show to your coworkers</span>
-    </a>
-</mat-nav-list>
+    </mat-list-option>
+</mat-selection-list>
