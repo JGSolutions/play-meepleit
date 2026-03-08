@@ -2,13 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
 import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
-import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
 export class VariantService {
     private firestore = inject(Firestore);
     private _path = 'gameFeatures';
+    private _pathVariant = 'variants';
     private _http = inject(HttpClient);
 
     public getVariants(id: string): Observable<IGameFeatureDetails | null> {
@@ -45,7 +46,25 @@ export class VariantService {
         );
     }
 
-    public getVariantsFromAIForGame(id: string): Observable<IGameFeatureDetails> {
-        return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
+    // public getVariantsFromAIForGame(id: string): Observable<IGameFeatureDetails> {
+    //     return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
+    // }
+
+    public getVariantsForGame(id: string): Observable<IVariant[] | null> {
+        const docRef = doc(this.firestore, this._pathVariant, id);
+        return from(getDoc(docRef)).pipe(
+            map(snapshot =>
+                snapshot.exists()
+                    ? (snapshot.data() as IVariant[])
+                    : null
+            )
+        );
+    }
+
+    public addVariant(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
+        const docRef = doc(this.firestore, this._path, id);
+        return from(updateDoc(docRef, {
+            [property]: arrayUnion(feature)
+        }));
     }
 }
