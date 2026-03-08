@@ -3,6 +3,7 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetModule, MatBottomSheetRef } from '
 import { MatListModule } from '@angular/material/list';
 import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
+import { IOptionListData } from './option-list.types';
 
 @Component({
     selector: 'app-options-list-sheet',
@@ -15,6 +16,7 @@ import { IOptionsListContent } from './options-list-content.types';
                 flex-direction: column;
                 height: 100%;
             }
+            
             app-options-list-content {
                 flex: 1 1 0;
                 min-height: 0;
@@ -26,7 +28,7 @@ import { IOptionsListContent } from './options-list-content.types';
     ],
 })
 export class OptionsListSheet {
-    public readonly data = inject<{ list: IOptionsListContent[] }>(MAT_BOTTOM_SHEET_DATA);
+    public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
     
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);

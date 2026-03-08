@@ -33,7 +33,7 @@ import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-s
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 @Component({
     selector: 'app-view-play',
@@ -209,7 +209,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     data: { 
                         list,
-                        type: EVariantType.MODULE
+                        type: EVariantType.MODULE,
+                        source: EVariantSource.BASE
                     },
                 })
                 .afterDismissed()
@@ -225,7 +226,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     data: { 
                         list, 
                         title: 'Select an expansion',
-                        type: EVariantType.MODULE 
+                        type: EVariantType.MODULE,
+                        source: EVariantSource.BASE
                     },
                 })
                 .afterClosed()
