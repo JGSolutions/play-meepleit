@@ -1,29 +1,15 @@
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Board game box -->
   <g transform="translate(100, 100)">
-    <!-- Box front face -->
-    <rect x="-40" y="-30" width="80" height="60" rx="4" fill="none" stroke="#9CA3AF" stroke-width="2"/>
-    
-    <!-- Box top edge (3D effect) -->
-    <path d="M -40 -30 L -35 -35 L 45 -35 L 40 -30 Z" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M 40 -30 L 45 -35 L 45 25 L 40 30 Z" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linejoin="round"/>
-    
-    <!-- Magnifying glass over the box -->
-    <g transform="translate(15, 5)">
-      <circle cx="0" cy="0" r="18" fill="none" stroke="#9CA3AF" stroke-width="3"/>
-      <line x1="13" y1="13" x2="25" y2="25" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
-      
-      <!-- Question mark inside magnifying glass -->
-      <text x="0" y="8" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#9CA3AF" text-anchor="middle">?</text>
-    </g>
-    
-    <!-- Empty box label area -->
-    <rect x="-30" y="-15" width="35" height="30" rx="2" fill="none" stroke="#9CA3AF" stroke-width="1.5"/>
-    
-    <!-- Decorative dice dots on box -->
-    <circle cx="-20" cy="-5" r="2" fill="#9CA3AF"/>
-    <circle cx="-20" cy="5" r="2" fill="#9CA3AF"/>
-    <circle cx="-10" cy="0" r="2" fill="#9CA3AF"/>
-  </g>
+    <!-- Magnifying glass -->
+    <circle cx="-5" cy="-5" r="38" fill="none" stroke="#9CA3AF" stroke-width="3.5"/>
+    <line x1="25" y1="25" x2="48" y2="48" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round"/>
 
+    <!-- Empty document inside the lens (no content found) -->
+    <g transform="translate(-43, -43)" fill="none" stroke="#9CA3AF" stroke-width="2">
+      <rect x="0" y="0" width="44" height="56" rx="4"/>
+      <line x1="10" y1="16" x2="34" y2="16" stroke-dasharray="5 4" opacity="0.8"/>
+      <line x1="10" y1="26" x2="30" y2="26" stroke-dasharray="5 4" opacity="0.8"/>
+      <line x1="10" y1="36" x2="26" y2="36" stroke-dasharray="5 4" opacity="0.8"/>
+    </g>
+  </g>
 </svg>
