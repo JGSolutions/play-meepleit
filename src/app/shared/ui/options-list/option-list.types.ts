@@ -5,4 +5,5 @@ export interface IOptionListData {
     list: IOptionsListContent[];
     type: EVariantType;
     source: EVariantSource;
+    title?: string;
 }

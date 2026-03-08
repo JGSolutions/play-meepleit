@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatButtonModule } from '@angular/material/button';
 import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
+import { IOptionListData } from './option-list.types';
 
 @Component({
     selector: 'app-options-list-dialog',
@@ -33,7 +34,7 @@ import { IOptionsListContent } from './options-list-content.types';
     ],
 })
 export class OptionsListDialog {
-    public readonly data = inject<{ list: IOptionsListContent[], title: string }>(MAT_DIALOG_DATA);
+    public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
     
     private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
 
