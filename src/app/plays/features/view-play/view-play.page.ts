@@ -24,27 +24,41 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
+import {
+    MatBottomSheet,
+    MatBottomSheetModule,
+} from '@angular/material/bottom-sheet';
+import { MatDialog } from '@angular/material/dialog';
+import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
+import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
+import { MobileService } from '../../../shared/services/mobile.service';
+import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 @Component({
     selector: 'app-view-play',
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatIconModule,
-    ExpansionSelection,
-    DatePicker,
-    FieldButton,
-    MatChipsModule,
-    PlayerItem
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatBottomSheetModule,
+        MatIconModule,
+        ExpansionSelection,
+        DatePicker,
+        FieldButton,
+        MatChipsModule,
+        PlayerItem,
+    ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _titleService = inject(Title);
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
+    private _bottomSheet = inject(MatBottomSheet);
+    private _dialog = inject(MatDialog);
+    private _mobileService = inject(MobileService);
+
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
     private _returnUrl: string;
@@ -52,18 +66,18 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
+
+    protected $autUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+    protected $expansionsForGame = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
 
     protected $expansionListNames = computed(() => {
         const list = this.$expansionList();
         if (!list) return '';
         return list.map(e => e.name).filter(Boolean).join(',');
     });
-
-    protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
-    protected $autUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
         this._titleService.setTitle('Play Session Details');
@@ -169,5 +183,46 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             event.value,
             'scoringType'
         ));
+    }
+
+    protected selectExpansion() {
+        const expansions = this.$expansionsForGame()[this.$sessionPlay()?.gameId || ''];
+
+        const list = expansions.map((expansion) => ({
+            id: expansion.id,
+            name: expansion.name,
+            image: expansion.image,
+        }));
+
+        const handleSelected = (selected: { id: string; name: string } | undefined) => {
+            if (!selected) return;
+            const playId = this.$sessionPlay()?.id as string;
+            this._store.dispatch(
+                new SetSessionPlayByProperty(playId, [selected.id], 'expansionIds')
+            );
+        };
+
+        if (this._mobileService.isMobile()) {
+            this._bottomSheet
+                .open(OptionsListSheet, {
+                    height: '650px',
+                    data: { list },
+                })
+                .afterDismissed()
+                .pipe(takeUntilDestroyed(this._destroyRef))
+                .subscribe(handleSelected);
+        } else {
+            this._dialog
+                .open(OptionsListDialog, {
+                    width: '550px',
+                    height: '650px',
+                    maxWidth: '95vw',
+                    panelClass: 'options-list-dialog-panel',
+                    data: { list, title: 'Select an expansion' },
+                })
+                .afterClosed()
+                .pipe(takeUntilDestroyed(this._destroyRef))
+                .subscribe(handleSelected);
+        }
     }
 }
