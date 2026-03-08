@@ -5,6 +5,9 @@ import { IOptionsListContent } from './options-list-content.types';
 import { Store } from '@ngxs/store';
 import { ResetSearchResults, SearchGame } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { AddVariantDialog } from './add-variant/add-variant-dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { EVariantSource } from '../../data-access/variants/variant.types';
 
 @Component({
     selector: 'app-options-list-content',
@@ -15,7 +18,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 export class OptionsListContent {
     public list = input<IOptionsListContent[]>();
     readonly itemClick = output<IOptionsListContent>();
-
+    private readonly _dialog = inject(MatDialog);
     private readonly _store = inject(Store);
 
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
@@ -46,5 +49,11 @@ export class OptionsListContent {
 
     protected searchHander(query: string): void {
         this._store.dispatch(new SearchGame(query, 'boardgameexpansion'));
+    }
+
+    protected onAdd(): void {
+        this._dialog.open(AddVariantDialog, {
+            data: { type: EVariantSource.BASE }
+        });
     }
 }

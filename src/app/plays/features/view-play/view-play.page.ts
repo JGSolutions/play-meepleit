@@ -33,6 +33,7 @@ import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-s
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 @Component({
     selector: 'app-view-play',
@@ -206,7 +207,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this._bottomSheet
                 .open(OptionsListSheet, {
                     height: '650px',
-                    data: { list },
+                    data: { 
+                        list,
+                        type: EVariantType.MODULE
+                    },
                 })
                 .afterDismissed()
                 .pipe(takeUntilDestroyed(this._destroyRef))
@@ -218,7 +222,11 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     maxWidth: '95vw',
                     panelClass: 'options-list-dialog-panel',
-                    data: { list, title: 'Select an expansion' },
+                    data: { 
+                        list, 
+                        title: 'Select an expansion',
+                        type: EVariantType.MODULE 
+                    },
                 })
                 .afterClosed()
                 .pipe(takeUntilDestroyed(this._destroyRef))

@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
 import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
-import { HttpClient } from '@angular/common/http';
 import { IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
@@ -10,7 +9,6 @@ export class VariantService {
     private firestore = inject(Firestore);
     private _path = 'gameFeatures';
     private _pathVariant = 'variants';
-    private _http = inject(HttpClient);
 
     public getVariants(id: string): Observable<IGameFeatureDetails | null> {
         const docRef = doc(this.firestore, this._path, id);
@@ -67,4 +65,9 @@ export class VariantService {
             [property]: arrayUnion(feature)
         }));
     }
+
+    // public saveVariant(id: string, details: unknown): Observable<void> {
+    //     const docRef = doc(this.firestore, this._pathVariant, id);
+    //     return from(setDoc(docRef, details));
+    // }
 }
