@@ -39,6 +39,11 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
                 margin-bottom: 0;
             }
 
+            .list-scroll .mdc-list-item--with-leading-avatar .mdc-list-item__start {
+                margin-left: 0;
+                margin-inline-start: 0;
+            }
+
             .avatar-fallback,
             .avatar-img,
             [matListItemAvatar].avatar-fallback,
