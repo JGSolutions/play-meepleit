@@ -1,0 +1,58 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.list-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.list-scroll .mat-mdc-list {
+    overflow: visible;
+}
+
+.list-scroll .mat-mdc-list-option {
+    margin-bottom: 12px;
+}
+
+.list-scroll .mat-mdc-list-option:last-child {
+    margin-bottom: 0;
+}
+
+.list-scroll .mdc-list-item--with-leading-avatar .mdc-list-item__start {
+    margin-left: 0;
+    margin-inline-start: 0;
+}
+
+.avatar-fallback,
+.avatar-img,
+[matListItemAvatar].avatar-fallback,
+[matListItemAvatar].avatar-img {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 0 !important;
+}
+
+.avatar-fallback {
+    background: var(--mat-sys-primary-container, #e8def8);
+    color: var(--mat-sys-on-primary-container, #21005d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.list-item-title {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    min-width: 0; /* allow flex item to shrink so text can wrap */
+}
