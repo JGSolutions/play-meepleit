@@ -27,5 +27,6 @@ export enum EDateFilter {
     TWENTY_EIGHT_DAYS = '28',
     LAST_3_MONTHS = '90',
     LAST_6_MONTHS = '180',
-    MONTH = 'month'
+    MONTH = 'month',
+    CURRENT_MONTH = 'current-month'
 }

@@ -4,7 +4,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from './profile.actions';
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
-import { fetchDataForMonth, formatMonthYearLabel, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
+import { fetchDataForMonth, formatMonthYearLabel, getCurrentMonth, getDaysInCurrentMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
@@ -123,6 +123,8 @@ export class ProfileState {
             end: new Date()
         };
 
+        const days = getDaysInCurrentMonth();
+
         switch(dateFilter) {
         case EDateFilter.SEVEN_DAYS:
             dates = previousDays(7);
@@ -138,6 +140,9 @@ export class ProfileState {
             break;
         case EDateFilter.LAST_6_MONTHS:
             dates = previousDays(180);
+            break;
+        case EDateFilter.CURRENT_MONTH:
+            dates = previousDays(days);
             break;
         case EDateFilter.MONTH: {
             if (!month) {
@@ -160,6 +165,7 @@ export class ProfileState {
     ])
     static selectedDateLabel(dateFilter: string, month?: string): string {
         let dateLabel = 'All';
+        const currentMonth = getCurrentMonth();
 
         switch(dateFilter) {
         case EDateFilter.SEVEN_DAYS:
@@ -176,6 +182,9 @@ export class ProfileState {
             break;
         case EDateFilter.LAST_6_MONTHS:
             dateLabel = 'Last 6 months';
+            break;
+        case EDateFilter.CURRENT_MONTH:
+            dateLabel = `${currentMonth} so far`;
             break;
         case EDateFilter.MONTH: {
             if (!month) {

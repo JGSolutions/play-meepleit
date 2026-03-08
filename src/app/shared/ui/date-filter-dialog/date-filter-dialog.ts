@@ -42,6 +42,7 @@ export class DateFilterDialog {
         { label: 'Last 28 Days', value: EDateFilter.TWENTY_EIGHT_DAYS },
         { label: 'Last 3 Months', value: EDateFilter.LAST_3_MONTHS },
         { label: 'Last 6 Months', value: EDateFilter.LAST_6_MONTHS },
+        { label: 'Current Month', value: EDateFilter.CURRENT_MONTH },
         { label: 'Custom Month', value: EDateFilter.MONTH },
     ];
 

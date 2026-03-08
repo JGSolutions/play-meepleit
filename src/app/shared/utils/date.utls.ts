@@ -78,3 +78,11 @@ export const fetchDataForMonth = (year: number, month: number) => {
 
     return { start: startDate, end: endDate };
 }
+
+export const getCurrentMonth = (): string => {
+    return new Date().toLocaleString('default', { month: 'long' });
+}
+
+export const getDaysInCurrentMonth = (): number => {
+    return new Date().getDate();
+}
