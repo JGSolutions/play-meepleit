@@ -1,15 +1,7 @@
 <app-search-input (searchHandler)="searchHander($event)"
 (searchClear)="onSearchClear()"></app-search-input>
 
-<h2 class="section-title" style="margin: 0;">Search Results</h2>
-
-@if(list(); as lists) {
-    @if(lists.length > 0) {
-        show results
-    }
-} @else {
-    no resultsdddd
-}
+<h2 class="section-title" style="margin: 0;">{{ $isShowingSearchResults() ? 'Search Results' : 'Results' }}</h2>
 
 @if($displayList().length > 0) {
     <div class="list-scroll">

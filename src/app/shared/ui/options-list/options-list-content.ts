@@ -73,12 +73,15 @@ export class OptionsListContent {
 
     protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
 
-    /** When list input is provided (e.g. sheet/dialog), use it; otherwise use search results. */
+    /** When user has searched (store has search results), show those; otherwise show the static list. */
     protected $displayList = computed<IOptionsListContent[]>(() => {
-        const list = this.list();
-        if (list?.length) return list;
-        return this.$searchedGameResults() ?? [];
+        const searchResults = this.$searchedGameResults();
+        if (searchResults !== undefined) return searchResults ?? [];
+        return this.list() ?? [];
     });
+
+    /** True when the list is showing search results (so we can show "Search Results" heading). */
+    protected $isShowingSearchResults = computed(() => this.$searchedGameResults() !== undefined);
 
     onSelectionChange(event: { options: { value: unknown }[] }): void {
         if (event.options.length > 0) {
