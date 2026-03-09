@@ -185,12 +185,11 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         const variants = this.$getVariantsForGame()(this.$sessionPlay()?.gameId || '');
 
         const handleSelected = (selected: { id: string; name: string } | undefined) => {
-            console.log(selected)
             if (!selected) return;
-            // const playId = this.$sessionPlay()?.id as string;
-            // this._store.dispatch(
-            //     new SetSessionPlayByProperty(playId, [selected.name], 'variantComponents')
-            // );
+            const playId = this.$sessionPlay()?.id as string;
+            this._store.dispatch(
+                new SetSessionPlayByProperty(playId, [selected.name], 'variantComponents')
+            );
         };
 
         if (this._mobileService.isMobile()) {
