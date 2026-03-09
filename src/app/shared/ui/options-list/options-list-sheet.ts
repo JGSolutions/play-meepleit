@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { AddVariantDialog } from './add-variant/add-variant-dialog';
 import { Store } from '@ngxs/store';
 import { AddVariant } from '../../data-access/variants/variant.actions';
+import { EVariantSource, EVariantType } from '../../data-access/variants/variant.types';
 
 @Component({
     selector: 'app-options-list-sheet',
@@ -39,8 +40,8 @@ export class OptionsListSheet {
     protected onAdd(): void {
         this.dialogRef =this._dialog.open(AddVariantDialog, {
             data: {
-                type: this.data.type,
-                source: this.data.source
+                type: EVariantType.MODULE,
+                source: EVariantSource.EXPANSION
             }
         });
 
@@ -49,8 +50,8 @@ export class OptionsListSheet {
                 this._store.dispatch(new AddVariant(
                     this.data.gameId,
                     result,
-                    this.data.type,
-                    this.data.source
+                    EVariantType.MODULE,
+                    EVariantSource.EXPANSION
                 ));
             }
         });

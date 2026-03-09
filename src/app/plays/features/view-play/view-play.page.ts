@@ -20,9 +20,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 import {
     MatBottomSheet,
     MatBottomSheetModule,
@@ -31,7 +29,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
-import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
 @Component({
@@ -100,7 +97,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             }
         });
 
-        registerFetchExpansionsEffect(computed(() => this.$sessionPlay()?.expansionIds));
+        // registerFetchExpansionsEffect(computed(() => this.$sessionPlay()?.expansionIds));
     }
 
     ngOnInit(): void {
@@ -113,7 +110,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 if (id && gameId) {
                     this._store.dispatch([
                         new FetchPlay(id),
-                        new FetchExpansionsForGame(gameId),
+                        // new FetchExpansionsForGame(gameId),
                         new FetchVariantsForGame(gameId)
                     ]);
                 }
@@ -202,9 +199,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
-                        list: variants,
-                        type: EVariantType.MODULE,
-                        source: EVariantSource.EXPANSION
+                        list: variants
                     },
                 })
                 .afterDismissed()
@@ -220,9 +215,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
                         list: variants,
-                        title: 'Select an expansion',
-                        type: EVariantType.MODULE,
-                        source: EVariantSource.EXPANSION
+                        title: 'Select an expansion'
                     },
                 })
                 .afterClosed()

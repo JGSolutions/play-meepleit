@@ -5,6 +5,7 @@ import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
 import { AddVariantDialog } from './add-variant/add-variant-dialog';
+import { EVariantSource, EVariantType } from '../../data-access/variants/variant.types';
 
 @Component({
     selector: 'app-options-list-dialog',
@@ -37,7 +38,7 @@ import { AddVariantDialog } from './add-variant/add-variant-dialog';
 export class OptionsListDialog {
     public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
     private readonly _dialog = inject(MatDialog);
-    
+
     private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
 
     protected onClose(): void {
@@ -50,9 +51,9 @@ export class OptionsListDialog {
 
     protected onAdd(): void {
         this._dialog.open(AddVariantDialog, {
-            data: { 
-                type: this.data.type, 
-                source: this.data.source
+            data: {
+                type: EVariantType.MODULE,
+                source: EVariantSource.EXPANSION
             }
         });
     }
