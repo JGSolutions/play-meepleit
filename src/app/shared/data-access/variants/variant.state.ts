@@ -1,7 +1,6 @@
-import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-
-import { VariantStateModel } from './variant.types';
+import { IVariant, VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
@@ -17,9 +16,19 @@ import { IGameFeatureDetails } from '../../types/board-game.types';
 @Injectable()
 export class VariantState {
     private _variantService = inject(VariantService);
-    private _store = inject(Store);
 
     public static selectors = createPropertySelectors<VariantStateModel>(VariantState);
+
+    @Selector([VariantState.selectors.variantsByGameId])
+    static getVariantsForGame(variants: Record<string, IVariant[]> | undefined): (gameId: string) => IVariant[] | undefined {
+        return (gameId: string) => {
+            if (!variants?.[gameId]) {
+                return undefined;
+            }
+
+            return variants[gameId];
+        }
+    }
 
     @Selector([VariantState.selectors.variants])
     static getFactions(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
