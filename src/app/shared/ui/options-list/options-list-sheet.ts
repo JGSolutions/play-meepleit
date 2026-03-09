@@ -14,27 +14,12 @@ import { AddVariant } from '../../data-access/variants/variant.actions';
 @Component({
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
+    styleUrls: ['./options-list-sheet.scss'],
     imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, OptionsListContent],
-    styles: [
-        `
-            :host {
-                display: flex;
-                flex-direction: column;
-                height: 100%;
-            }
-
-            app-options-list-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-            }
-        `,
-    ],
 })
 export class OptionsListSheet {
     public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
+
     private readonly _dialog = inject(MatDialog);
     private readonly _store = inject(Store);
 
@@ -69,6 +54,5 @@ export class OptionsListSheet {
                 ));
             }
         });
-
     }
 }
