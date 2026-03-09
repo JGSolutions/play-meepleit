@@ -54,7 +54,11 @@ export class VariantService {
             map(snapshot =>
                 snapshot.empty
                     ? null
-                    : snapshot.docs.map(doc => doc.data() as IVariant)
+                    : snapshot.docs.map(doc => ({
+                        ...(doc.data() as IVariant),
+                        docId: doc.id,
+                        baseGameId: id
+                    }))
             )
         );
     }

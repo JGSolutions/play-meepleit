@@ -21,9 +21,9 @@ export enum EVariantSource {
 }
 
 export interface IVariant {
-    baseGameId?: string;
     name: string;
     type: EVariantType;
+    baseGameId?: string;
     source?: EVariantSource;
-    firestoreDocId?: string;
+    docId?: string;
 }
