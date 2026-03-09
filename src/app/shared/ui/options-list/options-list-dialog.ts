@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
+import { AddVariantDialog } from './add-variant/add-variant-dialog';
 
 @Component({
     selector: 'app-options-list-dialog',
@@ -35,6 +36,7 @@ import { IOptionListData } from './option-list.types';
 })
 export class OptionsListDialog {
     public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
+    private readonly _dialog = inject(MatDialog);
     
     private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
 
@@ -44,5 +46,14 @@ export class OptionsListDialog {
 
     protected onItemSelected(item: IOptionsListContent): void {
         this._dialogRef.close(item);
+    }
+
+    protected onAdd(): void {
+        this._dialog.open(AddVariantDialog, {
+            data: { 
+                type: this.data.type, 
+                source: this.data.source
+            }
+        });
     }
 }

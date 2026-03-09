@@ -4,11 +4,15 @@ import { MatListModule } from '@angular/material/list';
 import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
+import { MatDialog } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { AddVariantDialog } from './add-variant/add-variant-dialog';
 
 @Component({
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
-    imports: [MatBottomSheetModule, MatListModule, OptionsListContent],
+    imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, OptionsListContent],
     styles: [
         `
             :host {
@@ -29,6 +33,7 @@ import { IOptionListData } from './option-list.types';
 })
 export class OptionsListSheet {
     public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
+    private readonly _dialog = inject(MatDialog);
     
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);
@@ -39,5 +44,14 @@ export class OptionsListSheet {
 
     protected onItemSelected(item: IOptionsListContent): void {
         this._bottomSheetRef.dismiss(item);
+    }
+
+    protected onAdd(): void {
+        this._dialog.open(AddVariantDialog, {
+            data: { 
+                type: this.data.type, 
+                source: this.data.source
+            }
+        });
     }
 }
