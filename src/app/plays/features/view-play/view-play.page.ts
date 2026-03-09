@@ -31,7 +31,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
@@ -72,7 +71,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
-    protected $expansionsForGame = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
+    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionListNames = computed(() => {
         const list = this.$expansionList();
@@ -187,13 +186,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const expansions = this.$expansionsForGame()[this.$sessionPlay()?.gameId || ''];
-
-        const list = expansions.map((expansion) => ({
-            id: expansion.id,
-            name: expansion.name,
-            image: expansion.image,
-        }));
+        const variants = this.$getVariantsForGame()(this.$sessionPlay()?.gameId || '');
 
         const handleSelected = (selected: { id: string; name: string } | undefined) => {
             if (!selected) return;
@@ -209,7 +202,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
-                        list,
+                        list: variants,
                         type: EVariantType.MODULE,
                         source: EVariantSource.EXPANSION
                     },
@@ -226,14 +219,16 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     panelClass: 'options-list-dialog-panel',
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
-                        list,
+                        list: variants,
                         title: 'Select an expansion',
                         type: EVariantType.MODULE,
                         source: EVariantSource.EXPANSION
                     },
                 })
                 .afterClosed()
-                .pipe(takeUntilDestroyed(this._destroyRef))
+                .pipe(
+                    takeUntilDestroyed(this._destroyRef)
+                )
                 .subscribe(handleSelected);
         }
     }
