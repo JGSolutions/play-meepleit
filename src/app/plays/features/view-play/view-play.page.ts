@@ -207,7 +207,8 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             this._bottomSheet
                 .open(OptionsListSheet, {
                     height: '650px',
-                    data: { 
+                    data: {
+                        gameId: this.$sessionPlay()?.gameId,
                         list,
                         type: EVariantType.MODULE,
                         source: EVariantSource.BASE
@@ -223,8 +224,9 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     maxWidth: '95vw',
                     panelClass: 'options-list-dialog-panel',
-                    data: { 
-                        list, 
+                    data: {
+                        gameId: this.$sessionPlay()?.gameId,
+                        list,
                         title: 'Select an expansion',
                         type: EVariantType.MODULE,
                         source: EVariantSource.BASE

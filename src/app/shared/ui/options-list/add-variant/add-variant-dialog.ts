@@ -29,6 +29,7 @@ export class AddVariantDialog {
     }
 
     protected apply(): void {
-        this.dialogRef.close();
+        if (!this.variantName) return;
+        this.dialogRef.close(this.variantName);
     }
 }

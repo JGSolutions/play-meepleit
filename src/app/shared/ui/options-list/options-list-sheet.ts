@@ -4,10 +4,12 @@ import { MatListModule } from '@angular/material/list';
 import { OptionsListContent } from './options-list-content';
 import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AddVariantDialog } from './add-variant/add-variant-dialog';
+import { Store } from '@ngxs/store';
+import { AddVariant } from '../../data-access/variants/variant.actions';
 
 @Component({
     selector: 'app-options-list-sheet',
@@ -20,7 +22,7 @@ import { AddVariantDialog } from './add-variant/add-variant-dialog';
                 flex-direction: column;
                 height: 100%;
             }
-            
+
             app-options-list-content {
                 flex: 1 1 0;
                 min-height: 0;
@@ -34,7 +36,10 @@ import { AddVariantDialog } from './add-variant/add-variant-dialog';
 export class OptionsListSheet {
     public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
     private readonly _dialog = inject(MatDialog);
-    
+    private readonly _store = inject(Store);
+
+    protected dialogRef!: MatDialogRef<AddVariantDialog, string>;
+
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);
 
@@ -47,11 +52,23 @@ export class OptionsListSheet {
     }
 
     protected onAdd(): void {
-        this._dialog.open(AddVariantDialog, {
-            data: { 
-                type: this.data.type, 
+        this.dialogRef =this._dialog.open(AddVariantDialog, {
+            data: {
+                type: this.data.type,
                 source: this.data.source
             }
         });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this._store.dispatch(new AddVariant(
+                    this.data.gameId,
+                    result,
+                    this.data.type,
+                    this.data.source
+                ));
+            }
+        });
+
     }
 }

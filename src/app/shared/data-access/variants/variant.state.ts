@@ -6,7 +6,7 @@ import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddFaction, EditFaction, FetchVariants } from './variant.actions';
+import { AddFaction, AddVariant, EditFaction, FetchVariants } from './variant.actions';
 import { IGameFeatureDetails } from '../../types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
@@ -115,4 +115,17 @@ export class VariantState {
             })
         );
     }
+
+    @Action(AddVariant)
+    addVariant({ getState }: StateContext<VariantStateModel>, { gameId, name, type, source }: AddVariant) {
+        return this._variantService.addVariant(gameId, name, type, source).pipe(
+            tap(() => {
+                const state = getState();
+                console.log(state);
+                // const currentFeatures = state.variants?.[gameId];
+
+            })
+        );
+    }
+
 }

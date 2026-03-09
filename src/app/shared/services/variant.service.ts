@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
 import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
-import { IVariant } from '../data-access/variants/variant.types';
+import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
 export class VariantService {
@@ -59,15 +59,13 @@ export class VariantService {
         );
     }
 
-    public addVariant(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(updateDoc(docRef, {
-            [property]: arrayUnion(feature)
-        }));
+    public addVariant(gameId: string, name: string, type: EVariantType, source: EVariantSource) {
+        const variant: IVariant = {
+            name,
+            type,
+            source
+        };
+        const docRef = doc(this.firestore, this._pathVariant, gameId);
+        return from(setDoc(docRef, variant));
     }
-
-    // public saveVariant(id: string, details: unknown): Observable<void> {
-    //     const docRef = doc(this.firestore, this._pathVariant, id);
-    //     return from(setDoc(docRef, details));
-    // }
 }
