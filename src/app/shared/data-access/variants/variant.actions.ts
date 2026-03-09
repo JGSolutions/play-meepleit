@@ -14,8 +14,13 @@ export class EditFaction {
     constructor(public gameId: string, public oldFactionName: string, public newFactionName: string, public property: string) {}
 }
 
+export class FetchVariantForGame {
+    static readonly type = '[Variant] FetchVariantForGame';
+    constructor(public gameId: string) { }
+}
+
 export class AddVariant {
-    static readonly type = '[SessionPlay] AddVariant';
+    static readonly type = '[Variant] AddVariant';
     constructor(
         public gameId: string,
         public name: string,

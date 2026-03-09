@@ -211,7 +211,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                         gameId: this.$sessionPlay()?.gameId,
                         list,
                         type: EVariantType.MODULE,
-                        source: EVariantSource.BASE
+                        source: EVariantSource.EXPANSION
                     },
                 })
                 .afterDismissed()
@@ -229,7 +229,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                         list,
                         title: 'Select an expansion',
                         type: EVariantType.MODULE,
-                        source: EVariantSource.BASE
+                        source: EVariantSource.EXPANSION
                     },
                 })
                 .afterClosed()

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
-import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
+import { addDoc, arrayRemove, arrayUnion, collection, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
 import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
@@ -65,7 +65,7 @@ export class VariantService {
             type,
             source
         };
-        const docRef = doc(this.firestore, this._pathVariant, gameId);
-        return from(setDoc(docRef, variant));
+        const colRef = collection(this.firestore, this._pathVariant, gameId, 'list');
+        return from(addDoc(colRef, variant));
     }
 }
