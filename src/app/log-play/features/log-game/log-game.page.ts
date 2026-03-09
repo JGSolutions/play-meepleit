@@ -16,7 +16,6 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
@@ -80,7 +79,7 @@ export class LogGamePage implements OnDestroy {
 
         this._store.dispatch([
             new FetchExpansionsForGame(selectedGame?.gameId ?? ''),
-            new FetchVariants(selectedGame?.gameId ?? '')
+            // new FetchVariants(selectedGame?.gameId ?? '')
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
@@ -96,7 +95,7 @@ export class LogGamePage implements OnDestroy {
         this._store.dispatch([
             new StartDraftSessionPlay(gameId, this._$authUser()?.uid as string),
             new FetchExpansionsForGame(gameId),
-            new FetchVariants(gameId)
+            // new FetchVariants(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();

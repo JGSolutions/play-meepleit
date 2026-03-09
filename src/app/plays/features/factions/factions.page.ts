@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AddFaction, EditFaction, FetchVariants } from '../../../shared/data-access/variants/variant.actions';
+import { AddFaction, EditFaction } from '../../../shared/data-access/variants/variant.actions';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map } from 'rxjs';
 import { FetchPlay, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
@@ -64,20 +64,20 @@ export class FactionsPage {
             const params = this._routeParams();
             if (params?.gameId) {
                 this._store.dispatch([
-                    new FetchVariants(params.gameId),
+                    // new FetchVariants(params.gameId),
                     new FetchPlay(params.playId as string),
                     new FetchExpansionsForGame(params.gameId),
                 ]);
             }
         });
 
-        effect(() => {
-            const play = this.$sessionPlay();
+        // effect(() => {
+        //     const play = this.$sessionPlay();
 
-            play?.expansionIds?.forEach((id) => {
-                this._store.dispatch(new FetchVariants(id));
-            });
-        });
+        //     play?.expansionIds?.forEach((id) => {
+        //         this._store.dispatch(new FetchVariants(id));
+        //     });
+        // });
     }
 
     protected onBackHandler() {

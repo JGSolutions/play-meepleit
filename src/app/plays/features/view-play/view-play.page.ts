@@ -19,7 +19,6 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
@@ -34,6 +33,7 @@ import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-
 import { MobileService } from '../../../shared/services/mobile.service';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
 @Component({
     selector: 'app-view-play',
@@ -115,7 +115,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     this._store.dispatch([
                         new FetchPlay(id),
                         new FetchExpansionsForGame(gameId),
-                        new FetchVariants(gameId)
+                        new FetchVariantsForGame(gameId)
                     ]);
                 }
             });
