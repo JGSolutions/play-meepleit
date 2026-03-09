@@ -2,6 +2,7 @@ import { IGameFeatureDetails } from "../../types/board-game.types";
 
 export interface VariantStateModel {
     variants: Record<string, IGameFeatureDetails> | undefined;
+    variantsByGameId: Record<string, IVariant[]> | undefined;
 }
 
 // “deck”, “faction”, “map”, “scenario”, “module”, “expansion”

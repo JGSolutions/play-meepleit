@@ -43,28 +43,6 @@ export class VariantState {
         }
     }
 
-    @Action(FetchVariants)
-    fetchVariants(
-        { setState, getState }: StateContext<VariantStateModel>,
-        { gameId }: FetchVariants,
-    ) {
-        if (getState().variants?.[gameId]) {
-            return;
-        }
-
-        return this._variantService.getVariants(gameId).pipe(
-            tap((res) => {
-                setState(
-                    patch<VariantStateModel>({
-                        variants: patch({
-                            [gameId]: res || undefined,
-                        }),
-                    }),
-                );
-            }),
-        );
-    }
-
     @Action(AddFaction)
     addFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, factionName, property }: AddFaction) {
         const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
@@ -113,6 +91,28 @@ export class VariantState {
                     );
                 }
             })
+        );
+    }
+
+    @Action(FetchVariants)
+    fetchVariants(
+        { setState, getState }: StateContext<VariantStateModel>,
+        { gameId }: FetchVariants,
+    ) {
+        if (getState().variants?.[gameId]) {
+            return;
+        }
+
+        return this._variantService.getVariantsForGame(gameId).pipe(
+            tap((res) => {
+                return setState(
+                    patch<VariantStateModel>({
+                        variantsByGameId: patch({
+                            [gameId]: res || [],
+                        }),
+                    }),
+                );
+            }),
         );
     }
 

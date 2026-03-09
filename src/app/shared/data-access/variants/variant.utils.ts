@@ -5,5 +5,6 @@ export const variantStateDefaults: IStateSliceDefaults<VariantStateModel> = Obje
     sliceName: StateSliceName.VARIANTS,
     defaults: {
         variants: undefined,
+        variantsByGameId: {},
     }
 });
