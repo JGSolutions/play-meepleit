@@ -15,11 +15,13 @@ import {
     FetchPlay,
     FetchPersonalBestScoreForGame,
     FetchSessionPlayDraft,
-    RemoveSessionPlay
+    RemoveSessionPlay,
+    SetVariantComponents,
+    RemoveVariantComponent
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
-import { patch, removeItem } from '@ngxs/store/operators';
+import { append, patch, removeItem } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
@@ -365,7 +367,11 @@ export class SessionPlayState {
         });
     }
 
-
+    /**
+     * deprecated
+     * 
+     * @returns 
+     */
     @Action(RemoveSelectedExpansion)
     removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
         return ctx.setState(
@@ -393,6 +399,11 @@ export class SessionPlayState {
         });
     }
 
+     /**
+     * deprecated
+     * 
+     * @returns 
+     */
     @Action(SetSessionPlayByProperty)
     async setSessionPlayByProperty(ctx: StateContext<SessionPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
         await this._sessionPlayService.updateSessionPlay(id, {
@@ -403,6 +414,43 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     [property]: value,
+                }),
+            }),
+        );
+    }
+
+    @Action(SetVariantComponents)
+    async setVariantComponents(ctx: StateContext<SessionPlayStateModel>, { id, value }: SetVariantComponents) {
+        const itemsToAppend = Array.isArray(value) ? value : [value];
+        const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
+        const newVariantComponents = [...current, ...itemsToAppend];
+
+        await this._sessionPlayService.updateSessionPlay(id, {
+            variantComponents: newVariantComponents
+        });
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    variantComponents: append<string>(itemsToAppend),
+                }),
+            }),
+        );
+    }
+
+    @Action(RemoveVariantComponent)
+    async removeVariantComponent(ctx: StateContext<SessionPlayStateModel>, { id, value }: RemoveVariantComponent) {
+        const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
+        const newVariantComponents = current.filter((item) => item !== value);
+
+        await this._sessionPlayService.updateSessionPlay(id, {
+            variantComponents: newVariantComponents
+        });
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    variantComponents: newVariantComponents,
                 }),
             }),
         );

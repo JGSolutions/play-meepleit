@@ -16,6 +16,7 @@ export interface ILogPlay {
     publisher: string[];
     designer: string;
     expansionIds: string[];
+    variantComponents?: string[];
     faction: string | null;
     scenario: string | null;
     outcome: IOutcome | undefined;

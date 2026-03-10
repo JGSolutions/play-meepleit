@@ -20,6 +20,7 @@ export class SessionPlaysService {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return setDoc(ref, payload, { merge: true });
     }
+
     async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
