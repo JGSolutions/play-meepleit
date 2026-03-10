@@ -1,6 +1,6 @@
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { IVariant, VariantStateModel } from './variant.types';
+import { EVariantSource, EVariantType, IVariant, VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
@@ -20,14 +20,19 @@ export class VariantState {
     public static selectors = createPropertySelectors<VariantStateModel>(VariantState);
 
     @Selector([VariantState.selectors.variantsByGameId])
-    static getVariantsForGame(variants: Record<string, IVariant[]> | undefined): (gameId: string) => IVariant[] | undefined {
-        return (gameId: string) => {
-            if (!variants?.[gameId]) {
-                return undefined;
-            }
-
-            return variants[gameId];
-        }
+    static getVariantsForGame(
+        variants: Record<string, IVariant[]> | undefined
+    ): (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined {
+        return (gameId: string, type?: EVariantType, source?: EVariantSource) => {
+            const list = variants?.[gameId];
+            if (!list) return undefined;
+            if (type === undefined && source === undefined) return list;
+            return list.filter(
+                (v) =>
+                    (type === undefined || v.type === type) &&
+                    (source === undefined || v.source === source)
+            );
+        };
     }
 
     @Selector([VariantState.selectors.variants])

@@ -30,6 +30,7 @@ import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-s
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 @Component({
     selector: 'app-view-play',
@@ -68,6 +69,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+    protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionListNames = computed(() => {
@@ -182,7 +184,11 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const variants = this.$getVariantsForGame()(this.$sessionPlay()?.gameId || '');
+        const variants = this.$getVariantsForGame()(
+            this.$sessionPlay()?.gameId || '',
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
         const list = (variants ?? []).map((v) => ({ id: v.docId ?? v.name, name: v.name }));
 
         const handleSelected = (selected: { id: string; name: string } | undefined) => {
