@@ -26,6 +26,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { IVariant } from '../../../shared/data-access/variants/variant.types';
 import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
 import { Timestamp } from '@angular/fire/firestore';
@@ -205,6 +206,25 @@ export class SessionPlayState {
         }
 
         return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    }
+
+    /** Resolves variantComponents (doc IDs) to full IVariant[] so you get type, source, name without looking up by name. */
+    @Selector([
+        SessionPlayState.selectors.selectedLogPlay,
+        VariantState.getVariantsForGame,
+    ])
+    static resolvedVariantComponents(
+        selectedLogPlay: Partial<ILogPlay> | undefined,
+        getVariantsForGame: (gameId: string) => IVariant[] | undefined,
+    ): IVariant[] {
+        const gameId = selectedLogPlay?.gameId;
+        const ids = selectedLogPlay?.variantComponents ?? [];
+        if (!gameId || !ids.length) return [];
+        const variants = getVariantsForGame(gameId);
+        if (!variants?.length) return [];
+        return ids
+            .map((id) => variants.find((v) => v.docId === id))
+            .filter((v): v is IVariant => v != null);
     }
 
     @Selector([

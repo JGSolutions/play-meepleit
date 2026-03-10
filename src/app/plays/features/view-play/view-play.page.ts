@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -183,12 +183,13 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected selectExpansion() {
         const variants = this.$getVariantsForGame()(this.$sessionPlay()?.gameId || '');
+        const list = (variants ?? []).map((v) => ({ id: v.docId ?? v.name, name: v.name }));
 
         const handleSelected = (selected: { id: string; name: string } | undefined) => {
             if (!selected) return;
             const playId = this.$sessionPlay()?.id as string;
             this._store.dispatch(
-                new SetSessionPlayByProperty(playId, [selected.name], 'variantComponents')
+                new SetVariantComponents(playId, selected.id)
             );
         };
 
@@ -198,7 +199,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     height: '650px',
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
-                        list: variants
+                        list
                     },
                 })
                 .afterDismissed()
@@ -213,7 +214,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     panelClass: 'options-list-dialog-panel',
                     data: {
                         gameId: this.$sessionPlay()?.gameId,
-                        list: variants,
+                        list,
                         title: 'Select an expansion'
                     },
                 })
