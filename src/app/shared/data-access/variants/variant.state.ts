@@ -126,13 +126,24 @@ export class VariantState {
     }
 
     @Action(AddVariant)
-    addVariant({ getState }: StateContext<VariantStateModel>, { gameId, name, type, source }: AddVariant) {
+    addVariant({ getState, setState }: StateContext<VariantStateModel>, { gameId, name, type, source }: AddVariant) {
         return this._variantService.addVariant(gameId, name, type, source).pipe(
-            tap(() => {
-                const state = getState();
-                console.log(state);
-                // const currentFeatures = state.variants?.[gameId];
-
+            tap((docRef) => {
+                const newVariant: IVariant = {
+                    name,
+                    type,
+                    source,
+                    docId: docRef.id,
+                    baseGameId: gameId
+                };
+                const current = getState().variantsByGameId?.[gameId] ?? [];
+                setState(
+                    patch<VariantStateModel>({
+                        variantsByGameId: patch({
+                            [gameId]: [...current, newVariant]
+                        })
+                    })
+                );
             })
         );
     }

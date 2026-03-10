@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { from, map, Observable, switchMap } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
-import { addDoc, arrayRemove, arrayUnion, collection, doc, Firestore, getDoc, getDocs, setDoc, updateDoc } from '@angular/fire/firestore';
+import { addDoc, arrayRemove, arrayUnion, collection, doc, DocumentReference, Firestore, getDoc, getDocs, setDoc, updateDoc } from '@angular/fire/firestore';
 import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
@@ -63,8 +63,9 @@ export class VariantService {
         );
     }
 
-    public addVariant(gameId: string, name: string, type: EVariantType, source: EVariantSource) {
-        const variant: IVariant = {
+    /** Adds a variant; Firestore auto-generates the document ID. Returns the new doc ref so callers get the id. */
+    public addVariant(gameId: string, name: string, type: EVariantType, source: EVariantSource): Observable<DocumentReference> {
+        const variant: Omit<IVariant, 'docId' | 'baseGameId'> = {
             name,
             type,
             source
