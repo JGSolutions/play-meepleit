@@ -68,13 +68,13 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $autUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
-    protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionListNames = computed(() => {
-        const list = this.$expansionList();
+        const list = this.$selectedVariantComponents();
         if (!list) return '';
+        
         return list.map(e => e.name).filter(Boolean).join(',');
     });
 
