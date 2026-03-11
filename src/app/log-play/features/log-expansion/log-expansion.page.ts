@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { ResetSearchResults, SetVariantComponents } from '../../data-access/session-play/session-play.actions';
+import { RemoveVariantComponent, ResetSearchResults, SetVariantComponents } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
@@ -38,13 +38,13 @@ export class LogExpansionPage implements OnDestroy {
     private _returnUrl: string;
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $selectedExpansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
     protected dialogRefAddVariant!: MatDialogRef<AddVariantDialog, string>;
 
     protected $list = this._store.selectSignal(SessionPlayState.variantOptionsList);
+    protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
@@ -58,9 +58,8 @@ export class LogExpansionPage implements OnDestroy {
         this._store.dispatch(new ResetSearchResults());
     }
 
-    protected removeSelectedExpansion(id: string) {
-        console.log(id);
-        // this._store.dispatch(new RemoveVariantComponent(id));
+    protected removeSelectedExpansion(evt: string) {
+        this._store.dispatch(new RemoveVariantComponent(this.$selectedLogPlay()?.id || '', evt));
     }
 
     protected handleSkip(): void {

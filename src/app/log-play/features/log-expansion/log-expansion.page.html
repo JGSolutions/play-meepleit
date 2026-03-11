@@ -19,12 +19,12 @@
         <mat-icon>add</mat-icon>
         Add
     </button>
-    @if($selectedExpansionList().length > 0) {
+    @if($selectedVariantComponents().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
         <mat-chip-grid>
-            @for (item of $selectedExpansionList(); track item.id) {
-            <mat-chip-row (removed)="removeSelectedExpansion(item.id)">
+            @for (item of $selectedVariantComponents(); track item.docId) {
+            <mat-chip-row (removed)="removeSelectedExpansion(item.docId ?? '')">
                 {{item.name}}
                 <button matChipRemove>
                     <mat-icon>cancel</mat-icon>

@@ -50,13 +50,13 @@ export class LogScorePage {
     public $combinedFactions = this._store.selectSignal(SessionPlayState.combinedFactionsForGameAndExpansions);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
-    protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+    // protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
 
-    protected $expansionListNames = computed(() => {
-        const list = this.$expansionList();
-        if (!list) return '';
-        return list.map(e => e.name).filter(Boolean).join(',');
-    });
+    // protected $expansionListNames = computed(() => {
+    //     const list = this.$expansionList();
+    //     if (!list) return '';
+    //     return list.map(e => e.name).filter(Boolean).join(',');
+    // });
 
     constructor() {
         let notesRedeemed = false;

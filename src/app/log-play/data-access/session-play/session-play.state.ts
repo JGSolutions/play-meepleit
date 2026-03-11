@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { ISelectedExpansion, SessionPlayStateModel } from './session-play.types';
+import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
@@ -243,28 +243,6 @@ export class SessionPlayState {
         return variants?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
     }
 
-    @Selector([
-        ExpansionState.expansionsById,
-        SessionPlayState.selectors.selectedLogPlay
-    ])
-    static selectedExpansionList(
-        expansionsById: (gameId: string) => Record<string, IExpansion>,
-        selectedLogPlay: Partial<ILogPlay> | undefined
-    ): ISelectedExpansion[] {
-        const selectedExpansions = selectedLogPlay?.expansionIds;
-
-        if (!selectedExpansions) {
-            return [];
-        }
-
-        return selectedExpansions.map((id) => {
-            return {
-                id,
-                name: expansionsById(id)[id]?.name
-            }
-        });
-    }
-
     @Action(SearchGame)
     async searchGame(ctx: StateContext<SessionPlayStateModel>, { query, type = 'boardgame' }: SearchGame) {
         const searchedGameResults = await this._boardGameService.fullTextSearch(query as string, type);
@@ -405,8 +383,8 @@ export class SessionPlayState {
 
     /**
      * deprecated
-     * 
-     * @returns 
+     *
+     * @returns
      */
     @Action(RemoveSelectedExpansion)
     removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
@@ -437,8 +415,8 @@ export class SessionPlayState {
 
      /**
      * deprecated
-     * 
-     * @returns 
+     *
+     * @returns
      */
     @Action(SetSessionPlayByProperty)
     async setSessionPlayByProperty(ctx: StateContext<SessionPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
@@ -475,11 +453,11 @@ export class SessionPlayState {
     }
 
     @Action(RemoveVariantComponent)
-    async removeVariantComponent(ctx: StateContext<SessionPlayStateModel>, { id, value }: RemoveVariantComponent) {
+    async removeVariantComponent(ctx: StateContext<SessionPlayStateModel>, { sessionPlayId, value }: RemoveVariantComponent) {
         const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
         const newVariantComponents = current.filter((item) => item !== value);
 
-        await this._sessionPlayService.updateSessionPlay(id, {
+        await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
             variantComponents: newVariantComponents
         });
 

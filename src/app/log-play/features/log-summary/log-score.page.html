@@ -24,11 +24,11 @@
         [icon]="'casino'">
     </app-expansion-selection>
 
-    @if($expansionListNames()) {
+    <!-- @if($expansionListNames()) {
     <app-expansion-selection [label]="$expansionListNames() || ''"
         [icon]="'extension'">
     </app-expansion-selection>
-    }
+    } -->
 
     @if($selectedLogPlay()?.faction) {
     <app-expansion-selection [label]="$selectedLogPlay()?.faction || ''"

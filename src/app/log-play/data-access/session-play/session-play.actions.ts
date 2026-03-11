@@ -71,5 +71,5 @@ export class SetVariantComponents {
 
 export class RemoveVariantComponent {
     static readonly type = '[SessionPlay] RemoveVariantComponent';
-    constructor(public id: string, public value: string) { }
+    constructor(public sessionPlayId: string, public value: string) { }
 }
