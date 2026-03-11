@@ -36,7 +36,8 @@
     }
 
     @if($list().length > 0) {
-    <app-options-list-content [list]="$list()" />
+    <app-options-list-content [list]="$list()"
+        (itemClick)="handleItem($event)" />
     } @else {
     <section>
         <h2 class="section-title">No Expanion(s) Available</h2>

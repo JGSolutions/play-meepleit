@@ -7,13 +7,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { RemoveSelectedExpansion, ResetSearchResults, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { RemoveSelectedExpansion, ResetSearchResults, SetVariantComponents } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
-import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
 import { OptionsListContent } from '../../../shared/ui/options-list/options-list-content';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
@@ -51,9 +49,9 @@ export class LogExpansionPage implements OnDestroy {
 
     protected $list: Signal<IOptionsListContent[]> = computed(() => {
         const gameId = this.$selectedLogPlay()!.gameId!;
-        const expansions = this.$getVariantsForGame()(gameId);
+        const variants = this.$getVariantsForGame()(gameId);
 
-        return expansions?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
+        return variants?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
     });
 
     constructor() {
@@ -61,7 +59,7 @@ export class LogExpansionPage implements OnDestroy {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
 
-        registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
+        // registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
     }
 
     ngOnDestroy(): void {
@@ -72,13 +70,12 @@ export class LogExpansionPage implements OnDestroy {
         this._navigateToStep();
     }
 
-    protected handleItem(gameId: string): void {
+    protected handleItem(evt: { id: string; name: string }): void {
         this._openDialog('200ms', '200ms');
 
-        this._store.dispatch([
-            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', [gameId], 'expansionIds'),
-            new FetchExpansionByIds([gameId])
-        ]).subscribe(() => {
+        this._store.dispatch(
+            new SetVariantComponents(this.$selectedLogPlay()?.id || '', evt.id)
+        ).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
             }
@@ -94,22 +91,13 @@ export class LogExpansionPage implements OnDestroy {
         });
     }
 
-    private _navigateToStep(step = 'summary') {
+    private _navigateToStep() {
         const state = {
             returnUrl: '/log-play/expansion',
             previousReturnUrl: this._navigationState?.returnUrl
         };
 
-        switch (step) {
-            case 'faction':
-                this._router.navigate(['/', 'log-play', 'faction'], { state });
-                break;
-            case 'scenario':
-                this._router.navigate(['/', 'log-play', 'scenario'], { state });
-                break;
-            default:
-                this._router.navigate(['/', 'log-play', 'summary'], { state });
-        }
+        this._router.navigate(['/', 'log-play', 'summary'], { state });
     }
 
     private _openDialog(enterAnimationDuration: string, exitAnimationDuration: string) {
