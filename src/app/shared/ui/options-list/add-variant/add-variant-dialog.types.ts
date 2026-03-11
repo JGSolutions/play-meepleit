@@ -3,4 +3,5 @@ import { EVariantSource, EVariantType } from "../../../data-access/variants/vari
 export interface IAddVariantDialogData {
     type: EVariantType;
     source: EVariantSource;
+    title: string;
 }

@@ -17,6 +17,9 @@ import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.u
 import { OptionsListContent } from '../../../shared/ui/options-list/options-list-content';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
+import { AddVariant } from '../../../shared/data-access/variants/variant.actions';
+import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
 
 @Component({
     selector: 'app-log-expansion',
@@ -44,6 +47,7 @@ export class LogExpansionPage implements OnDestroy {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
+    protected dialogRefAddVariant!: MatDialogRef<AddVariantDialog, string>;
 
     protected $list: Signal<IOptionsListContent[]> = computed(() => {
         const gameId = this.$selectedLogPlay()!.gameId!;
@@ -120,5 +124,28 @@ export class LogExpansionPage implements OnDestroy {
 
     protected removeSelectedExpansion(id: string) {
         this._store.dispatch(new RemoveSelectedExpansion(id));
+    }
+
+    protected onAddExpansion(): void {
+        this.dialogRefAddVariant = this._dialog.open(AddVariantDialog, {
+            width: '95vw',
+            maxWidth: '500px',
+            data: {
+                type: EVariantType.MODULE,
+                source: EVariantSource.EXPANSION,
+                title: 'Add Expansion'
+            }
+        });
+
+        this.dialogRefAddVariant.afterClosed().subscribe(result => {
+            if (result) {
+                this._store.dispatch(new AddVariant(
+                    this.$selectedLogPlay()?.gameId || '',
+                    result,
+                    EVariantType.MODULE,
+                    EVariantSource.EXPANSION
+                ));
+            }
+        });
     }
 }

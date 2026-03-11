@@ -14,6 +14,11 @@
 </mat-toolbar>
 
 <div class="content content-layout">
+    <button mat-button
+        (click)="onAddExpansion()">
+        <mat-icon>add</mat-icon>
+        Add
+    </button>
     @if($selectedExpansionList().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
@@ -30,5 +35,11 @@
     </section>
     }
 
+    @if($list().length > 0) {
     <app-options-list-content [list]="$list()" />
+    } @else {
+    <section>
+        <h2 class="section-title">No Expanion(s) Available</h2>
+    </section>
+    }
 </div>
