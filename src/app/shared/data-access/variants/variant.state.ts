@@ -108,6 +108,7 @@ export class VariantState {
         );
     }
 
+    // New actions
     @Action(FetchVariantsForGame)
     fetchVariantsForGame(
         { setState, getState }: StateContext<VariantStateModel>,

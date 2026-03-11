@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnDestroy } from '@angular/core';
+import { Component, computed, inject, OnDestroy, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -7,15 +7,16 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { RemoveSelectedExpansion, ResetSearchResults, SearchGame, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { RemoveSelectedExpansion, ResetSearchResults, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { FetchExpansionByIds } from '../../../shared/data-access/expansion/expansion.actions';
 import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
+import { OptionsListContent } from '../../../shared/ui/options-list/options-list-content';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
 
 @Component({
     selector: 'app-log-expansion',
@@ -24,8 +25,7 @@ import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.u
     imports: [
     MatButtonModule,
     MatIconModule,
-    GameItem,
-    SearchInput,
+    OptionsListContent,
     MatToolbarModule,
     MatChipsModule
 ]
@@ -39,12 +39,18 @@ export class LogExpansionPage implements OnDestroy {
     private _returnUrl: string;
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $expansionsForGame = this._store.selectSignal(SessionPlayState.expansionsForGame);
-    protected $searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $selectedExpansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
+    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
+
+    protected $list: Signal<IOptionsListContent[]> = computed(() => {
+        const gameId = this.$selectedLogPlay()!.gameId!;
+        const expansions = this.$getVariantsForGame()(gameId);
+
+        return expansions?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
+    });
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
@@ -60,14 +66,6 @@ export class LogExpansionPage implements OnDestroy {
 
     protected handleSkip(): void {
         this._navigateToStep();
-    }
-
-    protected searchHander(query: string): void {
-        this._store.dispatch(new SearchGame(query, 'boardgameexpansion'));
-    }
-
-    protected onSearchClear(): void {
-        this._store.dispatch(new ResetSearchResults());
     }
 
     protected handleItem(gameId: string): void {

@@ -5,8 +5,9 @@ import { Store } from '@ngxs/store';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { filter } from 'rxjs';
-import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+
 @Component({
     selector: 'app-log-play-shell',
     templateUrl: './log-play-shell.page.html',
@@ -24,7 +25,7 @@ export class LogPlayShellPage {
             filter((selectedLogPlay) => !!(selectedLogPlay?.gameId)),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((selectedLogPlay) => {
-            this._store.dispatch(new FetchExpansionsForGame(selectedLogPlay?.gameId || ''));
+            this._store.dispatch(new FetchVariantsForGame(selectedLogPlay?.gameId || ''));
         });
 
         this._store.dispatch(new FetchSessionPlayDraft(this._sessionPlayState()?.uid || ''));
