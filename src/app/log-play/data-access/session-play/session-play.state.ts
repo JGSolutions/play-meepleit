@@ -437,7 +437,13 @@ export class SessionPlayState {
     async setVariantComponents(ctx: StateContext<SessionPlayStateModel>, { id, value }: SetVariantComponents) {
         const itemsToAppend = Array.isArray(value) ? value : [value];
         const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
-        const newVariantComponents = [...current, ...itemsToAppend];
+        const itemsToAdd = itemsToAppend.filter(item => !current.includes(item));
+
+        if (itemsToAdd.length === 0) {
+            return;
+        }
+
+        const newVariantComponents = [...current, ...itemsToAdd];
 
         await this._sessionPlayService.updateSessionPlay(id, {
             variantComponents: newVariantComponents
@@ -446,7 +452,7 @@ export class SessionPlayState {
         return ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
-                    variantComponents: append<string>(itemsToAppend),
+                    variantComponents: append<string>(itemsToAdd),
                 }),
             }),
         );
