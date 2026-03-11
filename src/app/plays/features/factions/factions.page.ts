@@ -15,7 +15,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
-import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
+
 @Component({
     selector: 'app-factions',
     templateUrl: './factions.page.html',
@@ -65,8 +65,7 @@ export class FactionsPage {
             if (params?.gameId) {
                 this._store.dispatch([
                     // new FetchVariants(params.gameId),
-                    new FetchPlay(params.playId as string),
-                    new FetchExpansionsForGame(params.gameId),
+                    new FetchPlay(params.playId as string)
                 ]);
             }
         });

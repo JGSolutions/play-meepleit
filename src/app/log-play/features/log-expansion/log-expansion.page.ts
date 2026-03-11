@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnDestroy, Signal } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -7,14 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { RemoveSelectedExpansion, ResetSearchResults, SetVariantComponents } from '../../data-access/session-play/session-play.actions';
+import { ResetSearchResults, SetVariantComponents } from '../../data-access/session-play/session-play.actions';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
 import { OptionsListContent } from '../../../shared/ui/options-list/options-list-content';
-import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
 import { AddVariant } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
@@ -41,18 +39,12 @@ export class LogExpansionPage implements OnDestroy {
 
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $selectedExpansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
-    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
     protected dialogRefAddVariant!: MatDialogRef<AddVariantDialog, string>;
 
-    protected $list: Signal<IOptionsListContent[]> = computed(() => {
-        const gameId = this.$selectedLogPlay()!.gameId!;
-        const variants = this.$getVariantsForGame()(gameId);
-
-        return variants?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
-    });
+    protected $list = this._store.selectSignal(SessionPlayState.variantOptionsList);
 
     constructor() {
         this._titleService.setTitle('Select Expansion');
@@ -64,6 +56,11 @@ export class LogExpansionPage implements OnDestroy {
 
     ngOnDestroy(): void {
         this._store.dispatch(new ResetSearchResults());
+    }
+
+    protected removeSelectedExpansion(id: string) {
+        console.log(id);
+        // this._store.dispatch(new RemoveVariantComponent(id));
     }
 
     protected handleSkip(): void {
@@ -108,10 +105,6 @@ export class LogExpansionPage implements OnDestroy {
             enterAnimationDuration,
             exitAnimationDuration,
         });
-    }
-
-    protected removeSelectedExpansion(id: string) {
-        this._store.dispatch(new RemoveSelectedExpansion(id));
     }
 
     protected onAddExpansion(): void {
