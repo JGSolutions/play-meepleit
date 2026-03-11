@@ -14,11 +14,14 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <button mat-button
-        (click)="onAddExpansion()">
-        <mat-icon>add</mat-icon>
-        Add
-    </button>
+
+    <section style="text-align: right; width: 100%;">
+        <button mat-button
+            (click)="onAddExpansion()">
+            <mat-icon>add</mat-icon>
+            Add
+        </button>
+    </section>
     @if($selectedVariantComponents().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
