@@ -9,7 +9,7 @@
         </button>
     </section>
     <app-options-list-content (itemClick)="onItemSelected($event)"
-        [list]="data.list" />
+        [list]="data.list()" />
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <button mat-button
