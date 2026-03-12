@@ -6,11 +6,13 @@ import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
 import { AddVariantDialog } from './add-variant/add-variant-dialog';
 import { EVariantSource, EVariantType } from '../../data-access/variants/variant.types';
-
+import { MatIconModule } from '@angular/material/icon';
+import { Store } from '@ngxs/store';
+import { AddVariant } from '../../data-access/variants/variant.actions';
 @Component({
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
-    imports: [MatDialogModule, MatButtonModule, OptionsListContent],
+    imports: [MatDialogModule, MatButtonModule, OptionsListContent, MatIconModule],
     styles: [
         `
             :host {
@@ -38,8 +40,10 @@ import { EVariantSource, EVariantType } from '../../data-access/variants/variant
 export class OptionsListDialog {
     public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
     private readonly _dialog = inject(MatDialog);
-
     private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
+    private readonly _store = inject(Store);
+
+    protected dialogRef!: MatDialogRef<AddVariantDialog, string>;
 
     protected onClose(): void {
         this._dialogRef.close();
@@ -54,6 +58,17 @@ export class OptionsListDialog {
             data: {
                 type: EVariantType.MODULE,
                 source: EVariantSource.EXPANSION
+            }
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this._store.dispatch(new AddVariant(
+                    this.data.gameId,
+                    result,
+                    EVariantType.MODULE,
+                    EVariantSource.EXPANSION
+                ));
             }
         });
     }

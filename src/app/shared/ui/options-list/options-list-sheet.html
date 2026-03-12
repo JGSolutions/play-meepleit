@@ -1,6 +1,8 @@
-<button mat-icon-button (click)="onAdd()">
-    <mat-icon>add</mat-icon>
-</button>
-<app-options-list-content 
-(itemClick)="onItemSelected($event)"
-[list]="data.list" />
+<section style="text-align: right; width: 100%;">
+    <button mat-icon-button
+        (click)="onAdd()">
+        <mat-icon>add</mat-icon>
+    </button>
+</section>
+<app-options-list-content (itemClick)="onItemSelected($event)"
+    [list]="data.list" />
