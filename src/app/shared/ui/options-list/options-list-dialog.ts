@@ -13,37 +13,13 @@ import { AddVariant } from '../../data-access/variants/variant.actions';
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
     imports: [MatDialogModule, MatButtonModule, OptionsListContent, MatIconModule],
-    styles: [
-        `
-            :host {
-                display: flex;
-                flex-direction: column;
-                height: 100%;
-            }
-            mat-dialog-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden !important;
-                display: flex;
-                flex-direction: column;
-            }
-            app-options-list-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-            }
-        `,
-    ],
+    styleUrls: ['./options-list-dialog.scss'],
 })
 export class OptionsListDialog {
     public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
     private readonly _dialog = inject(MatDialog);
-    private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
+    private readonly _dialogRef = inject(MatDialogRef<OptionsListDialog>);
     private readonly _store = inject(Store);
-
-    protected dialogRef!: MatDialogRef<AddVariantDialog, string>;
 
     protected onClose(): void {
         this._dialogRef.close();
@@ -54,14 +30,14 @@ export class OptionsListDialog {
     }
 
     protected onAdd(): void {
-        this._dialog.open(AddVariantDialog, {
+        const dialogRef = this._dialog.open<AddVariantDialog, { type: EVariantType, source: EVariantSource }, string>(AddVariantDialog, {
             data: {
                 type: EVariantType.MODULE,
                 source: EVariantSource.EXPANSION
             }
         });
 
-        this.dialogRef.afterClosed().subscribe(result => {
+        dialogRef.afterClosed().subscribe(result => {
             if (result) {
                 this._store.dispatch(new AddVariant(
                     this.data.gameId,
