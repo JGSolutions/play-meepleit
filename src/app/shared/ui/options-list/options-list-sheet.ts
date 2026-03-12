@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetModule, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatListModule } from '@angular/material/list';
 import { OptionsListContent } from './options-list-content';
@@ -19,7 +19,7 @@ import { VariantState } from '../../data-access/variants/variant.state';
     styleUrls: ['./options-list-sheet.scss'],
     imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, OptionsListContent],
 })
-export class OptionsListSheet implements OnInit  {
+export class OptionsListSheet  {
     public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
 
     private readonly _dialog = inject(MatDialog);
@@ -29,11 +29,6 @@ export class OptionsListSheet implements OnInit  {
     protected $getVariantsForGame = this._store.select(VariantState.getVariantsForGame);
     protected $variants = this._store.select(VariantState.selectors.variants);
 
-    ngOnInit(): void {
-        this.$variants.subscribe(variants => {
-            console.log(variants);
-        });
-    }
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);
 
