@@ -31,6 +31,7 @@ import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-
 import { MobileService } from '../../../shared/services/mobile.service';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { map } from 'rxjs';
 
 @Component({
     selector: 'app-view-play',
@@ -69,12 +70,12 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
-    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected getVariantsForGame$ = this._store.select(VariantState.getVariantsForGame);
 
     protected $expansionListNames = computed(() => {
         const list = this.$selectedVariantComponents();
         if (!list) return '';
-        
+
         return list.map(e => e.name).filter(Boolean).join(',');
     });
 
@@ -184,51 +185,57 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const variants = this.$getVariantsForGame()(
-            this.$sessionPlay()?.gameId || '',
-            EVariantType.MODULE,
-            EVariantSource.EXPANSION
-        );
-        const list = (variants ?? []).map((v) => ({ id: v.docId ?? v.name, name: v.name }));
+        this.getVariantsForGame$.pipe(
+            map((variants) => {
+                const vv = variants(
+                    this.$sessionPlay()?.gameId || '',
+                    EVariantType.MODULE,
+                    EVariantSource.EXPANSION
+                ) ?? [];
 
-        const handleSelected = (selected: { id: string; name: string } | undefined) => {
-            if (!selected) return;
-            const playId = this.$sessionPlay()?.id as string;
-            this._store.dispatch(
-                new SetVariantComponents(playId, selected.id)
-            );
-        };
+                return vv.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+            }),
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe(variants => {
+            const handleSelected = (selected: { id: string; name: string } | undefined) => {
+                if (!selected) return;
+                const playId = this.$sessionPlay()?.id as string;
+                this._store.dispatch(
+                    new SetVariantComponents(playId, selected.id)
+                );
+            };
 
-        if (this._mobileService.isMobile()) {
-            this._bottomSheet
-                .open(OptionsListSheet, {
-                    height: '650px',
-                    data: {
-                        gameId: this.$sessionPlay()?.gameId,
-                        list
-                    },
-                })
-                .afterDismissed()
-                .pipe(takeUntilDestroyed(this._destroyRef))
-                .subscribe(handleSelected);
-        } else {
-            this._dialog
-                .open(OptionsListDialog, {
-                    width: '550px',
-                    height: '650px',
-                    maxWidth: '95vw',
-                    panelClass: 'options-list-dialog-panel',
-                    data: {
-                        gameId: this.$sessionPlay()?.gameId,
-                        list,
-                        title: 'Select an expansion'
-                    },
-                })
-                .afterClosed()
-                .pipe(
-                    takeUntilDestroyed(this._destroyRef)
-                )
-                .subscribe(handleSelected);
-        }
+            if (this._mobileService.isMobile()) {
+                this._bottomSheet
+                    .open(OptionsListSheet, {
+                        height: '650px',
+                        data: {
+                            gameId: this.$sessionPlay()?.gameId,
+                            list: variants
+                        },
+                    })
+                    .afterDismissed()
+                    .pipe(takeUntilDestroyed(this._destroyRef))
+                    .subscribe(handleSelected);
+            } else {
+                this._dialog
+                    .open(OptionsListDialog, {
+                        width: '550px',
+                        height: '650px',
+                        maxWidth: '95vw',
+                        panelClass: 'options-list-dialog-panel',
+                        data: {
+                            gameId: this.$sessionPlay()?.gameId,
+                            list: variants,
+                            title: 'Select an expansion'
+                        },
+                    })
+                    .afterClosed()
+                    .pipe(
+                        takeUntilDestroyed(this._destroyRef)
+                    )
+                    .subscribe(handleSelected);
+            }
+        });
     }
 }
