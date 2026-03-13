@@ -29,7 +29,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
-import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
+import { AddVariant, FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 @Component({
@@ -114,8 +115,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 ));
             }
         });
-
-        // registerFetchExpansionsEffect(computed(() => this.$sessionPlay()?.expansionIds));
     }
 
     ngOnInit(): void {
@@ -200,12 +199,37 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const handleSelected = (selected: { id: string; name: string } | undefined) => {
+        const handleSelected = (selected: { id?: string; name?: string; action?: string } | undefined) => {
             if (!selected) return;
-            const playId = this.$sessionPlay()?.id as string;
-            this._store.dispatch(
-                new SetVariantComponents(playId, selected.id)
-            );
+
+            if (selected?.action === 'ADD_VARIANT') {
+                const dialogRef = this._dialog.open<AddVariantDialog, { type: EVariantType, source: EVariantSource }, string>(AddVariantDialog, {
+                    data: {
+                        type: EVariantType.MODULE,
+                        source: EVariantSource.EXPANSION
+                    }
+                });
+
+                dialogRef.afterClosed().pipe(takeUntilDestroyed(this._destroyRef)).subscribe(result => {
+                    if (result) {
+                        this._store.dispatch(new AddVariant(
+                            this.$sessionPlay()?.gameId as string,
+                            result,
+                            EVariantType.MODULE,
+                            EVariantSource.EXPANSION
+                        ));
+                    }
+                    this.selectExpansion();
+                });
+                return;
+            }
+
+            if (selected?.id) {
+                const playId = this.$sessionPlay()?.id as string;
+                this._store.dispatch(
+                    new SetVariantComponents(playId, selected.id)
+                );
+            }
         };
 
         if (this._mobileService.isMobile()) {
