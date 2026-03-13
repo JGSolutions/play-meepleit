@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EditVariant, FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { AddVariant, EditVariant, FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-feature-list';
 import { map } from 'rxjs';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
@@ -15,7 +15,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
 import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { IVariant } from '../../../shared/data-access/variants/variant.types';
+import { IVariant, EVariantType, EVariantSource } from '../../../shared/data-access/variants/variant.types';
 import { FetchBoardGame } from '../../../shared/data-access/board-game/board-game.actions';
 import { BoardGameState } from '../../../shared/data-access/board-game/board-game.state';
 import { IVariantItem } from '../../../shared/ui/game-feature-item/variant-item.types';
@@ -134,7 +134,6 @@ export class VariantsPage {
             if (!result) return;
 
             if (isEdit) {
-                console.log(result);
                 if (result.variantId && result.variantName) {
                     this._store.dispatch(new EditVariant(
                         gameId,
@@ -142,9 +141,13 @@ export class VariantsPage {
                         result.variantName));
                 }
             } else {
-                console.log(result);
-                if (result.variantId && result.variantName) {
-                    // this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
+                if (result.variantName) {
+                    this._store.dispatch(new AddVariant(
+                        gameId,
+                        result.variantName,
+                        EVariantType.MODULE,
+                        EVariantSource.BASE
+                    ));
                 }
             }
         });
