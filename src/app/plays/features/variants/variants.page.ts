@@ -116,7 +116,7 @@ export class VariantsPage {
             disableClose: true,
             data: {
                 title: isEdit ? options?.name : this.$boardGame()[gameId]?.gameName,
-                gameId: isEdit ? options?.variantId as string : gameId as string,
+                variantId: isEdit ? options?.variantId as string : '',
                 inputLabel: 'Variant Name',
                 value: isEdit ? options?.name : '',
                 inputPlaceholder: 'Enter name',
@@ -135,15 +135,15 @@ export class VariantsPage {
 
             if (isEdit) {
                 console.log(result);
-                if (result.gameId && result.variantName) {
-                    // this._store.dispatch(new EditVariant(
-                    //     result.gameId,
-                    //     result.oldFeatureName,
-                    //     result.featureName));
+                if (result.variantId && result.variantName) {
+                    this._store.dispatch(new EditVariant(
+                        gameId,
+                        result.variantId,
+                        result.variantName));
                 }
             } else {
                 console.log(result);
-                if (result.gameId && result.variantName) {
+                if (result.variantId && result.variantName) {
                     // this._store.dispatch(new AddFaction(result.gameId, result.featureName, 'factions'));
                 }
             }

@@ -31,7 +31,7 @@ export class ManageGameFeaturesDialog {
     protected apply(): void {
         this.dialogRef.close({
             variantName: this.variantName,
-            gameId: this.data.gameId
+            variantId: this.data.variantId
         });
     }
 }
