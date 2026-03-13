@@ -3,10 +3,9 @@
         @if (items().length > 0) {
         @for (item of items(); track item) {
         <div class="col-12 col-sm-6 gx-2">
-            <app-game-feature-item [name]="item"
-                [selected]="item === selectedItem()"
-                (editHandler)="onEdit($event)"
-                (itemClickHandler)="onItemClick($event)">
+            <app-game-feature-item [name]="item.name"
+                [selected]="item.docId === selectedItem()"
+                (editHandler)="onEdit($event)">
             </app-game-feature-item>
         </div>
         }

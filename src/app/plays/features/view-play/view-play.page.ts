@@ -29,8 +29,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
-import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
-import { AddVariant, FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 @Component({
@@ -162,6 +161,19 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         });
     }
 
+    protected navigateToVariants() {
+        const sessionPlay = this.$sessionPlay();
+
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                initialValue: sessionPlay?.expansionIds,
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
     protected onBackHandler() {
         this._router.navigate([this._returnUrl], { replaceUrl: true });
     }
@@ -203,31 +215,24 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             if (!selected) return;
 
             if (selected?.action === 'ADD_VARIANT') {
-                const dialogRef = this._dialog.open<AddVariantDialog, { type: EVariantType, source: EVariantSource }, string>(AddVariantDialog, {
-                    data: {
-                        type: EVariantType.MODULE,
-                        source: EVariantSource.EXPANSION
-                    }
-                });
+                this.navigateToVariants();
+                //     data: {
+                //         type: EVariantType.MODULE,
+                //         source: EVariantSource.EXPANSION
+                //     }
 
-                dialogRef.afterClosed().pipe(takeUntilDestroyed(this._destroyRef)).subscribe(result => {
-                    if (result) {
-                        this._store.dispatch(new AddVariant(
-                            this.$sessionPlay()?.gameId as string,
-                            result,
-                            EVariantType.MODULE,
-                            EVariantSource.EXPANSION
-                        ));
-                    }
-                    this.selectExpansion();
-                });
-                return;
+                //         this._store.dispatch(new AddVariant(
+                //             this.$sessionPlay()?.gameId as string,
+                //             result,
+                //             EVariantType.MODULE,
+                //             EVariantSource.EXPANSION
+                //         ));
             }
 
             if (selected?.id) {
-                const playId = this.$sessionPlay()?.id as string;
+                const playId = this.$sessionPlay()?.id;
                 this._store.dispatch(
-                    new SetVariantComponents(playId, selected.id)
+                    new SetVariantComponents(playId as string, selected.id)
                 );
             }
         };

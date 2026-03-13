@@ -4,7 +4,8 @@ export enum StateSliceName {
     PROFILE = 'profile',
     GAME_PROFILE = 'gameProfile',
     VARIANTS = 'variants',
-    EXPANSIONS = 'expansions'
+    EXPANSIONS = 'expansions',
+    BOARD_GAMES = 'boardGames'
 }
 export interface IStateSliceDefaults<T> {
     sliceName: StateSliceName;

@@ -9,7 +9,6 @@ export interface IManageGameFeaturesDialogData {
 }
 
 export interface IManageGameFeaturesDialogResult {
-    featureName: string;
-    oldFeatureName?: string;
+    variantName: string;
     gameId: string;
 }

@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment';
 import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
 import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
 import { ILogPlayGame } from '../../log-play/data-access/session-play/session-play.types';
+import { IBoardGame } from '../data-access/board-game/board-game.types';
 
 @Injectable()
 export class BoardGameService {
@@ -24,7 +25,7 @@ export class BoardGameService {
      * @param id
      * @returns
      */
-    public async getBoardGameDetails(id: string): Promise<ILogPlayGame[]> {
+    public async getBoardGameDetails(id: string): Promise<IBoardGame[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('id', '==', id));
 

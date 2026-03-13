@@ -1,0 +1,25 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button
+        (click)="onBackHandler()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Expansions</span>
+</mat-toolbar>
+
+<div class="content content-layout">
+    <div class="section-header">
+        <h2 class="section-title"
+            style="margin: 0; padding: 0;"
+            [innerHTML]="$boardGame()[routeParams()?.gameId!]?.gameName"></h2>
+        <button mat-icon-button
+            (click)="handleAdd()">
+            <mat-icon>add</mat-icon>
+        </button>
+    </div>
+
+    <app-game-feature-list [items]="$variants()"
+        (edit)="handleEdit($event)"
+        emptyMessage="No variants currently but you may add one.">
+    </app-game-feature-list>
+
+</div>

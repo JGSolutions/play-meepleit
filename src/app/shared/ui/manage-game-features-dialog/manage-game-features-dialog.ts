@@ -22,7 +22,7 @@ export class ManageGameFeaturesDialog {
     readonly dialogRef = inject(MatDialogRef<ManageGameFeaturesDialog>);
     readonly data = inject<IManageGameFeaturesDialogData>(MAT_DIALOG_DATA);
 
-    protected featureName = this.data.value || '';
+    protected variantName = this.data.value || '';
 
     protected cancel(): void {
         this.dialogRef.close();
@@ -30,8 +30,7 @@ export class ManageGameFeaturesDialog {
 
     protected apply(): void {
         this.dialogRef.close({
-            featureName: this.featureName,
-            oldFeatureName: this.data.value ?? undefined,
+            variantName: this.variantName,
             gameId: this.data.gameId
         });
     }

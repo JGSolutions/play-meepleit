@@ -8,7 +8,7 @@
         [innerHTML]="name()"></span>
 
     <button mat-icon-button
-        (click)="$event.stopPropagation(); editHandler.emit(name()!)">
+        (click)="$event.stopPropagation(); editHandler.emit({ name: name()!, variantId: variantId()! })">
         <mat-icon>edit</mat-icon>
     </button>
 </button>

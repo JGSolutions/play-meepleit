@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { from, map, Observable, switchMap } from 'rxjs';
+import { from, map, Observable } from 'rxjs';
 import { IGameFeatureDetails } from '../types/board-game.types';
-import { addDoc, arrayRemove, arrayUnion, collection, doc, DocumentReference, Firestore, getDoc, getDocs, setDoc, updateDoc } from '@angular/fire/firestore';
+import { addDoc, collection, doc, DocumentReference, Firestore, getDoc, getDocs, setDoc } from '@angular/fire/firestore';
 import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
@@ -24,24 +24,6 @@ export class VariantService {
     public saveVariants(id: string, details: IGameFeatureDetails): Observable<void> {
         const docRef = doc(this.firestore, this._path, id);
         return from(setDoc(docRef, details));
-    }
-
-    public addVariantForGame(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(updateDoc(docRef, {
-            [property]: arrayUnion(feature)
-        }));
-    }
-
-    public editVariantForGame(id: string, oldFeature: string, newFeature: string, property: 'factions' | 'scenarios'): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(updateDoc(docRef, {
-            [property]: arrayRemove(oldFeature)
-        })).pipe(
-            switchMap(() => updateDoc(docRef, {
-                [property]: arrayUnion(newFeature)
-            }))
-        );
     }
 
     // public getVariantsFromAIForGame(id: string): Observable<IGameFeatureDetails> {
@@ -72,5 +54,13 @@ export class VariantService {
         };
         const colRef = collection(this.firestore, this._pathVariant, gameId, 'list');
         return from(addDoc(colRef, variant));
+    }
+
+    public editVariant(gameId: string, variantId: string, name: string): Observable<void> {
+        const variant: Omit<IVariant, 'docId' | 'baseGameId' | 'type' | 'source'> = {
+            name
+        };
+        const docRef = doc(this.firestore, this._pathVariant, gameId, 'list', variantId);
+        return from(setDoc(docRef, variant));
     }
 }
