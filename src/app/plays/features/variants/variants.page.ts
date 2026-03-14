@@ -145,7 +145,7 @@ export class VariantsPage {
                         gameId,
                         result.variantName,
                         EVariantType.MODULE,
-                        EVariantSource.BASE
+                        EVariantSource.EXPANSION
                     ));
                 }
             }
