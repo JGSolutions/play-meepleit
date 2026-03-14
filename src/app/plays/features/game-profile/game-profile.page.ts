@@ -34,6 +34,7 @@ import { Logo } from "../../../shared/ui/logo/logo";
 import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -94,7 +95,6 @@ export class GameProfilePage implements OnDestroy {
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
     public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
-    public $allExpansionIds = this._store.selectSignal(GameProfileState.allExpansionIds);
 
     public outcome = IOutcome;
     public profile: IProfile;
@@ -395,7 +395,8 @@ export class GameProfilePage implements OnDestroy {
             if (gameId) {
                 this._store.dispatch([
                     new FetchPlaysForGame(this.profile.uid || '', gameId),
-                    new FetchAIFeedback(this.profile.uid || '', gameId)
+                    new FetchAIFeedback(this.profile.uid || '', gameId),
+                    new FetchVariantsForGame(gameId)
                 ]);
             }
         });

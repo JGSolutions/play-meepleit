@@ -241,7 +241,7 @@ export class GameProfileState {
                 playerCount: play.playerCount,
                 scoringType: play.scoringType,
                 faction: play.faction ?? undefined,
-                expansions: play.expansionIds?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
+                expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
             };
         }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
     }
@@ -255,18 +255,13 @@ export class GameProfileState {
         if (!plays) return { baseGame: [], withExpansions: [] };
         const baseGame: ILogPlay[] = [];
         const withExpansions: ILogPlay[] = [];
+
         for (const play of plays) {
-            if (play.expansionIds?.length) withExpansions.push(play);
+            if (play.variantComponents?.length) withExpansions.push(play);
             else baseGame.push(play);
         }
-        return { baseGame, withExpansions };
-    }
 
-    /** Unique array of all expansion IDs referenced in plays. */
-    @Selector([GameProfileState.selectors.plays])
-    static allExpansionIds(plays: ILogPlay[] | undefined): string[] {
-        if (!plays) return [];
-        return [...new Set(plays.flatMap(p => p.expansionIds ?? []))];
+        return { baseGame, withExpansions };
     }
 
     // Returns win rate and avg score for base game vs expansions
