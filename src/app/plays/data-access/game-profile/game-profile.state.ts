@@ -251,37 +251,71 @@ export class GameProfileState {
     }
 
     // Returns plays split into base game vs expansion plays
-    @Selector([GameProfileState.selectors.plays])
-    static expansionPlaysSplit(plays: ILogPlay[] | undefined): {
+    @Selector([
+        GameProfileState.selectors.plays,
+        VariantState.getVariantsForGame
+    ])
+    static expansionPlaysSplit(
+        plays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
+    ): {
         baseGame: ILogPlay[];
         withExpansions: ILogPlay[];
     } {
-        if (!plays) return { baseGame: [], withExpansions: [] };
+        if (!plays?.length) return { baseGame: [], withExpansions: [] };
+
+        const expansionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
+        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+
         const baseGame: ILogPlay[] = [];
         const withExpansions: ILogPlay[] = [];
 
         for (const play of plays) {
-            if (play.variantComponents?.length) withExpansions.push(play);
-            else baseGame.push(play);
+            if (play.variantComponents?.length && play.variantComponents.some((id: string) => !!expansions[id])) {
+                withExpansions.push(play);
+            } else {
+                baseGame.push(play);
+            }
         }
 
         return { baseGame, withExpansions };
     }
 
     // Returns win rate and avg score for base game vs expansions
-    @Selector([GameProfileState.selectors.plays])
-    static expansionVsBaseStats(plays: ILogPlay[] | undefined): {
+    @Selector([
+        GameProfileState.selectors.plays,
+        VariantState.getVariantsForGame
+    ])
+    static expansionVsBaseStats(
+        plays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined): {
         baseGame: { winRate: number; avgScore: number; plays: number };
         withExpansions: { winRate: number; avgScore: number; plays: number };
     } | undefined {
         if (!plays?.length) return undefined;
 
+        const expansionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
+        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+
         const base: ILogPlay[] = [];
         const withExp: ILogPlay[] = [];
+
         for (const p of plays) {
-            if (p.variantComponents?.length) withExp.push(p);
-            else base.push(p);
+            if (p.variantComponents?.length && p.variantComponents.some((id: string) => !!expansions[id])) {
+                withExp.push(p);
+            } else {
+                base.push(p);
+            }
         }
+
         if (withExp.length === 0) return undefined;
 
         const calcStats = (subset: ILogPlay[]) => {
@@ -305,94 +339,6 @@ export class GameProfileState {
         return {
             baseGame: calcStats(base),
             withExpansions: calcStats(withExp)
-        };
-    }
-
-    // Per-expansion breakdown — how many times each expansion was included
-    // @Selector([GameProfileState.selectors.plays])
-    // static perExpansionStats(plays: ILogPlay[] | undefined): {
-    //     expansionId: string;
-    //     timesPlayed: number;
-    //     winRate: number;
-    //     avgScore: number;
-    // }[] {
-    //     if (!plays || plays.length === 0) return [];
-
-    //     const expansionMap = new Map<string, ILogPlay[]>();
-
-    //     plays.forEach(play => {
-    //         play.expansionIds?.forEach(expId => {
-    //             if (!expansionMap.has(expId)) {
-    //                 expansionMap.set(expId, []);
-    //             }
-    //             expansionMap.get(expId)!.push(play);
-    //         });
-    //     });
-
-    //     return Array.from(expansionMap.entries()).map(([expansionId, expPlays]) => {
-    //         const scores = expPlays
-    //             .map(p => p.score)
-    //             .filter((s): s is number => s !== null && s !== undefined);
-
-    //         const avgScore = scores.length
-    //             ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-    //             : 0;
-
-    //         return {
-    //             expansionId,
-    //             timesPlayed: expPlays.length,
-    //             winRate: calculateWinRate(expPlays),
-    //             avgScore
-    //         };
-    //     });
-    // }
-
-    // Most played expansion combo (the exact set of expansions used together)
-    @Selector([
-        GameProfileState.selectors.plays,
-        VariantState.getVariantsForGame
-    ])
-    static mostPlayedExpansionCombo(
-        plays: ILogPlay[] | undefined,
-        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
-    ): {
-        combo: string[];
-        timesPlayed: number;
-        winRate: number;
-    } | undefined {
-        if (!plays || plays.length === 0) return undefined;
-
-        const comboMap = new Map<string, ILogPlay[]>();
-        const expansionsForGame = getVariantsForGame(
-            plays[0].gameId,
-            EVariantType.MODULE,
-            EVariantSource.EXPANSION
-        );
-        const expansions = _keyBy(expansionsForGame, 'docId');
-
-        plays
-            .filter(p => (p.variantComponents?.length ?? 0) > 0)
-            .forEach(play => {
-                const key = [...play.variantComponents].sort().join('|');
-                if (!comboMap.has(key)) comboMap.set(key, []);
-                comboMap.get(key)!.push(play);
-            });
-
-        if (comboMap.size === 0) return undefined;
-
-        let topKey = '';
-        let topPlays: ILogPlay[] = [];
-        for (const [key, arr] of comboMap.entries()) {
-            if (arr.length > topPlays.length) {
-                topKey = key;
-                topPlays = arr;
-            }
-        }
-
-        return {
-            combo: topKey.split('|'),
-            timesPlayed: topPlays.length,
-            winRate: calculateWinRate(topPlays)
         };
     }
 
