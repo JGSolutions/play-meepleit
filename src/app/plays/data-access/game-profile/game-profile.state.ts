@@ -2,7 +2,7 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { orderBy as _orderBy, isEmpty as _isEmpty } from 'lodash';
+import { orderBy as _orderBy, keyBy as _keyBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
@@ -10,6 +10,8 @@ import { AIFeedbackService } from '../../../shared/services/ai-feedback.service'
 import { calculateWinRate } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
 import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
     name: gameProfileStateDefaults.sliceName,
@@ -216,17 +218,19 @@ export class GameProfileState {
 
     @Selector([
         GameProfileState.selectors.plays,
-        ExpansionState.selectors.expansionsByGameId
+        VariantState.getVariantsForGame
     ])
     static gameProfileItems(
         plays: ILogPlay[] | undefined,
-        expansionsByGameId: Record<string, IExpansion[]> | undefined
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
     ): IGameProfileItem[] {
-        if (!plays || _isEmpty(expansionsByGameId)) return [];
+        if (!plays) return [];
 
-        const expansions = expansionsByGameId ?? {};
         return plays.map(play => {
+            const expansionsForGame = getVariantsForGame(play.gameId, EVariantType.MODULE, EVariantSource.EXPANSION);
+            const expansions = _keyBy(expansionsForGame, 'docId');
             const loggedDate = play.loggedDate ?? Timestamp.now();
+
             return {
                 id: play.id as string,
                 gameId: play.gameId,
@@ -237,7 +241,7 @@ export class GameProfileState {
                 playerCount: play.playerCount,
                 scoringType: play.scoringType,
                 faction: play.faction ?? undefined,
-                expansions: play.expansionIds?.map(id => expansions[id]?.[0]?.name).filter((name): name is string => !!name) ?? []
+                expansions: play.expansionIds?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
             };
         }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
     }

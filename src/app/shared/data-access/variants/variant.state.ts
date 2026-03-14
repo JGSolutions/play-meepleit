@@ -6,7 +6,6 @@ import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
 import { AddVariant, EditVariant, FetchVariantsForGame } from './variant.actions';
-import { IGameFeatureDetails } from '../../types/board-game.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
@@ -33,28 +32,6 @@ export class VariantState {
                     (source === undefined || v.source === source)
             );
         };
-    }
-
-    @Selector([VariantState.selectors.variants])
-    static getFactions(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
-        return (gameId: string) => {
-            if (!variants) {
-                return undefined;
-            }
-
-            return variants[gameId].factions;
-        }
-    }
-
-    @Selector([VariantState.selectors.variants])
-    static getScenarios(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
-        return (gameId: string) => {
-            if (!variants) {
-                return undefined;
-            }
-
-            return variants[gameId].scenarios;
-        }
     }
 
     // New actions

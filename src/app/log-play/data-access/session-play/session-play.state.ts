@@ -50,28 +50,6 @@ export class SessionPlayState {
         return [selectedLogPlay.gameName];
     }
 
-    @Selector([
-        VariantState.getVariantsForGame,
-        SessionPlayState.selectors.selectedLogPlay
-    ])
-    static expansionsForGameById(
-        getVariantsForGame: (gameId: string) => IVariant,
-        selectedLogPlay: Partial<ILogPlay> | undefined
-    ): IVariant {
-        return getVariantsForGame(selectedLogPlay?.gameId || '');
-    }
-
-    @Selector([
-        ExpansionState.selectors.expansionsByGameId,
-        SessionPlayState.selectors.selectedLogPlay
-    ])
-    static expansionsForGame(
-        expansionsByGameId: Record<string, IExpansion[]>,
-        selectedLogPlay: Partial<ILogPlay> | undefined
-    ): IExpansion[] | undefined {
-        return expansionsByGameId[selectedLogPlay?.gameId || ''] || undefined;
-    }
-
     @Selector([SessionPlayState.selectors.selectedLogPlay])
     static hasDraftSessionPlay(selectedLogPlay: Partial<ILogPlay> | undefined): boolean {
         return selectedLogPlay?.isDraft || false;

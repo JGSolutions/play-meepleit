@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -19,7 +19,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
+
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
@@ -74,8 +74,6 @@ export class LogScorePage {
             this._store.dispatch(actions);
 
         });
-
-        registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
 
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();

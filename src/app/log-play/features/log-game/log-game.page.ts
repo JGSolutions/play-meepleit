@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -16,7 +16,6 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 import {
     MatSnackBar
@@ -47,9 +46,6 @@ export class LogGamePage implements OnDestroy {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    readonly templateKeywords = signal(['Terraforming Mars']);
-
-    protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
