@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -71,13 +71,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected getVariantsForGame$ = this._store.select(VariantState.getVariantsForGame);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
-
-    protected $expansionListNames = computed(() => {
-        const list = this.$selectedVariantComponents();
-        if (!list) return '';
-
-        return list.map(e => e.name).filter(Boolean).join(',');
-    });
 
     protected $expansionOptions = computed(() => {
         const getVariants = this.$getVariantsForGame();
@@ -148,18 +141,18 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         });
     }
 
-    protected navigateToFactions() {
-        const sessionPlay = this.$sessionPlay();
+    // protected navigateToFactions() {
+    //     const sessionPlay = this.$sessionPlay();
 
-        this._router.navigate(['/', 'factions', sessionPlay?.id, sessionPlay?.gameId], {
-            state: {
-                initialValue: sessionPlay?.faction,
-                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
-                previousReturnUrl: this._navigationState?.returnUrl,
-            },
-            replaceUrl: true
-        });
-    }
+    //     this._router.navigate(['/', 'factions', sessionPlay?.id, sessionPlay?.gameId], {
+    //         state: {
+    //             initialValue: sessionPlay?.faction,
+    //             returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+    //             previousReturnUrl: this._navigationState?.returnUrl,
+    //         },
+    //         replaceUrl: true
+    //     });
+    // }
 
     protected navigateToVariants() {
         const sessionPlay = this.$sessionPlay();
@@ -268,5 +261,9 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 )
                 .subscribe(handleSelected);
         }
+    }
+
+    protected removeSelectedExpansion(evt: string) {
+        this._store.dispatch(new RemoveVariantComponent(this.$sessionPlay()?.id || '', evt));
     }
 }

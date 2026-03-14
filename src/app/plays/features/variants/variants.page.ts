@@ -110,12 +110,13 @@ export class VariantsPage {
     ) {
         const gameId = this.routeParams()?.gameId as string;
         const isEdit = mode === 'edit';
+        const boardGame = this.$boardGame()[gameId];
 
         this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
             width: '375px',
             disableClose: true,
             data: {
-                title: isEdit ? options?.name : this.$boardGame()[gameId]?.gameName,
+                title: isEdit ? options?.name : boardGame?.gameName,
                 variantId: isEdit ? options?.variantId as string : '',
                 inputLabel: 'Variant Name',
                 value: isEdit ? options?.name : '',
@@ -134,12 +135,10 @@ export class VariantsPage {
             if (!result) return;
 
             if (isEdit) {
-                if (result.variantId && result.variantName) {
-                    this._store.dispatch(new EditVariant(
-                        gameId,
-                        result.variantId,
-                        result.variantName));
-                }
+                this._store.dispatch(new EditVariant(
+                    gameId,
+                    result.variantId,
+                    result.variantName));
             } else {
                 if (result.variantName) {
                     this._store.dispatch(new AddVariant(

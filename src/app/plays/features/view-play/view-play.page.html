@@ -22,24 +22,43 @@
         [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
-    <app-field-button [icon]="'extension'"
-    [label]="$expansionListNames()"
-    [mainLabel]="'No Expansions'"
-    [secondaryLabel]="'Select an expansion'"
-    (itemClickHandler)="selectExpansion()"></app-field-button>
+    <section style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <mat-icon>extension</mat-icon>
+            <h2 class="section-title"
+                style="margin: 0;">Selected Expanion(s)</h2>
+        </div>
+        <mat-chip-grid>
+            @for (item of $selectedVariantComponents(); track item.docId) {
+            <mat-chip-row (removed)="removeSelectedExpansion(item.docId ?? '')">
+                {{item.name}}
+                <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                </button>
+            </mat-chip-row>
+            }
 
-    <app-field-button [icon]="'recent_actors'"
+            <mat-chip-row (removed)="selectExpansion()">
+                Add
+                <button matChipRemove>
+                    <mat-icon>add</mat-icon>
+                </button>
+            </mat-chip-row>
+        </mat-chip-grid>
+    </section>
+
+    <!-- <app-field-button [icon]="'recent_actors'"
         [label]="$sessionPlay()?.faction || ''"
         [mainLabel]="'No Faction'"
         [secondaryLabel]="'Select here to add a faction'"
-        (itemClickHandler)="navigateToFactions()"></app-field-button>
+        (itemClickHandler)="navigateToFactions()"></app-field-button> -->
 
-    @if (!$sessionPlay() || $sessionPlay()?.scenario) {
+    <!-- @if (!$sessionPlay() || $sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
         [icon]="'web_stories'"
         [isLoading]="!$sessionPlay()?.scenario">
     </app-expansion-selection>
-    }
+    } -->
 
     <app-date-picker [date]="$sessionPlay()?.loggedDate"
         [isLoading]="!$sessionPlay()?.loggedDate"
