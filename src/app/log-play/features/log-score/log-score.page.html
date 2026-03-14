@@ -13,6 +13,11 @@
 
 <div class="content content-layout"
     style="gap: 12px">
+
+    <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
+        [isLoading]="!$selectedLogPlay()?.loggedDate"
+        (handleDateChange)="addDateEvent($event)"></app-date-picker>
+
     <mat-chip-listbox (change)="toggleScoringType($event)"
         [selectable]="true"
         [value]="$selectedLogPlay()?.scoringType">
@@ -52,10 +57,6 @@
         [icon]="'web_stories'">
     </app-expansion-selection>
     } -->
-
-    <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
-        [isLoading]="!$selectedLogPlay()?.loggedDate"
-        (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
     <app-field-button [icon]="'description'"
         [label]="$selectedLogPlay()?.notes || ''"

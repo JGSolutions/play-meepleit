@@ -5,7 +5,7 @@ import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
 import { SessionPlayState } from './log-play/data-access/session-play/session-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
-import { LogScorePage } from './log-play/features/log-summary/log-score.page';
+import { LogScorePage } from './log-play/features/log-score/log-score.page';
 import { SessionPlaysService } from './shared/services/session-plays.service';
 import { VariantService } from './shared/services/variant.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
