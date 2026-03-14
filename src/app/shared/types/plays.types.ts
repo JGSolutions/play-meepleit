@@ -15,10 +15,8 @@ export interface ILogPlay {
     yearPublished: number;
     publisher: string[];
     designer: string;
-    expansionIds: string[];
     variantComponents?: string[];
     faction: string | null;
-    scenario: string | null;
     outcome: IOutcome | undefined;
     uid: string | undefined;
     id?: string;

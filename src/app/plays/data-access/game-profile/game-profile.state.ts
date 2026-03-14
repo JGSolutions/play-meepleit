@@ -227,7 +227,11 @@ export class GameProfileState {
         if (!plays) return [];
 
         return plays.map(play => {
-            const expansionsForGame = getVariantsForGame(play.gameId, EVariantType.MODULE, EVariantSource.EXPANSION);
+            const expansionsForGame = getVariantsForGame(
+                play.gameId,
+                EVariantType.MODULE,
+                EVariantSource.EXPANSION
+            );
             const expansions = _keyBy(expansionsForGame, 'docId');
             const loggedDate = play.loggedDate ?? Timestamp.now();
 
@@ -275,7 +279,7 @@ export class GameProfileState {
         const base: ILogPlay[] = [];
         const withExp: ILogPlay[] = [];
         for (const p of plays) {
-            if (p.expansionIds?.length) withExp.push(p);
+            if (p.variantComponents?.length) withExp.push(p);
             else base.push(p);
         }
         if (withExp.length === 0) return undefined;
@@ -344,8 +348,14 @@ export class GameProfileState {
     // }
 
     // Most played expansion combo (the exact set of expansions used together)
-    @Selector([GameProfileState.selectors.plays])
-    static mostPlayedExpansionCombo(plays: ILogPlay[] | undefined): {
+    @Selector([
+        GameProfileState.selectors.plays,
+        VariantState.getVariantsForGame
+    ])
+    static mostPlayedExpansionCombo(
+        plays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
+    ): {
         combo: string[];
         timesPlayed: number;
         winRate: number;
@@ -353,11 +363,17 @@ export class GameProfileState {
         if (!plays || plays.length === 0) return undefined;
 
         const comboMap = new Map<string, ILogPlay[]>();
+        const expansionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
+        const expansions = _keyBy(expansionsForGame, 'docId');
 
         plays
-            .filter(p => p.expansionIds?.length > 0)
+            .filter(p => (p.variantComponents?.length ?? 0) > 0)
             .forEach(play => {
-                const key = [...play.expansionIds].sort().join('|');
+                const key = [...play.variantComponents].sort().join('|');
                 if (!comboMap.has(key)) comboMap.set(key, []);
                 comboMap.get(key)!.push(play);
             });
