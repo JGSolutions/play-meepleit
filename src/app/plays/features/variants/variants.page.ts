@@ -138,7 +138,8 @@ export class VariantsPage {
                 this._store.dispatch(new EditVariant(
                     gameId,
                     result.variantId,
-                    result.variantName));
+                    result.variantName
+                ));
             } else {
                 if (result.variantName) {
                     this._store.dispatch(new AddVariant(
