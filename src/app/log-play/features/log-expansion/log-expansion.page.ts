@@ -50,8 +50,6 @@ export class LogExpansionPage implements OnDestroy {
         this._titleService.setTitle('Select Expansion');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/log-play/search';
-
-        // registerFetchExpansionsEffect(computed(() => this.$selectedLogPlay()?.expansionIds));
     }
 
     ngOnDestroy(): void {

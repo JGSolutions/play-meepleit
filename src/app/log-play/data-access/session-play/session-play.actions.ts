@@ -30,17 +30,6 @@ export class FetchSessionPlayDraft {
     ) {}
 }
 
-export class RemoveSelectedExpansion {
-    static readonly type = '[LogPlay] RemoveSelectedExpansion';
-    constructor(
-        public keyword: string
-    ) {}
-}
-export class SetSelectedScenario {
-    static readonly type = '[LogPlay] SetSelectedScenario';
-    constructor(public name: string) {}
-}
-
 export class FetchedRecentPlayedGames {
     static readonly type = '[LogPlay] FetchedRecentPlayedGames';
     constructor(public uid: string, public limit?: number) {}

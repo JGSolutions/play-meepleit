@@ -5,12 +5,10 @@ import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
-    SetSelectedScenario,
     LogPlay,
     ResetLogPlayState,
     FetchedRecentPlayedGames,
     ResetSearchResults,
-    RemoveSelectedExpansion,
     SetSessionPlayByProperty,
     FetchPlay,
     FetchPersonalBestScoreForGame,
@@ -21,7 +19,7 @@ import {
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
-import { append, patch, removeItem } from '@ngxs/store/operators';
+import { append, patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
@@ -66,108 +64,6 @@ export class SessionPlayState {
         }
 
         return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants
-    ])
-    static scenariosForSelectedGame(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined,
-    ): string[] {
-        if (!selectedLogPlay || !variants) {
-            return [];
-        }
-
-        const baseGameScenarios = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.scenarios || [] : [];
-        const expScenarios = selectedLogPlay.expansionIds?.length
-            ? selectedLogPlay.expansionIds.flatMap(id =>
-                variants[id]?.scenarios || []
-            )
-            : [];
-
-        return [
-            ...baseGameScenarios,
-            ...expScenarios,
-        ];
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants,
-    ])
-    static combinedFactionsForGameAndExpansions(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined,
-    ): string[] {
-        if (!selectedLogPlay || !variants) {
-            return [];
-        }
-
-        // get factions from base game
-        const baseGameFactions = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.factions || [] : [];
-
-        // get factions from expansions
-        const expFactions = selectedLogPlay.expansionIds?.length
-            ? selectedLogPlay.expansionIds.flatMap(id =>
-                variants[id]?.factions || []
-            )
-            : [];
-
-        return [
-            ...baseGameFactions,
-            ...expFactions,
-        ];
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants,
-    ])
-    static combinedScenariosForGameAndExpansions(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined,
-    ): string[] {
-        if (!selectedLogPlay || !variants) {
-            return [];
-        }
-
-        // get scenarios from base game
-        const baseGameScenarios = selectedLogPlay.gameId ? variants[selectedLogPlay.gameId]?.scenarios || [] : [];
-
-        // get scenarios from expansions
-        const expScenarios = selectedLogPlay.expansionIds?.length
-            ? selectedLogPlay.expansionIds.flatMap(id =>
-                variants[id]?.scenarios || []
-            )
-            : [];
-
-        return [
-            ...baseGameScenarios,
-            ...expScenarios,
-        ];
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants,
-    ])
-    static expansionFactions(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined,
-    ): Record<string, string[]> {
-        if (!variants || !selectedLogPlay || !selectedLogPlay.expansionIds) {
-            return {};
-        }
-
-        return selectedLogPlay.expansionIds.reduce<Record<string, string[]>>(
-            (acc, id) => {
-                acc[id] = [...(variants[id]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-                return acc;
-            },
-            {}
-        );
     }
 
     @Selector([
@@ -253,7 +149,7 @@ export class SessionPlayState {
             categories: gameDetails[0].categories,
             mechanics: gameDetails[0].mechanics,
             yearPublished: gameDetails[0].yearPublished,
-            expansionIds: [],
+            variantComponents: [],
             designer: gameDetails[0].designer ?? '',
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),
@@ -274,20 +170,6 @@ export class SessionPlayState {
         return setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch(selectedLogPlay),
-            }),
-        );
-    }
-
-    @Action(SetSelectedScenario)
-    setSelectedScenario(
-        { setState }: StateContext<SessionPlayStateModel>,
-        { name }: SetSelectedScenario,
-    ) {
-        return setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    scenario: name,
-                }),
             }),
         );
     }
@@ -355,22 +237,6 @@ export class SessionPlayState {
         return ctx.patchState({
             searchedGameResults: undefined
         });
-    }
-
-    /**
-     * deprecated
-     *
-     * @returns
-     */
-    @Action(RemoveSelectedExpansion)
-    removeSelectedExpansion(ctx: StateContext<SessionPlayStateModel>, { keyword }: RemoveSelectedExpansion) {
-        return ctx.setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    expansionIds: removeItem<string>(id => id === keyword),
-                }),
-            }),
-        );
     }
 
     @Action(RemoveSessionPlay)
