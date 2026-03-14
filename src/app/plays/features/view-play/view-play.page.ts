@@ -12,6 +12,7 @@ import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByP
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
+import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
@@ -41,10 +42,11 @@ import { EVariantSource, EVariantType } from '../../../shared/data-access/varian
         MatToolbarModule,
         MatBottomSheetModule,
         MatIconModule,
+        MatChipsModule,
         ExpansionSelection,
+        ExpansionsChipList,
         DatePicker,
         FieldButton,
-        MatChipsModule,
         PlayerItem,
     ],
 })
