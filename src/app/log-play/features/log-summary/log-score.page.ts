@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, DestroyRef, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -19,6 +19,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 
 @Component({
     selector: 'app-log-score',
@@ -33,13 +34,15 @@ import { IOutcome } from '../../../shared/types/plays.types';
         DatePicker,
         ExpansionSelection,
         FieldButton,
-        PlayerItem
+        PlayerItem,
+        ExpansionsChipList
     ],
 })
 export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+    private readonly _destroyRef = inject(DestroyRef);
     private _notesReturnService = inject(NotesReturnService);
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
@@ -117,9 +120,10 @@ export class LogScorePage {
 
     protected toggleScoringType(event: MatChipListboxChange) {
         if (event.value === this.scoringType.NO_POINTS) {
+            const id = this.$selectedLogPlay()?.id;
             this._store.dispatch([
-                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', null, 'score'),
-                new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
+                new SetSessionPlayByProperty(id || '', null, 'score'),
+                new SetSessionPlayByProperty(id || '', event.value, 'scoringType')
             ]);
 
             return;
@@ -129,4 +133,53 @@ export class LogScorePage {
             new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
         );
     }
+
+    // protected select() {
+    //     const handleSelected = (selected: { id?: string; name?: string; action?: string } | undefined) => {
+    //         if (!selected) return;
+
+    //         if (selected?.action === 'ADD_VARIANT') {
+    //             this.navigateToVariants();
+    //         }
+
+    //         if (selected?.id) {
+    //             const playId = this.$sessionPlay()?.id;
+    //             this._store.dispatch(
+    //                 new SetVariantComponents(playId as string, selected.id)
+    //             );
+    //         }
+    //     };
+
+    //     if (this._mobileService.isMobile()) {
+    //         this._bottomSheet
+    //             .open(OptionsListSheet, {
+    //                 height: '650px',
+    //                 data: {
+    //                     gameId: this.$selectedLogPlay()?.gameId,
+    //                     list: this.$expansionOptions
+    //                 },
+    //             })
+    //             .afterDismissed()
+    //             .pipe(takeUntilDestroyed(this._destroyRef))
+    //             .subscribe(handleSelected);
+    //     } else {
+    //         this._dialog
+    //             .open(OptionsListDialog, {
+    //                 width: '550px',
+    //                 height: '650px',
+    //                 maxWidth: '95vw',
+    //                 panelClass: 'options-list-dialog-panel',
+    //                 data: {
+    //                     gameId: this.$selectedLogPlay()?.gameId,
+    //                     list: this.$expansionOptions,
+    //                     title: 'Select an expansion'
+    //                 },
+    //             })
+    //             .afterClosed()
+    //             .pipe(
+    //                 takeUntilDestroyed(this._destroyRef)
+    //             )
+    //             .subscribe(handleSelected);
+    //     }
+    // }
 }

@@ -24,17 +24,19 @@
         [icon]="'casino'">
     </app-expansion-selection>
 
+    <app-expansions-chip-list></app-expansions-chip-list>
+
     <!-- @if($expansionListNames()) {
     <app-expansion-selection [label]="$expansionListNames() || ''"
         [icon]="'extension'">
     </app-expansion-selection>
     } -->
 
-    @if($selectedLogPlay()?.faction) {
+    <!-- @if($selectedLogPlay()?.faction) {
     <app-expansion-selection [label]="$selectedLogPlay()?.faction || ''"
         [icon]="'recent_actors'">
     </app-expansion-selection>
-    }
+    } -->
 
     <!-- @if($combinedFactions().length === 0) {
     <a matButton="outlined"

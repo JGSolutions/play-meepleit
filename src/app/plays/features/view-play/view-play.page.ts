@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -22,21 +22,16 @@ import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import {
-    MatBottomSheet,
-    MatBottomSheetModule,
-} from '@angular/material/bottom-sheet';
-import { MatDialog } from '@angular/material/dialog';
-import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
-import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
-import { MobileService } from '../../../shared/services/mobile.service';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { SelectVariantService } from './select-variant.service';
 
 @Component({
     selector: 'app-view-play',
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
+    providers: [SelectVariantService],
     imports: [
         MatButtonModule,
         MatToolbarModule,
@@ -55,9 +50,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
-    private _bottomSheet = inject(MatBottomSheet);
-    private _dialog = inject(MatDialog);
-    private _mobileService = inject(MobileService);
+    private readonly _viewPlayService = inject(SelectVariantService);
 
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
@@ -206,52 +199,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const handleSelected = (selected: { id?: string; name?: string; action?: string } | undefined) => {
-            if (!selected) return;
-
-            if (selected?.action === 'ADD_VARIANT') {
-                this.navigateToVariants();
-            }
-
-            if (selected?.id) {
-                const playId = this.$sessionPlay()?.id;
-                this._store.dispatch(
-                    new SetVariantComponents(playId as string, selected.id)
-                );
-            }
-        };
-
-        if (this._mobileService.isMobile()) {
-            this._bottomSheet
-                .open(OptionsListSheet, {
-                    height: '650px',
-                    data: {
-                        gameId: this.$sessionPlay()?.gameId,
-                        list: this.$expansionOptions
-                    },
-                })
-                .afterDismissed()
-                .pipe(takeUntilDestroyed(this._destroyRef))
-                .subscribe(handleSelected);
-        } else {
-            this._dialog
-                .open(OptionsListDialog, {
-                    width: '550px',
-                    height: '650px',
-                    maxWidth: '95vw',
-                    panelClass: 'options-list-dialog-panel',
-                    data: {
-                        gameId: this.$sessionPlay()?.gameId,
-                        list: this.$expansionOptions,
-                        title: 'Select an expansion'
-                    },
-                })
-                .afterClosed()
-                .pipe(
-                    takeUntilDestroyed(this._destroyRef)
-                )
-                .subscribe(handleSelected);
-        }
+        this._viewPlayService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
     }
 
     protected removeSelectedExpansion(evt: string) {
