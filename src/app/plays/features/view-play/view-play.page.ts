@@ -50,7 +50,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
-    private readonly _viewPlayService = inject(SelectVariantService);
+    private readonly _selectVariantService = inject(SelectVariantService);
 
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
@@ -64,7 +64,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
-    protected getVariantsForGame$ = this._store.select(VariantState.getVariantsForGame);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionOptions = computed(() => {
@@ -199,7 +198,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        this._viewPlayService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
     }
 
     protected removeSelectedExpansion(evt: string) {

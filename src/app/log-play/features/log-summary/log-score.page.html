@@ -24,7 +24,7 @@
         [icon]="'casino'">
     </app-expansion-selection>
 
-    <app-expansions-chip-list></app-expansions-chip-list>
+    <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
     <!-- @if($expansionListNames()) {
     <app-expansion-selection [label]="$expansionListNames() || ''"

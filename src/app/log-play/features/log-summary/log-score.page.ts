@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -20,11 +20,15 @@ import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
+import { SelectVariantService } from '../../../plays/features/view-play/select-variant.service';
+import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
 
 @Component({
     selector: 'app-log-score',
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
+    providers: [SelectVariantService],
     imports: [
         MatButtonModule,
         MatToolbarModule,
@@ -42,16 +46,32 @@ export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
-    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _selectVariantService = inject(SelectVariantService);
     private _notesReturnService = inject(NotesReturnService);
+
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
-
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
+    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+
+    protected $expansionOptions = computed(() => {
+        const getVariants = this.$getVariantsForGame();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!getVariants || !sessionPlay) return [];
+
+        const variantsForGame = getVariants(
+            sessionPlay.gameId || '',
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        ) ?? [];
+
+        return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+    });
 
     constructor() {
         let notesRedeemed = false;
@@ -134,52 +154,20 @@ export class LogScorePage {
         );
     }
 
-    // protected select() {
-    //     const handleSelected = (selected: { id?: string; name?: string; action?: string } | undefined) => {
-    //         if (!selected) return;
+    protected navigateToVariants() {
+        const sessionPlay = this.$selectedLogPlay();
 
-    //         if (selected?.action === 'ADD_VARIANT') {
-    //             this.navigateToVariants();
-    //         }
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                initialValue: sessionPlay?.variantComponents,
+                returnUrl: `/log-play/summary`,
+                previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
 
-    //         if (selected?.id) {
-    //             const playId = this.$sessionPlay()?.id;
-    //             this._store.dispatch(
-    //                 new SetVariantComponents(playId as string, selected.id)
-    //             );
-    //         }
-    //     };
-
-    //     if (this._mobileService.isMobile()) {
-    //         this._bottomSheet
-    //             .open(OptionsListSheet, {
-    //                 height: '650px',
-    //                 data: {
-    //                     gameId: this.$selectedLogPlay()?.gameId,
-    //                     list: this.$expansionOptions
-    //                 },
-    //             })
-    //             .afterDismissed()
-    //             .pipe(takeUntilDestroyed(this._destroyRef))
-    //             .subscribe(handleSelected);
-    //     } else {
-    //         this._dialog
-    //             .open(OptionsListDialog, {
-    //                 width: '550px',
-    //                 height: '650px',
-    //                 maxWidth: '95vw',
-    //                 panelClass: 'options-list-dialog-panel',
-    //                 data: {
-    //                     gameId: this.$selectedLogPlay()?.gameId,
-    //                     list: this.$expansionOptions,
-    //                     title: 'Select an expansion'
-    //                 },
-    //             })
-    //             .afterClosed()
-    //             .pipe(
-    //                 takeUntilDestroyed(this._destroyRef)
-    //             )
-    //             .subscribe(handleSelected);
-    //     }
-    // }
+    protected selectExpansion() {
+        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+    }
 }
