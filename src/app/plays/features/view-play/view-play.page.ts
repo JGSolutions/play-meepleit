@@ -62,7 +62,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected $autUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $variants = this._store.selectSignal(VariantState.selectors.variants);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 

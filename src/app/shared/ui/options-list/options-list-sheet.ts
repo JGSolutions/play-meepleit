@@ -20,7 +20,6 @@ export class OptionsListSheet  {
     private readonly _store = inject(Store);
 
     protected $getVariantsForGame = this._store.select(VariantState.getVariantsForGame);
-    protected $variants = this._store.select(VariantState.selectors.variants);
 
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);

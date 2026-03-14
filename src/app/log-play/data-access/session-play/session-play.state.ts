@@ -18,7 +18,7 @@ import {
     RemoveVariantComponent
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
-import { IGameFeatureDetails, IScoringType } from '../../../shared/types/board-game.types';
+import { IScoringType } from '../../../shared/types/board-game.types';
 import { append, patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
@@ -51,34 +51,6 @@ export class SessionPlayState {
     @Selector([SessionPlayState.selectors.selectedLogPlay])
     static hasDraftSessionPlay(selectedLogPlay: Partial<ILogPlay> | undefined): boolean {
         return selectedLogPlay?.isDraft || false;
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants])
-    static scoringType(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined): IScoringType | undefined {
-        if (!selectedLogPlay?.gameId) {
-            return undefined;
-        }
-
-        return selectedLogPlay.scoringType ? selectedLogPlay.scoringType : variants?.[selectedLogPlay.gameId]?.scoringType;
-    }
-
-    @Selector([
-        SessionPlayState.selectors.selectedLogPlay,
-        VariantState.selectors.variants,
-    ])
-    static baseGameFactions(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
-        variants: Record<string, IGameFeatureDetails> | undefined,
-    ): string[] {
-        if (!variants || !selectedLogPlay || !selectedLogPlay.gameId) {
-            return [];
-        }
-
-        return [...(variants[selectedLogPlay.gameId]?.factions || [])].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     }
 
     /** Resolves variantComponents (doc IDs) to full IVariant[] so you get type, source, name without looking up by name. */

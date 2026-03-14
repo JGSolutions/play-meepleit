@@ -53,7 +53,6 @@ export class LogScorePage {
     private _returnUrl: string;
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    public $scoringType = this._store.selectSignal(SessionPlayState.scoringType);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
