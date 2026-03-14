@@ -5,5 +5,14 @@
         New Expansion
     </button>
 </section>
+
+@if(data.list().length > 0) {
 <app-options-list-content (itemClick)="onItemSelected($event)"
     [list]="data.list()" />
+} @else {
+<section class="empty-state">
+    <mat-icon class="empty-icon">extension_off</mat-icon>
+    <h2 class="section-title">No Expansion(s) Available</h2>
+    <p class="empty-message">You can add a new expansion if it's missing.</p>
+</section>
+}
