@@ -6,8 +6,10 @@ import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { fetchDataForMonth, formatMonthYearLabel, getCurrentMonth, getDaysInCurrentMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
+import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy, keyBy as _keyBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -100,13 +102,28 @@ export class ProfileState {
     }
 
     @Selector([
-        ProfileState.selectors.sessionPlays
+        ProfileState.selectors.sessionPlays,
+        VariantState.getVariantsForGame
     ])
     static expansionPlaysStats(
-        sessionPlays: ILogPlay[] | undefined
+        sessionPlays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
     ): { percentage: number; count: number; total: number } {
         const total = sessionPlays?.length || 0;
-        const expansionPlays = sessionPlays?.filter(play => (play.variantComponents?.length ?? 0) > 0) || [];
+        const expansionPlays = sessionPlays?.filter(play => {
+            if (!play.variantComponents || play.variantComponents.length === 0) {
+                return false;
+            }
+
+            const expansionsForGame = getVariantsForGame(
+                play.gameId,
+                EVariantType.MODULE,
+                EVariantSource.EXPANSION
+            );
+            const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+
+            return play.variantComponents.some(v => expansions[v]);
+        }) || [];
         const count = expansionPlays.length;
         const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
 
