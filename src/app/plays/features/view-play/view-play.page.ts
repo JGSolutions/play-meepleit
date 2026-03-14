@@ -88,7 +88,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     });
 
     constructor() {
-        this._titleService.setTitle('Play Session Details');
+        this._titleService.setTitle('Session Play');
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
@@ -209,17 +209,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
             if (selected?.action === 'ADD_VARIANT') {
                 this.navigateToVariants();
-                //     data: {
-                //         type: EVariantType.MODULE,
-                //         source: EVariantSource.EXPANSION
-                //     }
-
-                //         this._store.dispatch(new AddVariant(
-                //             this.$sessionPlay()?.gameId as string,
-                //             result,
-                //             EVariantType.MODULE,
-                //             EVariantSource.EXPANSION
-                //         ));
             }
 
             if (selected?.id) {
