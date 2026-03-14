@@ -10,9 +10,6 @@ import { AIFeedbackService } from '../../../shared/services/ai-feedback.service'
 import { calculateWinRate } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
 import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
-
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
     name: gameProfileStateDefaults.sliceName,

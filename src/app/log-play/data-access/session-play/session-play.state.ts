@@ -27,8 +27,6 @@ import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IVariant } from '../../../shared/data-access/variants/variant.types';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
-import { IExpansion } from '../../../shared/data-access/expansion/expansion.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
 @SelectorOptions({ injectContainerState: false })
@@ -53,14 +51,14 @@ export class SessionPlayState {
     }
 
     @Selector([
-        ExpansionState.expansionsById,
+        VariantState.getVariantsForGame,
         SessionPlayState.selectors.selectedLogPlay
     ])
     static expansionsForGameById(
-        expansionsById: (gameId: string) => Record<string, IExpansion>,
+        getVariantsForGame: (gameId: string) => IVariant,
         selectedLogPlay: Partial<ILogPlay> | undefined
-    ): Record<string, IExpansion> {
-        return expansionsById(selectedLogPlay?.gameId || '');
+    ): IVariant {
+        return getVariantsForGame(selectedLogPlay?.gameId || '');
     }
 
     @Selector([
