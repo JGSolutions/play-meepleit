@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -103,13 +103,11 @@ export class LogScorePage {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        console.log(evt);
-        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.score, 'score'));
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
     }
 
     protected toggleOutcome(evt: IPlayerOutcome) {
-        console.log(evt);
-        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.outcome, 'outcome'));
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'outcome', evt.outcome));
     }
 
     protected handleLogPlay() {

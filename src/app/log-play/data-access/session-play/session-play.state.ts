@@ -20,7 +20,7 @@ import {
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
-import { append, patch } from '@ngxs/store/operators';
+import { append, patch, updateItem } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
@@ -311,14 +311,26 @@ export class SessionPlayState {
 
     @Action(UpdateSelectedPlayer)
     async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
-        // await this._sessionPlayService.updateSessionPlay(uid, {
-        //     [property]: value
-        // });
+        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
+        const currentPlayers = ctx.getState().selectedLogPlay?.players ?? [];
+
+        const updatedPlayers = currentPlayers.map((player) =>
+            player.uid === uid ? { ...player, [property]: value } : player
+        );
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: updatedPlayers,
+            });
+        }
 
         return ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
-                    [property]: value,
+                    players: updateItem<IPlayer>(
+                        (player) => player?.uid === uid,
+                        patch({ [property]: value }),
+                    ),
                 }),
             }),
         );
