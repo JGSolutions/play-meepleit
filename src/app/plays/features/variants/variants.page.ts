@@ -53,6 +53,17 @@ export class VariantsPage {
             this.initialValue.source) || [];
     });
 
+    protected $headerTitle: Signal<string> = computed(() => {
+        switch (this.initialValue.type) {
+            case EVariantType.FACTION:
+                return 'Factions';
+            case EVariantType.MODULE:
+                return 'Expansions';
+            default:
+                return '';
+        }
+    });
+
     // Create a signal for gameId from the route parameters
     protected routeParams = toSignal(
         this._route.paramMap.pipe(

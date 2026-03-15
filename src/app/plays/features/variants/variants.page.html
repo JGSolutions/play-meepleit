@@ -3,7 +3,7 @@
         (click)="onBackHandler()">
         <mat-icon>arrow_back</mat-icon>
     </button>
-    <span>{{ initialValue.type === variantType.MODULE ? 'Expansions' : 'Factions' }}</span>
+    <span>{{ $headerTitle() }}</span>
 </mat-toolbar>
 
 <div class="content content-layout">
