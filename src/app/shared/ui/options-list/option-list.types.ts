@@ -8,3 +8,9 @@ export interface IOptionListData {
     title?: string;
     variantType: { type: EVariantType; source: EVariantSource };
 }
+
+export interface IEmptyState {
+    icon: string;
+    title: string;
+    message: string;
+}

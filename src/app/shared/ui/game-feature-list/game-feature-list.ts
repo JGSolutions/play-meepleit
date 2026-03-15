@@ -14,6 +14,7 @@ export class GameFeatureList {
     items = input.required<IVariant[]>();
     selectedItem = input<string | null | undefined>();
     emptyMessage = input<string>('No items available.');
+    emptyIcon = input<string>();
 
     itemSelect = output<string>();
     edit = output<IVariantItem>();

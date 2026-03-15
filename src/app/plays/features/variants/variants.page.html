@@ -19,7 +19,8 @@
 
     <app-game-feature-list [items]="$variants()"
         (edit)="handleEdit($event)"
-        emptyMessage="No {{ initialValue.type === variantType.FACTION ? 'factions' : 'expansions' }} currently but you may add one.">
+        emptyIcon="{{ initialValue.type === variantType.FACTION ? 'rocket_launch' : 'extension_off' }}"
+        emptyMessage="No {{ initialValue.type === variantType.FACTION ? 'factions' : 'expansions' }}">
     </app-game-feature-list>
 
 </div>
