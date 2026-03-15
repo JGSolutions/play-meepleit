@@ -117,6 +117,11 @@ export class LogScorePage {
         })
     }
 
+    protected handleRoleChange(uid: string) {
+        console.log(uid);
+        // this._store.dispatch(new UpdateSelectedPlayer(uid, 'role', this.$selectedLogPlay()?.gameId ?? ''));
+    }
+
     protected addDateEvent(event: Date) {
         this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
     }

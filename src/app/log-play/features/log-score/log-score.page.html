@@ -64,22 +64,23 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
+    <!-- @if(personalBest()) {
+            <span class="personal-best"><i>Personal best:</i> {{ personalBest() }}</span>
+            } -->
+
     <section style="margin-top: 24px">
-        <h2 class="section-title">Players</h2>
+        <h2 class="section-title-no-margin">Players</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">
             @for (player of $players(); track player.uid) {
             <app-player-item [name]="player.name"
                 [uid]="player.uid"
                 [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
                 [score]="player.score"
-                [personalBest]="$personalBestScore()"
                 [outcome]="player.outcome"
                 (scoreChange)="handleScoreChange($event)"
+                (roleChange)="handleRoleChange($event)"
                 (outcomeChange)="toggleOutcome($event)"></app-player-item>
             }
-            <span style="font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface);">
-                (select to switch between win/lose)
-            </span>
         </div>
     </section>
 </div>

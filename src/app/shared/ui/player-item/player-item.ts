@@ -1,20 +1,19 @@
 import { Component, computed, effect, input, output } from '@angular/core';
-import { MonogramComponent } from '../monogram/monogram';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { IOutcome } from '../../types/plays.types';
 import { IPlayerOutcome, IPlayerScore } from './player-item.typings';
+import { MatIconButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
-    imports: [MonogramComponent, ReactiveFormsModule, MatIconModule]
+    imports: [ReactiveFormsModule, MatIconModule, MatIconButton]
 })
 export class PlayerItem {
     public name = input<string>('');
     public uid = input<string>('');
-    public personalBest = input<number | null>(null);
     public score = input<number | null>(null);
     public hideInput = input<boolean>(false);
     public outcome = input<IOutcome>();
@@ -27,6 +26,7 @@ export class PlayerItem {
     public outcomes = IOutcome;
     public scoreChange = output<IPlayerScore>();
     public outcomeChange = output<IPlayerOutcome>();
+    public roleChange = output<string>();
 
     public $firstCharacter = computed(() => {
         return this.name().charAt(0).toUpperCase();
@@ -45,5 +45,9 @@ export class PlayerItem {
     protected handleOutcomeClick() {
         const newOutcome = this.outcome() === IOutcome.WIN ? IOutcome.LOSE : IOutcome.WIN;
         this.outcomeChange.emit({ uid: this.uid(), outcome: newOutcome });
+    }
+
+    protected changeRoleHandler() {
+        this.roleChange.emit(this.uid() ?? '');
     }
 }
