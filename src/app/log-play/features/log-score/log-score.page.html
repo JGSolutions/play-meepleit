@@ -79,7 +79,7 @@
                 [score]="player.score"
                 [outcome]="player.outcome"
                 (scoreChange)="handleScoreChange($event)"
-                (roleChange)="handleRoleChange($event)"
+                (roleChange)="selectFaction($event)"
                 (outcomeChange)="toggleOutcome($event)"></app-player-item>
             }
         </div>

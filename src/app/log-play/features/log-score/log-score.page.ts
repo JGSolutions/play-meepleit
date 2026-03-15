@@ -175,4 +175,8 @@ export class LogScorePage {
     protected selectExpansion() {
         this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
     }
+
+    protected selectFaction(evt: string) {
+        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+    }
 }
