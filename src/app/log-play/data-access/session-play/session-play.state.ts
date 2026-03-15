@@ -108,11 +108,19 @@ export class SessionPlayState {
     @Action(StartDraftSessionPlay)
     async startDraftSessionPlay(
         { setState, getState }: StateContext<SessionPlayStateModel>,
-        { gameId, uid }: StartDraftSessionPlay,
+        { gameId, authUser }: StartDraftSessionPlay,
     ) {
         const playState = getState().selectedLogPlay;
 
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
+
+        const currentAuthPlayer = {
+            uid: authUser.uid,
+            name: authUser.displayName,
+            score: 0,
+            outcome: IOutcome.WIN,
+            variantComponent: '',
+        }
 
         const selectedLogPlay: Partial<ILogPlay> = {
             gameId,
@@ -122,12 +130,13 @@ export class SessionPlayState {
             mechanics: gameDetails[0].mechanics,
             yearPublished: gameDetails[0].yearPublished,
             variantComponents: [],
+            players: [currentAuthPlayer],
             designer: gameDetails[0].designer ?? '',
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
             outcome: IOutcome.WIN,
-            uid,
+            uid: authUser.uid,
             isDraft: true,
         };
 

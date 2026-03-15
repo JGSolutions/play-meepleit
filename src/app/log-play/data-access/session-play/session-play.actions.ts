@@ -1,3 +1,5 @@
+import { IUser } from "../../../shared/data-access/user/user.types";
+
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
     constructor(public id: string) { }
@@ -20,7 +22,7 @@ export class StartDraftSessionPlay {
     static readonly type = '[SessionPlay] StartDraftSessionPlay';
     constructor(
         public gameId: string,
-        public uid: string
+        public authUser: IUser
     ) {}
 }
 export class FetchSessionPlayDraft {

@@ -17,13 +17,22 @@ export interface ILogPlay {
     designer: string;
     variantComponents?: string[];
     faction: string | null;
-    outcome: IOutcome | undefined;
     uid: string | undefined;
     id?: string;
+    outcome: IOutcome | undefined;
     playerCount: number;
     score: number | null;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
     isDraft: boolean;
     notes?: string;
+    players: IPlayer[];
+}
+
+export interface IPlayer {
+    uid: string;
+    name: string;
+    score: number;
+    outcome: IOutcome;
+    variantComponent: string;
 }
