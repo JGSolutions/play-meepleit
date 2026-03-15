@@ -65,17 +65,21 @@
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
     <section style="margin-top: 24px">
-        <h2 class="section-title">Your Score</h2>
+        <h2 class="section-title">Players</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">
-            <app-player-item [name]="$autUser()?.displayName || 'You'"
+            @for (player of $players(); track player.uid) {
+            <app-player-item [name]="player.name"
+                [uid]="player.uid"
                 [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
+                [score]="player.score"
                 [personalBest]="$personalBestScore()"
-                [outcome]="$selectedLogPlay()?.outcome"
+                [outcome]="player.outcome"
                 (scoreChange)="handleScoreChange($event)"
-                (outcomeChange)="toggleOutcome($event)"
-                [score]="$selectedLogPlay()?.score ?? null"></app-player-item>
-            <span style="font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface);">(select to switch between
-                win/lose)</span>
+                (outcomeChange)="toggleOutcome($event)"></app-player-item>
+            }
+            <span style="font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface);">
+                (select to switch between win/lose)
+            </span>
         </div>
     </section>
 </div>

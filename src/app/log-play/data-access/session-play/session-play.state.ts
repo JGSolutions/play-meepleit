@@ -21,7 +21,7 @@ import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { append, patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IVariant } from '../../../shared/data-access/variants/variant.types';
@@ -38,6 +38,15 @@ export class SessionPlayState {
     private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
+
+    @Selector([SessionPlayState.selectors.selectedLogPlay])
+    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] | undefined {
+        if (!selectedLogPlay) {
+            return [];
+        }
+
+        return selectedLogPlay.players;
+    }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
     static selectedGame(selectedLogPlay: Partial<ILogPlay> | undefined): string[] {

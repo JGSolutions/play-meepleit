@@ -18,11 +18,11 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { SelectVariantService } from '../../../plays/features/view-play/select-variant.service';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 
 @Component({
     selector: 'app-log-score',
@@ -53,6 +53,7 @@ export class LogScorePage {
     private _returnUrl: string;
     public scoringType = IScoringType;
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    public $players = this._store.selectSignal(SessionPlayState.players);
     public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     public $autUser = this._store.selectSignal(UserState.userState);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
@@ -101,12 +102,12 @@ export class LogScorePage {
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
     }
 
-    protected handleScoreChange(score: number) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', score, 'score'));
+    protected handleScoreChange(evt: IPlayerScore) {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.score, 'score'));
     }
 
-    protected toggleOutcome(evt: IOutcome) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt, 'outcome'));
+    protected toggleOutcome(evt: IPlayerOutcome) {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.outcome, 'outcome'));
     }
 
     protected handleLogPlay() {

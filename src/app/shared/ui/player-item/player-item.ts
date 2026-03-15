@@ -3,6 +3,7 @@ import { MonogramComponent } from '../monogram/monogram';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { IOutcome } from '../../types/plays.types';
+import { IPlayerOutcome, IPlayerScore } from './player-item.typings';
 
 @Component({
     selector: 'app-player-item',
@@ -12,6 +13,7 @@ import { IOutcome } from '../../types/plays.types';
 })
 export class PlayerItem {
     public name = input<string>('');
+    public uid = input<string>('');
     public personalBest = input<number | null>(null);
     public score = input<number | null>(null);
     public hideInput = input<boolean>(false);
@@ -23,8 +25,8 @@ export class PlayerItem {
     ]);
 
     public outcomes = IOutcome;
-    public scoreChange = output<number>();
-    public outcomeChange = output<IOutcome>();
+    public scoreChange = output<IPlayerScore>();
+    public outcomeChange = output<IPlayerOutcome>();
 
     public $firstCharacter = computed(() => {
         return this.name().charAt(0).toUpperCase();
@@ -36,12 +38,12 @@ export class PlayerItem {
         });
 
         this.scoreControl.valueChanges.subscribe((value) => {
-            this.scoreChange.emit(value as number);
+            this.scoreChange.emit({ uid: this.uid(), score: value as number });
         });
     }
 
     protected handleOutcomeClick() {
         const newOutcome = this.outcome() === IOutcome.WIN ? IOutcome.LOSE : IOutcome.WIN;
-        this.outcomeChange.emit(newOutcome);
+        this.outcomeChange.emit({ uid: this.uid(), outcome: newOutcome });
     }
 }
