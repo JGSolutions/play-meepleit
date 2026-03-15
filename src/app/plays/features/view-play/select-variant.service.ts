@@ -5,8 +5,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
-import { SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
+
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 
 export interface OptionsListItem { id?: string; name?: string; action?: string }
 
@@ -18,35 +19,24 @@ export class SelectVariantService {
     private readonly _mobileService = inject(MobileService);
     private readonly _sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
-    // navigateToVariants(returnUrl?: string, previousReturnUrl?: string) {
-    //     const sessionPlay = this._sessionPlay();
-    //     this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
-    //         state: {
-    //             initialValue: sessionPlay?.variantComponents,
-    //             returnUrl: returnUrl ?? `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
-    //             previousReturnUrl,
-    //         },
-    //         replaceUrl: true
-    //     });
-    // }
-
     openVariantSelector(
         options: Signal<OptionsListItem[]>,
         onNavigateToVariants: () => void,
-        onSelected?: () => void
+        onSelectedActions: (playId: string, selectedId: string) => object | object[],
+        variantType: { type: EVariantType; source: EVariantSource }
     ) {
         const sessionPlay = this._sessionPlay();
 
-        const handleSelected = (selected: OptionsListItem | undefined) => {
-            if (!selected) return;
+        const handleSelected = (variant: OptionsListItem | undefined) => {
+            if (!variant) return;
 
-            if (selected.action === 'ADD_VARIANT') {
+            if (variant.action === 'ADD_VARIANT') {
                 onNavigateToVariants();
             }
 
-            if (selected.id) {
-                const playId = this._sessionPlay()?.id;
-                this._store.dispatch(new SetVariantComponents(playId as string, selected.id));
+            if (variant.id) {
+                const result = onSelectedActions(sessionPlay?.id as string, variant.id);
+                this._store.dispatch(Array.isArray(result) ? result : [result]);
             }
         };
 
@@ -56,7 +46,8 @@ export class SelectVariantService {
                     height: '650px',
                     data: {
                         gameId: sessionPlay?.gameId,
-                        list: options
+                        list: options,
+                        variantType
                     },
                 })
                 .afterDismissed()
@@ -71,6 +62,7 @@ export class SelectVariantService {
                     data: {
                         gameId: sessionPlay?.gameId,
                         list: options,
+                        variantType,
                         title: 'Select a faction'
                     },
                 })

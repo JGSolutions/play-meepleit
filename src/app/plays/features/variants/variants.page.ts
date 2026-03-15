@@ -43,7 +43,8 @@ export class VariantsPage {
     protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $boardGame = this._store.selectSignal(BoardGameState.selectors.boardGameById);
-
+    protected variantType = EVariantType;
+    protected variantSource = EVariantSource;
     protected $variants: Signal<IVariant[]> = computed(() => {
         const params = this.routeParams();
         return this.$getVariantsForGame()(params?.gameId as string) || [];
@@ -62,11 +63,15 @@ export class VariantsPage {
     );
 
     private _returnUrl: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    protected initialValue: any;
     private _navigationState: NotesPageConfig | null = null;
 
     constructor() {
         this._navigationState = injectNavigationState<NotesPageConfig>();
+
         this._returnUrl = this._navigationState?.returnUrl || '';
+        this.initialValue = this._navigationState?.initialValue;
 
         effect(() => {
             const params = this.routeParams();
@@ -145,8 +150,8 @@ export class VariantsPage {
                     this._store.dispatch(new AddVariant(
                         gameId,
                         result.variantName,
-                        EVariantType.MODULE,
-                        EVariantSource.EXPANSION
+                        this.initialValue.type as EVariantType,
+                        this.initialValue.source as EVariantSource
                     ));
                 }
             }

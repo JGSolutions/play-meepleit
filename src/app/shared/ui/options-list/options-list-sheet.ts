@@ -6,8 +6,6 @@ import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Store } from '@ngxs/store';
-import { VariantState } from '../../data-access/variants/variant.state';
 
 @Component({
     selector: 'app-options-list-sheet',
@@ -17,9 +15,6 @@ import { VariantState } from '../../data-access/variants/variant.state';
 })
 export class OptionsListSheet  {
     public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
-    private readonly _store = inject(Store);
-
-    protected $getVariantsForGame = this._store.select(VariantState.getVariantsForGame);
 
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);

@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -198,7 +198,12 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        this._selectVariantService.openVariantSelector(this.$expansionOptions, () => this.navigateToVariants());
+        this._selectVariantService.openVariantSelector(
+            this.$expansionOptions,
+            () => this.navigateToVariants(),
+            (playId, selectedId) => this._store.dispatch(new SetVariantComponents(playId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION }
+        );
     }
 
     protected removeSelectedExpansion(evt: string) {

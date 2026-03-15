@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -179,9 +179,28 @@ export class LogScorePage {
 
         this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
             state: {
-                initialValue: sessionPlay?.variantComponents,
+                initialValue: {
+                    type: EVariantType.MODULE,
+                    source: EVariantSource.EXPANSION
+                },
                 returnUrl: `/log-play/summary`,
-                previousReturnUrl: this._navigationState?.returnUrl,
+                // previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToFaction() {
+        const sessionPlay = this.$selectedLogPlay();
+
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                initialValue: {
+                    type: EVariantType.FACTION,
+                    source: EVariantSource.BASE
+                },
+                returnUrl: `/log-play/summary`,
+                // previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
@@ -190,15 +209,18 @@ export class LogScorePage {
     protected selectExpansion() {
         this._selectVariantService.openVariantSelector(
             this.$expansionOptions,
-            () => this.navigateToVariants()
+            () => this.navigateToVariants(),
+            (playId, selectedId) => this._store.dispatch(new SetVariantComponents(playId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION }
         );
     }
 
     protected handleFactionSelection(uid: string) {
         this._selectVariantService.openVariantSelector(
             this.$factionOptions,
-            () => this.navigateToVariants(),
-            () => this._store.dispatch(new UpdateSelectedPlayer(uid, 'role', this.$selectedLogPlay()?.gameId ?? ''))
+            () => this.navigateToFaction(),
+            (playId, selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
+            { type: EVariantType.FACTION, source: EVariantSource.BASE }
         );
     }
 }
