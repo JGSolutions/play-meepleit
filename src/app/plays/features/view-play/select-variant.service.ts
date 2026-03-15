@@ -22,7 +22,7 @@ export class SelectVariantService {
     openVariantSelector(
         options: Signal<OptionsListItem[]>,
         onNavigateToVariants: () => void,
-        onSelectedActions: (playId: string, selectedId: string) => object | object[],
+        actionToDispatch: (playId: string, selectedId: string) => object | object[],
         variantType: { type: EVariantType; source: EVariantSource }
     ) {
         const sessionPlay = this._sessionPlay();
@@ -35,7 +35,7 @@ export class SelectVariantService {
             }
 
             if (variant.id) {
-                const result = onSelectedActions(sessionPlay?.id as string, variant.id);
+                const result = actionToDispatch(sessionPlay?.id as string, variant.id);
                 this._store.dispatch(Array.isArray(result) ? result : [result]);
             }
         };

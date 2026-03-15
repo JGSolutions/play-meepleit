@@ -55,7 +55,7 @@ export class LogScorePage {
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $players = this._store.selectSignal(SessionPlayState.players);
     protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
-    private $_autUser = this._store.selectSignal(UserState.userState);
+    private _$autUser = this._store.selectSignal(UserState.userState);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionOptions = computed(() => {
@@ -100,7 +100,7 @@ export class LogScorePage {
             }
 
             const actions: (FetchPersonalBestScoreForGame | SetSessionPlayByProperty)[] = [
-                new FetchPersonalBestScoreForGame(this.$_autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
+                new FetchPersonalBestScoreForGame(this._$autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
             ];
 
             if (returnedNotes && !notesRedeemed) {
@@ -130,11 +130,6 @@ export class LogScorePage {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })
-    }
-
-    protected handleRoleChange(uid: string) {
-        console.log(uid);
-        // this._store.dispatch(new UpdateSelectedPlayer(uid, 'role', this.$selectedLogPlay()?.gameId ?? ''));
     }
 
     protected addDateEvent(event: Date) {
@@ -210,7 +205,7 @@ export class LogScorePage {
         this._selectVariantService.openVariantSelector(
             this.$expansionOptions,
             () => this.navigateToVariants(),
-            (playId, selectedId) => this._store.dispatch(new SetVariantComponents(playId, selectedId)),
+            (sessionPlayId, selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
             { type: EVariantType.MODULE, source: EVariantSource.EXPANSION }
         );
     }
@@ -219,7 +214,7 @@ export class LogScorePage {
         this._selectVariantService.openVariantSelector(
             this.$factionOptions,
             () => this.navigateToFaction(),
-            (playId, selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
+            (sessionPlayId, selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
             { type: EVariantType.FACTION, source: EVariantSource.BASE }
         );
     }

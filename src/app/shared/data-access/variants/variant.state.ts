@@ -6,7 +6,7 @@ import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
 import { AddVariant, EditVariant, FetchVariantsForGame } from './variant.actions';
-
+import _keyBy from 'lodash/keyBy';
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
     name: variantStateDefaults.sliceName,
@@ -31,6 +31,27 @@ export class VariantState {
                     (type === undefined || v.type === type) &&
                     (source === undefined || v.source === source)
             );
+        };
+    }
+
+    @Selector([VariantState.selectors.variantsByGameId])
+    static getVariantsById(
+        variantsByGameId: Record<string, IVariant[]> | undefined
+    ): (gameId: string, type?: EVariantType, source?: EVariantSource) => Record<string, IVariant> | undefined {
+        return (gameId: string, type?: EVariantType, source?: EVariantSource) => {
+            const list = variantsByGameId?.[gameId];
+
+            if (!list) return undefined;
+
+            const filter = (type === undefined && source === undefined)
+                ? list
+                : list.filter(
+                    (v) =>
+                        (type === undefined || v.type === type) &&
+                        (source === undefined || v.source === source)
+                );
+
+            return _keyBy(filter, (f) => f.docId) as Record<string, IVariant>;
         };
     }
 
