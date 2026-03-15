@@ -64,9 +64,10 @@
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <!-- @if(personalBest()) {
-            <span class="personal-best"><i>Personal best:</i> {{ personalBest() }}</span>
-            } -->
+    <app-expansion-selection [label]="$personalBestScore()"
+        [secondaryLabel]="'Personal Best'"
+        [icon]="'emoji_events'">
+    </app-expansion-selection>
 
     <section style="margin-top: 24px">
         <h2 class="section-title-no-margin">Players</h2>

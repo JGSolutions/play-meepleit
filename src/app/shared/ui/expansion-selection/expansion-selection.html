@@ -5,11 +5,22 @@
     <mat-icon>{{ icon() }}</mat-icon>
     <div class="value"
         [innerHTML]="label() || noLabelText()"></div>
+    @if (secondaryLabel() !== null) {
+    <div class="secondary-value"
+        [innerHTML]="secondaryLabel()"></div>
+    }
 </button>
 } @else {
 <mat-icon>{{ icon() }}</mat-icon>
-<div class="value"
-    [innerHTML]="label() || noLabelText()"></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+    <div class="value"
+        [innerHTML]="label() || noLabelText()"></div>
+    @if (secondaryLabel() !== null) {
+    <div class="secondary-value"
+        [innerHTML]="secondaryLabel()"></div>
+    }
+</div>
 }
 } @else {
 <app-skeleton variant="circle"></app-skeleton>
