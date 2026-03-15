@@ -60,13 +60,20 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    cursor: pointer;
     background: transparent;
     border: none;
     padding: 0;
     outline: none;
+    text-align: left;
 
     .name {
         font: var(--mat-sys-body-large);
+    }
+
+    .faction {
+        font: var(--mat-sys-body-medium);
+        color: var(--mat-sys-secondary);
     }
 }
 

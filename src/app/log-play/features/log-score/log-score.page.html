@@ -68,7 +68,6 @@
         [secondaryLabel]="'Personal Best'"
         [icon]="'emoji_events'">
     </app-expansion-selection>
-
     <section style="margin-top: 24px">
         <h2 class="section-title-no-margin">Players</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">
@@ -77,6 +76,7 @@
                 [uid]="player.uid"
                 [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
                 [score]="player.score"
+                [faction]="$factionById()[player.variantComponent]?.name"
                 [outcome]="player.outcome"
                 (scoreChange)="handleScoreChange($event)"
                 (roleChange)="handleFactionSelection($event)"

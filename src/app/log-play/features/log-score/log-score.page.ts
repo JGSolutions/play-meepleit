@@ -20,7 +20,7 @@ import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { SelectVariantService } from '../../../plays/features/view-play/select-variant.service';
-import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 
@@ -57,6 +57,7 @@ export class LogScorePage {
     protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     private _$autUser = this._store.selectSignal(UserState.userState);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
 
     protected $expansionOptions = computed(() => {
         const getVariants = this.$getVariantsForGame();
@@ -86,6 +87,19 @@ export class LogScorePage {
         ) ?? [];
 
         return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+    });
+
+    protected $factionById = computed((): Record<string, IVariant> => {
+        const getVariantsById = this.$getVariantsById();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!sessionPlay) return {};
+
+        return getVariantsById(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? {};
     });
 
     constructor() {

@@ -16,6 +16,7 @@ export class PlayerItem {
     public uid = input<string>('');
     public score = input<number | null>(null);
     public hideInput = input<boolean>(false);
+    public faction = input<string>();
     public outcome = input<IOutcome>();
 
     public scoreControl = new FormControl<number | null>(null, [
