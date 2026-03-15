@@ -47,7 +47,10 @@ export class VariantsPage {
     protected variantSource = EVariantSource;
     protected $variants: Signal<IVariant[]> = computed(() => {
         const params = this.routeParams();
-        return this.$getVariantsForGame()(params?.gameId as string) || [];
+        return this.$getVariantsForGame()(
+            params?.gameId as string,
+            this.initialValue.type,
+            this.initialValue.source) || [];
     });
 
     // Create a signal for gameId from the route parameters

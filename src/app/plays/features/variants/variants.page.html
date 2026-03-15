@@ -19,7 +19,7 @@
 
     <app-game-feature-list [items]="$variants()"
         (edit)="handleEdit($event)"
-        emptyMessage="No variants currently but you may add one.">
+        emptyMessage="No {{ initialValue.type === variantType.FACTION ? 'factions' : 'expansions' }} currently but you may add one.">
     </app-game-feature-list>
 
 </div>
