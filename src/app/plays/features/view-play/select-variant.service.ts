@@ -30,7 +30,11 @@ export class SelectVariantService {
     //     });
     // }
 
-    openExpansionSelector(expansionOptions: Signal<OptionsListItem[]>, onNavigateToVariants: () => void) {
+    openVariantSelector(
+        options: Signal<OptionsListItem[]>,
+        onNavigateToVariants: () => void,
+        onSelected?: () => void
+    ) {
         const sessionPlay = this._sessionPlay();
 
         const handleSelected = (selected: OptionsListItem | undefined) => {
@@ -52,7 +56,7 @@ export class SelectVariantService {
                     height: '650px',
                     data: {
                         gameId: sessionPlay?.gameId,
-                        list: expansionOptions
+                        list: options
                     },
                 })
                 .afterDismissed()
@@ -66,8 +70,8 @@ export class SelectVariantService {
                     panelClass: 'options-list-dialog-panel',
                     data: {
                         gameId: sessionPlay?.gameId,
-                        list: expansionOptions,
-                        title: 'Select an expansion'
+                        list: options,
+                        title: 'Select a faction'
                     },
                 })
                 .afterClosed()

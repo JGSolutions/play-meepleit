@@ -73,6 +73,21 @@ export class LogScorePage {
         return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
     });
 
+    protected $factionOptions = computed(() => {
+        const getVariants = this.$getVariantsForGame();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!getVariants || !sessionPlay) return [];
+
+        const variantsForGame = getVariants(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? [];
+
+        return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+    });
+
     constructor() {
         let notesRedeemed = false;
         const returnedNotes = this._notesReturnService.getNotes();
@@ -173,10 +188,17 @@ export class LogScorePage {
     }
 
     protected selectExpansion() {
-        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+        this._selectVariantService.openVariantSelector(
+            this.$expansionOptions,
+            () => this.navigateToVariants()
+        );
     }
 
-    protected selectFaction(evt: string) {
-        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+    protected handleFactionSelection(uid: string) {
+        this._selectVariantService.openVariantSelector(
+            this.$factionOptions,
+            () => this.navigateToVariants(),
+            () => this._store.dispatch(new UpdateSelectedPlayer(uid, 'role', this.$selectedLogPlay()?.gameId ?? ''))
+        );
     }
 }

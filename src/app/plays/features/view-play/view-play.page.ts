@@ -198,7 +198,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        this._selectVariantService.openExpansionSelector(this.$expansionOptions, () => this.navigateToVariants());
+        this._selectVariantService.openVariantSelector(this.$expansionOptions, () => this.navigateToVariants());
     }
 
     protected removeSelectedExpansion(evt: string) {
