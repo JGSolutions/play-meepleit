@@ -26,6 +26,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { SelectVariantService } from './select-variant.service';
+import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 
 @Component({
     selector: 'app-view-play',
@@ -172,18 +173,18 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         ));
     }
 
-    protected toggleOutcome(evt: IOutcome) {
+    protected toggleOutcome(evt: IPlayerOutcome) {
         this._store.dispatch(new SetSessionPlayByProperty(
             this.$sessionPlay()?.id as string,
-            evt,
+            evt.outcome,
             'outcome'
         ));
     }
 
-    protected handleScoreChange(score: number) {
+    protected handleScoreChange(evt: IPlayerScore) {
         this._store.dispatch(new SetSessionPlayByProperty(
             this.$sessionPlay()?.id as string,
-            score,
+            evt.score,
             'score'
         ));
     }

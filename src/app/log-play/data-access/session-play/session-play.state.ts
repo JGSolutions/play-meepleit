@@ -15,7 +15,8 @@ import {
     FetchSessionPlayDraft,
     RemoveSessionPlay,
     SetVariantComponents,
-    RemoveVariantComponent
+    RemoveVariantComponent,
+    UpdateSelectedPlayer
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -245,7 +246,7 @@ export class SessionPlayState {
         });
     }
 
-     /**
+    /**
      * deprecated
      *
      * @returns
@@ -303,6 +304,21 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     variantComponents: newVariantComponents,
+                }),
+            }),
+        );
+    }
+
+    @Action(UpdateSelectedPlayer)
+    async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
+        // await this._sessionPlayService.updateSessionPlay(uid, {
+        //     [property]: value
+        // });
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    [property]: value,
                 }),
             }),
         );

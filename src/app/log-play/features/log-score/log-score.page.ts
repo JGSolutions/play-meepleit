@@ -52,10 +52,10 @@ export class LogScorePage {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
     public scoringType = IScoringType;
-    public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    public $players = this._store.selectSignal(SessionPlayState.players);
-    public $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
-    public $autUser = this._store.selectSignal(UserState.userState);
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $players = this._store.selectSignal(SessionPlayState.players);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+    private $_autUser = this._store.selectSignal(UserState.userState);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
 
     protected $expansionOptions = computed(() => {
@@ -85,7 +85,7 @@ export class LogScorePage {
             }
 
             const actions: (FetchPersonalBestScoreForGame | SetSessionPlayByProperty)[] = [
-                new FetchPersonalBestScoreForGame(this.$autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
+                new FetchPersonalBestScoreForGame(this.$_autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
             ];
 
             if (returnedNotes && !notesRedeemed) {
@@ -103,11 +103,13 @@ export class LogScorePage {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.score, 'score'));
+        console.log(evt);
+        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.score, 'score'));
     }
 
     protected toggleOutcome(evt: IPlayerOutcome) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.outcome, 'outcome'));
+        console.log(evt);
+        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', evt.outcome, 'outcome'));
     }
 
     protected handleLogPlay() {

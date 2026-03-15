@@ -64,3 +64,8 @@ export class RemoveVariantComponent {
     static readonly type = '[SessionPlay] RemoveVariantComponent';
     constructor(public sessionPlayId: string, public value: string) { }
 }
+
+export class UpdateSelectedPlayer {
+    static readonly type = '[SessionPlay] UpdateSelectedPlayer';
+    constructor(public uid: string, public property: string, public value: string | number) { }
+}
