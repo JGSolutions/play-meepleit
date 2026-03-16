@@ -19,7 +19,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
-import { SelectVariantService } from '../../../plays/features/view-play/select-variant.service';
+import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
@@ -123,7 +123,6 @@ export class LogScorePage {
             }
 
             this._store.dispatch(actions);
-
         });
 
         this._titleService.setTitle('Log Play Session');
@@ -216,20 +215,27 @@ export class LogScorePage {
     }
 
     protected selectExpansion() {
+        const sessionPlayId = this.$selectedLogPlay()?.id || '';
+        const gameId = this.$selectedLogPlay()?.gameId || '';
+
         this._selectVariantService.openVariantSelector(
             this.$expansionOptions,
             () => this.navigateToVariants(),
-            (sessionPlayId, selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
-            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION }
+            (selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION },
+            gameId
         );
     }
 
     protected handleFactionSelection(uid: string) {
+        const gameId = this.$selectedLogPlay()?.gameId || '';
+
         this._selectVariantService.openVariantSelector(
             this.$factionOptions,
             () => this.navigateToFaction(),
-            (sessionPlayId, selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
-            { type: EVariantType.FACTION, source: EVariantSource.BASE }
+            (selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
+            { type: EVariantType.FACTION, source: EVariantSource.BASE },
+            gameId
         );
     }
 }

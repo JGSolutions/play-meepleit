@@ -2,14 +2,11 @@ import { inject, Injectable, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatDialog } from '@angular/material/dialog';
-import { MobileService } from '../../../shared/services/mobile.service';
-import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
-import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
-
-import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
-import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
-
-export interface OptionsListItem { id?: string; name?: string; action?: string }
+import { MobileService } from './mobile.service';
+import { OptionsListSheet } from '../ui/options-list/options-list-sheet';
+import { OptionsListDialog } from '../ui/options-list/options-list-dialog';
+import { EVariantSource, EVariantType } from '../data-access/variants/variant.types';
+import { IOptionsListContent } from '../ui/options-list/options-list-content.types';
 
 @Injectable()
 export class SelectVariantService {
@@ -17,17 +14,15 @@ export class SelectVariantService {
     private readonly _bottomSheet = inject(MatBottomSheet);
     private readonly _dialog = inject(MatDialog);
     private readonly _mobileService = inject(MobileService);
-    private readonly _sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
 
     openVariantSelector(
-        options: Signal<OptionsListItem[]>,
+        options: Signal<IOptionsListContent[]>,
         onNavigateToVariants: () => void,
-        actionToDispatch: (playId: string, selectedId: string) => object | object[],
-        variantType: { type: EVariantType; source: EVariantSource }
+        actionToDispatch: (selectedId: string) => object | object[],
+        variantType: { type: EVariantType; source: EVariantSource },
+        gameId: string
     ) {
-        const sessionPlay = this._sessionPlay();
-
-        const handleSelected = (variant: OptionsListItem | undefined) => {
+        const handleSelected = (variant: IOptionsListContent | undefined) => {
             if (!variant) return;
 
             if (variant.action === 'ADD_VARIANT') {
@@ -35,7 +30,7 @@ export class SelectVariantService {
             }
 
             if (variant.id) {
-                const result = actionToDispatch(sessionPlay?.id as string, variant.id);
+                const result = actionToDispatch(variant.id);
                 this._store.dispatch(Array.isArray(result) ? result : [result]);
             }
         };
@@ -45,7 +40,7 @@ export class SelectVariantService {
                 .open(OptionsListSheet, {
                     height: '650px',
                     data: {
-                        gameId: sessionPlay?.gameId,
+                        gameId,
                         list: options,
                         variantType
                     },
@@ -60,7 +55,7 @@ export class SelectVariantService {
                     maxWidth: '95vw',
                     panelClass: 'options-list-dialog-panel',
                     data: {
-                        gameId: sessionPlay?.gameId,
+                        gameId,
                         list: options,
                         variantType,
                         title: 'Select a faction'

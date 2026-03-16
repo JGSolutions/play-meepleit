@@ -25,7 +25,7 @@ import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.type
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
-import { SelectVariantService } from './select-variant.service';
+import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 
 @Component({
@@ -198,11 +198,15 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
+        const sessionPlayId = this.$sessionPlay()?.id || '';
+        const gameId = this.$sessionPlay()?.gameId || '';
+
         this._selectVariantService.openVariantSelector(
             this.$expansionOptions,
             () => this.navigateToVariants(),
-            (playId, selectedId) => this._store.dispatch(new SetVariantComponents(playId, selectedId)),
-            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION }
+            (selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION },
+            gameId
         );
     }
 
