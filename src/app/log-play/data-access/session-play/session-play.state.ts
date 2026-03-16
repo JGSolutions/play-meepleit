@@ -25,7 +25,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { IVariant } from '../../../shared/data-access/variants/variant.types';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
 @SelectorOptions({ injectContainerState: false })
@@ -63,7 +63,6 @@ export class SessionPlayState {
         return selectedLogPlay?.isDraft || false;
     }
 
-    /** Resolves variantComponents (doc IDs) to full IVariant[] so you get type, source, name without looking up by name. */
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.getVariantsForGame,
@@ -76,7 +75,9 @@ export class SessionPlayState {
         const ids = selectedLogPlay?.variantComponents ?? [];
         if (!gameId || !ids.length) return [];
         const variants = getVariantsForGame(gameId);
+
         if (!variants?.length) return [];
+
         return ids
             .map((id) => variants.find((v) => v.docId === id))
             .filter((v): v is IVariant => v != null);
@@ -86,15 +87,21 @@ export class SessionPlayState {
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.getVariantsForGame,
     ])
-    static variantOptionsList(
+    static variantExpansionList(
         selectedLogPlay: Partial<ILogPlay> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IOptionsListContent[] {
         const gameId = selectedLogPlay?.gameId;
+
         if (!gameId) return [];
 
         const variants = getVariantsForGame(gameId);
-        return variants?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
+
+        const expansions = variants?.filter((variant) => {
+            return variant.type === EVariantType.MODULE && variant.source === EVariantSource.EXPANSION;
+        });
+
+        return expansions?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
     }
 
     @Action(SearchGame)
