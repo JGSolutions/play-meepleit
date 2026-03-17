@@ -219,7 +219,6 @@ export class GameProfilePage implements OnDestroy {
 
     protected $chartFactionOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataFactions();
-
         return {
             legend: {
                 data: data?.factions,
@@ -245,7 +244,6 @@ export class GameProfilePage implements OnDestroy {
             },
             yAxis: {
                 type: 'value',
-                // name: 'Score',
                 splitLine: {
                     show: true,
                     lineStyle: {
