@@ -183,17 +183,36 @@ export class GameProfileState {
         };
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static dataFactions(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], factions: string[], sortedPlays: ILogPlay[] } {
-        if (!plays) {
+    @Selector([
+        GameProfileState.selectors.plays,
+        VariantState.getVariantsForGame,
+        UserState.userState,
+        UserState.profile
+    ])
+    static dataFactions(
+        plays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): { scores: number[]; dates: string[], factions: string[], sortedPlays: ILogPlay[] } {
+        if (!plays || !userState) {
             return { scores: [], dates: [], factions: [], sortedPlays: [] };
         }
+
+        const uid = profile?.uid ?? userState.uid;
 
         const sortedPlays = [...plays].sort((a, b) => {
             const timeA = a.loggedDate?.toDate().getTime() ?? 0;
             const timeB = b.loggedDate?.toDate().getTime() ?? 0;
             return timeA - timeB;
         });
+
+        const factionsForGame = getVariantsForGame(
+            sortedPlays[0].gameId,
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        );
+        const factionMap = _keyBy(factionsForGame, 'docId');
 
         const dates = sortedPlays.map(play =>
             play.loggedDate?.toDate().toLocaleDateString('en-US', {
@@ -202,12 +221,18 @@ export class GameProfileState {
             }) ?? ''
         );
 
-        const scores = sortedPlays.map(play => play.score ?? 0);
+        const scores = sortedPlays.map(play => {
+            const player = play.players?.find(p => p.uid === uid);
+            return player?.score ?? 0;
+        });
 
         const factions = [...new Set(
-            sortedPlays.flatMap(play =>
-                play.faction ? [play.faction] : []
-            )
+            sortedPlays.flatMap(play => {
+                const player = play.players?.find(p => p.uid === uid);
+                const factionId = player?.variantComponent;
+                const factionName = factionId ? factionMap[factionId]?.name : undefined;
+                return factionName ? [factionName] : [];
+            })
         )];
 
         return {
@@ -261,7 +286,7 @@ export class GameProfileState {
                 loggedDate,
                 playerCount: play.players?.length ?? 0,
                 scoringType: play.scoringType,
-                faction: play.faction ? factions[play.faction]?.name : undefined,
+                faction: player?.variantComponent ? factions[player.variantComponent]?.name : undefined,
                 expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
             };
         }).sort((a, b) => (b.loggedDate?.toDate().getTime() ?? 0) - (a.loggedDate?.toDate().getTime() ?? 0));
