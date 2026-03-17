@@ -12,6 +12,8 @@ import { Timestamp } from '@angular/fire/firestore';
 import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
     name: gameProfileStateDefaults.sliceName,
@@ -218,13 +220,19 @@ export class GameProfileState {
 
     @Selector([
         GameProfileState.selectors.plays,
-        VariantState.getVariantsForGame
+        VariantState.getVariantsForGame,
+        UserState.userState,
+        UserState.profile,
     ])
     static gameProfileItems(
         plays: ILogPlay[] | undefined,
-        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
     ): IGameProfileItem[] {
-        if (!plays) return [];
+        if (!plays || !userState) return [];
+
+        const uid = profile?.uid ?? userState.uid;
 
         return plays.map(play => {
             const expansionsForGame = getVariantsForGame(
@@ -233,21 +241,30 @@ export class GameProfileState {
                 EVariantSource.EXPANSION
             );
             const expansions = _keyBy(expansionsForGame, 'docId');
+
+            const factionsForGame = getVariantsForGame(
+                play.gameId,
+                EVariantType.FACTION,
+                EVariantSource.BASE
+            );
+            const factions = _keyBy(factionsForGame, 'docId');
+
             const loggedDate = play.loggedDate ?? Timestamp.now();
+            const player = play.players?.find(p => p.uid === uid);
 
             return {
                 id: play.id as string,
                 gameId: play.gameId,
                 gameName: play.gameName,
-                score: play.score ?? null,
-                outcome: play.outcome ?? IOutcome.LOSE,
+                score: player?.score ?? null,
+                outcome: player?.outcome ?? IOutcome.LOSE,
                 loggedDate,
-                playerCount: play.playerCount,
+                playerCount: play.players?.length ?? 0,
                 scoringType: play.scoringType,
-                faction: play.faction ?? undefined,
+                faction: play.faction ? factions[play.faction]?.name : undefined,
                 expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
             };
-        }).sort((a, b) => b.loggedDate.toDate().getTime() - a.loggedDate.toDate().getTime());
+        }).sort((a, b) => (b.loggedDate?.toDate().getTime() ?? 0) - (a.loggedDate?.toDate().getTime() ?? 0));
     }
 
     // Returns plays split into base game vs expansion plays
