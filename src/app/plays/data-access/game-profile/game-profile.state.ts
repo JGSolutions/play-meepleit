@@ -154,13 +154,32 @@ export class GameProfileState {
         return _orderBy(Object.values(groupedPlays), ['played'], ['desc']);
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static dataScores(plays: ILogPlay[] | undefined): { scores: number[]; dates: string[], sortedPlays: ILogPlay[] } | undefined {
-        if (!plays) {
+    @Selector([
+        GameProfileState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static dataScores(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): { scores: number[]; dates: string[], sortedPlays: { outcome: IOutcome; score: number; loggedDate: Timestamp | undefined; }[] } | undefined {
+        if (!plays || !userState) {
             return undefined;
         }
 
-        const sortedPlays = [...plays].sort((a, b) => {
+        const uid = profile?.uid ?? userState.uid;
+
+        const flattenedPlays = plays.map(play => {
+            const player = play.players?.find(p => p.uid === uid);
+            return {
+                outcome: player?.outcome ?? IOutcome.LOSE,
+                score: player?.score ?? 0,
+                loggedDate: play.loggedDate
+            };
+        });
+
+        const sortedPlays = flattenedPlays.sort((a, b) => {
             const timeA = a.loggedDate?.toDate().getTime() ?? 0;
             const timeB = b.loggedDate?.toDate().getTime() ?? 0;
             return timeA - timeB;
@@ -174,7 +193,7 @@ export class GameProfileState {
             }) ?? ''
         );
 
-        const scores = sortedPlays.map(play => play.score ?? 0);
+        const scores = sortedPlays.map(play => play.score);
 
         return {
             scores,
