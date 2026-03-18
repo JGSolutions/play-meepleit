@@ -16,12 +16,9 @@ export interface ILogPlay {
     publisher: string[];
     designer: string;
     variantComponents?: string[];
-    faction: string | null;
     uid: string | undefined;
     id?: string;
-    outcome: IOutcome | undefined;
     playerCount: number;
-    score: number | null;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
     isDraft: boolean;
