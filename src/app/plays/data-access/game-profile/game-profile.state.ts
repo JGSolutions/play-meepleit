@@ -291,21 +291,21 @@ export class GameProfileState {
 
         const uid = profile?.uid ?? userState.uid;
 
+        const expansionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
+        const expansions = _keyBy(expansionsForGame, (e) => e.docId || '');
+
+        const factionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        );
+        const factions = _keyBy(factionsForGame, (f) => f.docId || '');
+
         return plays.map(play => {
-            const expansionsForGame = getVariantsForGame(
-                play.gameId,
-                EVariantType.MODULE,
-                EVariantSource.EXPANSION
-            );
-            const expansions = _keyBy(expansionsForGame, 'docId');
-
-            const factionsForGame = getVariantsForGame(
-                play.gameId,
-                EVariantType.FACTION,
-                EVariantSource.BASE
-            );
-            const factions = _keyBy(factionsForGame, 'docId');
-
             const loggedDate = play.loggedDate ?? Timestamp.now();
             const player = play.players?.find(p => p.uid === uid);
 
