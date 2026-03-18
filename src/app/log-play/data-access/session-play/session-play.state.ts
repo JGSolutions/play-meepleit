@@ -152,7 +152,6 @@ export class SessionPlayState {
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
-            outcome: IOutcome.WIN,
             uid: authUser.uid,
             isDraft: true,
         };
