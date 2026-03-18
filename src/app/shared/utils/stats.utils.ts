@@ -7,8 +7,7 @@ export const calculateWinRate = (sessions: ILogPlay[], uid?: string): number => 
 
     const wins = sessions.filter(session => {
         const player = uid ? session.players?.find(p => p.uid === uid) : null;
-        const outcome = player?.outcome ?? session.outcome;
-        return outcome === IOutcome.WIN;
+        return player?.outcome === IOutcome.WIN;
     }).length;
 
     return Math.round((wins / sessions.length) * 100);

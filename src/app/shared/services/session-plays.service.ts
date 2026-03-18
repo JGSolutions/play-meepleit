@@ -157,27 +157,27 @@ export class SessionPlaysService {
         } as ILogPlay;
     }
 
-    async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
-        const plays = await this.fetchSessionsPlays(uid);
-        if (plays.length === 0) return;
+    // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
+    //     const plays = await this.fetchSessionsPlays(uid);
+    //     if (plays.length === 0) return;
 
-        const batch = writeBatch(this.firestore);
+    //     const batch = writeBatch(this.firestore);
 
-        plays.forEach(play => {
-            if (!play.id) return;
+    //     plays.forEach(play => {
+    //         if (!play.id) return;
 
-            const players = [{
-                uid: uid,
-                name: name,
-                score: play.score ?? null,
-                outcome: play.outcome ?? IOutcome.LOSE,
-                variantComponent: ''
-            }];
+    //         const players = [{
+    //             uid: uid,
+    //             name: name,
+    //             score: play.score ?? null,
+    //             outcome: play.outcome ?? IOutcome.LOSE,
+    //             variantComponent: ''
+    //         }];
 
-            const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
-            batch.update(ref, { players });
-        });
+    //         const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
+    //         batch.update(ref, { players });
+    //     });
 
-        await batch.commit();
-    }
+    //     await batch.commit();
+    // }
 }
