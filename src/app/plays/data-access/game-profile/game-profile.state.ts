@@ -50,28 +50,51 @@ export class GameProfileState {
         return _orderBy(plays, (play) => play.loggedDate, ['desc']);
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static highestScore(plays: ILogPlay[] | undefined): number | string {
+    @Selector([
+        GameProfileState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static highestScore(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): number | string {
         if (!plays?.length) return 0;
-        let max = -Infinity;
-        let hasScore = false;
-        for (const play of plays) {
-            const s = play.score;
-            if (s != null && typeof s === 'number') {
-                hasScore = true;
-                if (s > max) max = s;
-            }
-        }
-        return hasScore ? max : 'N/A';
+
+        const uid = profile?.uid ?? userState?.uid;
+
+        const max = plays.reduce<number | null>((acc, play) => {
+            const playersByUid = uid
+                ? new Map(play.players?.map(p => [p.uid, p]))
+                : null;
+
+            const s = playersByUid?.get(uid!)?.score ?? play.score;
+
+            if (s == null || typeof s !== 'number') return acc;
+            return acc === null ? s : Math.max(acc, s);
+        }, null);
+
+        return max !== null ? max : 'N/A';
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static lowestScore(plays: ILogPlay[] | undefined): number | string {
+    @Selector([
+        GameProfileState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static lowestScore(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): number | string {
         if (!plays?.length) return 0;
+        const uid = profile?.uid ?? userState?.uid;
         let min = Infinity;
         let hasScore = false;
         for (const play of plays) {
-            const s = play.score;
+            const player = uid ? play.players?.find(p => p.uid === uid) : null;
+            const s = player?.score ?? play.score;
             if (s != null && typeof s === 'number') {
                 hasScore = true;
                 if (s < min) min = s;
@@ -80,14 +103,25 @@ export class GameProfileState {
         return hasScore ? min : 'N/A';
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static outComeCounts(plays: ILogPlay[] | undefined): { wins: number, losses: number } {
+    @Selector([
+        GameProfileState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static outComeCounts(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): { wins: number, losses: number } {
         if (!plays) return { wins: 0, losses: 0 };
+        const uid = profile?.uid ?? userState?.uid;
         let wins = 0;
         let losses = 0;
         for (const play of plays) {
-            if (play.outcome === IOutcome.WIN) wins++;
-            else if (play.outcome === IOutcome.LOSE) losses++;
+            const player = uid ? play.players?.find(p => p.uid === uid) : null;
+            const outcome = player?.outcome ?? play.outcome;
+            if (outcome === IOutcome.WIN) wins++;
+            else if (outcome === IOutcome.LOSE) losses++;
         }
         return { wins, losses };
     }
@@ -328,15 +362,22 @@ export class GameProfileState {
     // Returns win rate and avg score for base game vs expansions
     @Selector([
         GameProfileState.selectors.plays,
-        VariantState.getVariantsForGame
+        VariantState.getVariantsForGame,
+        UserState.userState,
+        UserState.profile
     ])
     static expansionVsBaseStats(
         plays: ILogPlay[] | undefined,
-        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined): {
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): {
         baseGame: { winRate: number; avgScore: number; plays: number };
         withExpansions: { winRate: number; avgScore: number; plays: number };
     } | undefined {
         if (!plays?.length) return undefined;
+
+        const uid = profile?.uid ?? userState?.uid;
 
         const expansionsForGame = getVariantsForGame(
             plays[0].gameId,
@@ -363,14 +404,15 @@ export class GameProfileState {
             let sum = 0;
             let scoreCount = 0;
             for (const p of subset) {
-                const s = p.score;
-                if (s != null && typeof s === 'number') {
-                    sum += s;
+                const player = uid ? p.players?.find(pl => pl.uid === uid) : null;
+                const score = player?.score ?? p.score;
+                if (score != null && typeof score === 'number') {
+                    sum += score;
                     scoreCount++;
                 }
             }
             return {
-                winRate: calculateWinRate(subset),
+                winRate: calculateWinRate(subset, uid),
                 avgScore: scoreCount ? Math.round(sum / scoreCount) : 0,
                 plays: subset.length
             };
