@@ -92,13 +92,22 @@ export class GameProfileState {
         return { wins, losses };
     }
 
-    @Selector([GameProfileState.selectors.plays])
-    static winPercentRate(plays: ILogPlay[] | undefined): number {
+    @Selector([GameProfileState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static winPercentRate(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): number {
         if (!plays || plays.length === 0) {
             return 0;
         }
 
-        return calculateWinRate(plays);
+        const uid = profile?.uid ?? userState?.uid;
+
+        return calculateWinRate(plays, uid);
     }
 
     @Selector([GameProfileState.selectors.plays])
