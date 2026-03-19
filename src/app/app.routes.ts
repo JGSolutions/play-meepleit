@@ -5,9 +5,7 @@ import { importProvidersFrom } from '@angular/core';
 import { NgxsModule } from '@ngxs/store';
 import { SessionPlayState } from './log-play/data-access/session-play/session-play.state';
 import { LogExpansionPage } from './log-play/features/log-expansion/log-expansion.page';
-import { LogFactionPage } from './log-play/features/log-faction/log-faction.page';
-import { LogScenarioPage } from './log-play/features/log-scenario/log-scenario.page';
-import { LogScorePage } from './log-play/features/log-summary/log-score.page';
+import { LogScorePage } from './log-play/features/log-score/log-score.page';
 import { SessionPlaysService } from './shared/services/session-plays.service';
 import { VariantService } from './shared/services/variant.service';
 import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state';
@@ -99,14 +97,12 @@ export const routes: Routes = [
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogScorePage },
             { path: 'notes', component: LogNotesPage },
-            { path: 'faction', component: LogFactionPage },
-            { path: 'scenario', component: LogScenarioPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },
     {
-        path: 'factions/:id/:gameId',
-        loadComponent: () => import('./plays/features/factions/factions.page').then(mod => mod.FactionsPage),
+        path: 'variants/:id/:gameId',
+        loadComponent: () => import('./plays/features/variants/variants.page').then(mod => mod.VariantsPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [

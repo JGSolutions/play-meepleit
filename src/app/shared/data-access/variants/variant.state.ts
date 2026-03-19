@@ -1,14 +1,12 @@
-import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-
-import { VariantStateModel } from './variant.types';
+import { EVariantSource, EVariantType, IVariant, VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
 import { tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddFaction, EditFaction, FetchVariants } from './variant.actions';
-import { IGameFeatureDetails } from '../../types/board-game.types';
-
+import { AddVariant, EditVariant, FetchVariantsForGame } from './variant.actions';
+import _keyBy from 'lodash/keyBy';
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
     name: variantStateDefaults.sliceName,
@@ -17,47 +15,62 @@ import { IGameFeatureDetails } from '../../types/board-game.types';
 @Injectable()
 export class VariantState {
     private _variantService = inject(VariantService);
-    private _store = inject(Store);
 
     public static selectors = createPropertySelectors<VariantStateModel>(VariantState);
 
-    @Selector([VariantState.selectors.variants])
-    static getFactions(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
-        return (gameId: string) => {
-            if (!variants) {
-                return undefined;
-            }
-
-            return variants[gameId].factions;
-        }
+    @Selector([VariantState.selectors.variantsByGameId])
+    static getVariantsForGame(
+        variants: Record<string, IVariant[]> | undefined
+    ): (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined {
+        return (gameId: string, type?: EVariantType, source?: EVariantSource) => {
+            const list = variants?.[gameId];
+            if (!list) return undefined;
+            if (type === undefined && source === undefined) return list;
+            return list.filter(
+                (v) =>
+                    (type === undefined || v.type === type) &&
+                    (source === undefined || v.source === source)
+            );
+        };
     }
 
-    @Selector([VariantState.selectors.variants])
-    static getScenarios(variants: Record<string, IGameFeatureDetails> | undefined): (gameId: string) => string[] | undefined {
-        return (gameId: string) => {
-            if (!variants) {
-                return undefined;
-            }
+    @Selector([VariantState.selectors.variantsByGameId])
+    static getVariantsById(
+        variantsByGameId: Record<string, IVariant[]> | undefined
+    ): (gameId: string, type?: EVariantType, source?: EVariantSource) => Record<string, IVariant> | undefined {
+        return (gameId: string, type?: EVariantType, source?: EVariantSource) => {
+            const list = variantsByGameId?.[gameId];
 
-            return variants[gameId].scenarios;
-        }
+            if (!list) return undefined;
+
+            const filter = (type === undefined && source === undefined)
+                ? list
+                : list.filter(
+                    (v) =>
+                        (type === undefined || v.type === type) &&
+                        (source === undefined || v.source === source)
+                );
+
+            return _keyBy(filter, (f) => f.docId) as Record<string, IVariant>;
+        };
     }
 
-    @Action(FetchVariants)
-    fetchVariants(
+    // New actions
+    @Action(FetchVariantsForGame)
+    fetchVariantsForGame(
         { setState, getState }: StateContext<VariantStateModel>,
-        { gameId }: FetchVariants,
+        { gameId }: FetchVariantsForGame,
     ) {
-        if (getState().variants?.[gameId]) {
+        if (getState().variantsByGameId?.[gameId]) {
             return;
         }
 
-        return this._variantService.getVariants(gameId).pipe(
+        return this._variantService.getVariantsForGame(gameId).pipe(
             tap((res) => {
-                setState(
+                return setState(
                     patch<VariantStateModel>({
-                        variants: patch({
-                            [gameId]: res || undefined,
+                        variantsByGameId: patch({
+                            [gameId]: res || [],
                         }),
                     }),
                 );
@@ -65,53 +78,41 @@ export class VariantState {
         );
     }
 
-    @Action(AddFaction)
-    addFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, factionName, property }: AddFaction) {
-        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._variantService.addVariantForGame(gameId, factionName, prop).pipe(
-            tap(() => {
-                const state = getState();
-                const currentFeatures = state.variants?.[gameId];
-
-                if (currentFeatures) {
-                    setState(
-                        patch<VariantStateModel>({
-                            variants: patch({
-                                [gameId]: patch({
-                                    [prop]: [...currentFeatures[prop], factionName]
-                                })
-                            })
+    @Action(AddVariant)
+    addVariant({ getState, setState }: StateContext<VariantStateModel>, { gameId, name, type, source }: AddVariant) {
+        return this._variantService.addVariant(gameId, name, type, source).pipe(
+            tap((docRef) => {
+                const newVariant: IVariant = {
+                    name,
+                    type,
+                    source,
+                    docId: docRef.id,
+                    baseGameId: gameId
+                };
+                const current = getState().variantsByGameId?.[gameId] ?? [];
+                setState(
+                    patch<VariantStateModel>({
+                        variantsByGameId: patch({
+                            [gameId]: [...current, newVariant]
                         })
-                    );
-                }
+                    })
+                );
             })
         );
     }
 
-    @Action(EditFaction)
-    editFaction({ getState, setState }: StateContext<VariantStateModel>, { gameId, oldFactionName, newFactionName, property }: EditFaction) {
-        const prop = property as keyof Pick<IGameFeatureDetails, 'factions' | 'scenarios'>;
-        return this._variantService.editVariantForGame(gameId, oldFactionName, newFactionName, prop).pipe(
+    @Action(EditVariant)
+    editVariant({ getState, setState }: StateContext<VariantStateModel>, { gameId, variantId, name }: EditVariant) {
+        return this._variantService.editVariant(gameId, variantId, name).pipe(
             tap(() => {
-                const state = getState();
-                const currentFeatures = state.variants?.[gameId];
-
-                if (currentFeatures) {
-                    const updatedFactions = currentFeatures[prop].filter(f => f !== oldFactionName);
-                    if (!updatedFactions.includes(newFactionName)) {
-                        updatedFactions.push(newFactionName);
-                    }
-
-                    setState(
-                        patch<VariantStateModel>({
-                            variants: patch({
-                                [gameId]: patch({
-                                    [prop]: updatedFactions
-                                })
-                            })
+                const current = getState().variantsByGameId?.[gameId] ?? [];
+                setState(
+                    patch<VariantStateModel>({
+                        variantsByGameId: patch({
+                            [gameId]: current.map(v => v.docId === variantId ? { ...v, name } : v)
                         })
-                    );
-                }
+                    })
+                );
             })
         );
     }

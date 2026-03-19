@@ -8,10 +8,11 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, ResetLogPlayState, SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
+import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
@@ -19,34 +20,29 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import { registerFetchExpansionsEffect } from '../../../shared/utils/expansion.utils';
-import {
-    MatBottomSheet,
-    MatBottomSheetModule,
-} from '@angular/material/bottom-sheet';
-import { MatDialog } from '@angular/material/dialog';
-import { OptionsListSheet } from '../../../shared/ui/options-list/options-list-sheet';
-import { OptionsListDialog } from '../../../shared/ui/options-list/options-list-dialog';
-import { MobileService } from '../../../shared/services/mobile.service';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
+import { SelectVariantService } from '../../../shared/services/select-variant.service';
+import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
 
 @Component({
     selector: 'app-view-play',
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
+    providers: [SelectVariantService],
     imports: [
         MatButtonModule,
         MatToolbarModule,
         MatBottomSheetModule,
         MatIconModule,
+        MatChipsModule,
         ExpansionSelection,
+        ExpansionsChipList,
         DatePicker,
         FieldButton,
-        MatChipsModule,
         PlayerItem,
     ],
 })
@@ -55,9 +51,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
-    private _bottomSheet = inject(MatBottomSheet);
-    private _dialog = inject(MatDialog);
-    private _mobileService = inject(MobileService);
+    private readonly _selectVariantService = inject(SelectVariantService);
 
     private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
@@ -69,18 +63,41 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected $autUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected $variants = this._store.selectSignal(VariantState.selectors.variants);
-    protected $expansionList = this._store.selectSignal(SessionPlayState.selectedExpansionList);
-    protected $expansionsForGame = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
+    protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
+    protected $expansionOptions = this._store.selectSignal(SessionPlayState.variantExpansionList);
+    protected $players = this._store.selectSignal(SessionPlayState.players);
+    protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
+    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected $factionById = computed((): Record<string, IVariant> => {
+        const getVariantsById = this.$getVariantsById();
+        const sessionPlay = this.$sessionPlay();
 
-    protected $expansionListNames = computed(() => {
-        const list = this.$expansionList();
-        if (!list) return '';
-        return list.map(e => e.name).filter(Boolean).join(',');
+        if (!sessionPlay) return {};
+
+        return getVariantsById(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? {};
+    });
+
+    protected $factionOptions = computed(() => {
+        const getVariants = this.$getVariantsForGame();
+        const sessionPlay = this.$sessionPlay();
+
+        if (!getVariants || !sessionPlay) return [];
+
+        const variantsForGame = getVariants(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? [];
+
+        return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
     });
 
     constructor() {
-        this._titleService.setTitle('Play Session Details');
+        this._titleService.setTitle('Session Play');
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
@@ -99,8 +116,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 ));
             }
         });
-
-        registerFetchExpansionsEffect(computed(() => this.$sessionPlay()?.expansionIds));
     }
 
     ngOnInit(): void {
@@ -113,8 +128,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                 if (id && gameId) {
                     this._store.dispatch([
                         new FetchPlay(id),
-                        new FetchExpansionsForGame(gameId),
-                        new FetchVariants(gameId)
+                        new FetchVariantsForGame(gameId)
                     ]);
                 }
             });
@@ -136,14 +150,29 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         });
     }
 
-    protected navigateToFactions() {
+    protected navigateToFaction() {
         const sessionPlay = this.$sessionPlay();
 
-        this._router.navigate(['/', 'factions', sessionPlay?.id, sessionPlay?.gameId], {
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
             state: {
-                initialValue: sessionPlay?.faction,
+                initialValue: {
+                    type: EVariantType.FACTION,
+                    source: EVariantSource.BASE
+                },
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
-                previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToVariants() {
+        const sessionPlay = this.$sessionPlay();
+
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                // initialValue: sessionPlay?.variantComponents,
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                // previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
@@ -161,20 +190,24 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         ));
     }
 
-    protected toggleOutcome(evt: IOutcome) {
-        this._store.dispatch(new SetSessionPlayByProperty(
-            this.$sessionPlay()?.id as string,
-            evt,
-            'outcome'
-        ));
+    protected handleFactionSelection(uid: string) {
+        const gameId = this.$sessionPlay()?.gameId || '';
+
+        this._selectVariantService.openVariantSelector(
+            this.$factionOptions,
+            () => this.navigateToFaction(),
+            (selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
+            { type: EVariantType.FACTION, source: EVariantSource.BASE },
+            gameId
+        );
     }
 
-    protected handleScoreChange(score: number) {
-        this._store.dispatch(new SetSessionPlayByProperty(
-            this.$sessionPlay()?.id as string,
-            score,
-            'score'
-        ));
+    protected toggleOutcome(evt: IPlayerOutcome) {
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'outcome', evt.outcome));
+    }
+
+    protected handleScoreChange(evt: IPlayerScore) {
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
     }
 
     protected toggleScoringType(event: MatChipListboxChange) {
@@ -186,43 +219,19 @@ export class ViewPlayPage implements OnInit, OnDestroy {
     }
 
     protected selectExpansion() {
-        const expansions = this.$expansionsForGame()[this.$sessionPlay()?.gameId || ''];
+        const sessionPlayId = this.$sessionPlay()?.id || '';
+        const gameId = this.$sessionPlay()?.gameId || '';
 
-        const list = expansions.map((expansion) => ({
-            id: expansion.id,
-            name: expansion.name,
-            image: expansion.image,
-        }));
+        this._selectVariantService.openVariantSelector(
+            this.$expansionOptions,
+            () => this.navigateToVariants(),
+            (selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION },
+            gameId
+        );
+    }
 
-        const handleSelected = (selected: { id: string; name: string } | undefined) => {
-            if (!selected) return;
-            const playId = this.$sessionPlay()?.id as string;
-            this._store.dispatch(
-                new SetSessionPlayByProperty(playId, [selected.id], 'expansionIds')
-            );
-        };
-
-        if (this._mobileService.isMobile()) {
-            this._bottomSheet
-                .open(OptionsListSheet, {
-                    height: '650px',
-                    data: { list },
-                })
-                .afterDismissed()
-                .pipe(takeUntilDestroyed(this._destroyRef))
-                .subscribe(handleSelected);
-        } else {
-            this._dialog
-                .open(OptionsListDialog, {
-                    width: '550px',
-                    height: '650px',
-                    maxWidth: '95vw',
-                    panelClass: 'options-list-dialog-panel',
-                    data: { list, title: 'Select an expansion' },
-                })
-                .afterClosed()
-                .pipe(takeUntilDestroyed(this._destroyRef))
-                .subscribe(handleSelected);
-        }
+    protected removeSelectedExpansion(evt: string) {
+        this._store.dispatch(new RemoveVariantComponent(this.$sessionPlay()?.id || '', evt));
     }
 }

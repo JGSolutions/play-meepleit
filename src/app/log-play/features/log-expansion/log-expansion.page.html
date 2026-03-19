@@ -14,15 +14,19 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <app-search-input (searchHandler)="searchHander($event)"
-        (searchClear)="onSearchClear()"></app-search-input>
-
-    @if($selectedExpansionList().length > 0) {
+    <section style="text-align: right; width: 100%;">
+        <button mat-button
+            (click)="onAddExpansion()">
+            <mat-icon>add</mat-icon>
+            Add
+        </button>
+    </section>
+    @if($selectedVariantComponents().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
         <mat-chip-grid>
-            @for (item of $selectedExpansionList(); track item.id) {
-            <mat-chip-row (removed)="removeSelectedExpansion(item.id)">
+            @for (item of $selectedVariantComponents(); track item.docId) {
+            <mat-chip-row (removed)="removeSelectedExpansion(item.docId ?? '')">
                 {{item.name}}
                 <button matChipRemove>
                     <mat-icon>cancel</mat-icon>
@@ -33,46 +37,14 @@
     </section>
     }
 
-    @if($searchedGameResults(); as results) {
-    @if(results.length > 0) {
-    <section>
-        <h2 class="section-title">Search Results</h2>
-        <ul>
-            @for (game of results; track game.id) {
-            <li>
-                <app-game-item [name]="game.rawName"
-                    [id]="game.id"
-                    [image]="game.image"
-                    [secondaryLabel]="game.yearPublished"
-                    (itemClickHandler)="handleItem($event)">
-                </app-game-item>
-            </li>
-            }
-        </ul>
-    </section>
+    @if($list().length > 0) {
+    <app-variant-list [list]="$list()"
+        (itemClick)="handleItem($event)" />
     } @else {
-    <h2 class="section-title">No Results</h2>
-    <div class="no-results">
-        <img src="../../../../assets/no-results.svg"
-            alt="no results"
-            width="300"
-            height="300">
-    </div>
-    }
-    }
-
-    @if(!$searchedGameResults()) {
-    <ul class="search-result-list">
-        @for (game of $expansionsForGame(); track game.id) {
-        <li>
-            <app-game-item [name]="game.name"
-                [id]="game.id"
-                [image]="game.image"
-                [secondaryLabel]="game.yearPublished"
-                (itemClickHandler)="handleItem($event)">
-            </app-game-item>
-        </li>
-        }
-    </ul>
+    <section class="empty-state">
+        <mat-icon class="empty-icon">extension_off</mat-icon>
+        <h2 class="section-title">No Expansion(s) Available</h2>
+        <p class="empty-message">You may add expansions.</p>
+    </section>
     }
 </div>

@@ -1,5 +1,5 @@
 export interface IManageGameFeaturesDialogData {
-    gameId: string;
+    variantId?: string;
     title: string;
     value?: string;
     inputLabel: string;
@@ -9,7 +9,6 @@ export interface IManageGameFeaturesDialogData {
 }
 
 export interface IManageGameFeaturesDialogResult {
-    featureName: string;
-    oldFeatureName?: string;
-    gameId: string;
+    variantName: string;
+    variantId: string;
 }

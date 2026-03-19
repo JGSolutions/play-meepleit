@@ -15,10 +15,10 @@ import { SessionPlaysService } from './shared/services/session-plays.service';
 import { NotesReturnService } from './log-play/features/log-notes/notes.service';
 import { VariantState } from './shared/data-access/variants/variant.state';
 import { VariantService } from './shared/services/variant.service';
-import { ExpansionState } from './shared/data-access/expansion/expansion.state';
 import { BoardGameService } from './shared/services/board-game.service';
 import { provideShareButtonsOptions } from 'ngx-sharebuttons';
 import { shareIcons } from 'ngx-sharebuttons/icons';
+import { BoardGameState } from './shared/data-access/board-game/board-game.state';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -36,7 +36,7 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),
         provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
-        provideStore([UserState, VariantState, ExpansionState]),
+        provideStore([UserState, VariantState, BoardGameState]),
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {
             const firestore = getFirestore();

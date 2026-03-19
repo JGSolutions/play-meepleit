@@ -1,0 +1,61 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button
+        (click)="onBackHandler()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <span>Log Play</span>
+    <span class="toolbar-spacer"></span>
+
+    <button matButton="filled"
+        (click)="handleLogPlay()">Save</button>
+</mat-toolbar>
+
+<div class="content content-layout"
+    style="gap: 12px">
+
+    <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
+        [isLoading]="!$selectedLogPlay()?.loggedDate"
+        (handleDateChange)="addDateEvent($event)"></app-date-picker>
+
+    <mat-chip-listbox (change)="toggleScoringType($event)"
+        [selectable]="true"
+        [value]="$selectedLogPlay()?.scoringType">
+        <mat-chip-option [value]="scoringType.POINTS">Points</mat-chip-option>
+        <mat-chip-option [value]="scoringType.NO_POINTS">Win/Lose</mat-chip-option>
+    </mat-chip-listbox>
+
+    <app-expansion-selection [label]="$selectedLogPlay()?.gameName || ''"
+        [icon]="'casino'">
+    </app-expansion-selection>
+
+    <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
+
+    <app-field-button [icon]="'description'"
+        [label]="$selectedLogPlay()?.notes || ''"
+        [mainLabel]="'Add Events'"
+        [secondaryLabel]="'Add events to receive AI feedback'"
+        (itemClickHandler)="navigateToNotes()"></app-field-button>
+
+    <!-- <app-expansion-selection [label]="$personalBestScore()"
+        [secondaryLabel]="'Personal Best'"
+        [icon]="'emoji_events'">
+    </app-expansion-selection> -->
+
+    <section style="margin-top: 24px">
+        <h2 class="section-title-no-margin">Players</h2>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+            @for (player of $players(); track player.uid) {
+            <app-player-item [name]="player.name"
+                [uid]="player.uid"
+                [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
+                [score]="player.score"
+                [faction]="$factionById()[player.variantComponent]?.name"
+                [outcome]="player.outcome"
+                (scoreChange)="handleScoreChange($event)"
+                (roleChange)="handleFactionSelection($event)"
+                (outcomeChange)="toggleOutcome($event)"></app-player-item>
+            }
+        </div>
+    </section>
+</div>

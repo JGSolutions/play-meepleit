@@ -1,0 +1,17 @@
+<h2 class="section-title"
+    style="margin: 0;">Results</h2>
+<div class="list-scroll">
+    <mat-selection-list [multiple]="false"
+        hideSingleSelectionIndicator
+        (selectionChange)="onSelectionChange($event)">
+        @for (item of list(); track item.id || $index) {
+        <mat-list-option [value]="item.id">
+            <div matListItemAvatar
+                class="avatar-fallback">{{ item.name.charAt(0) }}</div>
+            <span matListItemTitle
+                class="list-item-title"
+                [innerHTML]="item.name">{{ item.name }}</span>
+        </mat-list-option>
+        }
+    </mat-selection-list>
+</div>

@@ -41,6 +41,13 @@
         </button>
     </div>
     }
+    @if(!$groupedPlays() && $groupedPlays().length === 0) {
+    <section class="empty-state">
+        <mat-icon class="empty-icon">history</mat-icon>
+        <h2 class="section-title">No Play Logs</h2>
+        <p class="empty-message">Start playing some games and share your experience.</p>
+    </section>
+    } @else {
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
@@ -49,13 +56,13 @@
                 <app-list-play-item [name]="play.game"
                     [id]="play.id"
                     [secondaryLabel]="play.played.toString() + ' plays'"
-                    [playedDate]="play.lastPlayedDate"
-                    (itemClickHandler)="onItemClickHandler($event)">
+                    [playedDate]="play.lastPlayedDate">
                 </app-list-play-item>
             </a>
         </li>
         }
     </ul>
+    }
 </div>
 
 @if(hasDraftSessionPlay$ | async) {

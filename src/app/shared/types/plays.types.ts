@@ -15,16 +15,20 @@ export interface ILogPlay {
     yearPublished: number;
     publisher: string[];
     designer: string;
-    expansionIds: string[];
-    faction: string | null;
-    scenario: string | null;
-    outcome: IOutcome | undefined;
+    variantComponents?: string[];
     uid: string | undefined;
     id?: string;
-    playerCount: number;
-    score: number | null;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
     isDraft: boolean;
     notes?: string;
+    players: IPlayer[];
+}
+
+export interface IPlayer {
+    uid: string;
+    name: string;
+    score: number;
+    outcome: IOutcome;
+    variantComponent: string;
 }

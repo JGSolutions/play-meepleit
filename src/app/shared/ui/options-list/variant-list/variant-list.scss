@@ -4,10 +4,12 @@
     gap: 16px;
     min-height: 0;
     overflow: hidden;
+    height: 100%;
+    width: 100%;
 }
 
 .list-scroll {
-    flex: 1 1 0;
+    // flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
@@ -37,7 +39,7 @@
 [matListItemAvatar].avatar-img {
     width: 40px !important;
     height: 40px !important;
-    border-radius: 0 !important;
+    border-radius: 50% !important;
 }
 
 .avatar-fallback {
@@ -48,11 +50,13 @@
     justify-content: center;
     font-weight: 500;
     font-size: 16px;
+    text-transform: capitalize;
 }
 
 .list-item-title {
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
-    min-width: 0; /* allow flex item to shrink so text can wrap */
+    min-width: 0;
+    /* allow flex item to shrink so text can wrap */
 }

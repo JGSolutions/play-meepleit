@@ -1,23 +1,20 @@
-<button class="player-container"
-    [class.won]="outcome() === outcomes.WIN"
-    (click)="handleOutcomeClick()">
+<div class="player-container">
     <div style="display: flex; flex-direction: row; align-items: center; gap: 6px">
-        <div class="outcome-indicator">
+        <button mat-icon-button
+            class="outcome-indicator"
+            (click)="handleOutcomeClick()">
             @if(outcome() === outcomes.WIN) {
             <mat-icon>emoji_events</mat-icon>
             } @else {
             <mat-icon>block</mat-icon>
             }
-        </div>
-        <div>
-            <app-monogram [letter]="$firstCharacter()"></app-monogram>
-        </div>
-        <div class="player-info">
+        </button>
+
+        <button class="player-info"
+            (click)="changeRoleHandler()">
             <span class="name">{{ name() }}</span>
-            @if(personalBest()) {
-            <span class="personal-best"><i>Personal best:</i> {{ personalBest() }}</span>
-            }
-        </div>
+            <span class="faction">{{ faction() }}</span>
+        </button>
     </div>
     <div class="score-input">
         @if(!hideInput()) {
@@ -28,4 +25,4 @@
             (click)="$event.stopPropagation()">
         }
     </div>
-</button>
+</div>

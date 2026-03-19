@@ -3,9 +3,10 @@ import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { IGameBoardDetail, IGameFeatureDetails } from '../types/board-game.types';
+import { IGameBoardDetail } from '../types/board-game.types';
 import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
 import { ILogPlayGame } from '../../log-play/data-access/session-play/session-play.types';
+import { IBoardGame } from '../data-access/board-game/board-game.types';
 
 @Injectable()
 export class BoardGameService {
@@ -24,7 +25,7 @@ export class BoardGameService {
      * @param id
      * @returns
      */
-    public async getBoardGameDetails(id: string): Promise<ILogPlayGame[]> {
+    public async getBoardGameDetails(id: string): Promise<IBoardGame[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref, where('id', '==', id));
 
@@ -78,10 +79,6 @@ export class BoardGameService {
 
     public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
         return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
-    }
-
-    public getGameFeaturesFromAI(id: string): Observable<IGameFeatureDetails> {
-        return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

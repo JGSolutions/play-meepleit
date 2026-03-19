@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -16,13 +16,12 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
-import { FetchVariants } from '../../../shared/data-access/variants/variant.actions';
-import { FetchExpansionsForGame } from '../../../shared/data-access/expansion/expansion.actions';
-import { ExpansionState } from '../../../shared/data-access/expansion/expansion.state';
 
 import {
     MatSnackBar
 } from '@angular/material/snack-bar';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { IUser } from '../../../shared/data-access/user/user.types';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -48,9 +47,6 @@ export class LogGamePage implements OnDestroy {
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
 
-    readonly templateKeywords = signal(['Terraforming Mars']);
-
-    protected $expansions = this._store.selectSignal(ExpansionState.selectors.expansionsByGameId);
     protected searchedGameResults = this._store.selectSignal(SessionPlayState.selectors.searchedGameResults);
     protected $recentPlays = this._store.selectSignal(SessionPlayState.selectors.recentPlays);
     protected $selectedGame = this._store.selectSignal(SessionPlayState.selectedGame);
@@ -79,8 +75,7 @@ export class LogGamePage implements OnDestroy {
         const selectedGame = this.$selectedLogPlay();
 
         this._store.dispatch([
-            new FetchExpansionsForGame(selectedGame?.gameId ?? ''),
-            new FetchVariants(selectedGame?.gameId ?? '')
+            new FetchVariantsForGame(selectedGame?.gameId ?? '')
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
@@ -94,9 +89,8 @@ export class LogGamePage implements OnDestroy {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new StartDraftSessionPlay(gameId, this._$authUser()?.uid as string),
-            new FetchExpansionsForGame(gameId),
-            new FetchVariants(gameId)
+            new StartDraftSessionPlay(gameId, this._$authUser() as IUser),
+            new FetchVariantsForGame(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();

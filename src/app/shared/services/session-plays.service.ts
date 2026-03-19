@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, writeBatch } from '@angular/fire/firestore';
+import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -20,6 +20,7 @@ export class SessionPlaysService {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return setDoc(ref, payload, { merge: true });
     }
+
     async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
@@ -122,7 +123,7 @@ export class SessionPlaysService {
         });
     }
 
-    async getTotalSessionPlaysCount(uid: string): Promise<number> {
+    public async getTotalSessionPlaysCount(uid: string): Promise<number> {
         const collectionRef = collection(this.firestore, this._firestorePath);
         const q = query(collectionRef,
             where('uid', '==', uid),
@@ -134,48 +135,27 @@ export class SessionPlaysService {
         return count;
     }
 
-    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay | undefined> {
-        const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref,
-            where('gameId', '==', gameId),
-            where('uid', '==', uid),
-            where('isDraft', '==', false),
-            orderBy('score', 'desc'),
-            limit(1)
-        );
+    // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
+    //     const plays = await this.fetchSessionsPlays(uid);
+    //     if (plays.length === 0) return;
 
-        const snapshot = await getDocs(q);
+    //     const batch = writeBatch(this.firestore);
 
-        if (snapshot.empty) return undefined;
+    //     plays.forEach(play => {
+    //         if (!play.id) return;
 
-        const doc = snapshot.docs[0];
+    //         const players = [{
+    //             uid: uid,
+    //             name: name,
+    //             score: play.score ?? null,
+    //             outcome: play.outcome ?? IOutcome.LOSE,
+    //             variantComponent: ''
+    //         }];
 
-        return {
-            id: doc.id,
-            ...doc.data()
-        } as ILogPlay;
-    }
+    //         const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
+    //         batch.update(ref, { players });
+    //     });
 
-    /**
-     * Migration utility to backfill isDraft: false for legacy documents.
-     */
-    async migrateLegacyDraftStatus(): Promise<void> {
-        const ref = collection(this.firestore, this._firestorePath);
-        const snapshot = await getDocs(ref);
-        const batch = writeBatch(this.firestore);
-        let count = 0;
-
-        snapshot.docs.forEach((docSnap) => {
-            const data = docSnap.data();
-            if (data['isDraft'] === undefined) {
-                batch.update(docSnap.ref, { isDraft: false });
-                count++;
-            }
-        });
-
-        if (count > 0) {
-            await batch.commit();
-            console.log(`Migrated ${count} legacy documents.`);
-        }
-    }
+    //     await batch.commit();
+    // }
 }

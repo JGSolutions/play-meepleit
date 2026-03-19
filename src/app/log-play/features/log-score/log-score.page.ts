@@ -1,0 +1,235 @@
+import { Component, computed, effect, inject } from '@angular/core';
+import { Timestamp } from '@angular/fire/firestore';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { NotesPageConfig } from '../log-notes/notes.types';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { Title } from '@angular/platform-browser';
+import { Store } from '@ngxs/store';
+import { ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { Router, RouterModule } from '@angular/router';
+import { SessionPlayState } from '../../data-access/session-play/session-play.state';
+import { NotesReturnService } from '../log-notes/notes.service';
+import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
+import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
+import { FieldButton } from '../../../shared/ui/field-button/field-button';
+import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
+import { IScoringType } from '../../../shared/types/board-game.types';
+import { PlayerItem } from '../../../shared/ui/player-item/player-item';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
+import { SelectVariantService } from '../../../shared/services/select-variant.service';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
+
+@Component({
+    selector: 'app-log-score',
+    templateUrl: './log-score.page.html',
+    styleUrls: ['./log-score.page.scss'],
+    providers: [SelectVariantService],
+    imports: [
+        MatButtonModule,
+        MatToolbarModule,
+        MatIconModule,
+        MatChipsModule,
+        RouterModule,
+        DatePicker,
+        ExpansionSelection,
+        FieldButton,
+        PlayerItem,
+        ExpansionsChipList
+    ],
+})
+export class LogScorePage {
+    private _titleService = inject(Title);
+    private _store = inject(Store);
+    private _router = inject(Router);
+    private readonly _selectVariantService = inject(SelectVariantService);
+    private _notesReturnService = inject(NotesReturnService);
+
+    private _navigationState: NotesPageConfig | null = null;
+    private _returnUrl: string;
+    public scoringType = IScoringType;
+    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected $players = this._store.selectSignal(SessionPlayState.players);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+    private _$autUser = this._store.selectSignal(UserState.userState);
+    protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
+
+    protected $expansionOptions = computed(() => {
+        const getVariants = this.$getVariantsForGame();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!getVariants || !sessionPlay) return [];
+
+        const variantsForGame = getVariants(
+            sessionPlay.gameId || '',
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        ) ?? [];
+
+        return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+    });
+
+    protected $factionOptions = computed(() => {
+        const getVariants = this.$getVariantsForGame();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!getVariants || !sessionPlay) return [];
+
+        const variantsForGame = getVariants(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? [];
+
+        return variantsForGame.map(v => ({ id: v.docId ?? v.name, name: v.name }));
+    });
+
+    protected $factionById = computed((): Record<string, IVariant> => {
+        const getVariantsById = this.$getVariantsById();
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!sessionPlay) return {};
+
+        return getVariantsById(
+            sessionPlay.gameId || '',
+            EVariantType.FACTION,
+            EVariantSource.BASE
+        ) ?? {};
+    });
+
+    constructor() {
+        let notesRedeemed = false;
+        const returnedNotes = this._notesReturnService.getNotes();
+
+        effect(() => {
+            const selectedLogPlay = this.$selectedLogPlay();
+
+            if (!selectedLogPlay?.id || !selectedLogPlay?.gameId) {
+                return;
+            }
+
+            if (returnedNotes && !notesRedeemed) {
+                this._store.dispatch(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
+                notesRedeemed = true;
+            }
+        });
+
+        this._titleService.setTitle('Log Play Session');
+        this._navigationState = injectNavigationState<NotesPageConfig>();
+        this._returnUrl = this._navigationState?.returnUrl || '/plays';
+    }
+
+    protected handleScoreChange(evt: IPlayerScore) {
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+    }
+
+    protected toggleOutcome(evt: IPlayerOutcome) {
+        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'outcome', evt.outcome));
+    }
+
+    protected handleLogPlay() {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
+            this._store.dispatch(new ResetLogPlayState());
+            this._router.navigate(['/', 'plays']);
+        })
+    }
+
+    protected addDateEvent(event: Date) {
+        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
+    }
+
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], {
+            state: { returnUrl: this._navigationState?.previousReturnUrl },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToNotes() {
+        this._router.navigate(['/', 'log-play', 'notes'], {
+            state: {
+                initialValue: this.$selectedLogPlay()?.notes,
+                returnUrl: '/log-play/summary',
+                previousReturnUrl: this._navigationState?.returnUrl,
+            }
+        });
+    }
+
+    protected toggleScoringType(event: MatChipListboxChange) {
+        if (event.value === this.scoringType.NO_POINTS) {
+            const id = this.$selectedLogPlay()?.id;
+            this._store.dispatch([
+                new SetSessionPlayByProperty(id || '', null, 'score'),
+                new SetSessionPlayByProperty(id || '', event.value, 'scoringType')
+            ]);
+
+            return;
+        }
+
+        this._store.dispatch(
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', event.value, 'scoringType')
+        );
+    }
+
+    protected navigateToVariants() {
+        const sessionPlay = this.$selectedLogPlay();
+
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                initialValue: {
+                    type: EVariantType.MODULE,
+                    source: EVariantSource.EXPANSION
+                },
+                returnUrl: `/log-play/summary`,
+                // previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToFaction() {
+        const sessionPlay = this.$selectedLogPlay();
+
+        this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                initialValue: {
+                    type: EVariantType.FACTION,
+                    source: EVariantSource.BASE
+                },
+                returnUrl: `/log-play/summary`,
+                // previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected selectExpansion() {
+        const sessionPlayId = this.$selectedLogPlay()?.id || '';
+        const gameId = this.$selectedLogPlay()?.gameId || '';
+
+        this._selectVariantService.openVariantSelector(
+            this.$expansionOptions,
+            () => this.navigateToVariants(),
+            (selectedId) => this._store.dispatch(new SetVariantComponents(sessionPlayId, selectedId)),
+            { type: EVariantType.MODULE, source: EVariantSource.EXPANSION },
+            gameId
+        );
+    }
+
+    protected handleFactionSelection(uid: string) {
+        const gameId = this.$selectedLogPlay()?.gameId || '';
+
+        this._selectVariantService.openVariantSelector(
+            this.$factionOptions,
+            () => this.navigateToFaction(),
+            (selectedId) => this._store.dispatch(new UpdateSelectedPlayer(uid, 'variantComponent', selectedId)),
+            { type: EVariantType.FACTION, source: EVariantSource.BASE },
+            gameId
+        );
+    }
+}

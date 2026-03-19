@@ -1,51 +1,44 @@
 import { inject, Injectable } from '@angular/core';
-import { from, map, Observable, switchMap } from 'rxjs';
-import { IGameFeatureDetails } from '../types/board-game.types';
-import { arrayRemove, arrayUnion, doc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
-import { environment } from '../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { from, map, Observable } from 'rxjs';
+import { addDoc, collection, doc, DocumentReference, Firestore, getDocs, setDoc } from '@angular/fire/firestore';
+import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
 @Injectable()
 export class VariantService {
     private firestore = inject(Firestore);
-    private _path = 'gameFeatures';
-    private _http = inject(HttpClient);
+    private _pathVariant = 'variants';
 
-    public getVariants(id: string): Observable<IGameFeatureDetails | null> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(getDoc(docRef)).pipe(
+    public getVariantsForGame(id: string): Observable<IVariant[] | null> {
+        const colRef = collection(this.firestore, this._pathVariant, id, 'list');
+        return from(getDocs(colRef)).pipe(
             map(snapshot =>
-                snapshot.exists()
-                    ? (snapshot.data() as IGameFeatureDetails)
-                    : null
+                snapshot.empty
+                    ? null
+                    : snapshot.docs.map(doc => ({
+                        ...(doc.data() as IVariant),
+                        docId: doc.id,
+                        baseGameId: id
+                    }))
             )
         );
     }
 
-    public saveVariants(id: string, details: IGameFeatureDetails): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(setDoc(docRef, details));
+    /** Adds a variant; Firestore auto-generates the document ID. Returns the new doc ref so callers get the id. */
+    public addVariant(gameId: string, name: string, type: EVariantType, source: EVariantSource): Observable<DocumentReference> {
+        const variant: Omit<IVariant, 'docId' | 'baseGameId'> = {
+            name,
+            type,
+            source
+        };
+        const colRef = collection(this.firestore, this._pathVariant, gameId, 'list');
+        return from(addDoc(colRef, variant));
     }
 
-    public addVariantForGame(id: string, feature: string, property: 'factions' | 'scenarios'): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(updateDoc(docRef, {
-            [property]: arrayUnion(feature)
-        }));
-    }
-
-    public editVariantForGame(id: string, oldFeature: string, newFeature: string, property: 'factions' | 'scenarios'): Observable<void> {
-        const docRef = doc(this.firestore, this._path, id);
-        return from(updateDoc(docRef, {
-            [property]: arrayRemove(oldFeature)
-        })).pipe(
-            switchMap(() => updateDoc(docRef, {
-                [property]: arrayUnion(newFeature)
-            }))
-        );
-    }
-
-    public getVariantsFromAIForGame(id: string): Observable<IGameFeatureDetails> {
-        return this._http.get<IGameFeatureDetails>(`${environment.cloudServerApi}/game-features?id=${ id }`);
+    public editVariant(gameId: string, variantId: string, name: string): Observable<void> {
+        const variant: Omit<IVariant, 'docId' | 'baseGameId' | 'type' | 'source'> = {
+            name
+        };
+        const docRef = doc(this.firestore, this._pathVariant, gameId, 'list', variantId);
+        return from(setDoc(docRef, variant, { merge: true }));
     }
 }

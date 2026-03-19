@@ -4,7 +4,7 @@
         <mat-icon>arrow_back</mat-icon>
     </button>
 
-    <span>Session Details</span>
+    <span>Session Play</span>
 </mat-toolbar>
 
 <div class="content content-layout"
@@ -22,24 +22,20 @@
         [isLoading]="!$sessionPlay()?.gameName">
     </app-expansion-selection>
 
-    <app-field-button [icon]="'extension'"
-    [label]="$expansionListNames()"
-    [mainLabel]="'No Expansions'"
-    [secondaryLabel]="'Select an expansion'"
-    (itemClickHandler)="selectExpansion()"></app-field-button>
+    <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
-    <app-field-button [icon]="'recent_actors'"
+    <!-- <app-field-button [icon]="'recent_actors'"
         [label]="$sessionPlay()?.faction || ''"
         [mainLabel]="'No Faction'"
         [secondaryLabel]="'Select here to add a faction'"
-        (itemClickHandler)="navigateToFactions()"></app-field-button>
+        (itemClickHandler)="navigateToFactions()"></app-field-button> -->
 
-    @if (!$sessionPlay() || $sessionPlay()?.scenario) {
+    <!-- @if (!$sessionPlay() || $sessionPlay()?.scenario) {
     <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
         [icon]="'web_stories'"
         [isLoading]="!$sessionPlay()?.scenario">
     </app-expansion-selection>
-    }
+    } -->
 
     <app-date-picker [date]="$sessionPlay()?.loggedDate"
         [isLoading]="!$sessionPlay()?.loggedDate"
@@ -55,15 +51,17 @@
     <section style="margin-top: 24px">
         <h2 class="section-title">Your Score</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">
-            <app-player-item [name]="$autUser()?.displayName || 'You'"
+            @for (player of $players(); track player.uid) {
+            <app-player-item [name]="player.name"
+                [uid]="player.uid"
                 [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
-                [outcome]="$sessionPlay()?.outcome"
+                [outcome]="player.outcome"
+                [faction]="$factionById()[player.variantComponent]?.name"
                 (scoreChange)="handleScoreChange($event)"
                 (outcomeChange)="toggleOutcome($event)"
-                [score]="$sessionPlay()?.score ?? null"></app-player-item>
-
-            <span style="font: var(--mat-sys-label-medium); color: var(--mat-sys-on-surface);">(select to switch between
-                win/lose)</span>
+                (roleChange)="handleFactionSelection($event)"
+                [score]="player.score"></app-player-item>
+            }
         </div>
     </section>
 </div>

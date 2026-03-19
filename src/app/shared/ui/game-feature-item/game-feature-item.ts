@@ -3,6 +3,7 @@ import { Component, input, output } from '@angular/core';
 import { MatRippleModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { IVariantItem } from './variant-item.types';
 
 @Component({
     selector: 'app-game-feature-item',
@@ -18,11 +19,15 @@ import { MatIconModule } from '@angular/material/icon';
 export class GameFeatureItem {
     public name = input<string>();
     public selected = input<boolean>();
+    public variantId = input<string>();
 
-    itemClickHandler = output<string>();
-    editHandler = output<string>();
+    public itemClickHandler = output<IVariantItem>();
+    public editHandler = output<IVariantItem>();
 
     protected itemClick() {
-        this.itemClickHandler.emit(this.name() as string);
+        this.itemClickHandler.emit({
+            name: this.name() as string,
+            variantId: this.variantId() as string
+        });
     }
 }

@@ -1,3 +1,5 @@
+import { IUser } from "../../../shared/data-access/user/user.types";
+
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
     constructor(public id: string) { }
@@ -20,7 +22,7 @@ export class StartDraftSessionPlay {
     static readonly type = '[SessionPlay] StartDraftSessionPlay';
     constructor(
         public gameId: string,
-        public uid: string
+        public authUser: IUser
     ) {}
 }
 export class FetchSessionPlayDraft {
@@ -28,17 +30,6 @@ export class FetchSessionPlayDraft {
     constructor(
         public uid: string
     ) {}
-}
-
-export class RemoveSelectedExpansion {
-    static readonly type = '[LogPlay] RemoveSelectedExpansion';
-    constructor(
-        public keyword: string
-    ) {}
-}
-export class SetSelectedScenario {
-    static readonly type = '[LogPlay] SetSelectedScenario';
-    constructor(public name: string) {}
 }
 
 export class FetchedRecentPlayedGames {
@@ -54,12 +45,22 @@ export class ResetSearchResults {
     static readonly type = '[LogPlay] ResetSearchResults';
 }
 
-export class FetchPersonalBestScoreForGame {
-    static readonly type = '[SessionPlay] FetchPersonalBestScoreForGame';
-    constructor(public uid: string, public gameId: string) {}
-}
-
 export class RemoveSessionPlay {
     static readonly type = '[SessionPlay] RemoveSessionPlay';
     constructor(public id: string) {}
+}
+
+export class SetVariantComponents {
+    static readonly type = '[SessionPlay] SetVariantComponents';
+    constructor(public id: string, public value: string | string[]) { }
+}
+
+export class RemoveVariantComponent {
+    static readonly type = '[SessionPlay] RemoveVariantComponent';
+    constructor(public sessionPlayId: string, public value: string) { }
+}
+
+export class UpdateSelectedPlayer {
+    static readonly type = '[SessionPlay] UpdateSelectedPlayer';
+    constructor(public uid: string, public property: string, public value: string | number) { }
 }

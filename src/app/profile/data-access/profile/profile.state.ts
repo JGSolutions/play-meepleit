@@ -6,8 +6,12 @@ import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { fetchDataForMonth, formatMonthYearLabel, getCurrentMonth, getDaysInCurrentMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
-import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy } from 'lodash';
+import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy, keyBy as _keyBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
+import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -63,17 +67,27 @@ export class ProfileState {
         return sessionPlays?.length || 0;
     }
 
-    @Selector([ProfileState.selectors.sessionPlays])
-    static groupedSessionPlays(sessionPlays: ILogPlay[] | undefined): IGroupedSessionsPlays[] | undefined {
+    @Selector([
+        ProfileState.selectors.sessionPlays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static groupedSessionPlays(
+        sessionPlays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): IGroupedSessionsPlays[] | undefined {
         if (!sessionPlays) {
             return;
         }
+
+        const uid = profile?.uid ?? userState?.uid;
 
         const groupedPlays = _map(_groupBy(sessionPlays, 'gameId'), group => ({
             id: group[0].gameId,
             game: group[0].gameName,
             gameImage: group[0].gameImage,
-            totalWins: _sumBy(group, e => e.outcome === IOutcome.WIN ? 1 : 0),
+            totalWins: _sumBy(group, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0),
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
@@ -90,23 +104,47 @@ export class ProfileState {
         return calculateHIndex(groupedPlays.map(group => group.played));
     }
 
-    @Selector([ProfileState.selectors.sessionPlays])
-    static winningRate(sessionPlays: ILogPlay[] | undefined): number {
+    @Selector([ProfileState.selectors.sessionPlays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static winningRate(
+        sessionPlays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): number {
         if (!sessionPlays || sessionPlays.length === 0) {
             return 0;
         }
 
-        return Math.round((_sumBy(sessionPlays, e => e.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
+        const uid = profile?.uid ?? userState?.uid;
+
+        return Math.round((_sumBy(sessionPlays, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
     }
 
-    @Selector([ProfileState.selectors.sessionPlays])
-    static expansionPlays(sessionPlays: ILogPlay[] | undefined): ILogPlay[] {
-        return sessionPlays?.filter(play => (play.expansionIds?.length ?? 0) > 0) || [];
-    }
-
-    @Selector([ProfileState.selectors.sessionPlays, ProfileState.expansionPlays])
-    static expansionPlaysStats(sessionPlays: ILogPlay[] | undefined, expansionPlays: ILogPlay[]): { percentage: number; count: number; total: number } {
+    @Selector([
+        ProfileState.selectors.sessionPlays,
+        VariantState.getVariantsForGame
+    ])
+    static expansionPlaysStats(
+        sessionPlays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
+    ): { percentage: number; count: number; total: number } {
         const total = sessionPlays?.length || 0;
+        const expansionPlays = sessionPlays?.filter(play => {
+            if (!play.variantComponents || play.variantComponents.length === 0) {
+                return false;
+            }
+
+            const expansionsForGame = getVariantsForGame(
+                play.gameId,
+                EVariantType.MODULE,
+                EVariantSource.EXPANSION
+            );
+            const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+
+            return play.variantComponents.some(v => expansions[v]);
+        }) || [];
         const count = expansionPlays.length;
         const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
 

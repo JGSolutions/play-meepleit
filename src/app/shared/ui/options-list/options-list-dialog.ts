@@ -1,47 +1,31 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { OptionsListContent } from './options-list-content';
-import { IOptionsListContent } from './options-list-content.types';
-
+import { IEmptyState, IOptionListData, getEmptyState } from './option-list.types';
+import { MatIconModule } from '@angular/material/icon';
+import { IVariantList } from './variant-list/variant-list.types';
+import { VariantList } from './variant-list/variant-list';
 @Component({
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
-    imports: [MatDialogModule, MatButtonModule, OptionsListContent],
-    styles: [
-        `
-            :host {
-                display: flex;
-                flex-direction: column;
-                height: 100%;
-            }
-            mat-dialog-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden !important;
-                display: flex;
-                flex-direction: column;
-            }
-            app-options-list-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-            }
-        `,
-    ],
+    imports: [MatDialogModule, MatButtonModule, MatIconModule, VariantList],
+    styleUrls: ['./options-list-dialog.scss'],
 })
 export class OptionsListDialog {
-    public readonly data = inject<{ list: IOptionsListContent[], title: string }>(MAT_DIALOG_DATA);
-    
-    private _dialogRef = inject(MatDialogRef<OptionsListDialog>);
+    public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
+    private readonly _dialogRef = inject(MatDialogRef<OptionsListDialog>);
+
+    protected $emptyMessage: Signal<IEmptyState> = computed(() => getEmptyState(this.data.variantType.type));
 
     protected onClose(): void {
         this._dialogRef.close();
     }
 
-    protected onItemSelected(item: IOptionsListContent): void {
+    protected onItemSelected(item: IVariantList): void {
         this._dialogRef.close(item);
+    }
+
+    protected onAdd(): void {
+        this._dialogRef.close({ action: 'ADD_VARIANT' });
     }
 }

@@ -9,3 +9,8 @@
 .value {
     font: var(--mat-sys-body-large);
 }
+
+.secondary-value {
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+}

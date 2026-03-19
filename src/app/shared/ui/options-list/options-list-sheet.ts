@@ -1,33 +1,23 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetModule, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatListModule } from '@angular/material/list';
-import { OptionsListContent } from './options-list-content';
-import { IOptionsListContent } from './options-list-content.types';
+import { IEmptyState, IOptionListData, getEmptyState } from './option-list.types';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { IVariantList } from './variant-list/variant-list.types';
+import { VariantList } from './variant-list/variant-list';
 
 @Component({
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
-    imports: [MatBottomSheetModule, MatListModule, OptionsListContent],
-    styles: [
-        `
-            :host {
-                display: flex;
-                flex-direction: column;
-                height: 100%;
-            }
-            app-options-list-content {
-                flex: 1 1 0;
-                min-height: 0;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-            }
-        `,
-    ],
+    styleUrls: ['./options-list-sheet.scss'],
+    imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, VariantList],
 })
-export class OptionsListSheet {
-    public readonly data = inject<{ list: IOptionsListContent[] }>(MAT_BOTTOM_SHEET_DATA);
-    
+export class OptionsListSheet  {
+    public readonly data = inject<IOptionListData>(MAT_BOTTOM_SHEET_DATA);
+
+    protected $emptyMessage: Signal<IEmptyState> = computed(() => getEmptyState(this.data.variantType.type));
+
     private _bottomSheetRef =
         inject<MatBottomSheetRef<OptionsListSheet>>(MatBottomSheetRef);
 
@@ -35,7 +25,11 @@ export class OptionsListSheet {
         this._bottomSheetRef.dismiss();
     }
 
-    protected onItemSelected(item: IOptionsListContent): void {
+    protected onItemSelected(item: IVariantList): void {
         this._bottomSheetRef.dismiss(item);
+    }
+
+    protected onAdd(): void {
+        this._bottomSheetRef.dismiss({ action: 'ADD_VARIANT' });
     }
 }
