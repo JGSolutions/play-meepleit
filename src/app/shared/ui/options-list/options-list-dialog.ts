@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { OptionsListContent } from './options-list-content';
-import { IOptionsListContent } from './options-list-content.types';
 import { IOptionListData } from './option-list.types';
 import { MatIconModule } from '@angular/material/icon';
+import { IVariantList } from './variant-list/variant-list.types';
+import { VariantList } from './variant-list/variant-list';
 @Component({
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
-    imports: [MatDialogModule, MatButtonModule, OptionsListContent, MatIconModule],
+    imports: [MatDialogModule, MatButtonModule, MatIconModule, VariantList],
     styleUrls: ['./options-list-dialog.scss'],
 })
 export class OptionsListDialog {
@@ -19,7 +19,7 @@ export class OptionsListDialog {
         this._dialogRef.close();
     }
 
-    protected onItemSelected(item: IOptionsListContent): void {
+    protected onItemSelected(item: IVariantList): void {
         this._dialogRef.close(item);
     }
 

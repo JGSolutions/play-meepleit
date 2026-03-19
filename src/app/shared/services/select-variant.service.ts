@@ -6,8 +6,7 @@ import { MobileService } from './mobile.service';
 import { OptionsListSheet } from '../ui/options-list/options-list-sheet';
 import { OptionsListDialog } from '../ui/options-list/options-list-dialog';
 import { EVariantSource, EVariantType } from '../data-access/variants/variant.types';
-import { IOptionsListContent } from '../ui/options-list/options-list-content.types';
-
+import { IVariantList } from '../ui/options-list/variant-list/variant-list.types';
 @Injectable()
 export class SelectVariantService {
     private readonly _store = inject(Store);
@@ -16,13 +15,13 @@ export class SelectVariantService {
     private readonly _mobileService = inject(MobileService);
 
     openVariantSelector(
-        options: Signal<IOptionsListContent[]>,
+        options: Signal<IVariantList[]>,
         onNavigateToVariants: () => void,
         actionToDispatch: (selectedId: string) => object | object[],
         variantType: { type: EVariantType; source: EVariantSource },
         gameId: string
     ) {
-        const handleSelected = (variant: IOptionsListContent | undefined) => {
+        const handleSelected = (variant: IVariantList | undefined) => {
             if (!variant) return;
 
             if (variant.action === 'ADD_VARIANT') {

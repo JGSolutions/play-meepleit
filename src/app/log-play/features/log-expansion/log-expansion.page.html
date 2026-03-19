@@ -38,7 +38,7 @@
     }
 
     @if($list().length > 0) {
-    <app-options-list-content [list]="$list()"
+    <app-variant-list [list]="$list()"
         (itemClick)="handleItem($event)" />
     } @else {
     <section class="empty-state">

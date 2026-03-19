@@ -1,10 +1,10 @@
 import { Signal } from "@angular/core";
-import { IOptionsListContent } from "./options-list-content.types";
 import { EVariantSource, EVariantType } from "../../data-access/variants/variant.types";
+import { IVariantList } from "./variant-list/variant-list.types";
 
 export interface IOptionListData {
     gameId: string;
-    list: Signal<IOptionsListContent[]>;
+    list: Signal<IVariantList[]>;
     title?: string;
     variantType: { type: EVariantType; source: EVariantSource };
 }

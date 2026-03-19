@@ -12,10 +12,10 @@ import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { OptionsListContent } from '../../../shared/ui/options-list/options-list-content';
 import { AddVariant } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
+import { VariantList } from '../../../shared/ui/options-list/variant-list/variant-list';
 
 @Component({
     selector: 'app-log-expansion',
@@ -24,7 +24,7 @@ import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/ad
     imports: [
     MatButtonModule,
     MatIconModule,
-    OptionsListContent,
+    VariantList,
     MatToolbarModule,
     MatChipsModule
 ]

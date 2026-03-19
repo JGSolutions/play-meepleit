@@ -26,7 +26,7 @@ import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
-import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
+import { IVariantList } from '../../../shared/ui/options-list/variant-list/variant-list.types';
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
     name: sessionPlayStateDefaults.sliceName,
@@ -89,7 +89,7 @@ export class SessionPlayState {
     static variantExpansionList(
         selectedLogPlay: Partial<ILogPlay> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
-    ): IOptionsListContent[] {
+    ): IVariantList[] {
         const gameId = selectedLogPlay?.gameId;
 
         if (!gameId) return [];

@@ -10,7 +10,7 @@
     </section>
 
     @if(data.list().length > 0) {
-    <app-options-list-content (itemClick)="onItemSelected($event)"
+    <app-variant-list (itemClick)="onItemSelected($event)"
         [list]="data.list()" />
     } @else {
     <section class="empty-state">
