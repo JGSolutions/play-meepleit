@@ -13,8 +13,8 @@
         } @else {
         <div class="col-12 no-results">
             <section class="empty-state">
-                <mat-icon class="empty-icon">extension_off</mat-icon>
-                <h2 class="section-title">No Expansion(s) Available</h2>
+                <mat-icon class="empty-icon">{{ emptyIcon() }}</mat-icon>
+                <h2 class="section-title">{{ emptyMessage() }}</h2>
             </section>
         </div>
         }

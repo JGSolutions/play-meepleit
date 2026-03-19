@@ -6,6 +6,8 @@ import { FetchPlays } from './list-plays.actions';
 import { listPlaysStateDefaults } from './list-plays.utils';
 import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { orderBy as _orderBy } from 'lodash';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ListPlaysStateModel>({
@@ -18,8 +20,16 @@ export class ListPlaysState {
 
     public static selectors = createPropertySelectors<ListPlaysStateModel>(ListPlaysState);
 
-    @Selector([ListPlaysState.selectors.plays])
-    static groupedSessionPlays(plays: ILogPlay[] | undefined) {
+    @Selector([
+        ListPlaysState.selectors.plays,
+        UserState.userState,
+        UserState.profile
+    ])
+    static groupedSessionPlays(
+        plays: ILogPlay[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined
+    ) {
         if (!plays) {
             return [];
         }
@@ -39,7 +49,8 @@ export class ListPlaysState {
             const group = acc[play.gameId];
             group.played++;
 
-            if (play.outcome === IOutcome.WIN) {
+            const uid = profile?.uid ?? userState?.uid;
+            if (play.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN) {
                 group.totalWins++;
             }
 

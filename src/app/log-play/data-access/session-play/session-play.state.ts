@@ -11,20 +11,20 @@ import {
     ResetSearchResults,
     SetSessionPlayByProperty,
     FetchPlay,
-    FetchPersonalBestScoreForGame,
     FetchSessionPlayDraft,
     RemoveSessionPlay,
     SetVariantComponents,
-    RemoveVariantComponent
+    RemoveVariantComponent,
+    UpdateSelectedPlayer
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
-import { append, patch } from '@ngxs/store/operators';
+import { append, patch, updateItem } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { IVariant } from '../../../shared/data-access/variants/variant.types';
+import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IOptionsListContent } from '../../../shared/ui/options-list/options-list-content.types';
 @SelectorOptions({ injectContainerState: false })
@@ -40,6 +40,15 @@ export class SessionPlayState {
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
+    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] | undefined {
+        if (!selectedLogPlay) {
+            return [];
+        }
+
+        return selectedLogPlay.players;
+    }
+
+    @Selector([SessionPlayState.selectors.selectedLogPlay])
     static selectedGame(selectedLogPlay: Partial<ILogPlay> | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
@@ -53,7 +62,6 @@ export class SessionPlayState {
         return selectedLogPlay?.isDraft || false;
     }
 
-    /** Resolves variantComponents (doc IDs) to full IVariant[] so you get type, source, name without looking up by name. */
     @Selector([
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.getVariantsForGame,
@@ -66,7 +74,9 @@ export class SessionPlayState {
         const ids = selectedLogPlay?.variantComponents ?? [];
         if (!gameId || !ids.length) return [];
         const variants = getVariantsForGame(gameId);
+
         if (!variants?.length) return [];
+
         return ids
             .map((id) => variants.find((v) => v.docId === id))
             .filter((v): v is IVariant => v != null);
@@ -76,15 +86,21 @@ export class SessionPlayState {
         SessionPlayState.selectors.selectedLogPlay,
         VariantState.getVariantsForGame,
     ])
-    static variantOptionsList(
+    static variantExpansionList(
         selectedLogPlay: Partial<ILogPlay> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IOptionsListContent[] {
         const gameId = selectedLogPlay?.gameId;
+
         if (!gameId) return [];
 
         const variants = getVariantsForGame(gameId);
-        return variants?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
+
+        const expansions = variants?.filter((variant) => {
+            return variant.type === EVariantType.MODULE && variant.source === EVariantSource.EXPANSION;
+        });
+
+        return expansions?.map((v) => ({ id: v.docId ?? v.name, name: v.name })) ?? [];
     }
 
     @Action(SearchGame)
@@ -108,11 +124,19 @@ export class SessionPlayState {
     @Action(StartDraftSessionPlay)
     async startDraftSessionPlay(
         { setState, getState }: StateContext<SessionPlayStateModel>,
-        { gameId, uid }: StartDraftSessionPlay,
+        { gameId, authUser }: StartDraftSessionPlay,
     ) {
         const playState = getState().selectedLogPlay;
 
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
+
+        const currentAuthPlayer = {
+            uid: authUser.uid,
+            name: authUser.displayName,
+            score: 0,
+            outcome: IOutcome.WIN,
+            variantComponent: '',
+        }
 
         const selectedLogPlay: Partial<ILogPlay> = {
             gameId,
@@ -122,12 +146,12 @@ export class SessionPlayState {
             mechanics: gameDetails[0].mechanics,
             yearPublished: gameDetails[0].yearPublished,
             variantComponents: [],
+            players: [currentAuthPlayer],
             designer: gameDetails[0].designer ?? '',
             publisher: gameDetails[0].publisher ?? '',
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
-            outcome: IOutcome.WIN,
-            uid,
+            uid: authUser.uid,
             isDraft: true,
         };
 
@@ -188,16 +212,16 @@ export class SessionPlayState {
         );
     }
 
-    @Action(FetchPersonalBestScoreForGame)
-    async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
-        const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
+    // @Action(FetchPersonalBestScoreForGame)
+    // async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
+    //     const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
 
-        return setState(
-            patch<SessionPlayStateModel>({
-                personalBestScore: data?.score || 0,
-            }),
-        );
-    }
+    //     return setState(
+    //         patch<SessionPlayStateModel>({
+    //             personalBestScore: 0,
+    //         }),
+    //     );
+    // }
 
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {
@@ -227,7 +251,7 @@ export class SessionPlayState {
         });
     }
 
-     /**
+    /**
      * deprecated
      *
      * @returns
@@ -285,6 +309,33 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     variantComponents: newVariantComponents,
+                }),
+            }),
+        );
+    }
+
+    @Action(UpdateSelectedPlayer)
+    async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
+        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
+        const currentPlayers = ctx.getState().selectedLogPlay?.players ?? [];
+
+        const updatedPlayers = currentPlayers.map((player) =>
+            player.uid === uid ? { ...player, [property]: value } : player
+        );
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: updatedPlayers,
+            });
+        }
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    players: updateItem<IPlayer>(
+                        (player) => player?.uid === uid,
+                        patch({ [property]: value }),
+                    ),
                 }),
             }),
         );

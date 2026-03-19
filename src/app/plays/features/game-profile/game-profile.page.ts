@@ -128,7 +128,6 @@ export class GameProfilePage implements OnDestroy {
             },
             yAxis: {
                 type: 'value',
-                // name: 'Score',
                 splitLine: {
                     show: true,
                     lineStyle: {
@@ -245,7 +244,6 @@ export class GameProfilePage implements OnDestroy {
             },
             yAxis: {
                 type: 'value',
-                // name: 'Score',
                 splitLine: {
                     show: true,
                     lineStyle: {

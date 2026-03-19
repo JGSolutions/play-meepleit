@@ -21,6 +21,7 @@ import {
     MatSnackBar
 } from '@angular/material/snack-bar';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { IUser } from '../../../shared/data-access/user/user.types';
 @Component({
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
@@ -88,7 +89,7 @@ export class LogGamePage implements OnDestroy {
         this._openDialog('200ms', '200ms');
 
         this._store.dispatch([
-            new StartDraftSessionPlay(gameId, this._$authUser()?.uid as string),
+            new StartDraftSessionPlay(gameId, this._$authUser() as IUser),
             new FetchVariantsForGame(gameId)
         ]).subscribe(() => {
             if (this.dialogRef) {

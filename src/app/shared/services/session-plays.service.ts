@@ -135,25 +135,27 @@ export class SessionPlaysService {
         return count;
     }
 
-    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay | undefined> {
-        const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref,
-            where('gameId', '==', gameId),
-            where('uid', '==', uid),
-            where('isDraft', '==', false),
-            orderBy('score', 'desc'),
-            limit(1)
-        );
+    // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
+    //     const plays = await this.fetchSessionsPlays(uid);
+    //     if (plays.length === 0) return;
 
-        const snapshot = await getDocs(q);
+    //     const batch = writeBatch(this.firestore);
 
-        if (snapshot.empty) return undefined;
+    //     plays.forEach(play => {
+    //         if (!play.id) return;
 
-        const doc = snapshot.docs[0];
+    //         const players = [{
+    //             uid: uid,
+    //             name: name,
+    //             score: play.score ?? null,
+    //             outcome: play.outcome ?? IOutcome.LOSE,
+    //             variantComponent: ''
+    //         }];
 
-        return {
-            id: doc.id,
-            ...doc.data()
-        } as ILogPlay;
-    }
+    //         const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
+    //         batch.update(ref, { players });
+    //     });
+
+    //     await batch.commit();
+    // }
 }

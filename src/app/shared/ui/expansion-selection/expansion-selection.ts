@@ -14,7 +14,8 @@ import { MatButtonModule } from '@angular/material/button';
     ]
 })
 export class ExpansionSelection {
-    public label = input<string>();
+    public label = input<string | number | null>();
+    public secondaryLabel = input<string>();
     public icon = input<string>();
     public clickable = input<boolean>(false);
     public isLoading = input<boolean>(false);

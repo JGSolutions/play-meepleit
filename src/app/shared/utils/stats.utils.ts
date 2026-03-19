@@ -1,11 +1,14 @@
 import { ILogPlay, IOutcome } from "../types/plays.types";
 
-export const calculateWinRate = (sessions: ILogPlay[]): number => {
+export const calculateWinRate = (sessions: ILogPlay[], uid?: string): number => {
     if (sessions.length === 0) {
         return 0;
     }
 
-    const wins = sessions.filter(game => game.outcome === IOutcome.WIN).length;
+    const wins = sessions.filter(session => {
+        const player = uid ? session.players?.find(p => p.uid === uid) : null;
+        return player?.outcome === IOutcome.WIN;
+    }).length;
 
     return Math.round((wins / sessions.length) * 100);
 }

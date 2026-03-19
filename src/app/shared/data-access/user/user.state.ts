@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Auth, GoogleAuthProvider, User, signInWithPopup, user } from '@angular/fire/auth';
 import { tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { IUser, UserStateModel } from './user.types';
+import { IProfile, IUser, UserStateModel } from './user.types';
 import { LoginWithGoogle, SignOut, UpdateAccount, GetUserAuth, InitializeAuth, FetchUserProfile } from './user.actions';
 import { UserService } from '../../services/user.service';
 
@@ -22,12 +22,12 @@ export class UserState {
     private _userService = inject(UserService);
 
     @Selector()
-    static userState(state: UserStateModel) {
+    static userState(state: UserStateModel): IUser | null | undefined {
         return state.user;
     }
 
     @Selector()
-    static profile(state: UserStateModel) {
+    static profile(state: UserStateModel): IProfile | undefined {
         return state.profile;
     }
 

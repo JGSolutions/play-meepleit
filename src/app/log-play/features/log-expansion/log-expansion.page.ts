@@ -43,7 +43,7 @@ export class LogExpansionPage implements OnDestroy {
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
     protected dialogRefAddVariant!: MatDialogRef<AddVariantDialog, string>;
 
-    protected $list = this._store.selectSignal(SessionPlayState.variantOptionsList);
+    protected $list = this._store.selectSignal(SessionPlayState.variantExpansionList);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
 
     constructor() {
