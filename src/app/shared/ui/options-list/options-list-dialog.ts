@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { IOptionListData } from './option-list.types';
+import { IEmptyState, IOptionListData, getEmptyState } from './option-list.types';
 import { MatIconModule } from '@angular/material/icon';
 import { IVariantList } from './variant-list/variant-list.types';
 import { VariantList } from './variant-list/variant-list';
@@ -14,6 +14,8 @@ import { VariantList } from './variant-list/variant-list';
 export class OptionsListDialog {
     public readonly data = inject<IOptionListData>(MAT_DIALOG_DATA);
     private readonly _dialogRef = inject(MatDialogRef<OptionsListDialog>);
+
+    protected $emptyMessage: Signal<IEmptyState> = computed(() => getEmptyState(this.data.variantType.type));
 
     protected onClose(): void {
         this._dialogRef.close();

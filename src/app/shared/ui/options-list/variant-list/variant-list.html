@@ -2,6 +2,7 @@
     style="margin: 0;">Results</h2>
 <div class="list-scroll">
     <mat-selection-list [multiple]="false"
+        hideSingleSelectionIndicator
         (selectionChange)="onSelectionChange($event)">
         @for (item of list(); track item.id || $index) {
         <mat-list-option [value]="item.id">
