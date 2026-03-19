@@ -316,7 +316,6 @@ export class GameProfileState {
                 score: player?.score ?? null,
                 outcome: player?.outcome ?? IOutcome.LOSE,
                 loggedDate,
-                playerCount: play.players?.length ?? 0,
                 scoringType: play.scoringType,
                 faction: player?.variantComponent ? factions[player.variantComponent]?.name : undefined,
                 expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []

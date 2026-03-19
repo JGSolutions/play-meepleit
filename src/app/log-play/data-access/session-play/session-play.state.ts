@@ -171,15 +171,7 @@ export class SessionPlayState {
     }
 
     @Action(LogPlay)
-    logPlay({ getState, setState }: StateContext<SessionPlayStateModel>) {
-        setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    playerCount: 1,
-                }),
-            }),
-        );
-
+    logPlay({ getState }: StateContext<SessionPlayStateModel>) {
         return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ILogPlay);
     }
 

@@ -18,7 +18,6 @@ export interface ILogPlay {
     variantComponents?: string[];
     uid: string | undefined;
     id?: string;
-    playerCount: number;
     scoringType: IScoringType;
     loggedDate: Timestamp | undefined;
     isDraft: boolean;

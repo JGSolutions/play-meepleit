@@ -9,7 +9,6 @@ export interface IGameProfileItem {
     score: number | null;
     outcome: IOutcome;
     loggedDate: Timestamp;
-    playerCount: number;
     scoringType: IScoringType;
     expansions?: string[];
     faction?: string;
