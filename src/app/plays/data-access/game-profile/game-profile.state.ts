@@ -287,7 +287,6 @@ export class GameProfileState {
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): IGameProfileItem[] {
-        console.log("ll", profile);
         if (!plays) return [];
 
         const uid = profile?.uid ?? userState?.uid;
