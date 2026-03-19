@@ -31,43 +31,17 @@
 
     <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
-    <!-- @if($expansionListNames()) {
-    <app-expansion-selection [label]="$expansionListNames() || ''"
-        [icon]="'extension'">
-    </app-expansion-selection>
-    } -->
-
-    <!-- @if($selectedLogPlay()?.faction) {
-    <app-expansion-selection [label]="$selectedLogPlay()?.faction || ''"
-        [icon]="'recent_actors'">
-    </app-expansion-selection>
-    } -->
-
-    <!-- @if($combinedFactions().length === 0) {
-    <a matButton="outlined"
-        style="max-width: 320px;"
-        [routerLink]="['/log-play/faction']">
-        <mat-icon>recent_actors</mat-icon>
-        <span>You may manually add your faction</span>
-    </a>
-    } -->
-
-    <!-- @if($selectedLogPlay()?.scenario) {
-    <app-expansion-selection [label]="$selectedLogPlay()?.scenario || ''"
-        [icon]="'web_stories'">
-    </app-expansion-selection>
-    } -->
-
     <app-field-button [icon]="'description'"
         [label]="$selectedLogPlay()?.notes || ''"
         [mainLabel]="'Add Events'"
         [secondaryLabel]="'Add events to receive AI feedback'"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <app-expansion-selection [label]="$personalBestScore()"
+    <!-- <app-expansion-selection [label]="$personalBestScore()"
         [secondaryLabel]="'Personal Best'"
         [icon]="'emoji_events'">
-    </app-expansion-selection>
+    </app-expansion-selection> -->
+
     <section style="margin-top: 24px">
         <h2 class="section-title-no-margin">Players</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">

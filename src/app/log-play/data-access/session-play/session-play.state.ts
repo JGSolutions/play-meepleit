@@ -11,7 +11,6 @@ import {
     ResetSearchResults,
     SetSessionPlayByProperty,
     FetchPlay,
-    FetchPersonalBestScoreForGame,
     FetchSessionPlayDraft,
     RemoveSessionPlay,
     SetVariantComponents,
@@ -213,16 +212,16 @@ export class SessionPlayState {
         );
     }
 
-    @Action(FetchPersonalBestScoreForGame)
-    async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
-        const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
+    // @Action(FetchPersonalBestScoreForGame)
+    // async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
+    //     const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
 
-        return setState(
-            patch<SessionPlayStateModel>({
-                personalBestScore: data?.score || 0,
-            }),
-        );
-    }
+    //     return setState(
+    //         patch<SessionPlayStateModel>({
+    //             personalBestScore: 0,
+    //         }),
+    //     );
+    // }
 
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {

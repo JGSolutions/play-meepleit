@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { FetchPersonalBestScoreForGame, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -113,16 +113,10 @@ export class LogScorePage {
                 return;
             }
 
-            const actions: (FetchPersonalBestScoreForGame | SetSessionPlayByProperty)[] = [
-                new FetchPersonalBestScoreForGame(this._$autUser()?.uid ?? '', selectedLogPlay.gameId ?? '')
-            ];
-
             if (returnedNotes && !notesRedeemed) {
-                actions.push(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
+                this._store.dispatch(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
                 notesRedeemed = true;
             }
-
-            this._store.dispatch(actions);
         });
 
         this._titleService.setTitle('Log Play Session');

@@ -56,8 +56,7 @@
                 <app-list-play-item [name]="play.game"
                     [id]="play.id"
                     [secondaryLabel]="play.played.toString() + ' plays'"
-                    [playedDate]="play.lastPlayedDate"
-                    (itemClickHandler)="onItemClickHandler($event)">
+                    [playedDate]="play.lastPlayedDate">
                 </app-list-play-item>
             </a>
         </li>

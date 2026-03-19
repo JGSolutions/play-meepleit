@@ -69,7 +69,7 @@ export class GameProfileState {
                 ? new Map(play.players?.map(p => [p.uid, p]))
                 : null;
 
-            const s = playersByUid?.get(uid!)?.score ?? play.score;
+            const s = playersByUid?.get(uid!)?.score ?? null;
 
             if (s == null || typeof s !== 'number') return acc;
             return acc === null ? s : Math.max(acc, s);
@@ -94,7 +94,7 @@ export class GameProfileState {
         let hasScore = false;
         for (const play of plays) {
             const player = uid ? play.players?.find(p => p.uid === uid) : null;
-            const s = player?.score ?? play.score;
+            const s = player?.score;
             if (s != null && typeof s === 'number') {
                 hasScore = true;
                 if (s < min) min = s;
@@ -119,7 +119,7 @@ export class GameProfileState {
         let losses = 0;
         for (const play of plays) {
             const player = uid ? play.players?.find(p => p.uid === uid) : null;
-            const outcome = player?.outcome ?? play.outcome;
+            const outcome = player?.outcome;
             if (outcome === IOutcome.WIN) wins++;
             else if (outcome === IOutcome.LOSE) losses++;
         }
@@ -405,7 +405,7 @@ export class GameProfileState {
             let scoreCount = 0;
             for (const p of subset) {
                 const player = uid ? p.players?.find(pl => pl.uid === uid) : null;
-                const score = player?.score ?? p.score;
+                const score = player?.score ?? null;
                 if (score != null && typeof score === 'number') {
                     sum += score;
                     scoreCount++;

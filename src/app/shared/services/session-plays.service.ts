@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
-import { ILogPlay, IOutcome } from '../types/plays.types';
-import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, writeBatch } from '@angular/fire/firestore';
+import { ILogPlay } from '../types/plays.types';
+import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -133,28 +133,6 @@ export class SessionPlaysService {
         const count = snapshot.data().count;
 
         return count;
-    }
-
-    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay | undefined> {
-        const ref = collection(this.firestore, this._firestorePath);
-        const q = query(ref,
-            where('gameId', '==', gameId),
-            where('uid', '==', uid),
-            where('isDraft', '==', false),
-            orderBy('score', 'desc'),
-            limit(1)
-        );
-
-        const snapshot = await getDocs(q);
-
-        if (snapshot.empty) return undefined;
-
-        const doc = snapshot.docs[0];
-
-        return {
-            id: doc.id,
-            ...doc.data()
-        } as ILogPlay;
     }
 
     // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
