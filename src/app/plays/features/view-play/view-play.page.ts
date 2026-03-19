@@ -171,7 +171,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
         this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
             state: {
-                // initialValue: sessionPlay?.variantComponents,
+                initialValue: {
+                    type: EVariantType.MODULE,
+                    source: EVariantSource.EXPANSION
+                },
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
                 // previousReturnUrl: this._navigationState?.returnUrl,
             },
@@ -186,7 +189,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             state: {
                 // initialValue: sessionPlay?.variantComponents,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
-                // previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });

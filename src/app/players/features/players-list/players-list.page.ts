@@ -7,8 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
-import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
+import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
 
 @Component({
     selector: 'app-players-list',
@@ -28,7 +28,7 @@ export class PlayersListPage {
     private _dialog = inject(MatDialog);
     private _destroyRef = inject(DestroyRef);
 
-    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
+    protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
 
     private _returnUrl: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

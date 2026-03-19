@@ -3,7 +3,7 @@
     <mat-form-field style="width: 100%;">
         <mat-label>{{ data.inputLabel }}</mat-label>
         <input matInput
-            [(ngModel)]="variantName"
+            [(ngModel)]="fieldValue"
             [placeholder]="data.inputPlaceholder">
     </mat-form-field>
 </mat-dialog-content>
@@ -12,6 +12,6 @@
     <button mat-button
         (click)="cancel()">{{ data.cancelButtonText }}</button>
     <button mat-button
-        [disabled]="!variantName || variantName === data.value || variantName.length < 3"
+        [disabled]="!fieldValue || fieldValue === data.value || fieldValue.length < 3"
         (click)="apply()">{{ data.applyButtonText }}</button>
 </mat-dialog-actions>

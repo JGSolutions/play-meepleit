@@ -14,8 +14,9 @@ import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog'
 import { MatChipsModule} from '@angular/material/chips';
 import { AddVariant } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
-import { AddVariantDialog } from '../../../shared/ui/options-list/add-variant/add-variant-dialog';
 import { VariantList } from '../../../shared/ui/options-list/variant-list/variant-list';
+import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
+import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
 
 @Component({
     selector: 'app-log-expansion',
@@ -41,7 +42,7 @@ export class LogExpansionPage implements OnDestroy {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<LoadingDialog, any>;
-    protected dialogRefAddVariant!: MatDialogRef<AddVariantDialog, string>;
+    protected dialogRefAddVariant!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
 
     protected $list = this._store.selectSignal(SessionPlayState.variantExpansionList);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
@@ -105,21 +106,23 @@ export class LogExpansionPage implements OnDestroy {
     }
 
     protected onAddExpansion(): void {
-        this.dialogRefAddVariant = this._dialog.open(AddVariantDialog, {
+        this.dialogRefAddVariant = this._dialog.open(FieldInputDialog, {
             width: '95vw',
             maxWidth: '500px',
             data: {
-                type: EVariantType.MODULE,
-                source: EVariantSource.EXPANSION,
-                title: 'Add Expansion'
-            }
+                title: 'Add Expansion',
+                inputLabel: 'Expansion Name',
+                inputPlaceholder: 'Enter name',
+                applyButtonText: 'Add',
+                cancelButtonText: 'Cancel'
+            },
         });
 
         this.dialogRefAddVariant.afterClosed().subscribe(result => {
             if (result) {
                 this._store.dispatch(new AddVariant(
                     this.$selectedLogPlay()?.gameId || '',
-                    result,
+                    result.value,
                     EVariantType.MODULE,
                     EVariantSource.EXPANSION
                 ));
