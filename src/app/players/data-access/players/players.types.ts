@@ -1,15 +1,14 @@
-/** Document in `users/{ownerUid}/players/{id}` */
-export interface IStoredPlayer {
-    id: string;
+/** Fields on each Firestore doc under `players/{ownerUid}/entries/{id}` */
+export interface IPlayerEntryFirestore {
     name: string;
 }
 
-export interface IPlayersListEntry {
+export interface IPlayer {
     uid: string;
-    displayName: string;
+    playerName: string;
     photoURL?: string;
 }
 
 export interface PlayersStateModel {
-    players: IPlayersListEntry[] | undefined;
+    players: IPlayer[] | undefined;
 }

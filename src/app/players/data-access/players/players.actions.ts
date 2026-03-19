@@ -1,9 +1,9 @@
-import { IPlayersListEntry } from './players.types';
+import { IPlayer } from './players.types';
 
 export class SetPlayers {
     static readonly type = '[Players] SetPlayers';
 
-    constructor(public players: IPlayersListEntry[]) {}
+    constructor(public players: IPlayer[]) {}
 }
 
 export class ResetPlayersState {
