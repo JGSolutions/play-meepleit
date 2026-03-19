@@ -24,19 +24,6 @@
 
     <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
-    <!-- <app-field-button [icon]="'recent_actors'"
-        [label]="$sessionPlay()?.faction || ''"
-        [mainLabel]="'No Faction'"
-        [secondaryLabel]="'Select here to add a faction'"
-        (itemClickHandler)="navigateToFactions()"></app-field-button> -->
-
-    <!-- @if (!$sessionPlay() || $sessionPlay()?.scenario) {
-    <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
-        [icon]="'web_stories'"
-        [isLoading]="!$sessionPlay()?.scenario">
-    </app-expansion-selection>
-    } -->
-
     <app-date-picker [date]="$sessionPlay()?.loggedDate"
         [isLoading]="!$sessionPlay()?.loggedDate"
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
