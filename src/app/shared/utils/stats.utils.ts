@@ -1,6 +1,6 @@
 import { ILogPlay, IOutcome } from "../types/plays.types";
 
-export const calculateWinRate = (sessions: ILogPlay[], uid?: string): number => {
+export const calculateWinRateForUser = (sessions: ILogPlay[], uid: string): number => {
     if (sessions.length === 0) {
         return 0;
     }

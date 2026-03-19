@@ -7,7 +7,7 @@ import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
-import { calculateWinRate } from '../../../shared/utils/stats.utils';
+import { calculateWinRateForUser } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
 import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
@@ -141,7 +141,7 @@ export class GameProfileState {
 
         const uid = profile?.uid ?? userState?.uid;
 
-        return calculateWinRate(plays, uid);
+        return calculateWinRateForUser(plays, uid as string);
     }
 
     @Selector([GameProfileState.selectors.plays])
@@ -410,7 +410,7 @@ export class GameProfileState {
                 }
             }
             return {
-                winRate: calculateWinRate(subset, uid),
+                winRate: calculateWinRateForUser(subset, uid as string),
                 avgScore: scoreCount ? Math.round(sum / scoreCount) : 0,
                 plays: subset.length
             };
