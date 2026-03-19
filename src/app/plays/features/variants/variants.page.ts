@@ -116,13 +116,6 @@ export class VariantsPage {
         });
     }
 
-    // protected onItemClickHandler(name: string) {
-    //     this.router.navigate([this._returnUrl], {
-    //         state: { returnUrl: this._navigationState?.previousReturnUrl },
-    //         replaceUrl: true
-    //     });
-    // }
-
     private _openManageFeatureDialog(
         mode: 'add' | 'edit',
         options?: IVariantItem

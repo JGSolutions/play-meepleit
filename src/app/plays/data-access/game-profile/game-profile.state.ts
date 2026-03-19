@@ -166,11 +166,11 @@ export class GameProfileState {
         scores: number[];
         dates: string[],
         sortedPlays: { outcome: IOutcome; score: number; loggedDate: Timestamp | undefined; }[] } | undefined {
-        if (!plays || !userState) {
+        if (!plays) {
             return undefined;
         }
 
-        const uid = profile?.uid ?? userState.uid;
+        const uid = profile?.uid ?? userState?.uid;
 
         const flattenedPlays = plays.map(play => {
             const player = play.players?.find(p => p.uid === uid);
@@ -221,11 +221,11 @@ export class GameProfileState {
         factions: string[],
         sortedPlays: { outcome: IOutcome; score: number; loggedDate: Timestamp | undefined; faction: string | undefined; gameId: string; }[]
     } {
-        if (!plays || !userState || plays.length === 0) {
+        if (!plays || plays.length === 0) {
             return { scores: [], dates: [], factions: [], sortedPlays: [] };
         }
 
-        const uid = profile?.uid ?? userState.uid;
+        const uid = profile?.uid ?? userState?.uid;
 
         const factionsForGame = getVariantsForGame(
             plays[0].gameId,
@@ -287,10 +287,10 @@ export class GameProfileState {
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): IGameProfileItem[] {
-        if (!plays || !userState) return [];
+        console.log("ll", profile);
+        if (!plays) return [];
 
-        const uid = profile?.uid ?? userState.uid;
-
+        const uid = profile?.uid ?? userState?.uid;
         const expansionsForGame = getVariantsForGame(
             plays[0].gameId,
             EVariantType.MODULE,
