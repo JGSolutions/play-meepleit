@@ -49,10 +49,10 @@ export class PlayersService {
 
     async getPlayersForUid(ownerUid: string): Promise<IPlayer[]> {
         const snapshot = await getDocs(this.playersCollection(ownerUid));
-        return snapshot.docs.map((d) => this.snapshotToStoredPlayer(d));
+        return snapshot.docs.map((d) => this._snapshotToStoredPlayer(d));
     }
 
-    private snapshotToStoredPlayer(d: QueryDocumentSnapshot<IPlayerEntryFirestore, DocumentData>): IPlayer {
+    private _snapshotToStoredPlayer(d: QueryDocumentSnapshot<IPlayerEntryFirestore, DocumentData>): IPlayer {
         const data = d.data();
         return {
             uid: d.id,
