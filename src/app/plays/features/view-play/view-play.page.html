@@ -49,6 +49,10 @@
                 (roleChange)="handleFactionSelection($event)"
                 [score]="player.score"></app-player-item>
             }
+
+            <button mat-icon-button (click)="navigateToPlayers()">
+                <mat-icon>add</mat-icon>
+            </button>
         </div>
     </section>
 </div>

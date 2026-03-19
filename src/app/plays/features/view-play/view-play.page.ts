@@ -5,7 +5,7 @@ import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
@@ -44,6 +44,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
         DatePicker,
         FieldButton,
         PlayerItem,
+        RouterModule
     ],
 })
 export class ViewPlayPage implements OnInit, OnDestroy {
@@ -169,6 +170,19 @@ export class ViewPlayPage implements OnInit, OnDestroy {
         const sessionPlay = this.$sessionPlay();
 
         this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
+            state: {
+                // initialValue: sessionPlay?.variantComponents,
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+                // previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected navigateToPlayers() {
+        const sessionPlay = this.$sessionPlay();
+
+        this._router.navigate(['/', 'players'], {
             state: {
                 // initialValue: sessionPlay?.variantComponents,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,

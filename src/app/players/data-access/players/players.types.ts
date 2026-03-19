@@ -1,4 +1,3 @@
-/** Fields on each Firestore doc under `players/{ownerUid}/entries/{id}` */
 export interface IPlayerEntryFirestore {
     name: string;
 }
