@@ -1,4 +1,4 @@
-import { Component, inject, DestroyRef } from '@angular/core';
+import { Component, inject, DestroyRef, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -9,6 +9,9 @@ import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
+import { AddPlayer } from '../../data-access/players/players.actions';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IUser } from '../../../shared/data-access/user/user.types';
 
 @Component({
     selector: 'app-players-list',
@@ -29,7 +32,7 @@ export class PlayersListPage {
     private _destroyRef = inject(DestroyRef);
 
     protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
-
+    private _authUser: Signal<IUser | null | undefined> = this._store.selectSignal(UserState.userState);
     private _returnUrl: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected initialValue: any;
@@ -46,6 +49,29 @@ export class PlayersListPage {
         this.router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
             replaceUrl: true
+        });
+    }
+
+    protected addPlayerHandler() {
+        this.dialogRef = this._dialog.open(FieldInputDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: 'Add New Player',
+                inputLabel: 'Player Name',
+                inputPlaceholder: 'Enter name',
+                applyButtonText: 'Add',
+                cancelButtonText: 'Cancel'
+            }
+        });
+
+        this.dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this._store.dispatch(new AddPlayer(
+                    this._authUser()?.uid || '', 
+                    result.value)
+                );
+            }
         });
     }
 }
