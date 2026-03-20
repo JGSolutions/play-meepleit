@@ -8,6 +8,14 @@
     <span class="toolbar-spacer"></span>
 
     <div>
+        @if ($selectedCount() === 1) {
+            <button mat-icon-button
+                color="warn"
+                (click)="editSelectedHandler()">
+                <mat-icon>mode_edit</mat-icon>
+            </button>
+        }
+
         @if ($selectedCount() > 0) {
             <button mat-icon-button
                 color="warn"

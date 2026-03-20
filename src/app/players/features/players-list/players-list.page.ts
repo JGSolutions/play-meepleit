@@ -11,7 +11,7 @@ import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
-import { AddPlayer, DeletePlayer, FetchPlayers } from '../../data-access/players/players.actions';
+import { AddPlayer, DeletePlayer, FetchPlayers, UpdatePlayer } from '../../data-access/players/players.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
 import { PlayersState } from '../../data-access/players/players.state';
@@ -62,6 +62,39 @@ export class PlayersListPage {
 
     protected onPlayersSelectionChange(list: MatSelectionList): void {
         this.$selectedCount.set(list.selectedOptions.selected.length);
+    }
+
+    protected editSelectedHandler(): void {
+        const list = this._playerList();
+        const ownerUid = this._authUser()?.uid;
+        if (!list || !ownerUid) return;
+
+        const selected = list.selectedOptions.selected;
+        if (selected.length !== 1) return;
+
+        const playerId = selected[0].value as string;
+        const player = this.$players()?.find((p) => p.uid === playerId);
+        if (!player) return;
+
+        this.dialogRef = this._dialog.open(FieldInputDialog, {
+            width: '375px',
+            disableClose: true,
+            data: {
+                title: 'Edit Player',
+                value: player.playerName,
+                uniqueId: player.uid,
+                inputLabel: 'Player Name',
+                inputPlaceholder: 'Enter name',
+                applyButtonText: 'Save',
+                cancelButtonText: 'Cancel',
+            },
+        });
+
+        this.dialogRef.afterClosed().subscribe((result) => {
+            if (result) {
+                this._store.dispatch(new UpdatePlayer(ownerUid, playerId, result.value));
+            }
+        });
     }
 
     protected deleteSelectedHandler(): void {
