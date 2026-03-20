@@ -6,7 +6,6 @@ import {
     DeletePlayer,
     FetchPlayers,
     ResetPlayersState,
-    SetPlayers,
     UpdatePlayer,
 } from './players.actions';
 import { playersStateDefaults } from './players.utils';
@@ -54,11 +53,6 @@ export class PlayersState {
         const remove = new Set(playerIds);
         const current = ctx.getState().players ?? [];
         return ctx.patchState({ players: current.filter((p) => !remove.has(p.uid)) });
-    }
-
-    @Action(SetPlayers)
-    setPlayers(ctx: StateContext<PlayersStateModel>, { players }: SetPlayers) {
-        return ctx.patchState({ players });
     }
 
     @Action(ResetPlayersState)

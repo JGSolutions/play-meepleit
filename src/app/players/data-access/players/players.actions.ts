@@ -1,5 +1,3 @@
-import { IPlayer } from './players.types';
-
 export class FetchPlayers {
     static readonly type = '[Players] FetchPlayers';
 
@@ -22,12 +20,6 @@ export class DeletePlayer {
     static readonly type = '[Players] DeletePlayer';
 
     constructor(public ownerUid: string, public playerIds: string[]) {}
-}
-
-export class SetPlayers {
-    static readonly type = '[Players] SetPlayers';
-
-    constructor(public players: IPlayer[]) {}
 }
 
 export class ResetPlayersState {

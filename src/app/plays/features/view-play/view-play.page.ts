@@ -187,7 +187,9 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
         this._router.navigate(['/', 'players'], {
             state: {
-                // initialValue: sessionPlay?.variantComponents,
+                initialValue: {
+                    gameId: sessionPlay?.gameId,
+                },
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
             },
             replaceUrl: true
