@@ -4,6 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -12,6 +14,7 @@ import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/f
 import { AddPlayer, FetchPlayers } from '../../data-access/players/players.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
+import { PlayersState } from '../../data-access/players/players.state';
 
 @Component({
     selector: 'app-players-list',
@@ -21,6 +24,8 @@ import { IUser } from '../../../shared/data-access/user/user.types';
         MatButtonModule,
         MatToolbarModule,
         MatIconModule,
+        MatListModule,
+        MatProgressBarModule,
         RouterModule,
     ]
 })
@@ -33,6 +38,7 @@ export class PlayersListPage {
 
     protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
     private _authUser: Signal<IUser | null | undefined> = this._store.selectSignal(UserState.userState);
+    protected $players = this._store.selectSignal(PlayersState.selectors.players);
     private _returnUrl: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected initialValue: any;

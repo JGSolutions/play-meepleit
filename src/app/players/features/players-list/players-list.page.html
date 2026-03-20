@@ -7,8 +7,24 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-<button mat-button (click)="addPlayerHandler()">
-    <mat-icon>add</mat-icon>
-    Add
-</button>
+    <button mat-button
+        (click)="addPlayerHandler()">
+        <mat-icon>add</mat-icon>
+        Add
+    </button>
+
+    @if ($players() === undefined) {
+    <mat-progress-bar mode="indeterminate" />
+    } @else {
+    <mat-selection-list [multiple]="true">
+        @for (player of $players()!; track player.uid) {
+        <mat-list-option [value]="player.uid">
+            <div matListItemAvatar
+                class="avatar-fallback">{{ (player.playerName || '?').charAt(0) }}</div>
+            <span matListItemTitle
+                class="list-item-title">{{ player.playerName }}</span>
+        </mat-list-option>
+        }
+    </mat-selection-list>
+    }
 </div>
