@@ -1,4 +1,4 @@
-import { Component, inject, DestroyRef, Signal } from '@angular/core';
+import { Component, inject, DestroyRef, Signal, effect } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -9,7 +9,7 @@ import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
-import { AddPlayer } from '../../data-access/players/players.actions';
+import { AddPlayer, FetchPlayers } from '../../data-access/players/players.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
 
@@ -43,6 +43,13 @@ export class PlayersListPage {
 
         this._returnUrl = this._navigationState?.returnUrl || '';
         this.initialValue = this._navigationState?.initialValue;
+
+        effect(() => {
+            const uid = this._authUser()?.uid;
+            if (uid) {
+                this._store.dispatch(new FetchPlayers(uid));
+            }
+        });
     }
 
     protected onBackHandler() {
