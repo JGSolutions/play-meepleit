@@ -1,17 +1,17 @@
-import { Component, inject, DestroyRef, Signal, effect } from '@angular/core';
+import { Component, inject, DestroyRef, Signal, effect, signal, viewChild } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
+import { MatListModule, MatSelectionList } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
-import { AddPlayer, FetchPlayers } from '../../data-access/players/players.actions';
+import { AddPlayer, DeletePlayer, FetchPlayers } from '../../data-access/players/players.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
 import { PlayersState } from '../../data-access/players/players.state';
@@ -39,6 +39,8 @@ export class PlayersListPage {
     protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
     private _authUser: Signal<IUser | null | undefined> = this._store.selectSignal(UserState.userState);
     protected $players = this._store.selectSignal(PlayersState.selectors.players);
+    protected $selectedCount = signal(0);
+    private _playerList = viewChild<MatSelectionList>('playerList');
     private _returnUrl: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected initialValue: any;
@@ -56,6 +58,34 @@ export class PlayersListPage {
                 this._store.dispatch(new FetchPlayers(uid));
             }
         });
+    }
+
+    protected onPlayersSelectionChange(list: MatSelectionList): void {
+        this.$selectedCount.set(list.selectedOptions.selected.length);
+    }
+
+    protected deleteSelectedHandler(): void {
+        const list = this._playerList();
+        const ownerUid = this._authUser()?.uid;
+        if (!list || !ownerUid) return;
+
+        const playerIds = list.selectedOptions.selected.map((o) => o.value as string);
+        if (playerIds.length === 0) return;
+
+        const message =
+            playerIds.length === 1
+                ? 'Delete this player?'
+                : `Delete these ${playerIds.length} players?`;
+        if (!globalThis.confirm(message)) return;
+
+        this._store
+            .dispatch(new DeletePlayer(ownerUid, playerIds))
+            .subscribe({
+                next: () => {
+                    list.deselectAll();
+                    this.$selectedCount.set(0);
+                },
+            });
     }
 
     protected onBackHandler() {

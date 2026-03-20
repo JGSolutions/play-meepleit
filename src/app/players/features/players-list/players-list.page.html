@@ -6,18 +6,29 @@
     <span>Players</span>
 
     <span class="toolbar-spacer"></span>
-    <button mat-button
-        (click)="addPlayerHandler()">
-        <mat-icon>person_add</mat-icon>
-        Add
-    </button>
+
+    <div>
+        @if ($selectedCount() > 0) {
+            <button mat-icon-button
+                color="warn"
+                (click)="deleteSelectedHandler()">
+                <mat-icon>delete</mat-icon>
+            </button>
+        }
+        <button mat-icon-button
+            (click)="addPlayerHandler()">
+            <mat-icon>person_add</mat-icon>
+        </button>
+    </div>
 </mat-toolbar>
 
 <div class="content content-layout">
     @if ($players() === undefined) {
     <mat-progress-bar mode="indeterminate" />
     } @else {
-    <mat-selection-list [multiple]="true">
+    <mat-selection-list #playerList
+        [multiple]="true"
+        (selectionChange)="onPlayersSelectionChange(playerList)">
         @for (player of $players()!; track player.uid) {
         <mat-list-option [value]="player.uid">
             <div matListItemAvatar

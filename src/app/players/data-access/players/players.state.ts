@@ -47,10 +47,13 @@ export class PlayersState {
     }
 
     @Action(DeletePlayer)
-    async deletePlayer(ctx: StateContext<PlayersStateModel>, { ownerUid, playerId }: DeletePlayer) {
-        await this._playersService.deletePlayer(ownerUid, playerId);
+    async deletePlayer(ctx: StateContext<PlayersStateModel>, { ownerUid, playerIds }: DeletePlayer) {
+        if (playerIds.length === 0) return;
+
+        await this._playersService.deletePlayer(ownerUid, playerIds);
+        const remove = new Set(playerIds);
         const current = ctx.getState().players ?? [];
-        return ctx.patchState({ players: current.filter((p) => p.uid !== playerId) });
+        return ctx.patchState({ players: current.filter((p) => !remove.has(p.uid)) });
     }
 
     @Action(SetPlayers)

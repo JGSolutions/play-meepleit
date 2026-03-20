@@ -3,8 +3,8 @@ import {
     addDoc,
     collection,
     CollectionReference,
-    deleteDoc,
     doc,
+    writeBatch,
     DocumentData,
     DocumentReference,
     Firestore,
@@ -38,8 +38,19 @@ export class PlayersService {
         return { uid: ref.id, playerName: name };
     }
 
-    async deletePlayer(ownerUid: string, playerId: string): Promise<void> {
-        await deleteDoc(this.playerDoc(ownerUid, playerId));
+    /** Deletes one or more player entry documents in Firestore (batched, max 500 per commit). */
+    async deletePlayer(ownerUid: string, playerIds: string[]): Promise<void> {
+        if (playerIds.length === 0) return;
+
+        const batchSize = 500;
+        for (let i = 0; i < playerIds.length; i += batchSize) {
+            const chunk = playerIds.slice(i, i + batchSize);
+            const batch = writeBatch(this.firestore);
+            for (const playerId of chunk) {
+                batch.delete(this.playerDoc(ownerUid, playerId));
+            }
+            await batch.commit();
+        }
     }
 
     async updatePlayerName(ownerUid: string, playerId: string, name: string): Promise<IPlayer> {

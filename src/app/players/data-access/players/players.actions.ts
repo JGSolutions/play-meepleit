@@ -21,7 +21,7 @@ export class UpdatePlayer {
 export class DeletePlayer {
     static readonly type = '[Players] DeletePlayer';
 
-    constructor(public ownerUid: string, public playerId: string) {}
+    constructor(public ownerUid: string, public playerIds: string[]) {}
 }
 
 export class SetPlayers {
