@@ -11,6 +11,7 @@ import { Store } from '@ngxs/store';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
+import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
 import { AddPlayer, DeletePlayer, FetchPlayers, UpdatePlayer } from '../../data-access/players/players.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
@@ -109,15 +110,29 @@ export class PlayersListPage {
             playerIds.length === 1
                 ? 'Delete this player?'
                 : `Delete these ${playerIds.length} players?`;
-        if (!globalThis.confirm(message)) return;
 
-        this._store
-            .dispatch(new DeletePlayer(ownerUid, playerIds))
-            .subscribe({
-                next: () => {
-                    list.deselectAll();
-                    this.$selectedCount.set(0);
+        this._dialog
+            .open(AlertDialog, {
+                width: '375px',
+                disableClose: true,
+                data: {
+                    title: playerIds.length === 1 ? 'Delete player' : 'Delete players',
+                    message,
+                    confirmButtonText: 'Delete',
+                    cancelButtonText: 'Cancel',
+                    confirmColor: 'warn',
                 },
+            })
+            .afterClosed()
+            .subscribe((confirmed) => {
+                if (!confirmed) return;
+
+                this._store.dispatch(new DeletePlayer(ownerUid, playerIds)).subscribe({
+                    next: () => {
+                        list.deselectAll();
+                        this.$selectedCount.set(0);
+                    },
+                });
             });
     }
 
