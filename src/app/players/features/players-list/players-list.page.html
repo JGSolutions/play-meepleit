@@ -7,11 +7,15 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <button mat-button
-        (click)="addPlayerHandler()">
-        <mat-icon>add</mat-icon>
-        Add
-    </button>
+
+    <div class="section-header">
+        <button mat-button
+            (click)="addPlayerHandler()">
+            <mat-icon>add</mat-icon>
+            Add
+        </button>
+    </div>
+
 
     @if ($players() === undefined) {
     <mat-progress-bar mode="indeterminate" />
