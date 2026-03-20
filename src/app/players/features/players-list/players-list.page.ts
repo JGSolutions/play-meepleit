@@ -16,6 +16,7 @@ import { AddPlayer, DeletePlayer, FetchPlayers, UpdatePlayer } from '../../data-
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
 import { PlayersState } from '../../data-access/players/players.state';
+import { AddPlayersToSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 
 @Component({
     selector: 'app-players-list',
@@ -137,9 +138,20 @@ export class PlayersListPage {
     }
 
     protected onBackHandler() {
+        const list = this._playerList();
+        const selectedPlayerIds = list?.selectedOptions.selected.map((o) => o.value as string) ?? [];
+
+        const selectedPlayers = (this.$players() ?? [])
+            .filter((p) => selectedPlayerIds.includes(p.uid))
+            .map((p) => ({ uid: p.uid, name: p.playerName }));
+
+        if (selectedPlayers.length > 0) {
+            this._store.dispatch(new AddPlayersToSessionPlay(selectedPlayers));
+        }
+
         this.router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
-            replaceUrl: true
+            replaceUrl: true,
         });
     }
 

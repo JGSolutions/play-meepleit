@@ -62,7 +62,7 @@ export const routes: Routes = [
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
-            importProvidersFrom(NgxsModule.forFeature([PlayersState])),
+            importProvidersFrom(NgxsModule.forFeature([PlayersState, SessionPlayState])),
         ],
     },
     {

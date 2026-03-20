@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, untracked } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -47,7 +47,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
         RouterModule
     ],
 })
-export class ViewPlayPage implements OnInit, OnDestroy {
+export class ViewPlayPage implements OnInit {
     private readonly _titleService = inject(Title);
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
@@ -99,6 +99,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     constructor() {
         this._titleService.setTitle('Session Play');
+        this._store.dispatch(new ResetLogPlayState());
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
@@ -133,10 +134,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
                     ]);
                 }
             });
-    }
-
-    ngOnDestroy(): void {
-        this._store.dispatch(new ResetLogPlayState());
     }
 
     protected navigateToNotes() {
