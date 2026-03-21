@@ -56,6 +56,7 @@ export class PlayersListPage {
 
         effect(() => {
             const uid = this._authUser()?.uid;
+
             if (uid) {
                 this._store.dispatch(new FetchPlayers(uid));
             }
