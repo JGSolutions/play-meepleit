@@ -37,10 +37,20 @@ export class PlayerItem {
         effect(() => {
             this.scoreControl.setValue(this.score(), { emitEvent: false });
         });
+    }
 
-        this.scoreControl.valueChanges.subscribe((value) => {
-            this.scoreChange.emit({ uid: this.uid(), score: value as number });
-        });
+    protected onScoreBlur() {
+        let n = Number(this.scoreControl.value);
+        if (!Number.isFinite(n)) n = 0;
+        n = Math.max(0, Math.min(999, n));
+
+        if (n !== (this.score() ?? 0)) {
+            this.scoreChange.emit({ uid: this.uid(), score: n });
+        }
+
+        if (this.scoreControl.value !== n) {
+            this.scoreControl.setValue(n, { emitEvent: false });
+        }
     }
 
     protected handleOutcomeClick() {

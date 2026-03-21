@@ -20,14 +20,15 @@ import {
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
-import { append, patch, updateItem } from '@ngxs/store/operators';
+import { append, patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
-import { sessionPlayStateDefaults } from './session-play.utils';
+import { playersWithOutcomesFromScores, sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IVariantList } from '../../../shared/ui/options-list/variant-list/variant-list.types';
+
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
     name: sessionPlayStateDefaults.sliceName,
@@ -309,12 +310,17 @@ export class SessionPlayState {
 
     @Action(UpdateSelectedPlayer)
     async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
-        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
-        const currentPlayers = ctx.getState().selectedLogPlay?.players ?? [];
+        const selectedLogPlay = ctx.getState().selectedLogPlay;
+        const sessionPlayId = selectedLogPlay?.id;
+        const currentPlayers = selectedLogPlay?.players ?? [];
 
-        const updatedPlayers = currentPlayers.map((player) =>
+        let updatedPlayers = currentPlayers.map((player) =>
             player.uid === uid ? { ...player, [property]: value } : player
         );
+
+        if (property === 'score' && selectedLogPlay?.scoringType === IScoringType.POINTS) {
+            updatedPlayers = playersWithOutcomesFromScores(updatedPlayers);
+        }
 
         if (sessionPlayId) {
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
@@ -325,10 +331,7 @@ export class SessionPlayState {
         return ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
-                    players: updateItem<IPlayer>(
-                        (player) => player?.uid === uid,
-                        patch({ [property]: value }),
-                    ),
+                    players: updatedPlayers,
                 }),
             }),
         );
