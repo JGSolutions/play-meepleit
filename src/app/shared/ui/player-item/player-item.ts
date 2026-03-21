@@ -20,6 +20,7 @@ export class PlayerItem {
     public faction = input<string>();
     public outcome = input<IOutcome>();
     public removable = input(false);
+    public menuRole = input(true);
 
     public scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
@@ -35,6 +36,8 @@ export class PlayerItem {
     public $firstCharacter = computed(() => {
         return this.name().charAt(0).toUpperCase();
     });
+
+    protected $showRowMenu = computed(() => this.removable() || this.menuRole());
 
     constructor() {
         effect(() => {
@@ -63,6 +66,11 @@ export class PlayerItem {
 
     protected changeRoleHandler() {
         this.roleChange.emit(this.uid() ?? '');
+    }
+
+    protected onRoleFromMenu(overlay: OverlayTriggerDirective) {
+        overlay.close();
+        this.changeRoleHandler();
     }
 
     protected onDeleteFromMenu(overlay: OverlayTriggerDirective) {
