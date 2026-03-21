@@ -6,11 +6,28 @@
     min-height: 50px;
 }
 
+.player-leading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.player-trailing {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
 .player-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     flex: 1;
     background: transparent;
     padding: 10px 0;
@@ -54,11 +71,19 @@
 .score-input {
     display: flex;
     align-items: center;
+    justify-content: center;
+    height: 48px;
 }
 
 .remove-player {
     flex-shrink: 0;
     color: var(--mat-sys-on-surface-variant);
+
+    mat-icon {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+    }
 }
 
 .player-info {
@@ -88,11 +113,16 @@
     background: transparent;
     border-radius: 8px 8px 0 0;
     outline: none;
-    padding: 10px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 6px 6px;
     width: 4ch;
     max-width: 4ch;
+    height: 40px;
+    line-height: 1.2;
     text-align: center;
     font: var(--mat-sys-title-large);
+    align-self: center;
 
     /* Chrome, Safari, Edge, Opera */
     &::-webkit-outer-spin-button,

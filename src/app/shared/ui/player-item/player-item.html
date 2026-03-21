@@ -1,5 +1,5 @@
 <div class="player-container">
-    <div style="display: flex; flex-direction: row; align-items: center; gap: 6px">
+    <div class="player-leading">
         <button mat-icon-button
             class="outcome-indicator"
             (click)="handleOutcomeClick()">
@@ -10,29 +10,32 @@
             }
         </button>
 
-        <button class="player-info"
+        <button type="button"
+            class="player-info"
             (click)="changeRoleHandler()">
             <span class="name">{{ name() }}</span>
             <span class="faction">{{ faction() }}</span>
         </button>
     </div>
-    <div class="score-input">
-        @if(!hideInput()) {
-        <input type="number"
-            [formControl]="scoreControl"
-            oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
-            class="input"
-            (click)="$event.stopPropagation()"
-            (blur)="onScoreBlur()">
+    <div class="player-trailing">
+        @if (!hideInput()) {
+        <div class="score-input">
+            <input type="number"
+                [formControl]="scoreControl"
+                oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
+                class="input"
+                (click)="$event.stopPropagation()"
+                (blur)="onScoreBlur()">
+        </div>
+        }
+        @if (removable()) {
+        <button type="button"
+            mat-icon-button
+            class="remove-player"
+            aria-label="Remove player"
+            (click)="onRemoveClick($event)">
+            <mat-icon>person_remove</mat-icon>
+        </button>
         }
     </div>
-    @if (removable()) {
-    <button type="button"
-        mat-icon-button
-        class="remove-player"
-        aria-label="Remove player"
-        (click)="onRemoveClick($event)">
-        <mat-icon>person_remove</mat-icon>
-    </button>
-    }
 </div>
