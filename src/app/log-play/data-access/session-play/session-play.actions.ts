@@ -71,3 +71,9 @@ export class AddPlayersToSessionPlay {
 
     constructor(public selectedPlayers: readonly { uid: string; name: string }[]) {}
 }
+
+export class RemovePlayerFromSessionPlay {
+    static readonly type = '[SessionPlay] RemovePlayerFromSessionPlay';
+
+    constructor(public uid: string) {}
+}

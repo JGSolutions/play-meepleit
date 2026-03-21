@@ -17,6 +17,7 @@ import {
     RemoveVariantComponent,
     UpdateSelectedPlayer,
     AddPlayersToSessionPlay,
+    RemovePlayerFromSessionPlay,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -376,6 +377,35 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     players: append<IPlayer>(playersToAppend),
+                }),
+            }),
+        );
+    }
+
+    @Action(RemovePlayerFromSessionPlay)
+    async removePlayerFromSessionPlay(
+        ctx: StateContext<SessionPlayStateModel>,
+        { uid }: RemovePlayerFromSessionPlay,
+    ) {
+        const selectedLogPlay = ctx.getState().selectedLogPlay;
+        const sessionPlayId = selectedLogPlay?.id;
+        const currentPlayers = selectedLogPlay?.players ?? [];
+        const nextPlayers = currentPlayers.filter((p) => p.uid !== uid);
+
+        if (nextPlayers.length === currentPlayers.length) {
+            return;
+        }
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: nextPlayers,
+            });
+        }
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    players: nextPlayers,
                 }),
             }),
         );
