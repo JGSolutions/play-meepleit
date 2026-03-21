@@ -6,11 +6,28 @@
     min-height: 50px;
 }
 
+.player-leading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.player-trailing {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
 .player-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     flex: 1;
     background: transparent;
     padding: 10px 0;
@@ -54,17 +71,83 @@
 .score-input {
     display: flex;
     align-items: center;
+    justify-content: center;
+    height: 48px;
+}
+
+.row-menu-trigger {
+    flex-shrink: 0;
+    color: var(--mat-sys-on-surface-variant);
+
+    mat-icon {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* Matches app-user-menu :host + .menu-item (user-menu.component.scss) */
+.player-item-menu-panel {
+    background: var(--mat-sys-surface-container-lowest);
+    border: 1px solid var(--mat-sys-surface-container);
+    border-radius: 12px;
+    min-width: 220px;
+    width: 100%;
+    padding: 8px 0;
+    overflow: hidden;
+    animation: overlayFadeIn 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: top right;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+}
+
+.player-item-menu-panel .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--mat-sys-on-surface);
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+    text-align: left;
+
+    mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+    }
+
+    &:hover {
+        background-color: var(--mat-sys-surface-container-low);
+        border-radius: 8px;
+    }
+
+    &:active {
+        background-color: var(--mat-sys-surface-container-high);
+    }
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .player-info {
     display: flex;
     flex-direction: column;
     flex: 1;
-    cursor: pointer;
-    background: transparent;
-    border: none;
-    padding: 0;
-    outline: none;
+    min-width: 0;
     text-align: left;
 
     .name {
@@ -83,11 +166,16 @@
     background: transparent;
     border-radius: 8px 8px 0 0;
     outline: none;
-    padding: 10px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 6px 6px;
     width: 4ch;
     max-width: 4ch;
+    height: 40px;
+    line-height: 1.2;
     text-align: center;
     font: var(--mat-sys-title-large);
+    align-self: center;
 
     /* Chrome, Safari, Edge, Opera */
     &::-webkit-outer-spin-button,

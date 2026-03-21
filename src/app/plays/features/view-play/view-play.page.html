@@ -24,19 +24,6 @@
 
     <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
-    <!-- <app-field-button [icon]="'recent_actors'"
-        [label]="$sessionPlay()?.faction || ''"
-        [mainLabel]="'No Faction'"
-        [secondaryLabel]="'Select here to add a faction'"
-        (itemClickHandler)="navigateToFactions()"></app-field-button> -->
-
-    <!-- @if (!$sessionPlay() || $sessionPlay()?.scenario) {
-    <app-expansion-selection [label]="$sessionPlay()?.scenario || ''"
-        [icon]="'web_stories'"
-        [isLoading]="!$sessionPlay()?.scenario">
-    </app-expansion-selection>
-    } -->
-
     <app-date-picker [date]="$sessionPlay()?.loggedDate"
         [isLoading]="!$sessionPlay()?.loggedDate"
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
@@ -48,18 +35,36 @@
         [isLoading]="!$sessionPlay()?.gameId"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <section style="margin-top: 24px">
-        <h2 class="section-title">Your Score</h2>
-        <div style="display: flex; flex-direction: column; gap: 4px">
+    <section class="players-section">
+        <div class="players-section__header">
+            <h2 class="section-title players-section__title">Players</h2>
+            <div class="players-section__actions">
+                <button matButton="outlined"
+                    type="button"
+                    (click)="navigateToPlayers()">
+                    <mat-icon>add</mat-icon>
+                    Select Players
+                </button>
+                <button matButton="filled"
+                    type="button"
+                    (click)="addBotPlayer()">
+                    <mat-icon>add</mat-icon>
+                    Add Bot
+                </button>
+            </div>
+        </div>
+        <div class="players-section__list">
             @for (player of $players(); track player.uid) {
             <app-player-item [name]="player.name"
                 [uid]="player.uid"
                 [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
                 [outcome]="player.outcome"
                 [faction]="$factionById()[player.variantComponent]?.name"
+                [removable]="($players()?.length ?? 0) > 1"
                 (scoreChange)="handleScoreChange($event)"
                 (outcomeChange)="toggleOutcome($event)"
                 (roleChange)="handleFactionSelection($event)"
+                (remove)="removePlayer(player.uid)"
                 [score]="player.score"></app-player-item>
             }
         </div>

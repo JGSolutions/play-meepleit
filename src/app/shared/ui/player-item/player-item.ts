@@ -4,12 +4,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { IOutcome } from '../../types/plays.types';
 import { IPlayerOutcome, IPlayerScore } from './player-item.typings';
 import { MatIconButton } from '@angular/material/button';
+import { OverlayTriggerDirective } from '../overlay-trigger/overlay-trigger.directive';
 
 @Component({
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
-    imports: [ReactiveFormsModule, MatIconModule, MatIconButton]
+    imports: [ReactiveFormsModule, MatIconModule, MatIconButton, OverlayTriggerDirective]
 })
 export class PlayerItem {
     public name = input<string>('');
@@ -18,6 +19,8 @@ export class PlayerItem {
     public hideInput = input<boolean>(false);
     public faction = input<string>();
     public outcome = input<IOutcome>();
+    public removable = input(false);
+    public menuRole = input(true);
 
     public scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
@@ -28,19 +31,32 @@ export class PlayerItem {
     public scoreChange = output<IPlayerScore>();
     public outcomeChange = output<IPlayerOutcome>();
     public roleChange = output<string>();
+    public remove = output<void>();
 
     public $firstCharacter = computed(() => {
         return this.name().charAt(0).toUpperCase();
     });
 
+    protected $showRowMenu = computed(() => this.removable() || this.menuRole());
+
     constructor() {
         effect(() => {
             this.scoreControl.setValue(this.score(), { emitEvent: false });
         });
+    }
 
-        this.scoreControl.valueChanges.subscribe((value) => {
-            this.scoreChange.emit({ uid: this.uid(), score: value as number });
-        });
+    protected onScoreBlur() {
+        let n = Number(this.scoreControl.value);
+        if (!Number.isFinite(n)) n = 0;
+        n = Math.max(0, Math.min(999, n));
+
+        if (n !== (this.score() ?? 0)) {
+            this.scoreChange.emit({ uid: this.uid(), score: n });
+        }
+
+        if (this.scoreControl.value !== n) {
+            this.scoreControl.setValue(n, { emitEvent: false });
+        }
     }
 
     protected handleOutcomeClick() {
@@ -50,5 +66,15 @@ export class PlayerItem {
 
     protected changeRoleHandler() {
         this.roleChange.emit(this.uid() ?? '');
+    }
+
+    protected onRoleFromMenu(overlay: OverlayTriggerDirective) {
+        overlay.close();
+        this.changeRoleHandler();
+    }
+
+    protected onDeleteFromMenu(overlay: OverlayTriggerDirective) {
+        overlay.close();
+        this.remove.emit();
     }
 }

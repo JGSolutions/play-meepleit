@@ -1,14 +1,14 @@
-import { Component, computed, DestroyRef, effect, inject, OnDestroy, OnInit, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, untracked } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -44,9 +44,10 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
         DatePicker,
         FieldButton,
         PlayerItem,
+        RouterModule
     ],
 })
-export class ViewPlayPage implements OnInit, OnDestroy {
+export class ViewPlayPage implements OnInit {
     private readonly _titleService = inject(Title);
     private readonly _store = inject(Store);
     private readonly _router = inject(Router);
@@ -98,6 +99,7 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     constructor() {
         this._titleService.setTitle('Session Play');
+        this._store.dispatch(new ResetLogPlayState());
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
@@ -134,10 +136,6 @@ export class ViewPlayPage implements OnInit, OnDestroy {
             });
     }
 
-    ngOnDestroy(): void {
-        this._store.dispatch(new ResetLogPlayState());
-    }
-
     protected navigateToNotes() {
         const sessionPlay = this.$sessionPlay();
         this._router.navigate(['/', 'log-play', 'notes'], {
@@ -170,12 +168,38 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
         this._router.navigate(['/', 'variants', sessionPlay?.id, sessionPlay?.gameId], {
             state: {
-                // initialValue: sessionPlay?.variantComponents,
+                initialValue: {
+                    type: EVariantType.MODULE,
+                    source: EVariantSource.EXPANSION
+                },
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
                 // previousReturnUrl: this._navigationState?.returnUrl,
             },
             replaceUrl: true
         });
+    }
+
+    protected navigateToPlayers() {
+        const sessionPlay = this.$sessionPlay();
+
+        this._router.navigate(['/', 'players'], {
+            state: {
+                initialValue: {
+                    gameId: sessionPlay?.gameId,
+                },
+                returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected addBotPlayer() {
+        const players = this.$players() ?? [];
+        const botCount = players.filter((p) => p.uid.startsWith('bot:')).length;
+        
+        this._store.dispatch(
+            new AddPlayersToSessionPlay([{ name: `Bot ${botCount + 1}` }]),
+        );
     }
 
     protected onBackHandler() {
@@ -208,6 +232,10 @@ export class ViewPlayPage implements OnInit, OnDestroy {
 
     protected handleScoreChange(evt: IPlayerScore) {
         this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+    }
+
+    protected removePlayer(uid: string) {
+        this._store.dispatch(new RemovePlayerFromSessionPlay(uid));
     }
 
     protected toggleScoringType(event: MatChipListboxChange) {

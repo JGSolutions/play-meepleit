@@ -12,8 +12,8 @@ import { GameFeatureList } from '../../../shared/ui/game-feature-list/game-featu
 import { map } from 'rxjs';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { ManageGameFeaturesDialog } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog';
-import { IManageGameFeaturesDialogResult } from '../../../shared/ui/manage-game-features-dialog/manage-game-features-dialog.types';
+import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
+import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IVariant, EVariantType, EVariantSource } from '../../../shared/data-access/variants/variant.types';
 import { FetchBoardGame } from '../../../shared/data-access/board-game/board-game.actions';
@@ -40,7 +40,7 @@ export class VariantsPage {
     private _destroyRef = inject(DestroyRef);
 
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected dialogRef!: MatDialogRef<ManageGameFeaturesDialog, IManageGameFeaturesDialogResult>;
+    protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $boardGame = this._store.selectSignal(BoardGameState.selectors.boardGameById);
     protected variantType = EVariantType;
@@ -124,12 +124,12 @@ export class VariantsPage {
         const isEdit = mode === 'edit';
         const boardGame = this.$boardGame()[gameId];
 
-        this.dialogRef = this._dialog.open(ManageGameFeaturesDialog, {
+        this.dialogRef = this._dialog.open(FieldInputDialog, {
             width: '375px',
             disableClose: true,
             data: {
                 title: isEdit ? options?.name : boardGame?.gameName,
-                variantId: isEdit ? options?.variantId as string : '',
+                uniqueId: isEdit ? options?.variantId as string : '',
                 inputLabel: 'Variant Name',
                 value: isEdit ? options?.name : '',
                 inputPlaceholder: 'Enter name',
@@ -149,14 +149,14 @@ export class VariantsPage {
             if (isEdit) {
                 this._store.dispatch(new EditVariant(
                     gameId,
-                    result.variantId,
-                    result.variantName
+                    result.value,
+                    result.uniqueId
                 ));
             } else {
-                if (result.variantName) {
+                if (result.value) {
                     this._store.dispatch(new AddVariant(
                         gameId,
-                        result.variantName,
+                        result.value,
                         this.initialValue.type as EVariantType,
                         this.initialValue.source as EVariantSource
                     ));

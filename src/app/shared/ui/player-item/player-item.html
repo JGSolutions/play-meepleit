@@ -1,5 +1,5 @@
 <div class="player-container">
-    <div style="display: flex; flex-direction: row; align-items: center; gap: 6px">
+    <div class="player-leading">
         <button mat-icon-button
             class="outcome-indicator"
             (click)="handleOutcomeClick()">
@@ -10,19 +10,54 @@
             }
         </button>
 
-        <button class="player-info"
-            (click)="changeRoleHandler()">
+        <div class="player-info">
             <span class="name">{{ name() }}</span>
             <span class="faction">{{ faction() }}</span>
-        </button>
+        </div>
     </div>
-    <div class="score-input">
-        @if(!hideInput()) {
-        <input type="number"
-            [formControl]="scoreControl"
-            oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
-            class="input"
-            (click)="$event.stopPropagation()">
+    <div class="player-trailing">
+        @if (!hideInput()) {
+        <div class="score-input">
+            <input type="number"
+                [formControl]="scoreControl"
+                oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3);"
+                class="input"
+                (click)="$event.stopPropagation()"
+                (blur)="onScoreBlur()">
+        </div>
+        }
+        @if ($showRowMenu()) {
+        <button type="button"
+            mat-icon-button
+            class="row-menu-trigger"
+            [appOverlayTrigger]="playerMenuTemplate"
+            #rowMenuTrigger="appOverlayTrigger"
+            aria-label="Player options"
+            aria-haspopup="true">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+        <ng-template #playerMenuTemplate>
+            <div class="player-item-menu-panel">
+                <section class="player-item-menu-section">
+                    @if (menuRole()) {
+                    <button type="button"
+                        class="menu-item"
+                        (click)="onRoleFromMenu(rowMenuTrigger)">
+                        <mat-icon>groups</mat-icon>
+                        <span>Role / Faction</span>
+                    </button>
+                    }
+                    @if (removable()) {
+                    <button type="button"
+                        class="menu-item"
+                        (click)="onDeleteFromMenu(rowMenuTrigger)">
+                        <mat-icon>delete</mat-icon>
+                        <span>Remove Player</span>
+                    </button>
+                    }
+                </section>
+            </div>
+        </ng-template>
         }
     </div>
 </div>

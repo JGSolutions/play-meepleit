@@ -4,12 +4,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { IAddVariantDialogData } from './add-variant-dialog.types';
+import { IFieldInputDialogData } from './field-input-dialog.types';
 
 @Component({
-    selector: 'app-add-variant-dialog',
-    styleUrl: 'add-variant-dialog.scss',
-    templateUrl: 'add-variant-dialog.html',
+    selector: 'app-field-input-dialog',
+    styleUrl: 'field-input-dialog.scss',
+    templateUrl: 'field-input-dialog.html',
     imports: [
         MatDialogModule,
         MatFormFieldModule,
@@ -18,18 +18,20 @@ import { IAddVariantDialogData } from './add-variant-dialog.types';
         MatButtonModule
     ]
 })
-export class AddVariantDialog {
-    readonly dialogRef = inject(MatDialogRef<AddVariantDialog>);
-    readonly data = inject<IAddVariantDialogData>(MAT_DIALOG_DATA);
+export class FieldInputDialog {
+    readonly dialogRef = inject(MatDialogRef<FieldInputDialog>);
+    readonly data = inject<IFieldInputDialogData>(MAT_DIALOG_DATA);
 
-    protected variantName = '';
+    protected fieldValue = this.data.value || '';
 
     protected cancel(): void {
         this.dialogRef.close();
     }
 
     protected apply(): void {
-        if (!this.variantName) return;
-        this.dialogRef.close(this.variantName);
+        this.dialogRef.close({
+            value: this.fieldValue,
+            uniqueId: this.data.uniqueId
+        });
     }
 }

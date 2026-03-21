@@ -2,3 +2,33 @@
     height: 100%;
     display: block;
 }
+
+.players-section {
+    margin-top: 24px;
+}
+
+.players-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.players-section__title {
+    margin-bottom: 0;
+}
+
+.players-section__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.players-section__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}

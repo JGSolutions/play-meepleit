@@ -64,3 +64,16 @@ export class UpdateSelectedPlayer {
     static readonly type = '[SessionPlay] UpdateSelectedPlayer';
     constructor(public uid: string, public property: string, public value: string | number) { }
 }
+
+/** Selected roster players to append to the log (`name` is display name). Skips uids already on the log. Omit `uid` for automa/bot rows — the store assigns a synthetic id. */
+export class AddPlayersToSessionPlay {
+    static readonly type = '[SessionPlay] AddPlayersToSessionPlay';
+
+    constructor(public selectedPlayers: readonly { uid?: string; name: string }[]) {}
+}
+
+export class RemovePlayerFromSessionPlay {
+    static readonly type = '[SessionPlay] RemovePlayerFromSessionPlay';
+
+    constructor(public uid: string) {}
+}

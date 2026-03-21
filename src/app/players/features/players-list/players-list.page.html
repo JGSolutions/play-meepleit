@@ -1,0 +1,50 @@
+<mat-toolbar class="app-toolbar">
+    <button mat-icon-button
+        (click)="onBackHandler()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Players</span>
+
+    <span class="toolbar-spacer"></span>
+
+    <div>
+        @if ($selectedCount() === 1) {
+            <button mat-icon-button
+                color="warn"
+                (click)="editSelectedHandler()">
+                <mat-icon>mode_edit</mat-icon>
+            </button>
+        }
+
+        @if ($selectedCount() > 0) {
+            <button mat-icon-button
+                color="warn"
+                (click)="deleteSelectedHandler()">
+                <mat-icon>delete</mat-icon>
+            </button>
+        }
+        <button mat-icon-button
+            (click)="addPlayerHandler()">
+            <mat-icon>person_add</mat-icon>
+        </button>
+    </div>
+</mat-toolbar>
+
+<div class="content content-layout">
+    @if ($players() === undefined) {
+    <mat-progress-bar mode="indeterminate" />
+    } @else {
+    <mat-selection-list #playerList
+        [multiple]="true"
+        (selectionChange)="onPlayersSelectionChange(playerList)">
+        @for (player of $players()!; track player.uid) {
+        <mat-list-option [value]="player.uid">
+            <div matListItemAvatar
+                class="avatar-fallback">{{ (player.playerName || '?').charAt(0) }}</div>
+            <span matListItemTitle
+                class="list-item-title">{{ player.playerName }}</span>
+        </mat-list-option>
+        }
+    </mat-selection-list>
+    }
+</div>
