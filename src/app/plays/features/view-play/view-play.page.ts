@@ -8,7 +8,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
-import { FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
@@ -191,6 +191,15 @@ export class ViewPlayPage implements OnInit {
             },
             replaceUrl: true
         });
+    }
+
+    protected addBotPlayer() {
+        const players = this.$players() ?? [];
+        const botCount = players.filter((p) => p.uid.startsWith('bot:')).length;
+        
+        this._store.dispatch(
+            new AddPlayersToSessionPlay([{ name: `Bot ${botCount + 1}` }]),
+        );
     }
 
     protected onBackHandler() {

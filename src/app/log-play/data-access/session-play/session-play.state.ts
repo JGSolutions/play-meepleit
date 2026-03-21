@@ -349,7 +349,12 @@ export class SessionPlayState {
         const existingUids = new Set(currentPlayers.map((p) => p.uid));
         const playersToAppend: IPlayer[] = [];
 
-        for (const { uid, name } of selectedPlayers) {
+        for (const { uid: incomingUid, name } of selectedPlayers) {
+            const uid =
+                incomingUid != null && String(incomingUid).trim() !== ''
+                    ? incomingUid
+                    : `bot:${globalThis.crypto.randomUUID()}`;
+
             if (existingUids.has(uid)) continue;
 
             playersToAppend.push({
