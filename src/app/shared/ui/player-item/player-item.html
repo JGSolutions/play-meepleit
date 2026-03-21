@@ -31,11 +31,30 @@
         @if (removable()) {
         <button type="button"
             mat-icon-button
-            class="remove-player"
-            aria-label="Remove player"
-            (click)="onRemoveClick($event)">
-            <mat-icon>person_remove</mat-icon>
+            class="row-menu-trigger"
+            [appOverlayTrigger]="playerMenuTemplate"
+            #rowMenuTrigger="appOverlayTrigger"
+            aria-label="Player options"
+            aria-haspopup="true">
+            <mat-icon>more_vert</mat-icon>
         </button>
+        <ng-template #playerMenuTemplate>
+            <div class="player-item-menu-panel">
+                <button type="button"
+                    class="player-item-menu-delete"
+                    (click)="onDeleteFromMenu(rowMenuTrigger)">
+                    <mat-icon>delete</mat-icon>
+                    <span>Delete</span>
+                </button>
+
+                <button type="button"
+                    class="player-item-menu-delete"
+                    (click)="onDeleteFromMenu(rowMenuTrigger)">
+                    <mat-icon>delete</mat-icon>
+                    <span>Role / Faction</span>
+                </button>
+            </div>
+        </ng-template>
         }
     </div>
 </div>

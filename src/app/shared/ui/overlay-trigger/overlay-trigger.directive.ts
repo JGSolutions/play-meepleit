@@ -5,7 +5,8 @@ import { ConnectedPosition } from '@angular/cdk/overlay';
 
 @Directive({
     selector: '[appOverlayTrigger]',
-    standalone: true
+    standalone: true,
+    exportAs: 'appOverlayTrigger',
 })
 export class OverlayTriggerDirective implements OnDestroy {
     private overlay = inject(Overlay);
@@ -65,7 +66,8 @@ export class OverlayTriggerDirective implements OnDestroy {
         this.overlayRef.backdropClick().subscribe(() => this.close());
     }
 
-    close() {
+    /** Close the overlay (e.g. after choosing a menu action). */
+    public close(): void {
         if (this.overlayRef) {
             this.overlayRef.dispose();
             this.overlayRef = undefined;

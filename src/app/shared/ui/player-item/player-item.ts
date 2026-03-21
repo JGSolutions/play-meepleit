@@ -4,12 +4,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { IOutcome } from '../../types/plays.types';
 import { IPlayerOutcome, IPlayerScore } from './player-item.typings';
 import { MatIconButton } from '@angular/material/button';
+import { OverlayTriggerDirective } from '../overlay-trigger/overlay-trigger.directive';
 
 @Component({
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
-    imports: [ReactiveFormsModule, MatIconModule, MatIconButton]
+    imports: [ReactiveFormsModule, MatIconModule, MatIconButton, OverlayTriggerDirective]
 })
 export class PlayerItem {
     public name = input<string>('');
@@ -64,8 +65,8 @@ export class PlayerItem {
         this.roleChange.emit(this.uid() ?? '');
     }
 
-    protected onRemoveClick(event: Event) {
-        event.stopPropagation();
+    protected onDeleteFromMenu(overlay: OverlayTriggerDirective) {
+        overlay.close();
         this.remove.emit();
     }
 }
