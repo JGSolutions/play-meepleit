@@ -35,9 +35,25 @@
         [isLoading]="!$sessionPlay()?.gameId"
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
-    <section style="margin-top: 24px">
-        <h2 class="section-title">Players</h2>
-        <div style="display: flex; flex-direction: column; gap: 4px">
+    <section class="players-section">
+        <div class="players-section__header">
+            <h2 class="section-title players-section__title">Players</h2>
+            <div class="players-section__actions">
+                <button matButton="outlined"
+                    type="button"
+                    (click)="navigateToPlayers()">
+                    <mat-icon>add</mat-icon>
+                    Select Players
+                </button>
+                <button matButton="filled"
+                    type="button"
+                    (click)="addBotPlayer()">
+                    <mat-icon>add</mat-icon>
+                    Add Bot
+                </button>
+            </div>
+        </div>
+        <div class="players-section__list">
             @for (player of $players(); track player.uid) {
             <app-player-item [name]="player.name"
                 [uid]="player.uid"
@@ -51,16 +67,6 @@
                 (remove)="removePlayer(player.uid)"
                 [score]="player.score"></app-player-item>
             }
-
-            <button mat-button (click)="navigateToPlayers()">
-                <mat-icon>add</mat-icon>
-                Select Players
-            </button>
-
-            <button mat-button type="button" (click)="addBotPlayer()">
-                <mat-icon>add</mat-icon>
-                Add Bot
-            </button>
         </div>
     </section>
 </div>
