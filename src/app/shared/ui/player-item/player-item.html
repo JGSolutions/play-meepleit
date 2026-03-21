@@ -26,4 +26,13 @@
             (blur)="onScoreBlur()">
         }
     </div>
+    @if (removable()) {
+    <button type="button"
+        mat-icon-button
+        class="remove-player"
+        aria-label="Remove player"
+        (click)="onRemoveClick($event)">
+        <mat-icon>person_remove</mat-icon>
+    </button>
+    }
 </div>

@@ -18,6 +18,7 @@ export class PlayerItem {
     public hideInput = input<boolean>(false);
     public faction = input<string>();
     public outcome = input<IOutcome>();
+    public removable = input(false);
 
     public scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),
@@ -28,6 +29,7 @@ export class PlayerItem {
     public scoreChange = output<IPlayerScore>();
     public outcomeChange = output<IPlayerOutcome>();
     public roleChange = output<string>();
+    public remove = output<void>();
 
     public $firstCharacter = computed(() => {
         return this.name().charAt(0).toUpperCase();
@@ -60,5 +62,10 @@ export class PlayerItem {
 
     protected changeRoleHandler() {
         this.roleChange.emit(this.uid() ?? '');
+    }
+
+    protected onRemoveClick(event: Event) {
+        event.stopPropagation();
+        this.remove.emit();
     }
 }

@@ -36,7 +36,7 @@
         (itemClickHandler)="navigateToNotes()"></app-field-button>
 
     <section style="margin-top: 24px">
-        <h2 class="section-title">Your Score</h2>
+        <h2 class="section-title">Players</h2>
         <div style="display: flex; flex-direction: column; gap: 4px">
             @for (player of $players(); track player.uid) {
             <app-player-item [name]="player.name"
@@ -44,9 +44,11 @@
                 [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
                 [outcome]="player.outcome"
                 [faction]="$factionById()[player.variantComponent]?.name"
+                [removable]="($players()?.length ?? 0) > 1"
                 (scoreChange)="handleScoreChange($event)"
                 (outcomeChange)="toggleOutcome($event)"
                 (roleChange)="handleFactionSelection($event)"
+                (remove)="removePlayer(player.uid)"
                 [score]="player.score"></app-player-item>
             }
 

@@ -56,6 +56,11 @@
     align-items: center;
 }
 
+.remove-player {
+    flex-shrink: 0;
+    color: var(--mat-sys-on-surface-variant);
+}
+
 .player-info {
     display: flex;
     flex-direction: column;

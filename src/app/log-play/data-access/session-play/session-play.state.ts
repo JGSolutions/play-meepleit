@@ -390,10 +390,14 @@ export class SessionPlayState {
         const selectedLogPlay = ctx.getState().selectedLogPlay;
         const sessionPlayId = selectedLogPlay?.id;
         const currentPlayers = selectedLogPlay?.players ?? [];
-        const nextPlayers = currentPlayers.filter((p) => p.uid !== uid);
+        let nextPlayers = currentPlayers.filter((p) => p.uid !== uid);
 
         if (nextPlayers.length === currentPlayers.length) {
             return;
+        }
+
+        if (selectedLogPlay?.scoringType === IScoringType.POINTS) {
+            nextPlayers = playersWithOutcomesFromScores(nextPlayers);
         }
 
         if (sessionPlayId) {
