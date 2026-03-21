@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -231,5 +231,33 @@ export class LogScorePage {
             { type: EVariantType.FACTION, source: EVariantSource.BASE },
             gameId
         );
+    }
+
+    protected navigateToPlayers() {
+        const sessionPlay = this.$selectedLogPlay();
+
+        this._router.navigate(['/', 'players'], {
+            state: {
+                initialValue: {
+                    gameId: sessionPlay?.gameId,
+                },
+                returnUrl: '/log-play/summary',
+                previousReturnUrl: this._navigationState?.returnUrl,
+            },
+            replaceUrl: true
+        });
+    }
+
+    protected addBotPlayer() {
+        const players = this.$players() ?? [];
+        const botCount = players.filter((p) => p.uid.startsWith('bot:')).length;
+
+        this._store.dispatch(
+            new AddPlayersToSessionPlay([{ name: `Bot ${botCount + 1}` }]),
+        );
+    }
+
+    protected removePlayer(uid: string) {
+        this._store.dispatch(new RemovePlayerFromSessionPlay(uid));
     }
 }
