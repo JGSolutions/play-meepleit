@@ -12,11 +12,12 @@ import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatChipsModule} from '@angular/material/chips';
-import { AddVariant } from '../../../shared/data-access/variants/variant.actions';
+import { AddVariant, FetchExpansionsForGameFromBgg } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType } from '../../../shared/data-access/variants/variant.types';
 import { VariantList } from '../../../shared/ui/options-list/variant-list/variant-list';
 import { FieldInputDialog } from '../../../shared/ui/field-input-dialog/field-input-dialog';
 import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/field-input-dialog.types';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
 @Component({
     selector: 'app-log-expansion',
@@ -27,7 +28,8 @@ import { IFieldInputDialogResult } from '../../../shared/ui/field-input-dialog/f
     MatIconModule,
     VariantList,
     MatToolbarModule,
-    MatChipsModule
+    MatChipsModule,
+    CollapsibleToolbarDirective
 ]
 })
 export class LogExpansionPage implements OnDestroy {
@@ -128,5 +130,9 @@ export class LogExpansionPage implements OnDestroy {
                 ));
             }
         });
+    }
+
+    protected onImportExpansion(): void {
+        this._store.dispatch(new FetchExpansionsForGameFromBgg(this.$selectedLogPlay()?.gameId || ''));
     }
 }

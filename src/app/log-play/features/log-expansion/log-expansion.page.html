@@ -1,4 +1,4 @@
-<mat-toolbar class="app-toolbar">
+<mat-toolbar appCollapsibleToolbar>
     <button mat-icon-button
         (click)="onBackHandler()">
         <mat-icon>arrow_back</mat-icon>
@@ -13,7 +13,7 @@
     </button>
 </mat-toolbar>
 
-<div class="content content-layout">
+<div class="content fixed-header-content">
     <section style="text-align: right; width: 100%;">
         <button mat-button
             (click)="onAddExpansion()">
@@ -44,7 +44,13 @@
     <section class="empty-state">
         <mat-icon class="empty-icon">extension_off</mat-icon>
         <h2 class="section-title">No Expansion(s) Available</h2>
-        <p class="empty-message">You may add expansions.</p>
+
+        <button matButton="filled"
+            (click)="onImportExpansion()">
+            <mat-icon>import</mat-icon>
+            Import From BoardGameGeek
+        </button>
+
     </section>
     }
 </div>

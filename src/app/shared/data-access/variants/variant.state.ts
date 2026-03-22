@@ -6,7 +6,7 @@ import { VariantService } from '../../services/variant.service';
 import { BoardGameService } from '../../services/board-game.service';
 import { EMPTY, switchMap, tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddVariant, EditVariant, FetchExpansionsForGame, FetchVariantsForGame } from './variant.actions';
+import { AddVariant, EditVariant, FetchExpansionsForGameFromBgg, FetchVariantsForGame } from './variant.actions';
 import _keyBy from 'lodash/keyBy';
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
@@ -58,10 +58,10 @@ export class VariantState {
         };
     }
 
-    @Action(FetchExpansionsForGame)
+    @Action(FetchExpansionsForGameFromBgg)
     fetchExpansionsForGame(
         _ctx: StateContext<VariantStateModel>,
-        { gameId }: FetchExpansionsForGame
+        { gameId }: FetchExpansionsForGameFromBgg
     ) {
         return this._boardGameService.getExpansionsForGame(gameId).pipe(
             switchMap(({ results }) =>

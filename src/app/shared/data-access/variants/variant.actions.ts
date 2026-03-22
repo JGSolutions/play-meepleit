@@ -1,7 +1,7 @@
 import { EVariantSource, EVariantType } from "./variant.types";
 
-export class FetchExpansionsForGame {
-    static readonly type = '[Variant] FetchExpansionsForGame';
+export class FetchExpansionsForGameFromBgg {
+    static readonly type = '[Variant] FetchExpansionsForGameFromBgg';
     constructor(public gameId: string) { }
 }
 
