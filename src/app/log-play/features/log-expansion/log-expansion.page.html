@@ -7,20 +7,20 @@
     <span>Expansions</span>
     <span class="toolbar-spacer"></span>
 
-    <button mat-icon-button
-        (click)="handleSkip()">
-        <mat-icon>skip_next</mat-icon>
-    </button>
+    <div style="display: flex;">
+        <button mat-icon-button
+            (click)="onAddExpansion()">
+            <mat-icon>add</mat-icon>
+        </button>
+        <button mat-icon-button
+            (click)="handleSkip()">
+            <mat-icon>skip_next</mat-icon>
+        </button>
+    </div>
+
 </mat-toolbar>
 
 <div class="content fixed-header-content">
-    <section style="text-align: right; width: 100%;">
-        <button mat-button
-            (click)="onAddExpansion()">
-            <mat-icon>add</mat-icon>
-            Add
-        </button>
-    </section>
     @if($selectedVariantComponents().length > 0) {
     <section>
         <h2 class="section-title">Selected Expanion(s)</h2>
