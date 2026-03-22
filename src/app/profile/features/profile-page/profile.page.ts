@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, Signal } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -11,6 +11,7 @@ import { StatCardComponent } from '../../ui/stat-card/stat-card';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
+import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { combineLatest, map, Observable, shareReplay, take, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
@@ -251,54 +252,113 @@ export class ProfilePage {
             return {};
         }
 
+        const expansionCount = stats.count;
+        const baseCount = stats.total - stats.count;
+
+        const expansionPct = (expansionCount / stats.total) * 100;
+        const basePct = (baseCount / stats.total) * 100;
+
         return {
-            tooltip: {
-                trigger: 'axis',
-                axisPointer: { type: 'shadow' }
-            },
-            legend: {
-                data: ['Base vs Expansions'],
-                top: '0',
+            title: {
+                text: 'Expansion Usage',
+                subtext: `${Math.round(expansionPct)}% of plays include expansions`,
+                left: 'left',
+                top: 0,
                 textStyle: {
-                    color: '#fff'
+                    color: '#fff',
+                    fontSize: 13
+                },
+                subtextStyle: {
+                    color: '#aaa',
+                    fontSize: 10
                 }
             },
-            grid: {
-                left: '3%',
-                right: '4%',
-                bottom: '20%',
-                top: '60',
-                containLabel: true
+
+            legend: {
+                data: [
+                    { name: 'Base', itemStyle: { color: 'rgba(255,255,255,0.35)' } },
+                    { name: 'Expansions', itemStyle: { color: '#ff6b6b' } }
+                ],
+                right: 0,
+                top: 2,
+                textStyle: {
+                    color: '#ccc',
+                    fontSize: 10
+                },
+                itemWidth: 10,
+                itemHeight: 10
             },
+
+            tooltip: {
+                trigger: 'item',
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                formatter: (params: any) => {
+                    const pct = Math.round((params.value / stats.total) * 100);
+                    return `<strong>${params.seriesName}</strong><br/>${params.value} plays (${pct}%)`;
+                }
+            },
+
+            grid: {
+                left: '2%',
+                right: '2%',
+                top: 50,
+                bottom: 0,
+                height: 20,
+                containLabel: false
+            },
+
             xAxis: {
                 type: 'value',
-                axisLabel: { color: '#fff' },
-                splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } }
+                max: stats.total,
+                axisLabel: { show: false },
+                splitLine: { show: false },
+                axisTick: { show: false },
+                axisLine: { show: false }
             },
+
             yAxis: {
                 type: 'category',
-                data: ['Expansions', 'Base Only'],
-                axisLabel: { color: '#fff' }
+                data: [''],
+                axisTick: { show: false },
+                axisLine: { show: false },
+                axisLabel: { show: false }
             },
+
             series: [
                 {
-                    name: 'Base vs Expansions',
+                    name: 'Base',
                     type: 'bar',
-                    barWidth: '20%',
-                    data: [
-                        {
-                            value: stats.count,
-                            itemStyle: { color: '#c00100' }
-                        },
-                        {
-                            value: stats.total - stats.count,
-                            itemStyle: { color: 'rgba(255, 255, 255, 0.3)' }
-                        }
-                    ],
+                    stack: 'total',
+                    barWidth: 20,
+                    data: [baseCount],
+                    itemStyle: {
+                        color: 'rgba(255,255,255,0.35)',
+                        borderRadius: [4, 0, 0, 4]
+                    },
                     label: {
-                        show: true,
-                        position: 'right',
-                        color: '#fff'
+                        show: basePct > 12,
+                        position: 'inside',
+                        color: '#fff',
+                        fontSize: 10,
+                        formatter: () => `Base  ${Math.round(basePct)}%`
+                    }
+                },
+                {
+                    name: 'Expansions',
+                    type: 'bar',
+                    stack: 'total',
+                    barWidth: 20,
+                    data: [expansionCount],
+                    itemStyle: {
+                        color: '#ff6b6b',
+                        borderRadius: [0, 4, 4, 0]
+                    },
+                    label: {
+                        show: expansionPct > 12,
+                        position: 'inside',
+                        color: '#fff',
+                        fontSize: 10,
+                        formatter: () => `Expansions  ${Math.round(expansionPct)}%`
                     }
                 }
             ]
@@ -339,6 +399,16 @@ export class ProfilePage {
                 new FetchSessionPlays(authUser?.uid as string, dates),
                 new FetchTotalSessionPlaysCount(authUser?.uid as string)
             ]);
+        });
+
+        effect(() => {
+            const gameIds = [...new Set(
+                (this.$sessionPlays() ?? []).map((p) => p.gameId).filter(Boolean)
+            )] as string[];
+
+            if (gameIds.length) {
+                this._store.dispatch(new FetchVariantsForGame(gameIds));
+            }
         });
     }
 
