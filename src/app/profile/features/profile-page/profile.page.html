@@ -121,6 +121,7 @@
                     <app-game-item [name]="session.game"
                         [id]="session.id"
                         [image]="session.gameImage"
+                        (itemClickHandler)="handleItem($event)"
                         [secondaryLabel]="`${session.played} plays`">
                     </app-game-item>
                     }
@@ -155,7 +156,8 @@
         <div class="container-fluid px-0">
             <div class="row gx-0 gy-2">
                 <div class="col-12 gx-2">
-                    <section class="charts-container" style="height: 90px;">
+                    <section class="charts-container"
+                        style="height: 90px;">
                         <div echarts
                             style="height: 100%"
                             [options]="$barExpansionStats()"

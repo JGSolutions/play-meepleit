@@ -483,4 +483,8 @@ export class ProfilePage {
             });
         }
     }
+
+    protected handleItem(gameId: string) {
+        this._router.navigate(['/', 'game-profile', gameId, this._$authUser()?.uid]);
+    }
 }
