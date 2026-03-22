@@ -1,17 +1,23 @@
-<!-- <h2 class="section-title"
-    style="margin: 0;">Results</h2> -->
 <div class="list-scroll">
-    <mat-selection-list [multiple]="false"
-        hideSingleSelectionIndicator
-        (selectionChange)="onSelectionChange($event)">
+    <mat-list>
         @for (item of list(); track item.id || $index) {
-        <mat-list-option [value]="item.id">
+        <mat-list-item (click)="onSelectionChange(item)"
+            class="variant-list-option">
             <div matListItemAvatar
-                class="avatar-fallback">{{ item.name.charAt(0) }}</div>
+                class="avatar-square"
+                [style.background-color]="item.avatarColor || '#e8def8'">
+                {{ item.name.charAt(0) }}
+            </div>
             <span matListItemTitle
-                class="list-item-title"
                 [innerHTML]="item.name">{{ item.name }}</span>
-        </mat-list-option>
+            @if (item.subtitle) {
+            <span matListItemLine
+                class="list-item-subtitle">{{ item.subtitle }}</span>
+            }
+            <div matListItemMeta>
+                <mat-icon>chevron_right</mat-icon>
+            </div>
+        </mat-list-item>
         }
-    </mat-selection-list>
+    </mat-list>
 </div>
