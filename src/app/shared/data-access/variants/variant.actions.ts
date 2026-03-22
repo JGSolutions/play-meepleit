@@ -2,7 +2,7 @@ import { EVariantSource, EVariantType } from "./variant.types";
 
 export class FetchVariantsForGame {
     static readonly type = '[Variant] FetchVariantsForGame';
-    constructor(public gameId: string) { }
+    constructor(public gameIds: string[]) { }
 }
 
 export class AddVariant {

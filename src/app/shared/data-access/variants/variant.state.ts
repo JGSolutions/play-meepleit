@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { EVariantSource, EVariantType, IVariant, VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
-import { tap } from 'rxjs';
+import { EMPTY, tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
 import { AddVariant, EditVariant, FetchVariantsForGame } from './variant.actions';
 import _keyBy from 'lodash/keyBy';
@@ -59,19 +59,24 @@ export class VariantState {
     @Action(FetchVariantsForGame)
     fetchVariantsForGame(
         { setState, getState }: StateContext<VariantStateModel>,
-        { gameId }: FetchVariantsForGame,
+        { gameIds }: FetchVariantsForGame,
     ) {
-        if (getState().variantsByGameId?.[gameId]) {
-            return;
+        const cached = getState().variantsByGameId ?? {};
+        const uncached = gameIds.filter((id) => !cached[id]);
+
+        if (!uncached.length) {
+            return EMPTY;
         }
 
-        return this._variantService.getVariantsForGame(gameId).pipe(
-            tap((res) => {
-                return setState(
+        return this._variantService.getVariantsForGame(uncached).pipe(
+            tap((results) => {
+                const patches: Record<string, IVariant[]> = {};
+                uncached.forEach((id, i) => {
+                    patches[id] = results[i] || [];
+                });
+                setState(
                     patch<VariantStateModel>({
-                        variantsByGameId: patch({
-                            [gameId]: res || [],
-                        }),
+                        variantsByGameId: patch(patches),
                     }),
                 );
             }),

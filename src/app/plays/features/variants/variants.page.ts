@@ -91,7 +91,7 @@ export class VariantsPage {
             const params = this.routeParams();
             if (params?.gameId) {
                 this._store.dispatch([
-                    new FetchVariantsForGame(params.gameId),
+                    new FetchVariantsForGame([params.gameId]),
                     new FetchBoardGame(params.gameId)
                 ]);
             }

@@ -394,7 +394,7 @@ export class GameProfilePage implements OnDestroy {
                 this._store.dispatch([
                     new FetchPlaysForGame(this.profile.uid || '', gameId),
                     new FetchAIFeedback(this.profile.uid || '', gameId),
-                    new FetchVariantsForGame(gameId)
+                    new FetchVariantsForGame([gameId])
                 ]);
             }
         });

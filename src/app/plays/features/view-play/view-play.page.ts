@@ -130,7 +130,7 @@ export class ViewPlayPage implements OnInit {
                 if (id && gameId) {
                     this._store.dispatch([
                         new FetchPlay(id),
-                        new FetchVariantsForGame(gameId)
+                        new FetchVariantsForGame([gameId])
                     ]);
                 }
             });

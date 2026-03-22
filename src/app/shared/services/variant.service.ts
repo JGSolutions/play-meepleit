@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { from, map, Observable } from 'rxjs';
+import { forkJoin, from, map, Observable } from 'rxjs';
 import { addDoc, collection, doc, DocumentReference, Firestore, getDocs, setDoc } from '@angular/fire/firestore';
 import { EVariantSource, EVariantType, IVariant } from '../data-access/variants/variant.types';
 
@@ -8,18 +8,22 @@ export class VariantService {
     private firestore = inject(Firestore);
     private _pathVariant = 'variants';
 
-    public getVariantsForGame(id: string): Observable<IVariant[] | null> {
-        const colRef = collection(this.firestore, this._pathVariant, id, 'list');
-        return from(getDocs(colRef)).pipe(
-            map(snapshot =>
-                snapshot.empty
-                    ? null
-                    : snapshot.docs.map(doc => ({
-                        ...(doc.data() as IVariant),
-                        docId: doc.id,
-                        baseGameId: id
-                    }))
-            )
+    public getVariantsForGame(ids: string[]): Observable<(IVariant[] | null)[]> {
+        return forkJoin(
+            ids.map((id) => {
+                const colRef = collection(this.firestore, this._pathVariant, id, 'list');
+                return from(getDocs(colRef)).pipe(
+                    map(snapshot =>
+                        snapshot.empty
+                            ? null
+                            : snapshot.docs.map(doc => ({
+                                ...(doc.data() as IVariant),
+                                docId: doc.id,
+                                baseGameId: id
+                            }))
+                    )
+                );
+            })
         );
     }
 

@@ -25,7 +25,7 @@ export class LogPlayShellPage {
             filter((selectedLogPlay) => !!(selectedLogPlay?.gameId)),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((selectedLogPlay) => {
-            this._store.dispatch(new FetchVariantsForGame(selectedLogPlay?.gameId || ''));
+            this._store.dispatch(new FetchVariantsForGame([selectedLogPlay?.gameId || '']));
         });
 
         this._store.dispatch(new FetchSessionPlayDraft(this._sessionPlayState()?.uid || ''));

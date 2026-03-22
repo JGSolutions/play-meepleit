@@ -75,7 +75,7 @@ export class LogGamePage implements OnDestroy {
         const selectedGame = this.$selectedLogPlay();
 
         this._store.dispatch([
-            new FetchVariantsForGame(selectedGame?.gameId ?? '')
+            new FetchVariantsForGame([selectedGame?.gameId ?? ''])
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
@@ -90,7 +90,7 @@ export class LogGamePage implements OnDestroy {
 
         this._store.dispatch([
             new StartDraftSessionPlay(gameId, this._$authUser() as IUser),
-            new FetchVariantsForGame(gameId)
+            new FetchVariantsForGame([gameId])
         ]).subscribe(() => {
             if (this.dialogRef) {
                 this.dialogRef.close();
