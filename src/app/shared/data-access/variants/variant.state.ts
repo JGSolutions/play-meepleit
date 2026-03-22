@@ -1,11 +1,12 @@
-import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { EVariantSource, EVariantType, IVariant, VariantStateModel } from './variant.types';
 import { variantStateDefaults } from './variant.utils';
 import { VariantService } from '../../services/variant.service';
-import { EMPTY, tap } from 'rxjs';
+import { BoardGameService } from '../../services/board-game.service';
+import { EMPTY, switchMap, tap } from 'rxjs';
 import { patch } from '@ngxs/store/operators';
-import { AddVariant, EditVariant, FetchVariantsForGame } from './variant.actions';
+import { AddVariant, EditVariant, FetchExpansionsForGameFromBgg, FetchVariantsForGame } from './variant.actions';
 import _keyBy from 'lodash/keyBy';
 @SelectorOptions({ injectContainerState: false })
 @State<VariantStateModel>({
@@ -15,6 +16,8 @@ import _keyBy from 'lodash/keyBy';
 @Injectable()
 export class VariantState {
     private _variantService = inject(VariantService);
+    private _boardGameService = inject(BoardGameService);
+    private _store = inject(Store);
 
     public static selectors = createPropertySelectors<VariantStateModel>(VariantState);
 
@@ -53,6 +56,23 @@ export class VariantState {
 
             return _keyBy(filter, (f) => f.docId) as Record<string, IVariant>;
         };
+    }
+
+    @Action(FetchExpansionsForGameFromBgg)
+    fetchExpansionsForGame(
+        _ctx: StateContext<VariantStateModel>,
+        { gameId }: FetchExpansionsForGameFromBgg
+    ) {
+        return this._boardGameService.getExpansionsForGame(gameId).pipe(
+            switchMap(({ results }) =>
+                this._store.dispatch(
+                    results.map(
+                        (expansion) =>
+                            new AddVariant(gameId, expansion.name, EVariantType.MODULE, EVariantSource.EXPANSION)
+                    )
+                )
+            )
+        );
     }
 
     // New actions

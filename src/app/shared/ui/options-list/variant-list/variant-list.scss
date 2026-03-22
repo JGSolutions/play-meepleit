@@ -1,3 +1,5 @@
+@use '@angular/material'as mat;
+
 :host {
     display: flex;
     flex-direction: column;
@@ -9,54 +11,67 @@
 }
 
 .list-scroll {
-    // flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
 }
 
-.list-scroll .mat-mdc-list {
-    overflow: visible;
+mat-list {
+    @include mat.list-overrides((list-item-two-line-container-height: 68px,
+            list-item-one-line-container-height: 68px,
+            list-item-leading-avatar-shape: 4px,
+            list-item-leading-avatar-size: 45px,
+            list-item-label-text-color: #ffffff,
+            list-item-label-text-size: 14px,
+            list-item-label-text-weight: 500,
+            list-item-supporting-text-color: #9e9e9e,
+            list-item-supporting-text-size: 12px,
+            list-item-supporting-text-weight: 500,
+            list-item-leading-avatar-color: var(--mat-sys-secondary-container),
+            list-item-trailing-icon-color: rgba(255, 255, 255, 0.4)));
 }
 
-.list-scroll .mat-mdc-list-option {
-    margin-bottom: 12px;
+.variant-list-option {
+    cursor: pointer !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.list-scroll .mat-mdc-list-option:last-child {
-    margin-bottom: 0;
+.variant-list-option:last-child {
+    border-bottom: none;
 }
 
-.list-scroll .mdc-list-item--with-leading-avatar .mdc-list-item__start {
-    margin-left: 0;
-    margin-inline-start: 0;
-}
-
-.avatar-fallback,
-.avatar-img,
-[matListItemAvatar].avatar-fallback,
-[matListItemAvatar].avatar-img {
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: 50% !important;
-}
-
-.avatar-fallback {
-    background: var(--mat-sys-primary-container, #e8def8);
-    color: var(--mat-sys-on-primary-container, #21005d);
+.avatar-square {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 500;
     font-size: 16px;
-    text-transform: capitalize;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--mat-sys-inverse-surface);
+    width: 45px;
+    height: 45px;
 }
 
 .list-item-title {
+    /* To maintain 2-line ellipsis if needed */
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
     min-width: 0;
-    /* allow flex item to shrink so text can wrap */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.list-item-subtitle {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.list-item-meta {
+    color: rgba(255, 255, 255, 0.4);
 }

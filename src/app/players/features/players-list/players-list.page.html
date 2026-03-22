@@ -45,9 +45,8 @@
         [multiple]="true"
         (selectionChange)="onPlayersSelectionChange(playerList)">
         @for (player of $players()!; track player.uid) {
-        <mat-list-option [value]="player.uid">
-            <div matListItemAvatar
-                class="avatar-fallback">{{ (player.playerName || '?').charAt(0) }}</div>
+        <mat-list-option [value]="player.uid"
+            togglePosition="before">
             <span matListItemTitle
                 class="list-item-title">{{ player.playerName }}</span>
         </mat-list-option>
