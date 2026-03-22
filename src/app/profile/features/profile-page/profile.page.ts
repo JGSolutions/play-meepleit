@@ -114,6 +114,7 @@ export class ProfilePage {
             radar: {
                 indicator: mechanicsOverview.map(m => ({
                     name: m.name,
+                    min: 0,
                     max: getNiceMax(maxCount, 4)
                 })),
                 axisName: {
@@ -191,6 +192,7 @@ export class ProfilePage {
             radar: {
                 indicator: categoriesOverview.map(m => ({
                     name: m.name,
+                    min: 0,
                     max: getNiceMax(maxCount, 4)
                 })),
                 axisName: {
@@ -309,7 +311,9 @@ export class ProfilePage {
 
             xAxis: {
                 type: 'value',
+                min: 0,
                 max: stats.total,
+                alignTicks: false,
                 axisLabel: { show: false },
                 splitLine: { show: false },
                 axisTick: { show: false },
