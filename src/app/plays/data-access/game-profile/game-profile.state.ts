@@ -437,7 +437,7 @@ export class GameProfileState {
                 playCount: count,
             };
         });
-        console.log('rows', baseCount);
+
         if (baseCount > 0) {
             rows.push({
                 name: 'Base Game',
