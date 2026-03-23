@@ -14,6 +14,16 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+
+/** Matches expansionVsBaseStats / expansionPlaysSplit: play uses at least one registered expansion variant. */
+function playUsesRegisteredExpansion(
+    play: ILogPlay,
+    expansionsByDocId: Record<string, IVariant>
+): boolean {
+    const vc = play.variantComponents;
+    return !!(vc?.length && vc.some((id: string) => !!expansionsByDocId[id]));
+}
+
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
     name: gameProfileStateDefaults.sliceName,
@@ -357,71 +367,6 @@ export class GameProfileState {
         return { baseGame, withExpansions };
     }
 
-    // Returns win rate and avg score for base game vs expansions
-    @Selector([
-        GameProfileState.selectors.plays,
-        VariantState.getVariantsForGame,
-        UserState.userState,
-        UserState.profile
-    ])
-    static expansionVsBaseStats(
-        plays: ILogPlay[] | undefined,
-        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
-        userState: IUser | null | undefined,
-        profile: IProfile | undefined,
-    ): {
-        baseGame: { winRate: number; avgScore: number; plays: number };
-        withExpansions: { winRate: number; avgScore: number; plays: number };
-    } | undefined {
-        if (!plays?.length) return undefined;
-
-        const uid = profile?.uid ?? userState?.uid;
-
-        const expansionsForGame = getVariantsForGame(
-            plays[0].gameId,
-            EVariantType.MODULE,
-            EVariantSource.EXPANSION
-        );
-        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
-
-        const base: ILogPlay[] = [];
-        const withExp: ILogPlay[] = [];
-
-        for (const p of plays) {
-            if (p.variantComponents?.length && p.variantComponents.some((id: string) => !!expansions[id])) {
-                withExp.push(p);
-            } else {
-                base.push(p);
-            }
-        }
-
-        if (withExp.length === 0) return undefined;
-
-        const calcStats = (subset: ILogPlay[]) => {
-            if (subset.length === 0) return { winRate: 0, avgScore: 0, plays: 0 };
-            let sum = 0;
-            let scoreCount = 0;
-            for (const p of subset) {
-                const player = uid ? p.players?.find(pl => pl.uid === uid) : null;
-                const score = player?.score ?? null;
-                if (score != null && typeof score === 'number') {
-                    sum += score;
-                    scoreCount++;
-                }
-            }
-            return {
-                winRate: calculateWinRateForUser(subset, uid as string),
-                avgScore: scoreCount ? Math.round(sum / scoreCount) : 0,
-                plays: subset.length
-            };
-        };
-
-        return {
-            baseGame: calcStats(base),
-            withExpansions: calcStats(withExp)
-        };
-    }
-
     @Selector([
         GameProfileState.selectors.plays,
         VariantState.getVariantsForGame,
@@ -443,37 +388,59 @@ export class GameProfileState {
             EVariantType.MODULE,
             EVariantSource.EXPANSION
         );
-        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId || '');
 
         const expansionStats: Record<string, { sum: number; count: number }> = {};
+        let baseGameSum = 0;
+        let baseGameCount = 0;
 
         for (const play of plays) {
             const player = uid ? play.players?.find(p => p.uid === uid) : null;
             const score = player?.score;
 
-            if (score != null && typeof score === 'number' && play.variantComponents?.length) {
-                for (const variantId of play.variantComponents) {
-                    if (expansions[variantId]) {
-                        if (!expansionStats[variantId]) {
-                            expansionStats[variantId] = { sum: 0, count: 0 };
-                        }
-                        expansionStats[variantId].sum += score;
-                        expansionStats[variantId].count++;
+            if (score == null || typeof score !== 'number') {
+                continue;
+            }
+
+            if (playUsesRegisteredExpansion(play, expansions)) {
+                for (const variantId of play.variantComponents!) {
+                    if (!expansions[variantId]) {
+                        continue;
                     }
+                    if (!expansionStats[variantId]) {
+                        expansionStats[variantId] = { sum: 0, count: 0 };
+                    }
+                    expansionStats[variantId].sum += score;
+                    expansionStats[variantId].count++;
                 }
+            } else {
+                baseGameSum += score;
+                baseGameCount++;
             }
         }
 
-        const res = Object.keys(expansionStats).map(variantId => {
+        const expansionIds = Object.keys(expansionStats);
+        if (expansionIds.length === 0 || baseGameCount === 0) {
+            return [];
+        }
+
+        const rows = expansionIds.map((variantId) => {
             const variant = expansions[variantId] as IVariant;
+            const { sum, count } = expansionStats[variantId];
             return {
                 name: variant.name,
-                averageScore: Math.round(expansionStats[variantId].sum / expansionStats[variantId].count),
-                playCount: expansionStats[variantId].count
+                averageScore: Math.round(sum / count),
+                playCount: count
             };
-        }).sort((a, b) => b.averageScore - a.averageScore);
+        });
+        console.log('baseGameSum', baseGameSum);
+        rows.push({
+            name: 'Base Game',
+            averageScore: Math.round(baseGameSum / baseGameCount),
+            playCount: baseGameCount
+        });
 
-        return res;
+        return rows.sort((a, b) => b.averageScore - a.averageScore);
     }
 
     @Action(FetchPlaysForGame)

@@ -31,7 +31,6 @@ import { SocialShareDialogComponent } from '../../../shared/ui/social-share-dial
 import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
-import { BaseGameComparison } from '../../ui/base-game-comparison/base-game-comparison';
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
@@ -52,7 +51,6 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     SectionHero,
     NgxEchartsDirective,
     Logo,
-    BaseGameComparison,
     GameProfileItem
 ],
     providers: [
@@ -93,7 +91,6 @@ export class GameProfilePage implements OnDestroy {
     public $dataFactions = this._store.selectSignal(GameProfileState.dataFactions);
     public $authUser = this._store.selectSignal(UserState.userState);
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
-    public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
     public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
     public $averageScorePerExpansion = this._store.selectSignal(GameProfileState.averageScorePerExpansion);
 
@@ -383,7 +380,17 @@ export class GameProfilePage implements OnDestroy {
             return {};
         }
 
-        const reversedData = [...data].reverse();
+        const baseRow = data.find((d) => d.name === 'Base Game');
+        const expansions = data
+            .filter((d) => d.name !== 'Base Game')
+            .sort((a, b) => a.averageScore - b.averageScore);
+        // Base at bottom (first y-axis category), expansions above low → high
+        const ordered = baseRow ? [baseRow, ...expansions] : expansions;
+
+        const maxScore = Math.max(...ordered.map((d) => d.averageScore), 0);
+        const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
+        const showBaseMarkLine =
+            !!baseRow && expansions.length > 0;
 
         return {
             grid: {
@@ -395,6 +402,8 @@ export class GameProfilePage implements OnDestroy {
             },
             xAxis: {
                 type: 'value',
+                min: 0,
+                max: xMax,
                 splitLine: {
                     show: true,
                     lineStyle: {
@@ -406,28 +415,50 @@ export class GameProfilePage implements OnDestroy {
             },
             yAxis: {
                 type: 'category',
-                data: reversedData.map(d => d.name),
+                data: ordered.map((d) => d.name),
                 axisLabel: {
                     fontSize: 12,
                     formatter: (value: string) => wrapLabel(value)
                 }
             },
-            series: [{
-                name: 'Average Score',
-                type: 'bar',
-                barWidth: 20,
-                barMaxWidth: 25,
-                data: reversedData.map(d => d.averageScore),
-                itemStyle: {
-                    color: '#c00100'
-                },
-                label: {
-                    show: true,
-                    position: 'right',
-                    color: '#ffffff',
-                    formatter: '{c}'
+            series: [
+                {
+                    name: 'Average Score',
+                    type: 'bar',
+                    barWidth: 20,
+                    barMaxWidth: 25,
+                    data: ordered.map((d) => ({
+                        value: d.averageScore,
+                        itemStyle: {
+                            color: d.name === 'Base Game' ? '#6c6c6c' : '#c00100'
+                        }
+                    })),
+                    label: {
+                        show: true,
+                        position: 'right',
+                        color: '#ffffff',
+                        formatter: '{c}'
+                    },
+                    markLine: showBaseMarkLine
+                        ? {
+                              silent: true,
+                              symbol: 'none',
+                              lineStyle: {
+                                  type: 'dashed',
+                                  color: 'rgba(255,255,255,0.35)',
+                                  width: 1
+                              },
+                              label: {
+                                  show: true,
+                                  color: '#bdbdbd',
+                                  fontSize: 11,
+                                  formatter: 'Base avg'
+                              },
+                              data: [{ xAxis: baseRow!.averageScore }]
+                          }
+                        : undefined
                 }
-            }],
+            ],
             tooltip: {
                 trigger: 'axis',
                 axisPointer: {
@@ -436,11 +467,19 @@ export class GameProfilePage implements OnDestroy {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 formatter: (params: any) => {
                     const dataIndex = params[0].dataIndex;
-                    const item = reversedData[dataIndex];
+                    const item = ordered[dataIndex];
+                    const delta =
+                        baseRow && item.name !== 'Base Game'
+                            ? item.averageScore - baseRow.averageScore
+                            : null;
+                    const deltaLine =
+                        delta === null
+                            ? ''
+                            : `<br/>vs base: ${delta > 0 ? '+' : ''}${delta}`;
                     return `
                         <strong>${item.name}</strong><br/>
-                        Average Score: ${item.averageScore}<br/>
-                        Plays: ${item.playCount}
+                        Average score: ${item.averageScore}<br/>
+                        Plays: ${item.playCount}${deltaLine}
                     `;
                 }
             }

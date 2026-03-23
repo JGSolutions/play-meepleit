@@ -159,8 +159,6 @@
         </mat-expansion-panel>
     </mat-accordion>
 
-    <app-base-game-comparison [stats]="$expansionVsBaseStats()"></app-base-game-comparison>
-
     <section style="width: 100%;">
         <h2 class="section-title-no-margin">Trending Scores</h2>
         <div echarts
@@ -175,6 +173,7 @@
         <h2 class="section-title-no-margin">Average Score Per Expansion</h2>
         <div echarts
             [options]="$chartExpansionOption()"
+            [autoResize]="true"
             class="chart-container"></div>
     </section>
     }
