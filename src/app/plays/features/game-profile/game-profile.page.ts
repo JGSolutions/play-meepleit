@@ -380,9 +380,15 @@ export class GameProfilePage implements OnDestroy {
             return {};
         }
 
-        const ordered = [...data].sort((a, b) => a.averageScore - b.averageScore);
+        const baseRow = data.find((d) => d.name === 'Base Game');
+        const expansions = data
+            .filter((d) => d.name !== 'Base Game')
+            .sort((a, b) => a.averageScore - b.averageScore);
+        const ordered = baseRow ? [baseRow, ...expansions] : expansions;
+
         const maxScore = Math.max(...ordered.map((d) => d.averageScore), 0);
         const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
+        const showBaseMarkLine = !!baseRow && expansions.length > 0;
 
         return {
             grid: {
@@ -421,14 +427,34 @@ export class GameProfilePage implements OnDestroy {
                     barMaxWidth: 25,
                     data: ordered.map((d) => ({
                         value: d.averageScore,
-                        itemStyle: { color: '#c00100' }
+                        itemStyle: {
+                            color: d.name === 'Base Game' ? '#6c6c6c' : '#c00100'
+                        }
                     })),
                     label: {
                         show: true,
                         position: 'right',
                         color: '#ffffff',
                         formatter: '{c}'
-                    }
+                    },
+                    markLine: showBaseMarkLine
+                        ? {
+                              silent: true,
+                              symbol: 'none',
+                              lineStyle: {
+                                  type: 'dashed',
+                                  color: 'rgba(255,255,255,0.35)',
+                                  width: 1
+                              },
+                              label: {
+                                  show: true,
+                                  color: '#bdbdbd',
+                                  fontSize: 11,
+                                  formatter: 'Base avg'
+                              },
+                              data: [{ xAxis: baseRow!.averageScore }]
+                          }
+                        : undefined
                 }
             ],
             tooltip: {
@@ -439,10 +465,18 @@ export class GameProfilePage implements OnDestroy {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 formatter: (params: any) => {
                     const item = ordered[params[0].dataIndex];
+                    const delta =
+                        baseRow && item.name !== 'Base Game'
+                            ? item.averageScore - baseRow.averageScore
+                            : null;
+                    const deltaLine =
+                        delta === null
+                            ? ''
+                            : `<br/>vs base: ${delta > 0 ? '+' : ''}${delta}`;
                     return `
                         <strong>${item.name}</strong><br/>
                         Average score: ${item.averageScore}<br/>
-                        Plays: ${item.playCount}
+                        Plays: ${item.playCount}${deltaLine}
                     `;
                 }
             }

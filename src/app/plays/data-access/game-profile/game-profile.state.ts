@@ -377,8 +377,9 @@ export class GameProfileState {
         UserState.profile
     ])
     /**
-     * Average score (for the profile user) per registered expansion.
-     * A play that includes several expansions contributes its score once to each of those expansions’ averages.
+     * Average score (profile user): “Base Game” = plays with no registered expansion on the log
+     * (empty or non-expansion variantComponents). Per-expansion rows include any play that lists that expansion;
+     * multi-expansion plays count once toward each listed expansion’s average.
      */
     static averageScorePerExpansion(
         plays: ILogPlay[] | undefined,
@@ -396,9 +397,9 @@ export class GameProfileState {
                 EVariantSource.EXPANSION
             ) ?? [];
 
-        if (expansionVariants.length === 0) return [];
-
         const byKey: Record<string, { sum: number; count: number }> = {};
+        let baseSum = 0;
+        let baseCount = 0;
 
         for (const play of plays) {
             const player = uid ? play.players?.find((p) => p.uid === uid) : null;
@@ -414,25 +415,40 @@ export class GameProfileState {
                 ).values(),
             ];
 
-            for (const variant of onPlay) {
-                const key = expansionStatsBucketKey(variant);
-                if (!byKey[key]) byKey[key] = { sum: 0, count: 0 };
-                byKey[key].sum += score;
-                byKey[key].count++;
+            if (onPlay.length === 0) {
+                baseSum += score;
+                baseCount++;
+            } else {
+                for (const variant of onPlay) {
+                    const key = expansionStatsBucketKey(variant);
+                    if (!byKey[key]) byKey[key] = { sum: 0, count: 0 };
+                    byKey[key].sum += score;
+                    byKey[key].count++;
+                }
             }
         }
 
-        return Object.keys(byKey)
-            .map((key) => {
-                const variant = expansionVariants.find((v) => expansionStatsBucketKey(v) === key);
-                const { sum, count } = byKey[key];
-                return {
-                    name: variant?.name ?? key,
-                    averageScore: Math.round(sum / count),
-                    playCount: count,
-                };
-            })
-            .sort((a, b) => b.averageScore - a.averageScore);
+        const rows = Object.keys(byKey).map((key) => {
+            const variant = expansionVariants.find((v) => expansionStatsBucketKey(v) === key);
+            const { sum, count } = byKey[key];
+            return {
+                name: variant?.name ?? key,
+                averageScore: Math.round(sum / count),
+                playCount: count,
+            };
+        });
+        console.log('rows', baseCount);
+        if (baseCount > 0) {
+            rows.push({
+                name: 'Base Game',
+                averageScore: Math.round(baseSum / baseCount),
+                playCount: baseCount,
+            });
+        }
+
+        if (rows.length === 0) return [];
+
+        return rows.sort((a, b) => b.averageScore - a.averageScore);
     }
 
     @Action(FetchPlaysForGame)
