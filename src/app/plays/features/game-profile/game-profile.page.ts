@@ -95,6 +95,7 @@ export class GameProfilePage implements OnDestroy {
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public $expansionVsBaseStats = this._store.selectSignal(GameProfileState.expansionVsBaseStats);
     public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
+    public $averageScorePerExpansion = this._store.selectSignal(GameProfileState.averageScorePerExpansion);
 
     public outcome = IOutcome;
     public profile: IProfile;
@@ -369,6 +370,77 @@ export class GameProfilePage implements OnDestroy {
                     return `
                         <strong>${params.name}</strong><br/>
                         ${list}
+                    `;
+                }
+            }
+        };
+    });
+
+    protected $chartExpansionOption: Signal<EChartsCoreOption> = computed(() => {
+        const data = this.$averageScorePerExpansion();
+
+        if (!data || data.length === 0) {
+            return {};
+        }
+
+        const reversedData = [...data].reverse();
+
+        return {
+            grid: {
+                left: '0',
+                right: '5%',
+                top: '5%',
+                bottom: '1%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'value',
+                splitLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#424242',
+                        width: 1,
+                        type: 'solid'
+                    }
+                }
+            },
+            yAxis: {
+                type: 'category',
+                data: reversedData.map(d => d.name),
+                axisLabel: {
+                    fontSize: 12,
+                    formatter: (value: string) => wrapLabel(value)
+                }
+            },
+            series: [{
+                name: 'Average Score',
+                type: 'bar',
+                barWidth: 20,
+                barMaxWidth: 25,
+                data: reversedData.map(d => d.averageScore),
+                itemStyle: {
+                    color: '#c00100'
+                },
+                label: {
+                    show: true,
+                    position: 'right',
+                    color: '#ffffff',
+                    formatter: '{c}'
+                }
+            }],
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                },
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                formatter: (params: any) => {
+                    const dataIndex = params[0].dataIndex;
+                    const item = reversedData[dataIndex];
+                    return `
+                        <strong>${item.name}</strong><br/>
+                        Average Score: ${item.averageScore}<br/>
+                        Plays: ${item.playCount}
                     `;
                 }
             }

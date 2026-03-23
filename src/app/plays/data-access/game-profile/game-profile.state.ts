@@ -422,6 +422,60 @@ export class GameProfileState {
         };
     }
 
+    @Selector([
+        GameProfileState.selectors.plays,
+        VariantState.getVariantsForGame,
+        UserState.userState,
+        UserState.profile
+    ])
+    static averageScorePerExpansion(
+        plays: ILogPlay[] | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
+        userState: IUser | null | undefined,
+        profile: IProfile | undefined,
+    ): { name: string; averageScore: number; playCount: number }[] {
+        if (!plays?.length) return [];
+
+        const uid = profile?.uid ?? userState?.uid;
+
+        const expansionsForGame = getVariantsForGame(
+            plays[0].gameId,
+            EVariantType.MODULE,
+            EVariantSource.EXPANSION
+        );
+        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+
+        const expansionStats: Record<string, { sum: number; count: number }> = {};
+
+        for (const play of plays) {
+            const player = uid ? play.players?.find(p => p.uid === uid) : null;
+            const score = player?.score;
+
+            if (score != null && typeof score === 'number' && play.variantComponents?.length) {
+                for (const variantId of play.variantComponents) {
+                    if (expansions[variantId]) {
+                        if (!expansionStats[variantId]) {
+                            expansionStats[variantId] = { sum: 0, count: 0 };
+                        }
+                        expansionStats[variantId].sum += score;
+                        expansionStats[variantId].count++;
+                    }
+                }
+            }
+        }
+
+        const res = Object.keys(expansionStats).map(variantId => {
+            const variant = expansions[variantId] as IVariant;
+            return {
+                name: variant.name,
+                averageScore: Math.round(expansionStats[variantId].sum / expansionStats[variantId].count),
+                playCount: expansionStats[variantId].count
+            };
+        }).sort((a, b) => b.averageScore - a.averageScore);
+
+        return res;
+    }
+
     @Action(FetchPlaysForGame)
     async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
         const plays = await this._sessionPlayService.fetchSessionsPlaysForGame(authUserId, gameId);

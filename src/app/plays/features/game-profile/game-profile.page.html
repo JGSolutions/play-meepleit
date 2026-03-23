@@ -170,6 +170,15 @@
         </div>
     </section>
 
+    @if ($averageScorePerExpansion().length > 0) {
+    <section style="width: 100%;">
+        <h2 class="section-title-no-margin">Average Score Per Expansion</h2>
+        <div echarts
+            [options]="$chartExpansionOption()"
+            class="chart-container"></div>
+    </section>
+    }
+
     <!-- Faction stats -->
     @if ($dataFactions().factions.length > 1) {
     <div class="fluid-container">
