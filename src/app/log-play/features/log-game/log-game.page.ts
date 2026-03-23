@@ -38,6 +38,13 @@ import { IUser } from '../../../shared/data-access/user/user.types';
     ],
 })
 export class LogGamePage implements OnDestroy {
+    /** Shown when a search completes with zero matches. */
+    protected readonly noSearchResultsState = {
+        icon: 'search_off',
+        title: 'No games found',
+        message: 'Try a different name or spelling.',
+    };
+
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
