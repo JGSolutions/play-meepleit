@@ -376,11 +376,6 @@ export class GameProfileState {
         UserState.userState,
         UserState.profile
     ])
-    /**
-     * Average score (profile user): “Base Game” = plays with no registered expansion on the log
-     * (empty or non-expansion variantComponents). Per-expansion rows include any play that lists that expansion;
-     * multi-expansion plays count once toward each listed expansion’s average.
-     */
     static averageScorePerExpansion(
         plays: ILogPlay[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
@@ -428,6 +423,8 @@ export class GameProfileState {
             }
         }
 
+        if (Object.keys(byKey).length === 0) return [];
+
         const rows = Object.keys(byKey).map((key) => {
             const variant = expansionVariants.find((v) => expansionStatsBucketKey(v) === key);
             const { sum, count } = byKey[key];
@@ -445,8 +442,6 @@ export class GameProfileState {
                 playCount: baseCount,
             });
         }
-
-        if (rows.length === 0) return [];
 
         return rows.sort((a, b) => b.averageScore - a.averageScore);
     }
