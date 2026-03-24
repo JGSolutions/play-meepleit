@@ -41,18 +41,18 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     templateUrl: './game-profile.page.html',
     styleUrls: ['./game-profile.page.scss'],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatCardModule,
-    MatIconModule,
-    RouterModule,
-    StatCardComponent,
-    MatExpansionModule,
-    SectionHero,
-    NgxEchartsDirective,
-    Logo,
-    GameProfileItem
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatCardModule,
+        MatIconModule,
+        RouterModule,
+        StatCardComponent,
+        MatExpansionModule,
+        SectionHero,
+        NgxEchartsDirective,
+        Logo,
+        GameProfileItem
+    ],
     providers: [
         provideEchartsCore({ echarts })
     ],
@@ -393,7 +393,7 @@ export class GameProfilePage implements OnDestroy {
         const primaryColor = getThemeColor('--mat-sys-tertiary');
         const vv = getThemeColor('--mat-sys-primary');
         // const outlineColor = getThemeColor('--mat-sys-outline');
-        const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
+        // const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
         const onSurfaceColor = getThemeColor('--mat-sys-on-surface');
         // const onSurfaceVariantColor = getThemeColor('--mat-sys-on-surface-variant');
 
@@ -447,21 +447,21 @@ export class GameProfilePage implements OnDestroy {
                     },
                     markLine: showBaseMarkLine
                         ? {
-                              silent: true,
-                              symbol: 'none',
-                              lineStyle: {
-                                  type: 'dashed',
-                                  color: vv,
-                                  width: 1
-                              },
-                              label: {
-                                  show: true,
-                                  color: vv,
-                                  fontSize: 11,
-                                  formatter: 'Base avg'
-                              },
-                              data: [{ xAxis: baseRow!.averageScore }]
-                          }
+                            silent: true,
+                            symbol: 'none',
+                            lineStyle: {
+                                type: 'dashed',
+                                color: vv,
+                                width: 1
+                            },
+                            label: {
+                                show: true,
+                                color: vv,
+                                fontSize: 11,
+                                formatter: 'Base avg'
+                            },
+                            data: [{ xAxis: baseRow!.averageScore }]
+                        }
                         : undefined
                 }
             ],
@@ -560,5 +560,3 @@ export class GameProfilePage implements OnDestroy {
         });
     }
 }
-
-
