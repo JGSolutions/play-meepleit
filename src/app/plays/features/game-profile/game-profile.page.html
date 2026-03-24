@@ -195,24 +195,36 @@
     <div class="fluid-container">
         <div class="row g-0">
             <div class="col-12 col-md-6 gx-4 gy-4">
-                <section>
-                    <h2 class="section-title-no-margin">Factions Scores</h2>
-                    <div echarts
-                        [options]="$chartFactionOption()"
-                        [autoResize]="true"
-                        class="demo-chart">
-                    </div>
-                </section>
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>
+                            <h2 class="section-title-no-margin">Factions Scores</h2>
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div echarts
+                            [options]="$chartFactionOption()"
+                            [autoResize]="true"
+                            class="demo-chart">
+                        </div>
+                    </mat-card-content>
+                </mat-card>
             </div>
             <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
-                <section>
-                    <h2 class="section-title-no-margin">Factions Played</h2>
-                    <div echarts
-                        [options]="$radarFactionOption()"
-                        [autoResize]="true"
-                        class="demo-chart">
-                    </div>
-                </section>
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>
+                            <h2 class="section-title-no-margin">Factions Played</h2>
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div echarts
+                            [options]="$radarFactionOption()"
+                            [autoResize]="true"
+                            class="demo-chart">
+                        </div>
+                    </mat-card-content>
+                </mat-card>
             </div>
         </div>
     </div>
