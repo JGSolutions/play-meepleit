@@ -41,6 +41,10 @@
     bottom: 40px;
     right: 16px;
     z-index: 1000;
+
+    @media (min-width: 992px) {
+        right: calc(50% - 480px + 16px);
+    }
 }
 
 .profile-btn {

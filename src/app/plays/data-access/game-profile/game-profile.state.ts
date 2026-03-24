@@ -14,6 +14,19 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+
+/** Plays may store either Firestore doc id or expansion name in variantComponents (see variantExpansionList). */
+function findExpansionVariant(componentId: string, expansions: IVariant[]): IVariant | undefined {
+    return (
+        expansions.find((v) => v.docId === componentId) ??
+        expansions.find((v) => v.name === componentId)
+    );
+}
+
+function expansionStatsBucketKey(variant: IVariant): string {
+    return variant.docId ?? variant.name;
+}
+
 @SelectorOptions({ injectContainerState: false })
 @State<GameProfileStateModel>({
     name: gameProfileStateDefaults.sliceName,
@@ -357,69 +370,80 @@ export class GameProfileState {
         return { baseGame, withExpansions };
     }
 
-    // Returns win rate and avg score for base game vs expansions
     @Selector([
         GameProfileState.selectors.plays,
         VariantState.getVariantsForGame,
         UserState.userState,
         UserState.profile
     ])
-    static expansionVsBaseStats(
+    static averageScorePerExpansion(
         plays: ILogPlay[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
-    ): {
-        baseGame: { winRate: number; avgScore: number; plays: number };
-        withExpansions: { winRate: number; avgScore: number; plays: number };
-    } | undefined {
-        if (!plays?.length) return undefined;
+    ): { name: string; averageScore: number; playCount: number }[] {
+        if (!plays?.length) return [];
 
         const uid = profile?.uid ?? userState?.uid;
+        const expansionVariants =
+            getVariantsForGame(
+                plays[0].gameId,
+                EVariantType.MODULE,
+                EVariantSource.EXPANSION
+            ) ?? [];
 
-        const expansionsForGame = getVariantsForGame(
-            plays[0].gameId,
-            EVariantType.MODULE,
-            EVariantSource.EXPANSION
-        );
-        const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
+        const byKey: Record<string, { sum: number; count: number }> = {};
+        let baseSum = 0;
+        let baseCount = 0;
 
-        const base: ILogPlay[] = [];
-        const withExp: ILogPlay[] = [];
+        for (const play of plays) {
+            const player = uid ? play.players?.find((p) => p.uid === uid) : null;
+            const score = player?.score;
+            if (score == null || typeof score !== 'number') continue;
 
-        for (const p of plays) {
-            if (p.variantComponents?.length && p.variantComponents.some((id: string) => !!expansions[id])) {
-                withExp.push(p);
+            const onPlay = [
+                ...new Map(
+                    (play.variantComponents ?? [])
+                        .map((id) => findExpansionVariant(id, expansionVariants))
+                        .filter((v): v is IVariant => v != null)
+                        .map((v) => [expansionStatsBucketKey(v), v] as const)
+                ).values(),
+            ];
+
+            if (onPlay.length === 0) {
+                baseSum += score;
+                baseCount++;
             } else {
-                base.push(p);
+                for (const variant of onPlay) {
+                    const key = expansionStatsBucketKey(variant);
+                    if (!byKey[key]) byKey[key] = { sum: 0, count: 0 };
+                    byKey[key].sum += score;
+                    byKey[key].count++;
+                }
             }
         }
 
-        if (withExp.length === 0) return undefined;
+        if (Object.keys(byKey).length === 0) return [];
 
-        const calcStats = (subset: ILogPlay[]) => {
-            if (subset.length === 0) return { winRate: 0, avgScore: 0, plays: 0 };
-            let sum = 0;
-            let scoreCount = 0;
-            for (const p of subset) {
-                const player = uid ? p.players?.find(pl => pl.uid === uid) : null;
-                const score = player?.score ?? null;
-                if (score != null && typeof score === 'number') {
-                    sum += score;
-                    scoreCount++;
-                }
-            }
+        const rows = Object.keys(byKey).map((key) => {
+            const variant = expansionVariants.find((v) => expansionStatsBucketKey(v) === key);
+            const { sum, count } = byKey[key];
             return {
-                winRate: calculateWinRateForUser(subset, uid as string),
-                avgScore: scoreCount ? Math.round(sum / scoreCount) : 0,
-                plays: subset.length
+                name: variant?.name ?? key,
+                averageScore: Math.round(sum / count),
+                playCount: count,
             };
-        };
+        });
 
-        return {
-            baseGame: calcStats(base),
-            withExpansions: calcStats(withExp)
-        };
+        if (baseCount > 0) {
+            rows.push({
+                name: 'Base Game',
+                averageScore: Math.round(baseSum / baseCount),
+                playCount: baseCount,
+            });
+        }
+
+        return rows.sort((a, b) => b.averageScore - a.averageScore);
     }
 
     @Action(FetchPlaysForGame)

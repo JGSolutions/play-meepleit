@@ -17,3 +17,15 @@ export const getNiceMax = (value: number, splitNumber: number): number => {
     if (value === 0) return splitNumber;
     return Math.ceil(value / splitNumber) * splitNumber;
 };
+
+export const getThemeColor = (variableName: string): string => {
+    if (typeof window === 'undefined') return '';
+    // Create a temporary element to resolve the CSS variable
+    const temp = document.createElement('div');
+    temp.style.color = `var(${variableName})`;
+    temp.style.display = 'none';
+    document.body.appendChild(temp);
+    const resolvedColor = getComputedStyle(temp).color;
+    document.body.removeChild(temp);
+    return resolvedColor;
+};

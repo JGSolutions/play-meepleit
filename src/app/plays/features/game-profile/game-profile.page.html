@@ -33,7 +33,7 @@
     [gameName]="$gameDetails()?.gameName"></app-section-hero>
 
 <div class="content"
-    style="display: flex; flex-direction: column; gap: 16px;">
+    style="display: flex; flex-direction: column; gap: 36px;">
 
     @if ($authUser() === null) {
     <a class="profile-user"
@@ -159,40 +159,72 @@
         </mat-expansion-panel>
     </mat-accordion>
 
-    <app-base-game-comparison [stats]="$expansionVsBaseStats()"></app-base-game-comparison>
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>
+                <h2 class="section-title-no-margin">Trending Scores</h2>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div echarts
+                [options]="$chartWinLossOption()"
+                [autoResize]="true"
+                class="demo-chart">
+            </div>
+        </mat-card-content>
+    </mat-card>
 
-    <section style="width: 100%;">
-        <h2 class="section-title-no-margin">Trending Scores</h2>
-        <div echarts
-            [options]="$chartWinLossOption()"
-            [autoResize]="true"
-            class="demo-chart">
-        </div>
-    </section>
+    @if ($averageScorePerExpansion().length > 0) {
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>
+                <h2 class="section-title-no-margin">Expansion Performance</h2>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div echarts
+                [options]="$chartExpansionOption()"
+                [autoResize]="true"
+                class="demo-chart"></div>
+        </mat-card-content>
+    </mat-card>
+    }
 
     <!-- Faction stats -->
     @if ($dataFactions().factions.length > 1) {
     <div class="fluid-container">
         <div class="row g-0">
             <div class="col-12 col-md-6 gx-4 gy-4">
-                <section>
-                    <h2 class="section-title-no-margin">Factions Scores</h2>
-                    <div echarts
-                        [options]="$chartFactionOption()"
-                        [autoResize]="true"
-                        class="demo-chart">
-                    </div>
-                </section>
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>
+                            <h2 class="section-title-no-margin">Factions Scores</h2>
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div echarts
+                            [options]="$chartFactionOption()"
+                            [autoResize]="true"
+                            class="demo-chart">
+                        </div>
+                    </mat-card-content>
+                </mat-card>
             </div>
             <div class="col-12 col-md-6 col-lg-6 gx-4 gy-4">
-                <section>
-                    <h2 class="section-title-no-margin">Factions Played</h2>
-                    <div echarts
-                        [options]="$radarFactionOption()"
-                        [autoResize]="true"
-                        class="demo-chart">
-                    </div>
-                </section>
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>
+                            <h2 class="section-title-no-margin">Factions Played</h2>
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div echarts
+                            [options]="$radarFactionOption()"
+                            [autoResize]="true"
+                            class="demo-chart">
+                        </div>
+                    </mat-card-content>
+                </mat-card>
             </div>
         </div>
     </div>
