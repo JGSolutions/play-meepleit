@@ -32,7 +32,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
-import { getNiceMax, wrapLabel } from '../../../shared/utils/chart.utils';
+import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
@@ -390,6 +390,12 @@ export class GameProfilePage implements OnDestroy {
         const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
         const showBaseMarkLine = !!baseRow && expansions.length > 0;
 
+        const primaryColor = getThemeColor('--mat-sys-secondary');
+        // const outlineColor = getThemeColor('--mat-sys-outline');
+        const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
+        const onSurfaceColor = getThemeColor('--mat-sys-on-surface');
+        // const onSurfaceVariantColor = getThemeColor('--mat-sys-on-surface-variant');
+
         return {
             grid: {
                 left: '0',
@@ -405,7 +411,7 @@ export class GameProfilePage implements OnDestroy {
                 splitLine: {
                     show: true,
                     lineStyle: {
-                        color: '#424242',
+                        color: onSurfaceColor,
                         width: 1,
                         type: 'solid'
                     }
@@ -416,6 +422,7 @@ export class GameProfilePage implements OnDestroy {
                 data: ordered.map((d) => d.name),
                 axisLabel: {
                     fontSize: 12,
+                    color: onSurfaceColor,
                     formatter: (value: string) => wrapLabel(value)
                 }
             },
@@ -428,13 +435,13 @@ export class GameProfilePage implements OnDestroy {
                     data: ordered.map((d) => ({
                         value: d.averageScore,
                         itemStyle: {
-                            color: d.name === 'Base Game' ? '#6c6c6c' : '#c00100'
+                            color: primaryColor
                         }
                     })),
                     label: {
                         show: true,
                         position: 'right',
-                        color: '#ffffff',
+                        color: onSurfaceColor,
                         formatter: '{c}'
                     },
                     markLine: showBaseMarkLine
@@ -443,12 +450,12 @@ export class GameProfilePage implements OnDestroy {
                               symbol: 'none',
                               lineStyle: {
                                   type: 'dashed',
-                                  color: 'rgba(255,255,255,0.35)',
+                                  color: outlineVariantColor,
                                   width: 1
                               },
                               label: {
                                   show: true,
-                                  color: '#bdbdbd',
+                                  color: primaryColor,
                                   fontSize: 11,
                                   formatter: 'Base avg'
                               },
