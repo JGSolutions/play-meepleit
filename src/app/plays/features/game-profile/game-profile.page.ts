@@ -10,7 +10,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { FetchAIFeedback, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
+import { FetchAIFeedback, PatchGameId, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
@@ -518,7 +518,8 @@ export class GameProfilePage implements OnDestroy {
             this._store.dispatch([
                 new FetchSessionsForGame(this.profile.uid || '', gameId),
                 new FetchAIFeedback(this.profile.uid || '', gameId),
-                new FetchVariantsForGame([gameId])
+                new FetchVariantsForGame([gameId]),
+                new PatchGameId(gameId)
             ]);
         });
 

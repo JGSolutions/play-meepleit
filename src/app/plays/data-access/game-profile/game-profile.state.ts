@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { orderBy as _orderBy, keyBy as _keyBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
-import { FetchAIFeedback, ResetGameProfileState } from './game-profile.actions';
+import { FetchAIFeedback, PatchGameId, ResetGameProfileState } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRateForUser } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
@@ -456,6 +456,13 @@ export class GameProfileState {
         const aiFeedback = await this._aiFeedbackService.getGameInsights(authUserId, gameId);
         return ctx.patchState({
             aiFeedback,
+        });
+    }
+
+    @Action(PatchGameId)
+    patchGameId(ctx: StateContext<GameProfileStateModel>, { gameId }: PatchGameId,) {
+        return ctx.patchState({
+            gameId
         });
     }
 

@@ -25,6 +25,7 @@ export interface IAIFeedback {
 export interface GameProfileStateModel {
     plays: ISession[] | undefined;
     aiFeedback: IAIFeedback | undefined;
+    gameId: string | undefined;
 }
 
 export interface IBaseAndExpansionStats {
