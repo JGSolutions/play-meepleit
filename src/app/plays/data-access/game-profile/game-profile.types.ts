@@ -1,4 +1,4 @@
-import { ILogPlay } from "../../../shared/data-access/sessions/sessions.types";
+import { ISession } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface IAIFeedback {
     commonPitfall: {
@@ -23,7 +23,7 @@ export interface IAIFeedback {
 }
 
 export interface GameProfileStateModel {
-    plays: ILogPlay[] | undefined;
+    plays: ISession[] | undefined;
     aiFeedback: IAIFeedback | undefined;
 }
 

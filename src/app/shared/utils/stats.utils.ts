@@ -1,6 +1,6 @@
-import { ILogPlay, IOutcome, IPlayer } from "../data-access/sessions/sessions.types";
+import { ISession, IOutcome, IPlayer } from "../data-access/sessions/sessions.types";
 
-export const calculateWinRateForUser = (sessions: ILogPlay[], uid: string): number => {
+export const calculateWinRateForUser = (sessions: ISession[], uid: string): number => {
     if (sessions.length === 0) {
         return 0;
     }

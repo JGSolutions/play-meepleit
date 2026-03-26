@@ -11,7 +11,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
-import { ILogPlay, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
+import { ISession, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -25,7 +25,7 @@ export class ProfileState {
     public static selectors = createPropertySelectors<ProfileStateModel>(ProfileState);
 
     @Selector([ProfileState.selectors.sessionPlays])
-    static mechanicsOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
+    static mechanicsOverview(sessionPlays: ISession[] | undefined): { name: string; max: number }[] {
         if (!sessionPlays) {
             return [];
         }
@@ -44,7 +44,7 @@ export class ProfileState {
     }
 
     @Selector([ProfileState.selectors.sessionPlays])
-    static categoriesOverview(sessionPlays: ILogPlay[] | undefined): { name: string; max: number }[] {
+    static categoriesOverview(sessionPlays: ISession[] | undefined): { name: string; max: number }[] {
         if (!sessionPlays) {
             return [];
         }
@@ -63,7 +63,7 @@ export class ProfileState {
     }
 
     @Selector([ProfileState.selectors.sessionPlays])
-    static totalPlaysByFilter(sessionPlays: ILogPlay[] | undefined): number {
+    static totalPlaysByFilter(sessionPlays: ISession[] | undefined): number {
         return sessionPlays?.length || 0;
     }
 
@@ -73,7 +73,7 @@ export class ProfileState {
         UserState.profile
     ])
     static groupedSessionPlays(
-        sessionPlays: ILogPlay[] | undefined,
+        sessionPlays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): IGroupedSessionsPlays[] | undefined {
@@ -109,7 +109,7 @@ export class ProfileState {
         UserState.profile
     ])
     static winningRate(
-        sessionPlays: ILogPlay[] | undefined,
+        sessionPlays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): number {
@@ -127,7 +127,7 @@ export class ProfileState {
         VariantState.getVariantsForGame
     ])
     static expansionPlaysStats(
-        sessionPlays: ILogPlay[] | undefined,
+        sessionPlays: ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
     ): { percentage: number; count: number; total: number } {
         const total = sessionPlays?.length || 0;

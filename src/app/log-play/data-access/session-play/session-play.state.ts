@@ -28,7 +28,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IVariantList } from '../../../shared/ui/options-list/variant-list/variant-list.types';
-import { ILogPlay, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
+import { ISession, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
@@ -43,7 +43,7 @@ export class SessionPlayState {
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] | undefined {
+    static players(selectedLogPlay: Partial<ISession> | undefined): IPlayer[] | undefined {
         if (!selectedLogPlay) {
             return [];
         }
@@ -52,7 +52,7 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static selectedGame(selectedLogPlay: Partial<ILogPlay> | undefined): string[] {
+    static selectedGame(selectedLogPlay: Partial<ISession> | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
         }
@@ -61,7 +61,7 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static hasDraftSessionPlay(selectedLogPlay: Partial<ILogPlay> | undefined): boolean {
+    static hasDraftSessionPlay(selectedLogPlay: Partial<ISession> | undefined): boolean {
         return selectedLogPlay?.isDraft || false;
     }
 
@@ -70,7 +70,7 @@ export class SessionPlayState {
         VariantState.getVariantsForGame,
     ])
     static resolvedVariantComponents(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
+        selectedLogPlay: Partial<ISession> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IVariant[] {
         const gameId = selectedLogPlay?.gameId;
@@ -90,7 +90,7 @@ export class SessionPlayState {
         VariantState.getVariantsForGame,
     ])
     static variantExpansionList(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
+        selectedLogPlay: Partial<ISession> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IVariantList[] {
         const gameId = selectedLogPlay?.gameId;
@@ -141,7 +141,7 @@ export class SessionPlayState {
             variantComponent: '',
         }
 
-        const selectedLogPlay: Partial<ILogPlay> = {
+        const selectedLogPlay: Partial<ISession> = {
             gameId,
             gameName: gameDetails[0].gameName,
             gameImage: gameDetails[0].gameImage,
@@ -175,14 +175,14 @@ export class SessionPlayState {
 
     @Action(LogPlay)
     logPlay({ getState }: StateContext<SessionPlayStateModel>) {
-        return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ILogPlay);
+        return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ISession);
     }
 
     @Action(FetchedRecentPlayedGames)
     async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
         const data = await this._sessionPlayService.fetchRecentPlays(uid, limit);
 
-        const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
+        const groupedByGame = data.reduce((acc: any[], d: ISession) => {
             const existing = acc.find(item => item.game === d.gameName);
 
             if (existing) {

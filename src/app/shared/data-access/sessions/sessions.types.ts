@@ -2,7 +2,7 @@ import { Timestamp } from '@angular/fire/firestore';
 import { IScoringType } from '../../types/board-game.types';
 
 export interface SessionsStateModel {
-    sessionsByGameId: Record<string, ILogPlay[]>;
+    sessionsByGameId: Record<string, ISession[]>;
 }
 
 export enum IOutcome {
@@ -11,7 +11,7 @@ export enum IOutcome {
     DRAW = 'draw'
 }
 
-export interface ILogPlay {
+export interface ISession {
     gameId: string;
     gameName: string;
     gameImage: string

@@ -1,8 +1,8 @@
 import { Timestamp } from "@angular/fire/firestore";
-import { ILogPlay } from "../../../shared/data-access/sessions/sessions.types";
+import { ISession } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface ProfileStateModel {
-    sessionPlays: ILogPlay[] | undefined;
+    sessionPlays: ISession[] | undefined;
     dateFilter: EDateFilter;
     month: string | undefined;
     totalSessionPlaysCount: number | undefined;

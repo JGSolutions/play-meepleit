@@ -14,7 +14,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
-import { ILogPlay, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
+import { ISession, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 
 /** Plays may store either Firestore doc id or expansion name in variantComponents (see variantExpansionList). */
 function findExpansionVariant(componentId: string, expansions: IVariant[]): IVariant | undefined {
@@ -41,9 +41,9 @@ export class GameProfileState {
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
     @Selector([GameProfileState.selectors.plays])
-    static firstPlayed(plays: ILogPlay[] | undefined): Timestamp | undefined {
+    static firstPlayed(plays: ISession[] | undefined): Timestamp | undefined {
         if (!plays?.length) return undefined;
-        let earliest: ILogPlay | undefined;
+        let earliest: ISession | undefined;
         let earliestTime = Infinity;
         for (const play of plays) {
             const t = play.loggedDate?.toDate().getTime();
@@ -56,7 +56,7 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static mostRecentPlays(plays: ILogPlay[] | undefined): ILogPlay[] | undefined {
+    static mostRecentPlays(plays: ISession[] | undefined): ISession[] | undefined {
         if (!plays) {
             return undefined;
         }
@@ -70,7 +70,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static highestScore(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): number | string {
@@ -98,7 +98,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static lowestScore(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): number | string {
@@ -123,7 +123,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static outComeCounts(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): { wins: number, losses: number } {
@@ -145,7 +145,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static winPercentRate(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): number {
@@ -159,7 +159,7 @@ export class GameProfileState {
     }
 
     @Selector([GameProfileState.selectors.plays])
-    static getGameDetails(plays: ILogPlay[] | undefined): ILogPlay | undefined {
+    static getGameDetails(plays: ISession[] | undefined): ISession | undefined {
         if (!plays || plays.length === 0) {
             return undefined;
         }
@@ -173,7 +173,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static dataScores(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
     ): {
@@ -225,7 +225,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static dataFactions(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
@@ -296,7 +296,7 @@ export class GameProfileState {
         UserState.profile,
     ])
     static gameProfileItems(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
@@ -342,11 +342,11 @@ export class GameProfileState {
         VariantState.getVariantsForGame
     ])
     static expansionPlaysSplit(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
     ): {
-        baseGame: ILogPlay[];
-        withExpansions: ILogPlay[];
+        baseGame: ISession[];
+        withExpansions: ISession[];
     } {
         if (!plays?.length) return { baseGame: [], withExpansions: [] };
 
@@ -357,8 +357,8 @@ export class GameProfileState {
         );
         const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
 
-        const baseGame: ILogPlay[] = [];
-        const withExpansions: ILogPlay[] = [];
+        const baseGame: ISession[] = [];
+        const withExpansions: ISession[] = [];
 
         for (const play of plays) {
             if (play.variantComponents?.length && play.variantComponents.some((id: string) => !!expansions[id])) {
@@ -378,7 +378,7 @@ export class GameProfileState {
         UserState.profile
     ])
     static averageScorePerExpansion(
-        plays: ILogPlay[] | undefined,
+        plays: ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,

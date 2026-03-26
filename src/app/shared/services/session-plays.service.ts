@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
-import { ILogPlay } from '../data-access/sessions/sessions.types';
+import { ISession } from '../data-access/sessions/sessions.types';
 
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
     private _firestorePath = 'sessionPlays';
 
-    async addSessionPlay(data: Partial<ILogPlay>): Promise<DocumentReference<DocumentData, DocumentData>> {
+    async addSessionPlay(data: Partial<ISession>): Promise<DocumentReference<DocumentData, DocumentData>> {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
@@ -17,12 +17,12 @@ export class SessionPlaysService {
         return deleteDoc(ref);
     }
 
-    public updateSessionPlay(id: string, payload: Partial<ILogPlay>) {
+    public updateSessionPlay(id: string, payload: Partial<ISession>) {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return setDoc(ref, payload, { merge: true });
     }
 
-    async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
+    async fetchSessionPlayDraft(uid: string): Promise<ISession | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('isDraft', '==', true),
@@ -37,10 +37,10 @@ export class SessionPlaysService {
         return {
             id: doc.id,
             ...doc.data()
-        } as ILogPlay;
+        } as ISession;
     }
 
-    async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
+    async getSessionPlayForId(id: string): Promise<ISession | undefined> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         const snapshot = await getDoc(ref);
 
@@ -49,10 +49,10 @@ export class SessionPlaysService {
         return {
             id: snapshot.id,
             ...snapshot.data(),
-        } as ILogPlay;
+        } as ISession;
     }
 
-    async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
+    async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ISession[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -71,7 +71,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
+    async fetchSessionsPlays(uid: string): Promise<ISession[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -88,7 +88,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
+    async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ISession[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -106,7 +106,7 @@ export class SessionPlaysService {
         });
     }
 
-    public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
+    public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ISession[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const refq = query(ref, where('uid', '==', uid),
             where("loggedDate", ">=", Timestamp.fromDate(dates.start)),
