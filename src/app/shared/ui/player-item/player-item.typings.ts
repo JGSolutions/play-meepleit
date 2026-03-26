@@ -1,4 +1,4 @@
-import { IOutcome } from "../../types/plays.types";
+import { IOutcome } from "../../data-access/sessions/sessions.types";
 
 export interface IPlayerScore {
     uid: string;

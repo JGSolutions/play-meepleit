@@ -1,5 +1,5 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
 import { Timestamp } from "@angular/fire/firestore";
+import { ILogPlay } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface ProfileStateModel {
     sessionPlays: ILogPlay[] | undefined;

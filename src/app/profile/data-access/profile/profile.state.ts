@@ -5,13 +5,13 @@ import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '.
 import { profileStateDefaults } from './profile.utils';
 import { EDateFilter, IGroupedSessionsPlays, IStartEndDateFilter, ProfileStateModel } from './profile.types';
 import { fetchDataForMonth, formatMonthYearLabel, getCurrentMonth, getDaysInCurrentMonth, parseMonthFilter, previousDays } from '../../../shared/utils/date.utls';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy, keyBy as _keyBy } from 'lodash';
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+import { ILogPlay, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -37,7 +37,7 @@ export class ProfileState {
             return acc;
         }, {} as Record<string, number>);
 
-        return Object.entries(mechanicCounts)
+        return (Object.entries(mechanicCounts) as [string, number][])
             .sort((a, b) => b[1] - a[1])
             .slice(0, 7)
             .map(([name, max]) => ({ name, max }));
@@ -56,7 +56,7 @@ export class ProfileState {
             return acc;
         }, {} as Record<string, number>);
 
-        return Object.entries(categoryCounts)
+        return (Object.entries(categoryCounts) as [string, number][])
             .sort((a, b) => b[1] - a[1])
             .slice(0, 7)
             .map(([name, max]) => ({ name, max }));
@@ -87,7 +87,7 @@ export class ProfileState {
             id: group[0].gameId,
             game: group[0].gameName,
             gameImage: group[0].gameImage,
-            totalWins: _sumBy(group, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0),
+            totalWins: _sumBy(group, e => e.players?.find((p: IPlayer) => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0),
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
@@ -119,7 +119,7 @@ export class ProfileState {
 
         const uid = profile?.uid ?? userState?.uid;
 
-        return Math.round((_sumBy(sessionPlays, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
+        return Math.round((_sumBy(sessionPlays, e => e.players?.find((p: IPlayer) => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
     }
 
     @Selector([
@@ -143,7 +143,7 @@ export class ProfileState {
             );
             const expansions = _keyBy(expansionsForGame || [], (v: IVariant) => v.docId);
 
-            return play.variantComponents.some(v => expansions[v]);
+            return play.variantComponents.some((v: string) => expansions[v]);
         }) || [];
         const count = expansionPlays.length;
         const percentage = total > 0 ? Math.round((count / total) * 100) : 0;

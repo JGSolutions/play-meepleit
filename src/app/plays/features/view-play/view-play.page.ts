@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
-import { IOutcome } from '../../../shared/types/plays.types';
+import { IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';

@@ -1,6 +1,6 @@
 import { IStateSliceDefaults, StateSliceName } from "../../../shared/data-access/user/store.models";
 import { IScoringType } from "../../../shared/types/board-game.types";
-import { IOutcome, IPlayer } from "../../../shared/types/plays.types";
+import { IOutcome, IPlayer } from "../../../shared/data-access/sessions/sessions.types";
 import { SessionPlayStateModel } from "./session-play.types";
 
 export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel> = Object.freeze({

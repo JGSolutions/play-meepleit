@@ -4,7 +4,7 @@ import { SessionPlaysService } from '../../../shared/services/session-plays.serv
 import { ListPlaysStateModel } from './list-plays.types';
 import { FetchPlays } from './list-plays.actions';
 import { listPlaysStateDefaults } from './list-plays.utils';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 import { orderBy as _orderBy } from 'lodash';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';

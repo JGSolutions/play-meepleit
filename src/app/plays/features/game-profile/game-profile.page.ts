@@ -13,7 +13,6 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { IOutcome } from '../../../shared/types/plays.types';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
@@ -34,6 +33,7 @@ import { Logo } from "../../../shared/ui/logo/logo";
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({

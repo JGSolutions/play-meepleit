@@ -1,4 +1,4 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
+import { ILogPlay } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface IAIFeedback {
     commonPitfall: {

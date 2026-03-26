@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
-import { ILogPlay } from '../types/plays.types';
 import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
+import { ILogPlay } from '../data-access/sessions/sessions.types';
+
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);

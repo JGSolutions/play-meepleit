@@ -1,6 +1,6 @@
 import { Component, input, computed, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { IOutcome } from '../../../shared/types/plays.types';
+import { IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { IGameProfileItem } from './game-profile-item.types';
 

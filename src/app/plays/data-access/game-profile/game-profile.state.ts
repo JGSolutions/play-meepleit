@@ -1,11 +1,11 @@
-import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext, Store } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
 import { orderBy as _orderBy, keyBy as _keyBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
 import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
+import { FetchSessionsForGame } from '../../../shared/data-access/sessions/sessions.actions';
+import { SessionsState } from '../../../shared/data-access/sessions/sessions.state';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRateForUser } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
@@ -14,6 +14,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+import { ILogPlay, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 
 /** Plays may store either Firestore doc id or expansion name in variantComponents (see variantExpansionList). */
 function findExpansionVariant(componentId: string, expansions: IVariant[]): IVariant | undefined {
@@ -34,7 +35,7 @@ function expansionStatsBucketKey(variant: IVariant): string {
 })
 @Injectable()
 export class GameProfileState {
-    private _sessionPlayService = inject(SessionPlaysService);
+    private readonly _store = inject(Store);
     private _aiFeedbackService = inject(AIFeedbackService);
 
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
@@ -448,9 +449,10 @@ export class GameProfileState {
 
     @Action(FetchPlaysForGame)
     async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
-        const plays = await this._sessionPlayService.fetchSessionsPlaysForGame(authUserId, gameId);
+        await ctx.dispatch(new FetchSessionsForGame(authUserId, gameId));
+        const plays = this._store.selectSnapshot(SessionsState.sessionsForGame(gameId));
         return ctx.patchState({
-            plays,
+            plays: plays ?? [],
         });
     }
 

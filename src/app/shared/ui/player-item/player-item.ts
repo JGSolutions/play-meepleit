@@ -1,10 +1,10 @@
 import { Component, computed, effect, input, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { IOutcome } from '../../types/plays.types';
 import { IPlayerOutcome, IPlayerScore } from './player-item.typings';
 import { MatIconButton } from '@angular/material/button';
 import { OverlayTriggerDirective } from '../overlay-trigger/overlay-trigger.directive';
+import { IOutcome } from '../../data-access/sessions/sessions.types';
 
 @Component({
     selector: 'app-player-item',
