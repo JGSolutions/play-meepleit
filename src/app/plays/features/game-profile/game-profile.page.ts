@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
+import { Component, computed, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -12,7 +12,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { FetchAIFeedback, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
@@ -62,7 +62,6 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
 export class GameProfilePage implements OnDestroy {
     private _store = inject(Store);
     private _route = inject(ActivatedRoute);
-    private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
     private _router = inject(Router);
     public $scrollY = signal(0);
@@ -512,23 +511,18 @@ export class GameProfilePage implements OnDestroy {
 
         effect(() => {
             this._titleService.setTitle(this.$gameDetails()?.gameName || 'Game Profile');
+
+            const gameId = this.$routeGameId();
+            if (!gameId) return;
+
+            this._store.dispatch([
+                new FetchSessionsForGame(this.profile.uid || '', gameId),
+                new FetchAIFeedback(this.profile.uid || '', gameId),
+                new FetchVariantsForGame([gameId])
+            ]);
         });
 
         this.profile = this._route.snapshot.data['profile'];
-
-        this._route.paramMap.pipe(
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe((params) => {
-            const gameId = params.get('gameId');
-
-            if (gameId) {
-                this._store.dispatch([
-                    new FetchSessionsForGame(this.profile.uid || '', gameId),
-                    new FetchAIFeedback(this.profile.uid || '', gameId),
-                    new FetchVariantsForGame([gameId])
-                ]);
-            }
-        });
     }
 
     ngOnDestroy(): void {
