@@ -10,9 +10,9 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
+import { FetchAIFeedback, ResetGameProfileState } from '../../data-access/game-profile/game-profile.actions';
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
@@ -31,9 +31,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
+import { IGameProfileItem } from '../../ui/game-profile-item/game-profile-item.types';
 import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { IOutcome } from '../../../shared/data-access/sessions/sessions.types';
+import { FetchSessionsForGame } from '../../../shared/data-access/sessions/sessions.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -97,6 +99,19 @@ export class GameProfilePage implements OnDestroy {
     public outcome = IOutcome;
     public profile: IProfile;
     readonly dialog = inject(MatDialog);
+
+    private readonly $routeParamMap = toSignal(this._route.paramMap, {
+        initialValue: this._route.snapshot.paramMap,
+    });
+
+    protected $routeGameId = computed(() => this.$routeParamMap().get('gameId'));
+
+    protected $sessionList: Signal<IGameProfileItem[]> = computed(() => {
+        const gameId = this.$routeGameId();
+        if (!gameId) return [];
+
+        return this.$gameProfileItems()(gameId);
+    });
 
     protected $chartWinLossOption: Signal<EChartsCoreOption> = computed(() => {
         const data = this.$dataScores();
@@ -508,7 +523,7 @@ export class GameProfilePage implements OnDestroy {
 
             if (gameId) {
                 this._store.dispatch([
-                    new FetchPlaysForGame(this.profile.uid || '', gameId),
+                    new FetchSessionsForGame(this.profile.uid || '', gameId),
                     new FetchAIFeedback(this.profile.uid || '', gameId),
                     new FetchVariantsForGame([gameId])
                 ]);

@@ -1,9 +1,9 @@
-import { Action, createPropertySelectors, createSelector, SelectorOptions, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../services/session-plays.service';
 import { sessionsStateDefaults } from './sessions.utils';
-import { SessionsStateModel } from './sessions.types';
+import { ISession, SessionsStateModel } from './sessions.types';
 import { FetchSessionsForGame } from './sessions.actions';
 
 @SelectorOptions({ injectContainerState: false })
@@ -17,11 +17,11 @@ export class SessionsState {
 
     public static selectors = createPropertySelectors<SessionsStateModel>(SessionsState);
 
-    static sessionsForGame(gameId: string) {
-        return createSelector(
-            [SessionsState],
-            (state: SessionsStateModel) => state.sessionsByGameId[gameId],
-        );
+    @Selector([SessionsState.selectors.sessionsByGameId])
+    static getSessionsForGame(
+        sessionsByGameId: Record<string, ISession[]> | undefined,
+    ): (gameId: string) => ISession[] | undefined {
+        return (gameId: string) => sessionsByGameId?.[gameId];
     }
 
     @Action(FetchSessionsForGame)

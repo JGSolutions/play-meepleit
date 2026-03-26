@@ -3,9 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { orderBy as _orderBy, keyBy as _keyBy } from 'lodash';
 import { gameProfileStateDefaults } from './game-profile.utils';
 import { GameProfileStateModel } from './game-profile.types';
-import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from './game-profile.actions';
-import { FetchSessionsForGame } from '../../../shared/data-access/sessions/sessions.actions';
-import { SessionsState } from '../../../shared/data-access/sessions/sessions.state';
+import { FetchAIFeedback, ResetGameProfileState } from './game-profile.actions';
 import { AIFeedbackService } from '../../../shared/services/ai-feedback.service';
 import { calculateWinRateForUser } from '../../../shared/utils/stats.utils';
 import { Timestamp } from '@angular/fire/firestore';
@@ -15,6 +13,7 @@ import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-acc
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
 import { ISession, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
+import { SessionsState } from '../../../shared/data-access/sessions/sessions.state';
 
 /** Plays may store either Firestore doc id or expansion name in variantComponents (see variantExpansionList). */
 function findExpansionVariant(componentId: string, expansions: IVariant[]): IVariant | undefined {
@@ -290,50 +289,54 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        SessionsState.getSessionsForGame,
         VariantState.getVariantsForGame,
         UserState.userState,
         UserState.profile,
     ])
     static gameProfileItems(
-        plays: ISession[] | undefined,
+        sessionPlays: (gameId: string) => ISession[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
         userState: IUser | null | undefined,
         profile: IProfile | undefined,
-    ): IGameProfileItem[] {
-        if (!plays) return [];
+    ): (gameId: string) => IGameProfileItem[] {
+        return (gameId: string) => {
+            const plays = sessionPlays(gameId);
 
-        const uid = profile?.uid ?? userState?.uid;
-        const expansionsForGame = getVariantsForGame(
-            plays[0].gameId,
-            EVariantType.MODULE,
-            EVariantSource.EXPANSION
-        );
-        const expansions = _keyBy(expansionsForGame, (e) => e.docId || '');
-
-        const factionsForGame = getVariantsForGame(
-            plays[0].gameId,
-            EVariantType.FACTION,
-            EVariantSource.BASE
-        );
-        const factions = _keyBy(factionsForGame, (f) => f.docId || '');
-
-        return plays.map(play => {
-            const loggedDate = play.loggedDate ?? Timestamp.now();
-            const player = play.players?.find(p => p.uid === uid);
-
-            return {
-                id: play.id as string,
-                gameId: play.gameId,
-                gameName: play.gameName,
-                score: player?.score ?? null,
-                outcome: player?.outcome ?? IOutcome.LOSE,
-                loggedDate,
-                scoringType: play.scoringType,
-                faction: player?.variantComponent ? factions[player.variantComponent]?.name : undefined,
-                expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
-            };
-        }).sort((a, b) => (b.loggedDate?.toDate().getTime() ?? 0) - (a.loggedDate?.toDate().getTime() ?? 0));
+            if (!plays) return [];
+            
+            const uid = profile?.uid ?? userState?.uid;
+            const expansionsForGame = getVariantsForGame(
+                plays[0].gameId,
+                EVariantType.MODULE,
+                EVariantSource.EXPANSION
+            );
+            const expansions = _keyBy(expansionsForGame, (e) => e.docId || '');
+    
+            const factionsForGame = getVariantsForGame(
+                plays[0].gameId,
+                EVariantType.FACTION,
+                EVariantSource.BASE
+            );
+            const factions = _keyBy(factionsForGame, (f) => f.docId || '');
+    
+            return plays.map(play => {
+                const loggedDate = play.loggedDate ?? Timestamp.now();
+                const player = play.players?.find(p => p.uid === uid);
+    
+                return {
+                    id: play.id as string,
+                    gameId: play.gameId,
+                    gameName: play.gameName,
+                    score: player?.score ?? null,
+                    outcome: player?.outcome ?? IOutcome.LOSE,
+                    loggedDate,
+                    scoringType: play.scoringType,
+                    faction: player?.variantComponent ? factions[player.variantComponent]?.name : undefined,
+                    expansions: play.variantComponents?.map(id => expansions[id]?.name).filter((name): name is string => !!name) ?? []
+                };
+            }).sort((a, b) => (b.loggedDate?.toDate().getTime() ?? 0) - (a.loggedDate?.toDate().getTime() ?? 0));
+        }
     }
 
     // Returns plays split into base game vs expansion plays
@@ -447,14 +450,6 @@ export class GameProfileState {
         return rows.sort((a, b) => b.averageScore - a.averageScore);
     }
 
-    @Action(FetchPlaysForGame)
-    async fetchPlays(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchPlaysForGame) {
-        await ctx.dispatch(new FetchSessionsForGame(authUserId, gameId));
-        const plays = this._store.selectSnapshot(SessionsState.sessionsForGame(gameId));
-        return ctx.patchState({
-            plays: plays ?? [],
-        });
-    }
 
     @Action(FetchAIFeedback)
     async fetchAIFeedback(ctx: StateContext<GameProfileStateModel>, { authUserId, gameId }: FetchAIFeedback) {

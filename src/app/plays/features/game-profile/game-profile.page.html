@@ -234,7 +234,7 @@
     <section>
         <h2 class="section-title-no-margin">Most Recent Plays</h2>
         <ul>
-            @for (play of $gameProfileItems(); track play.id) {
+            @for (play of $sessionList(); track play.id) {
             <li>
                 <button (click)="navGameDetails(play.id, play.gameId)"
                     class="item-select-link">
