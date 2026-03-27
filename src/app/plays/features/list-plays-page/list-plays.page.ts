@@ -5,7 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { FetchPlays, FetchSessionPlayDraft } from '../../data-access/list-plays/list-plays.actions';
+import { FetchSessionPlayDraft } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
@@ -51,7 +51,6 @@ export class ListPlaysPage {
         this._titleService.setTitle('Plays');
 
         this._store.dispatch([
-            new FetchPlays(this.$authUser()?.uid as string),
             new FetchSessionsForUser(this.$authUser()?.uid as string),
             new FetchSessionPlayDraft(this.$authUser()?.uid as string)
         ]);

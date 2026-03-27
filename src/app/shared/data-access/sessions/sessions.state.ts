@@ -17,7 +17,26 @@ export class SessionsState {
 
     public static selectors = createPropertySelectors<SessionsStateModel>(SessionsState);
 
-    @Selector([SessionsState.selectors.sessionsByGameId])
+    @Selector([SessionsState.selectors.sessions])
+    static sessionsByGameId(sessions: ISession[] | undefined): Record<string, ISession[]> {
+        if (!sessions?.length) {
+            return {};
+        }
+
+        return sessions.reduce<Record<string, ISession[]>>((acc, session) => {
+            const { gameId } = session;
+            if (!gameId) {
+                return acc;
+            }
+            if (!acc[gameId]) {
+                acc[gameId] = [];
+            }
+            acc[gameId].push(session);
+            return acc;
+        }, {});
+    }
+
+    @Selector([SessionsState.sessionsByGameId])
     static getSessionsForGame(
         sessionsByGameId: Record<string, ISession[]> | undefined,
     ): (gameId: string) => ISession[] | undefined {
@@ -49,23 +68,11 @@ export class SessionsState {
         ctx: StateContext<SessionsStateModel>,
         { authUserId }: FetchSessionsForUser,
     ) {
-        const plays = await this._sessionPlaysService.fetchSessionsPlays(authUserId);
-        const sessionsByGameId = plays.reduce<Record<string, ISession[]>>((acc, session) => {
-            const { gameId } = session;
-            if (!gameId) {
-                return acc;
-            }
-            if (!acc[gameId]) {
-                acc[gameId] = [];
-            }
-            acc[gameId].push(session);
-            return acc;
-        }, {});
+        const sessions = await this._sessionPlaysService.fetchSessionsPlays(authUserId);
 
         return ctx.setState(
             patch<SessionsStateModel>({
-                sessionsByGameId,
-                sessions: plays,
+                sessions,
             }),
         );
     }
