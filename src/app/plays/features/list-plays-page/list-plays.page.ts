@@ -18,6 +18,7 @@ import { RemoveSessionPlay } from '../../../log-play/data-access/session-play/se
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { FetchSessionsForUser } from '../../../shared/data-access/sessions/sessions.actions';
 
 @Component({
     selector: 'app-list-plays',
@@ -51,6 +52,7 @@ export class ListPlaysPage {
 
         this._store.dispatch([
             new FetchPlays(this.$authUser()?.uid as string),
+            new FetchSessionsForUser(this.$authUser()?.uid as string),
             new FetchSessionPlayDraft(this.$authUser()?.uid as string)
         ]);
     }
