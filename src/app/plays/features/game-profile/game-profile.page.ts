@@ -81,7 +81,7 @@ export class GameProfilePage implements OnDestroy {
     });
 
     public $mostRecentPlays = this._store.selectSignal(GameProfileState.mostRecentPlays);
-    public $plays = this._store.selectSignal(GameProfileState.selectors.plays);
+    public $plays = this._store.selectSignal(GameProfileState.sessionsForGame);
     public $aiFeedback = this._store.selectSignal(GameProfileState.selectors.aiFeedback);
     public $gameDetails = this._store.selectSignal(GameProfileState.getGameDetails);
     public $dataScores = this._store.selectSignal(GameProfileState.dataScores);

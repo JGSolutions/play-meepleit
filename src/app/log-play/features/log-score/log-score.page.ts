@@ -23,6 +23,8 @@ import { SelectVariantService } from '../../../shared/services/select-variant.se
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
+import { UpdateSession } from '../../../shared/data-access/sessions/sessions.actions';
+import { ISession } from '../../../shared/data-access/sessions/sessions.types';
 
 @Component({
     selector: 'app-log-score',
@@ -133,7 +135,10 @@ export class LogScorePage {
     }
 
     protected handleLogPlay() {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
+        this._store.dispatch([
+            new UpdateSession(this.$selectedLogPlay() as ISession),
+            new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')
+        ]).subscribe(() => {
             this._store.dispatch(new ResetLogPlayState());
             this._router.navigate(['/', 'plays']);
         })

@@ -5,7 +5,6 @@ import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
-    LogPlay,
     ResetLogPlayState,
     FetchedRecentPlayedGames,
     ResetSearchResults,
@@ -173,10 +172,6 @@ export class SessionPlayState {
         );
     }
 
-    @Action(LogPlay)
-    logPlay({ getState }: StateContext<SessionPlayStateModel>) {
-        return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ISession);
-    }
 
     @Action(FetchedRecentPlayedGames)
     async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {

@@ -1,5 +1,3 @@
-import { ISession } from "../../../shared/data-access/sessions/sessions.types";
-
 export interface IAIFeedback {
     commonPitfall: {
         frequency: string;
@@ -23,7 +21,6 @@ export interface IAIFeedback {
 }
 
 export interface GameProfileStateModel {
-    plays: ISession[] | undefined;
     aiFeedback: IAIFeedback | undefined;
     gameId: string | undefined;
 }
