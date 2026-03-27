@@ -35,7 +35,6 @@ export class ListPlaysState {
         userState: IUser | null | undefined
     ) {
         const uid = userState?.uid;
-
         const groupedPlays = Object.entries(sessionsByGameId).reduce((acc, [gameId, plays]) => {
             if (!plays?.length) {
                 return acc;
