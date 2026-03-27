@@ -39,7 +39,15 @@ export class GameProfileState {
 
     public static selectors = createPropertySelectors<GameProfileStateModel>(GameProfileState);
 
-    @Selector([GameProfileState.selectors.plays])
+    @Selector([
+        SessionsState.selectors.sessionsByGameId,
+        GameProfileState.selectors.gameId
+    ])
+    static sessionsForGame(plays: Record<string, ISession[]>, gameId: string | undefined): ISession[] | undefined {
+        return gameId ? plays[gameId] : undefined;
+    }
+
+    @Selector([GameProfileState.sessionsForGame])
     static firstPlayed(plays: ISession[] | undefined): Timestamp | undefined {
         if (!plays?.length) return undefined;
         let earliest: ISession | undefined;
@@ -54,7 +62,7 @@ export class GameProfileState {
         return earliest?.loggedDate;
     }
 
-    @Selector([GameProfileState.selectors.plays])
+    @Selector([GameProfileState.sessionsForGame])
     static mostRecentPlays(plays: ISession[] | undefined): ISession[] | undefined {
         if (!plays) {
             return undefined;
@@ -64,7 +72,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         UserState.userState,
         UserState.profile
     ])
@@ -92,7 +100,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         UserState.userState,
         UserState.profile
     ])
@@ -117,7 +125,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         UserState.userState,
         UserState.profile
     ])
@@ -139,7 +147,7 @@ export class GameProfileState {
         return { wins, losses };
     }
 
-    @Selector([GameProfileState.selectors.plays,
+    @Selector([GameProfileState.sessionsForGame,
         UserState.userState,
         UserState.profile
     ])
@@ -157,7 +165,7 @@ export class GameProfileState {
         return calculateWinRateForUser(plays, uid as string);
     }
 
-    @Selector([GameProfileState.selectors.plays])
+    @Selector([GameProfileState.sessionsForGame])
     static getGameDetails(plays: ISession[] | undefined): ISession | undefined {
         if (!plays || plays.length === 0) {
             return undefined;
@@ -167,7 +175,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         UserState.userState,
         UserState.profile
     ])
@@ -218,7 +226,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         VariantState.getVariantsForGame,
         UserState.userState,
         UserState.profile
@@ -341,7 +349,7 @@ export class GameProfileState {
 
     // Returns plays split into base game vs expansion plays
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         VariantState.getVariantsForGame
     ])
     static expansionPlaysSplit(
@@ -375,7 +383,7 @@ export class GameProfileState {
     }
 
     @Selector([
-        GameProfileState.selectors.plays,
+        GameProfileState.sessionsForGame,
         VariantState.getVariantsForGame,
         UserState.userState,
         UserState.profile
