@@ -41,7 +41,6 @@ export class ListPlaysPage {
     private _titleService = inject(Title);
     private _snackBar = inject(MatSnackBar);
 
-    public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
     public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
