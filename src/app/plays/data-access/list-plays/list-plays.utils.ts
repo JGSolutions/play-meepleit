@@ -5,5 +5,6 @@ export const listPlaysStateDefaults: IStateSliceDefaults<ListPlaysStateModel> = 
     sliceName: StateSliceName.LIST_PLAYS,
     defaults: {
         plays: undefined,
+        sessionPlayDraft: undefined,
     }
 });

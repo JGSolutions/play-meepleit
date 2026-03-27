@@ -2,7 +2,7 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ListPlaysStateModel } from './list-plays.types';
-import { FetchPlays } from './list-plays.actions';
+import { FetchPlays, FetchSessionPlayDraft } from './list-plays.actions';
 import { listPlaysStateDefaults } from './list-plays.utils';
 import { ISession, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 import { orderBy as _orderBy } from 'lodash';
@@ -19,6 +19,11 @@ export class ListPlaysState {
     private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<ListPlaysStateModel>(ListPlaysState);
+
+    @Selector([ListPlaysState.selectors.sessionPlayDraft])
+    static hasDraftSessionPlay(sessionPlayDraft: Partial<ISession> | undefined): boolean {
+        return sessionPlayDraft?.isDraft || false;
+    }
 
     @Selector([
         ListPlaysState.selectors.plays,
@@ -73,6 +78,15 @@ export class ListPlaysState {
         return _orderBy(Object.values(groupedPlays), ['played'], ['desc']);
     }
 
+    @Action(FetchSessionPlayDraft)
+    async fetchSessionPlayDraft(ctx: StateContext<ListPlaysStateModel>, { uid }: FetchSessionPlayDraft) {
+        const sessionPlayDraft = await this._sessionPlayService.fetchSessionPlayDraft(uid);
+
+        return ctx.patchState({
+            sessionPlayDraft,
+        });
+    }
+    
     @Action(FetchPlays)
     async fetchPlays(ctx: StateContext<ListPlaysStateModel>, { authUserId }: FetchPlays) {
         const plays = await this._sessionPlayService.fetchSessionsPlays(authUserId);
