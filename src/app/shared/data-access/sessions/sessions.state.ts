@@ -4,7 +4,7 @@ import { patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../services/session-plays.service';
 import { sessionsStateDefaults } from './sessions.utils';
 import { ISession, SessionsStateModel } from './sessions.types';
-import { FetchSessionsForGame, UpdateSession } from './sessions.actions';
+import { FetchSessionsForGame, FetchSessionsForUser, UpdateSession } from './sessions.actions';
 
 @SelectorOptions({ injectContainerState: false })
 @State<SessionsStateModel>({
@@ -40,6 +40,32 @@ export class SessionsState {
                 sessionsByGameId: patch({
                     [gameId]: plays,
                 }),
+            }),
+        );
+    }
+
+    @Action(FetchSessionsForUser)
+    async fetchSessionsForUser(
+        ctx: StateContext<SessionsStateModel>,
+        { authUserId }: FetchSessionsForUser,
+    ) {
+        const plays = await this._sessionPlaysService.fetchSessionsPlays(authUserId);
+        const sessionsByGameId = plays.reduce<Record<string, ISession[]>>((acc, session) => {
+            const { gameId } = session;
+            if (!gameId) {
+                return acc;
+            }
+            if (!acc[gameId]) {
+                acc[gameId] = [];
+            }
+            acc[gameId].push(session);
+            return acc;
+        }, {});
+
+        return ctx.setState(
+            patch<SessionsStateModel>({
+                sessionsByGameId,
+                sessions: plays,
             }),
         );
     }

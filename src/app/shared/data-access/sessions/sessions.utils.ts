@@ -5,5 +5,6 @@ export const sessionsStateDefaults: IStateSliceDefaults<SessionsStateModel> = Ob
     sliceName: StateSliceName.SESSIONS,
     defaults: {
         sessionsByGameId: {},
+        sessions: undefined,
     },
 });

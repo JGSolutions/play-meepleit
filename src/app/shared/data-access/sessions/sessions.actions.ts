@@ -8,6 +8,11 @@ export class FetchSessionsForGame {
     ) { }
 }
 
+export class FetchSessionsForUser {
+    static readonly type = '[Sessions] FetchSessionsForUser';
+    constructor(public readonly authUserId: string) { }
+}
+
 export class UpdateSession {
     static readonly type = '[Sessions] UpdateSession';
     constructor(public readonly session: ISession) { }

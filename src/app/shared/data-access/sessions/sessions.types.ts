@@ -3,6 +3,7 @@ import { IScoringType } from '../../types/board-game.types';
 
 export interface SessionsStateModel {
     sessionsByGameId: Record<string, ISession[]>;
+    sessions: ISession[] | undefined;
 }
 
 export enum IOutcome {
