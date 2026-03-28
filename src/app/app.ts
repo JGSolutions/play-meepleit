@@ -4,7 +4,7 @@ import { Store } from '@ngxs/store';
 import { InitializeAuth } from './shared/data-access/user/user.actions';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { concat, filter, first, interval } from 'rxjs';
+import { concat, filter, first, interval, timeout, catchError, of } from 'rxjs';
 
 import { APP_VERSION } from '../environments/app-version';
 
@@ -24,35 +24,50 @@ export class App implements OnInit {
         this._store.dispatch(new InitializeAuth());
 
         if (this._swUpdate.isEnabled) {
-            // Check for updates every 1 minute after app is stable
+            console.log('PWA: Service Worker tracking enabled. Current version:', APP_VERSION);
+            // Check for updates every 1 minute after app is stable (with 15s timeout safety)
             const appIsStable$ = this._appRef.isStable.pipe(
                 filter((isStable) => isStable === true),
-                first()
+                first(),
+                timeout(15000), // Proceed even if not "stable" after 15s
+                catchError(() => {
+                    console.log('PWA: Application stability timeout reached, starting update checks anyway.');
+                    return of(true);
+                })
             );
+
+            appIsStable$.subscribe(() => console.log('PWA: App became stable or timeout reached.'));
+
             const everyOneMinute$ = interval(60 * 1000);
             const everyOneMinuteOnceAppIsStable$ = concat(appIsStable$, everyOneMinute$);
 
             everyOneMinuteOnceAppIsStable$.subscribe(async () => {
                 try {
-                    await this._swUpdate.checkForUpdate();
+                    console.log('PWA: Checking for updates...');
+                    const updateFound = await this._swUpdate.checkForUpdate();
+                    console.log('PWA: Update check complete. Update found:', updateFound);
                 } catch (err) {
-                    console.error('Service Worker check for update failed:', err);
+                    console.error('PWA: Service Worker check for update failed:', err);
                 }
             });
 
             this._swUpdate.versionUpdates
                 .pipe(filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'))
-                .subscribe(async () => {
+                .subscribe(async (evt) => {
+                    console.log('PWA: New version ready!', evt);
                     const snackBarRef = this._snackBar.open(
                         `A new version (v${APP_VERSION}) is available`,
                         'Reload',
                         { duration: 0 } // Important: keep visible until action
                     );
                     snackBarRef.onAction().subscribe(async () => {
+                        console.log('PWA: Activating update and reloading...');
                         await this._swUpdate.activateUpdate();
                         window.location.reload();
                     });
                 });
+        } else {
+            console.log('PWA: Service Worker tracking is disabled in this environment.');
         }
     }
 }

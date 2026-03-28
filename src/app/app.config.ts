@@ -48,7 +48,8 @@ export const appConfig: ApplicationConfig = {
 
             return firestore;
         }),
-        provideAuth(() => getAuth()), provideServiceWorker('ngsw-worker.js', {
+        provideAuth(() => getAuth()),
+        provideServiceWorker('ngsw-worker.js', {
             enabled: !isDevMode(),
             registrationStrategy: 'registerWhenStable:30000'
         }),
