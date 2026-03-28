@@ -70,8 +70,7 @@ body {
 }
 
 .app-toolbar {
-    @include mat.toolbar-overrides((title-text-size: 18px,
-        ));
+    @include mat.toolbar-overrides((title-text-size: 18px));
     box-shadow: var(--mat-sys-level0);
 }
 
@@ -85,6 +84,26 @@ body {
 
 .toolbar-spacer {
     flex: 1 1 auto;
+}
+
+.scroll-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: transparent;
+}
+
+.toolbar-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--mat-sys-surface-container);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .content {

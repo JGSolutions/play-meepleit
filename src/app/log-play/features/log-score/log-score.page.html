@@ -1,21 +1,26 @@
-<mat-toolbar appCollapsibleToolbar>
-    <button mat-icon-button
-        (click)="onBackHandler()">
-        <mat-icon>arrow_back</mat-icon>
-    </button>
+<mat-toolbar class="scroll-toolbar">
+    <div class="toolbar-bg"
+        appScrollOpacity
+        [threshold]="165"></div>
+    <div class="toolbar-content">
+        <button mat-icon-button
+            (click)="onBackHandler()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
 
-    <span>Log Play</span>
-    <span class="toolbar-spacer"></span>
+        <span>Log Play</span>
+        <span class="toolbar-spacer"></span>
 
-    <button mat-icon-button
-        (click)="handleLogPlay()">
-        <mat-icon>save</mat-icon>
-    </button>
+        <button mat-icon-button
+            (click)="handleLogPlay()">
+            <mat-icon>save</mat-icon>
+        </button>
 
-    <button mat-icon-button
-        (click)="handleDeletePlay()">
-        <mat-icon>delete</mat-icon>
-    </button>
+        <button mat-icon-button
+            (click)="handleDeletePlay()">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
 </mat-toolbar>
 
 <app-section-hero [gameImage]="$selectedLogPlay()?.gameImage"

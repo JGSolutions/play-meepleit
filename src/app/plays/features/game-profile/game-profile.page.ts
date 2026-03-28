@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, HostListener, inject, OnDestroy, signal, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnDestroy, Signal } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -33,6 +33,7 @@ import { MobileService } from '../../../shared/services/mobile.service';
 import { Logo } from "../../../shared/ui/logo/logo";
 import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
+import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
@@ -51,7 +52,8 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         SectionHero,
         NgxEchartsDirective,
         Logo,
-        GameProfileItem
+        GameProfileItem,
+        ScrollOpacityDirective
     ],
     providers: [
         provideEchartsCore({ echarts })
@@ -63,21 +65,9 @@ export class GameProfilePage implements OnDestroy {
     private _destroyRef = inject(DestroyRef);
     private _titleService = inject(Title);
     private _router = inject(Router);
-    public $scrollY = signal(0);
     private _mobileService = inject(MobileService);
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
-
-    @HostListener('window:scroll')
-    onScroll() {
-        this.$scrollY.set(window.scrollY);
-    }
-
-    protected $toolbarOpacity = computed(() => {
-        const scrollY = this.$scrollY();
-        const threshold = 165; // Matches hero height
-        return Math.min(scrollY / threshold, 1);
-    });
 
     public $mostRecentPlays = this._store.selectSignal(GameProfileState.mostRecentPlays);
     public $plays = this._store.selectSignal(GameProfileState.selectors.plays);

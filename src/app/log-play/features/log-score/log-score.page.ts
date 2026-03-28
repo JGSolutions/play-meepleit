@@ -24,7 +24,7 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
-import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
+import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 
 @Component({
     selector: 'app-log-score',
@@ -42,7 +42,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
         PlayerItem,
         ExpansionsChipList,
         SectionHero,
-        CollapsibleToolbarDirective
+        ScrollOpacityDirective
     ],
 })
 export class LogScorePage {
