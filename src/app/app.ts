@@ -4,7 +4,7 @@ import { Store } from '@ngxs/store';
 import { InitializeAuth } from './shared/data-access/user/user.actions';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { concat, filter, first, interval, timeout, catchError, of } from 'rxjs';
+import { filter, first, interval, timeout, catchError, of } from 'rxjs';
 
 import { APP_VERSION } from '../environments/app-version';
 
@@ -36,19 +36,14 @@ export class App implements OnInit {
                 })
             );
 
-            appIsStable$.subscribe(() => console.log('PWA: App became stable or timeout reached.'));
-
-            const everyOneMinute$ = interval(60 * 1000);
-            const everyOneMinuteOnceAppIsStable$ = concat(appIsStable$, everyOneMinute$);
-
-            everyOneMinuteOnceAppIsStable$.subscribe(async () => {
-                try {
-                    console.log('PWA: Checking for updates...');
-                    const updateFound = await this._swUpdate.checkForUpdate();
-                    console.log('PWA: Update check complete. Update found:', updateFound);
-                } catch (err) {
-                    console.error('PWA: Service Worker check for update failed:', err);
-                }
+            appIsStable$.subscribe(() => {
+                console.log('PWA: App became stable or timeout reached. Starting update check sequence.');
+                
+                // Initial check immediately
+                this.performUpdateCheck();
+                
+                // Then check every 1 minute
+                interval(60 * 1000).subscribe(() => this.performUpdateCheck());
             });
 
             this._swUpdate.versionUpdates
@@ -68,6 +63,16 @@ export class App implements OnInit {
                 });
         } else {
             console.log('PWA: Service Worker tracking is disabled in this environment.');
+        }
+    }
+
+    private async performUpdateCheck() {
+        try {
+            console.log('PWA: Checking for update...');
+            const updateFound = await this._swUpdate.checkForUpdate();
+            console.log(`PWA: Update check complete at ${new Date().toLocaleTimeString()}. Update found: ${updateFound}`);
+        } catch (err) {
+            console.error('PWA: Service Worker update check failed:', err);
         }
     }
 }
