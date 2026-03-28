@@ -48,7 +48,7 @@ export class ListPlaysPage {
     public $authUser = this._store.selectSignal(UserState.userState);
 
     constructor() {
-        this._titleService.setTitle('Plays');
+        this._titleService.setTitle('Plays - MeepleIt Stats');
 
         this._store.dispatch([
             new FetchPlays(this.$authUser()?.uid as string),

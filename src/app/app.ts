@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { InitializeAuth } from './shared/data-access/user/user.actions';
@@ -18,8 +18,6 @@ export class App implements OnInit {
     private _store = inject(Store);
     private _swUpdate = inject(SwUpdate);
     private _snackBar = inject(MatSnackBar);
-
-    protected readonly title = signal('play-meepleit');
 
     ngOnInit() {
         this._store.dispatch(new InitializeAuth());
