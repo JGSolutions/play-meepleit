@@ -24,8 +24,11 @@ export class App implements OnInit {
         this._store.dispatch(new InitializeAuth());
 
         if (this._swUpdate.isEnabled) {
-            // Check for updates every 1 minute
-            const appIsStable$ = this._appRef.isStable.pipe(first((isStable) => isStable === true));
+            // Check for updates every 1 minute after app is stable
+            const appIsStable$ = this._appRef.isStable.pipe(
+                filter((isStable) => isStable === true),
+                first()
+            );
             const everyOneMinute$ = interval(60 * 1000);
             const everyOneMinuteOnceAppIsStable$ = concat(appIsStable$, everyOneMinute$);
 
@@ -33,18 +36,20 @@ export class App implements OnInit {
                 try {
                     await this._swUpdate.checkForUpdate();
                 } catch (err) {
-                    console.error('Failed to check for updates:', err);
+                    console.error('Service Worker check for update failed:', err);
                 }
             });
 
             this._swUpdate.versionUpdates
                 .pipe(filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'))
-                .subscribe(() => {
+                .subscribe(async () => {
                     const snackBarRef = this._snackBar.open(
                         `A new version (v${APP_VERSION}) is available`,
-                        'Reload'
+                        'Reload',
+                        { duration: 0 } // Important: keep visible until action
                     );
-                    snackBarRef.onAction().subscribe(() => {
+                    snackBarRef.onAction().subscribe(async () => {
+                        await this._swUpdate.activateUpdate();
                         window.location.reload();
                     });
                 });
