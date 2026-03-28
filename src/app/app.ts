@@ -2,7 +2,7 @@ import { ApplicationRef, Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { InitializeAuth } from './shared/data-access/user/user.actions';
-import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
+import { SwUpdate } from '@angular/service-worker';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter, first, interval, timeout, catchError, of } from 'rxjs';
 
@@ -38,29 +38,36 @@ export class App implements OnInit {
 
             appIsStable$.subscribe(() => {
                 console.log('PWA: App became stable or timeout reached. Starting update check sequence.');
-                
-                // Initial check immediately
+
                 this.performUpdateCheck();
-                
+
                 // Then check every 1 minute
                 interval(60 * 1000).subscribe(() => this.performUpdateCheck());
             });
 
-            this._swUpdate.versionUpdates
-                .pipe(filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'))
-                .subscribe(async (evt) => {
-                    console.log('PWA: New version ready!', evt);
+            this._swUpdate.versionUpdates.subscribe((evt) => {
+                console.log('PWA: Version update event:', evt.type, evt);
+                
+                if (evt.type === 'VERSION_READY') {
+                    console.log('PWA: New version ready! Showing snackbar.');
                     const snackBarRef = this._snackBar.open(
                         `A new version (v${APP_VERSION}) is available`,
                         'Reload',
                         { duration: 0 } // Important: keep visible until action
                     );
+
+                    // Ensure the UI updates in a zoneless environment
+                    this._appRef.tick();
+
                     snackBarRef.onAction().subscribe(async () => {
                         console.log('PWA: Activating update and reloading...');
                         await this._swUpdate.activateUpdate();
                         window.location.reload();
                     });
-                });
+                } else if (evt.type === 'VERSION_INSTALLATION_FAILED') {
+                    console.error('PWA: Version installation failed:', evt.error);
+                }
+            });
         } else {
             console.log('PWA: Service Worker tracking is disabled in this environment.');
         }
