@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
@@ -23,6 +23,7 @@ import { SelectVariantService } from '../../../shared/services/select-variant.se
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-log-score',
@@ -46,6 +47,7 @@ export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
+    private _snackBar = inject(MatSnackBar);
     private readonly _selectVariantService = inject(SelectVariantService);
     private _notesReturnService = inject(NotesReturnService);
 
@@ -259,5 +261,23 @@ export class LogScorePage {
 
     protected removePlayer(uid: string) {
         this._store.dispatch(new RemovePlayerFromSessionPlay(uid));
+    }
+
+    protected handleDeletePlay() {
+        const id = this.$selectedLogPlay()?.id;
+
+        if (!id) return;
+
+        this._store.dispatch(new RemoveSessionPlay(id)).subscribe(() => {
+            this._openSnackBar();
+            this._store.dispatch(new ResetLogPlayState());
+            this._router.navigate(['/', 'plays']);
+        });
+    }
+
+    private _openSnackBar() {
+        this._snackBar.open('Session play has been removed from your drafts', undefined, {
+            duration: 5000
+        });
     }
 }
