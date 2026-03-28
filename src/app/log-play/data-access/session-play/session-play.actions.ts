@@ -9,10 +9,6 @@ export class SetSessionPlayByProperty {
     static readonly type = '[SessionPlay] SetSessionPlayByProperty';
     constructor(public id: string, public value: unknown, public property: string) { }
 }
-export class LogPlay {
-    static readonly type = '[LogPlay] LogPlay';
-}
-
 export class SearchGame {
     static readonly type = '[SessionPlay] SearchGame';
     constructor(public query: string | null, public type = 'boardgame') {}
