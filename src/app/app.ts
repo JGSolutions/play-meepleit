@@ -24,21 +24,15 @@ export class App implements OnInit {
         this._store.dispatch(new InitializeAuth());
 
         if (this._swUpdate.isEnabled) {
-            console.log('PWA: Update tracking enabled.');
-
-            // Periodic check — auto-cleans up on destroy
             interval(60 * 1000)
                 .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(async () => {
-                    const hasUpdate = await this._swUpdate.checkForUpdate();
-                    console.log('PWA: Update check result:', hasUpdate);
+                    await this._swUpdate.checkForUpdate();
                 });
 
             this._swUpdate.versionUpdates
                 .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe((evt) => {
-                    console.log('PWA: Version event', evt.type);
-
                     if (evt.type === 'VERSION_READY') {
                         const snackBarRef = this._snackBar.open(
                             'A new version is available',

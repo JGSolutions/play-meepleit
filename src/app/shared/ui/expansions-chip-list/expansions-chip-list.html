@@ -1,8 +1,8 @@
-<section style="display: flex; flex-direction: column; gap: 8px;">
-    <div style="display: flex; align-items: center; gap: 8px;">
+<section
+    style="border-radius: 12px; padding: 12px;display: flex; flex-direction: column; gap: 8px; background-color: var(--mat-sys-surface-container-low);">
+    <div style="display: flex; gap: 8px;">
         <mat-icon>extension</mat-icon>
-        <h2 class="section-title"
-            style="margin: 0;">Expansion(s)</h2>
+        <h2 class="section-title">Expansion(s)</h2>
     </div>
     <mat-chip-grid>
         @for (item of $selectedVariantComponents(); track item.docId) {

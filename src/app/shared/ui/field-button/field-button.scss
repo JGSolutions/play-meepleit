@@ -4,6 +4,10 @@
     display: flex;
     gap: 16px;
     align-items: center;
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: var(--mat-sys-surface-container-low);
 }
 
 .ellipsis-text {
@@ -45,5 +49,3 @@ button:hover {
         text-align: start;
     }
 }
-
-

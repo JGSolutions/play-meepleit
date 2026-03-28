@@ -12,7 +12,6 @@ import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
-import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -24,6 +23,8 @@ import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-acc
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 
 @Component({
     selector: 'app-log-score',
@@ -37,10 +38,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
         MatChipsModule,
         RouterModule,
         DatePicker,
-        ExpansionSelection,
         FieldButton,
         PlayerItem,
-        ExpansionsChipList
+        ExpansionsChipList,
+        SectionHero,
+        CollapsibleToolbarDirective
     ],
 })
 export class LogScorePage {

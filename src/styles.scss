@@ -21,6 +21,7 @@ html {
     left: 0;
     right: 0;
     z-index: 1000;
+    background: transparent !important;
     transition: transform 0.3s ease-in-out;
 
     &.toolbar-hidden {

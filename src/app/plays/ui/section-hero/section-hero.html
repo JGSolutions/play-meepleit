@@ -14,7 +14,9 @@
         }
         <div>
             <p class="game-title">{{ gameName() }}</p>
+            @if (firstPlayed()) {
             <p class="first-play">First play: {{ firstPlayed()?.toDate() | date }}</p>
+            }
         </div>
     </div>
 </section>
