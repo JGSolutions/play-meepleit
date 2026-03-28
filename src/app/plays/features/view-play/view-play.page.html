@@ -1,4 +1,4 @@
-<mat-toolbar class="app-toolbar">
+<mat-toolbar appCollapsibleToolbar>
     <button mat-icon-button
         (click)="onBackHandler()">
         <mat-icon>arrow_back</mat-icon>
@@ -7,26 +7,24 @@
     <span>Session Play</span>
 </mat-toolbar>
 
-<div class="content content-layout"
-    style="gap: 12px">
+<app-section-hero [gameImage]="$sessionPlay()?.gameImage"
+    [gameName]="$sessionPlay()?.gameName"></app-section-hero>
+
+<div class="content"
+    style="display: flex; flex-direction: column; gap: 24px; height: 100%;">
 
     <mat-chip-listbox (change)="toggleScoringType($event)"
         [selectable]="true"
         [value]="$sessionPlay()?.scoringType">
-        <mat-chip-option [value]="scoringType.POINTS">Scoring</mat-chip-option>
-        <mat-chip-option [value]="scoringType.NO_POINTS">Cooperate</mat-chip-option>
+        <mat-chip-option [value]="scoringType.POINTS">Points</mat-chip-option>
+        <mat-chip-option [value]="scoringType.NO_POINTS">Win/Loss</mat-chip-option>
     </mat-chip-listbox>
-
-    <app-expansion-selection [label]="$sessionPlay()?.gameName || ''"
-        [icon]="'casino'"
-        [isLoading]="!$sessionPlay()?.gameName">
-    </app-expansion-selection>
-
-    <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
     <app-date-picker [date]="$sessionPlay()?.loggedDate"
         [isLoading]="!$sessionPlay()?.loggedDate"
         (handleDateChange)="addDateEvent($event)"></app-date-picker>
+
+    <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
 
     <app-field-button [icon]="'description'"
         [label]="$sessionPlay()?.notes ?? undefined"

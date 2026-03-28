@@ -11,7 +11,6 @@ import { NotesReturnService } from '../../../log-play/features/log-notes/notes.s
 import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { Timestamp } from '@angular/fire/firestore';
@@ -27,6 +26,8 @@ import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-acc
 import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
+import { SectionHero } from '../../ui/section-hero/section-hero';
 
 @Component({
     selector: 'app-view-play',
@@ -39,12 +40,13 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
         MatBottomSheetModule,
         MatIconModule,
         MatChipsModule,
-        ExpansionSelection,
+        SectionHero,
         ExpansionsChipList,
         DatePicker,
         FieldButton,
         PlayerItem,
-        RouterModule
+        RouterModule,
+        CollapsibleToolbarDirective
     ],
 })
 export class ViewPlayPage implements OnInit {
@@ -196,7 +198,7 @@ export class ViewPlayPage implements OnInit {
     protected addBotPlayer() {
         const players = this.$players() ?? [];
         const botCount = players.filter((p) => p.uid.startsWith('bot:')).length;
-        
+
         this._store.dispatch(
             new AddPlayersToSessionPlay([{ name: `Bot ${botCount + 1}` }]),
         );

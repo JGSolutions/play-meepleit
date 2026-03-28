@@ -4,7 +4,10 @@
 }
 
 .players-section {
-    margin-top: 24px;
+    box-sizing: border-box;
+    background-color: var(--mat-sys-surface-container-low);
+    border-radius: 12px;
+    padding: 12px;
 }
 
 .players-section__header {
