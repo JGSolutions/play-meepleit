@@ -68,6 +68,10 @@ export class SessionsState {
         ctx: StateContext<SessionsStateModel>,
         { authUserId }: FetchSessionsForUser,
     ) {
+        if (ctx.getState().sessions !== undefined) {
+            return;
+        }
+
         const sessions = await this._sessionPlaysService.fetchSessionsPlays(authUserId);
 
         return ctx.setState(
