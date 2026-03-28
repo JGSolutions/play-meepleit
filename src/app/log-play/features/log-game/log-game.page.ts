@@ -10,7 +10,7 @@ import { SearchInput } from '../../../shared/ui/search-input/search-input';
 import { MatIcon } from '@angular/material/icon';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { GameItem } from '../../../shared/ui/game-item/game-item';
-import { FetchedRecentPlayedGames, RemoveSessionPlay, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
+import { FetchedRecentPlayedGames, FetchSessionPlayDraft, RemoveSessionPlay, ResetSearchResults, SearchGame, StartDraftSessionPlay } from '../../data-access/session-play/session-play.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { LoadingDialog } from '../../../shared/ui/loading-dialog/loading-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -70,7 +70,10 @@ export class LogGamePage implements OnDestroy {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
 
-        this._store.dispatch(new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20));
+        this._store.dispatch([
+            new FetchedRecentPlayedGames(this._$authUser()?.uid as string, 20),
+            new FetchSessionPlayDraft(this._$authUser()?.uid as string)
+        ]);
     }
 
     ngOnDestroy(): void {

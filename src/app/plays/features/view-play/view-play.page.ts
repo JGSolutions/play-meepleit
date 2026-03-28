@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
-import { IOutcome } from '../../../shared/types/plays.types';
+import { IOutcome, ISession } from '../../../shared/data-access/sessions/sessions.types';
 import { ExpansionSelection } from '../../../shared/ui/expansion-selection/expansion-selection';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -27,6 +27,7 @@ import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-acc
 import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
+import { UpdateSession } from '../../../shared/data-access/sessions/sessions.actions';
 
 @Component({
     selector: 'app-view-play',
@@ -107,6 +108,8 @@ export class ViewPlayPage implements OnInit {
         effect(() => {
             const sessionPlay = this.$sessionPlay();
             if (!sessionPlay?.id) return;
+
+            this._store.dispatch(new UpdateSession(sessionPlay as ISession));
 
             const returnedData = untracked(() => this._notesReturnService.getNotes());
 
@@ -193,6 +196,10 @@ export class ViewPlayPage implements OnInit {
         });
     }
 
+    protected onBackHandler() {
+        this._router.navigate([this._returnUrl], { replaceUrl: true });
+    }
+
     protected addBotPlayer() {
         const players = this.$players() ?? [];
         const botCount = players.filter((p) => p.uid.startsWith('bot:')).length;
@@ -200,10 +207,6 @@ export class ViewPlayPage implements OnInit {
         this._store.dispatch(
             new AddPlayersToSessionPlay([{ name: `Bot ${botCount + 1}` }]),
         );
-    }
-
-    protected onBackHandler() {
-        this._router.navigate([this._returnUrl], { replaceUrl: true });
     }
 
     protected addDateEvent(event: Date) {

@@ -1,5 +1,5 @@
 import { Timestamp } from "@angular/fire/firestore";
-import { IOutcome } from "../../../shared/types/plays.types";
+import { IOutcome } from "../../../shared/data-access/sessions/sessions.types";
 import { IScoringType } from "../../../shared/types/board-game.types";
 
 export interface IGameProfileItem {

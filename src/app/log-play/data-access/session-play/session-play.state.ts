@@ -5,7 +5,6 @@ import { SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
-    LogPlay,
     ResetLogPlayState,
     FetchedRecentPlayedGames,
     ResetSearchResults,
@@ -23,12 +22,12 @@ import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { append, patch } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
-import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { playersWithOutcomesFromScores, sessionPlayStateDefaults } from './session-play.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
 import { Timestamp } from '@angular/fire/firestore';
 import { IVariantList } from '../../../shared/ui/options-list/variant-list/variant-list.types';
+import { ISession, IOutcome, IPlayer } from '../../../shared/data-access/sessions/sessions.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<SessionPlayStateModel>({
@@ -43,7 +42,7 @@ export class SessionPlayState {
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] | undefined {
+    static players(selectedLogPlay: Partial<ISession> | undefined): IPlayer[] | undefined {
         if (!selectedLogPlay) {
             return [];
         }
@@ -52,7 +51,7 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static selectedGame(selectedLogPlay: Partial<ILogPlay> | undefined): string[] {
+    static selectedGame(selectedLogPlay: Partial<ISession> | undefined): string[] {
         if (!selectedLogPlay?.gameName) {
             return [];
         }
@@ -61,7 +60,7 @@ export class SessionPlayState {
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static hasDraftSessionPlay(selectedLogPlay: Partial<ILogPlay> | undefined): boolean {
+    static hasDraftSessionPlay(selectedLogPlay: Partial<ISession> | undefined): boolean {
         return selectedLogPlay?.isDraft || false;
     }
 
@@ -70,7 +69,7 @@ export class SessionPlayState {
         VariantState.getVariantsForGame,
     ])
     static resolvedVariantComponents(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
+        selectedLogPlay: Partial<ISession> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IVariant[] {
         const gameId = selectedLogPlay?.gameId;
@@ -81,7 +80,7 @@ export class SessionPlayState {
         if (!variants?.length) return [];
 
         return ids
-            .map((id) => variants.find((v) => v.docId === id))
+            .map((id: string) => variants.find((v: IVariant) => v.docId === id))
             .filter((v): v is IVariant => v != null);
     }
 
@@ -90,7 +89,7 @@ export class SessionPlayState {
         VariantState.getVariantsForGame,
     ])
     static variantExpansionList(
-        selectedLogPlay: Partial<ILogPlay> | undefined,
+        selectedLogPlay: Partial<ISession> | undefined,
         getVariantsForGame: (gameId: string) => IVariant[] | undefined,
     ): IVariantList[] {
         const gameId = selectedLogPlay?.gameId;
@@ -141,7 +140,7 @@ export class SessionPlayState {
             variantComponent: '',
         }
 
-        const selectedLogPlay: Partial<ILogPlay> = {
+        const selectedLogPlay: Partial<ISession> = {
             gameId,
             gameName: gameDetails[0].gameName,
             gameImage: gameDetails[0].gameImage,
@@ -173,16 +172,12 @@ export class SessionPlayState {
         );
     }
 
-    @Action(LogPlay)
-    logPlay({ getState }: StateContext<SessionPlayStateModel>) {
-        return this._sessionPlayService.addSessionPlay(getState().selectedLogPlay as ILogPlay);
-    }
 
     @Action(FetchedRecentPlayedGames)
     async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
         const data = await this._sessionPlayService.fetchRecentPlays(uid, limit);
 
-        const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
+        const groupedByGame = data.reduce((acc: any[], d: ISession) => {
             const existing = acc.find(item => item.game === d.gameName);
 
             if (existing) {
@@ -294,7 +289,7 @@ export class SessionPlayState {
     @Action(RemoveVariantComponent)
     async removeVariantComponent(ctx: StateContext<SessionPlayStateModel>, { sessionPlayId, value }: RemoveVariantComponent) {
         const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
-        const newVariantComponents = current.filter((item) => item !== value);
+        const newVariantComponents = current.filter((item: string) => item !== value);
 
         await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
             variantComponents: newVariantComponents
@@ -315,7 +310,7 @@ export class SessionPlayState {
         const sessionPlayId = selectedLogPlay?.id;
         const currentPlayers = selectedLogPlay?.players ?? [];
 
-        let updatedPlayers = currentPlayers.map((player) =>
+        let updatedPlayers = currentPlayers.map((player: IPlayer) =>
             player.uid === uid ? { ...player, [property]: value } : player
         );
 
@@ -346,7 +341,7 @@ export class SessionPlayState {
         const selectedLogPlay = ctx.getState().selectedLogPlay;
         const sessionPlayId = selectedLogPlay?.id;
         const currentPlayers = selectedLogPlay?.players ?? [];
-        const existingUids = new Set(currentPlayers.map((p) => p.uid));
+        const existingUids = new Set(currentPlayers.map((p: IPlayer) => p.uid));
         const playersToAppend: IPlayer[] = [];
 
         for (const { uid: incomingUid, name } of selectedPlayers) {
@@ -395,7 +390,7 @@ export class SessionPlayState {
         const selectedLogPlay = ctx.getState().selectedLogPlay;
         const sessionPlayId = selectedLogPlay?.id;
         const currentPlayers = selectedLogPlay?.players ?? [];
-        let nextPlayers = currentPlayers.filter((p) => p.uid !== uid);
+        let nextPlayers = currentPlayers.filter((p: IPlayer) => p.uid !== uid);
 
         if (nextPlayers.length === currentPlayers.length) {
             return;

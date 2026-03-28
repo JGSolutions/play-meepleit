@@ -1,5 +1,3 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
-
 export interface IAIFeedback {
     commonPitfall: {
         frequency: string;
@@ -23,8 +21,8 @@ export interface IAIFeedback {
 }
 
 export interface GameProfileStateModel {
-    plays: ILogPlay[] | undefined;
     aiFeedback: IAIFeedback | undefined;
+    gameId: string | undefined;
 }
 
 export interface IBaseAndExpansionStats {

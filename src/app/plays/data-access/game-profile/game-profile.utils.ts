@@ -4,7 +4,7 @@ import { GameProfileStateModel } from './game-profile.types';
 export const gameProfileStateDefaults: IStateSliceDefaults<GameProfileStateModel> = Object.freeze({
     sliceName: StateSliceName.GAME_PROFILE,
     defaults: {
-        plays: undefined,
         aiFeedback: undefined,
+        gameId: undefined,
     }
 });

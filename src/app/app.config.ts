@@ -19,6 +19,7 @@ import { BoardGameService } from './shared/services/board-game.service';
 import { provideShareButtonsOptions } from 'ngx-sharebuttons';
 import { shareIcons } from 'ngx-sharebuttons/icons';
 import { BoardGameState } from './shared/data-access/board-game/board-game.state';
+import { SessionsState } from './shared/data-access/sessions/sessions.state';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -36,7 +37,7 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideHttpClient(withFetch()),
         provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
-        provideStore([UserState, VariantState, BoardGameState]),
+        provideStore([UserState, VariantState, BoardGameState, SessionsState]),
         provideFirebaseApp(() => initializeApp(environment.firebase)),
         provideFirestore(() => {
             const firestore = getFirestore();

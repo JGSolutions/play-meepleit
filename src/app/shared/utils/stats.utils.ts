@@ -1,12 +1,12 @@
-import { ILogPlay, IOutcome } from "../types/plays.types";
+import { ISession, IOutcome, IPlayer } from "../data-access/sessions/sessions.types";
 
-export const calculateWinRateForUser = (sessions: ILogPlay[], uid: string): number => {
+export const calculateWinRateForUser = (sessions: ISession[], uid: string): number => {
     if (sessions.length === 0) {
         return 0;
     }
 
     const wins = sessions.filter(session => {
-        const player = uid ? session.players?.find(p => p.uid === uid) : null;
+        const player = uid ? session.players?.find((p: IPlayer) => p.uid === uid) : null;
         return player?.outcome === IOutcome.WIN;
     }).length;
 

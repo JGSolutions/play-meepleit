@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Timestamp } from "@angular/fire/firestore";
-import { ILogPlay } from "../../../shared/types/plays.types";
+import { ISession } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface SessionPlayStateModel {
     searchedGameResults: any[] | undefined;
-    selectedLogPlay: Partial<ILogPlay> | undefined;
+    selectedLogPlay: Partial<ISession> | undefined;
     recentPlays: IRecentPlay[] | undefined;
     personalBestScore: number | null;
 }

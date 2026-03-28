@@ -1,5 +1,5 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
+import { ISession } from "../../../shared/data-access/sessions/sessions.types";
 
 export interface ListPlaysStateModel {
-    plays: ILogPlay[] | undefined;
+    sessionPlayDraft: ISession | undefined;
 }

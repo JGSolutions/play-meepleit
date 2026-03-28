@@ -5,7 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
+import { FetchSessionPlayDraft } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
@@ -14,10 +14,11 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
-import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { FetchSessionsForUser } from '../../../shared/data-access/sessions/sessions.actions';
 
 @Component({
     selector: 'app-list-plays',
@@ -41,9 +42,8 @@ export class ListPlaysPage {
     private _titleService = inject(Title);
     private _snackBar = inject(MatSnackBar);
 
-    public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
-    public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
+    public hasDraftSessionPlay$ = this._store.select(ListPlaysState.hasDraftSessionPlay);
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $authUser = this._store.selectSignal(UserState.userState);
 
@@ -51,7 +51,7 @@ export class ListPlaysPage {
         this._titleService.setTitle('Plays');
 
         this._store.dispatch([
-            new FetchPlays(this.$authUser()?.uid as string),
+            new FetchSessionsForUser(this.$authUser()?.uid as string),
             new FetchSessionPlayDraft(this.$authUser()?.uid as string)
         ]);
     }

@@ -2,12 +2,13 @@ import { Action, createPropertySelectors, Selector, SelectorOptions, State, Stat
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ListPlaysStateModel } from './list-plays.types';
-import { FetchPlays } from './list-plays.actions';
+import { FetchSessionPlayDraft } from './list-plays.actions';
 import { listPlaysStateDefaults } from './list-plays.utils';
-import { ILogPlay, IOutcome } from '../../../shared/types/plays.types';
+import { ISession, IOutcome } from '../../../shared/data-access/sessions/sessions.types';
 import { orderBy as _orderBy } from 'lodash';
+import { SessionsState } from '../../../shared/data-access/sessions/sessions.state';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+import { IUser } from '../../../shared/data-access/user/user.types';
 
 @SelectorOptions({ injectContainerState: false })
 @State<ListPlaysStateModel>({
@@ -20,45 +21,48 @@ export class ListPlaysState {
 
     public static selectors = createPropertySelectors<ListPlaysStateModel>(ListPlaysState);
 
+    @Selector([ListPlaysState.selectors.sessionPlayDraft])
+    static hasDraftSessionPlay(sessionPlayDraft: Partial<ISession> | undefined): boolean {
+        return sessionPlayDraft?.isDraft || false;
+    }
+
     @Selector([
-        ListPlaysState.selectors.plays,
-        UserState.userState,
-        UserState.profile
+        SessionsState.sessionsByGameId,
+        UserState.userState
     ])
     static groupedSessionPlays(
-        plays: ILogPlay[] | undefined,
-        userState: IUser | null | undefined,
-        profile: IProfile | undefined
+        sessionsByGameId: Record<string, ISession[]>,
+        userState: IUser | null | undefined
     ) {
-        if (!plays) {
-            return [];
-        }
-
-        const groupedPlays = plays.reduce((acc, play) => {
-            if (!acc[play.gameId]) {
-                acc[play.gameId] = {
-                    id: play.gameId,
-                    game: play.gameName,
-                    gameImage: play.gameImage,
-                    totalWins: 0,
-                    played: 0,
-                    lastPlayedDate: play.loggedDate
-                };
+        const uid = userState?.uid;
+        const groupedPlays = Object.entries(sessionsByGameId).reduce((acc, [gameId, plays]) => {
+            if (!plays?.length) {
+                return acc;
             }
 
-            const group = acc[play.gameId];
-            group.played++;
+            const first = plays[0];
+            let lastPlayedDate = first.loggedDate;
+            let totalWins = 0;
 
-            const uid = profile?.uid ?? userState?.uid;
-            if (play.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN) {
-                group.totalWins++;
-            }
-
-            if (play.loggedDate) {
-                if (!group.lastPlayedDate || play.loggedDate.toDate() > group.lastPlayedDate.toDate()) {
-                    group.lastPlayedDate = play.loggedDate;
+            for (const play of plays) {
+                if (play.players?.find((p) => p.uid === uid)?.outcome === IOutcome.WIN) {
+                    totalWins++;
+                }
+                if (play.loggedDate) {
+                    if (!lastPlayedDate || play.loggedDate.toDate() > lastPlayedDate.toDate()) {
+                        lastPlayedDate = play.loggedDate;
+                    }
                 }
             }
+
+            acc[gameId] = {
+                id: gameId,
+                game: first.gameName,
+                gameImage: first.gameImage,
+                totalWins,
+                played: plays.length,
+                lastPlayedDate,
+            };
 
             return acc;
         }, {} as Record<string, {
@@ -67,18 +71,18 @@ export class ListPlaysState {
             gameImage: string;
             totalWins: number;
             played: number;
-            lastPlayedDate: typeof plays[0]['loggedDate']
+            lastPlayedDate: ISession['loggedDate'];
         }>);
 
         return _orderBy(Object.values(groupedPlays), ['played'], ['desc']);
     }
 
-    @Action(FetchPlays)
-    async fetchPlays(ctx: StateContext<ListPlaysStateModel>, { authUserId }: FetchPlays) {
-        const plays = await this._sessionPlayService.fetchSessionsPlays(authUserId);
+    @Action(FetchSessionPlayDraft)
+    async fetchSessionPlayDraft(ctx: StateContext<ListPlaysStateModel>, { uid }: FetchSessionPlayDraft) {
+        const sessionPlayDraft = await this._sessionPlayService.fetchSessionPlayDraft(uid);
 
         return ctx.patchState({
-            plays,
+            sessionPlayDraft,
         });
     }
 }
