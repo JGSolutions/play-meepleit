@@ -1,9 +1,15 @@
 {
-  "name": "play-meepleit",
-  "short_name": "play-meepleit",
-  "display": "standalone",
-  "scope": "./",
+  "name": "MeepleIt - Board Game Tracker",
+  "short_name": "MeepleIt",
+  "description": "Your personal board game play tracker. Log sessions, build your history, and turn every game night into progress.",
+  "id": "/",
   "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#d32f2f",
+  "orientation": "portrait",
+  "scope": "./",
+  "categories": ["lifestyle", "productivity", "games"],
   "icons": [
     {
       "src": "icons/icon-72x72.png",
@@ -52,6 +58,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Log New Play",
+      "short_name": "Log Play",
+      "description": "Quickly log a new game session",
+      "url": "/log-play",
+      "icons": [{ "src": "icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "View My Plays",
+      "short_name": "My Plays",
+      "description": "View your history of logged plays",
+      "url": "/plays",
+      "icons": [{ "src": "icons/icon-192x192.png", "sizes": "192x192" }]
     }
   ]
 }
