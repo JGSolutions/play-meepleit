@@ -45,6 +45,11 @@ export class PlayerItem {
         });
     }
 
+    protected onScoreClick(event: MouseEvent) {
+        event.stopPropagation();
+        this.scoreControl.setValue(null, { emitEvent: false });
+    }
+
     protected onScoreBlur() {
         let n = Number(this.scoreControl.value);
         if (!Number.isFinite(n)) n = 0;
