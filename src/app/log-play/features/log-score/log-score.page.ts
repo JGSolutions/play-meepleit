@@ -25,6 +25,8 @@ import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/pla
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
+import { MatDialog } from '@angular/material/dialog';
+import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
 
 @Component({
     selector: 'app-log-score',
@@ -50,6 +52,7 @@ export class LogScorePage {
     private _store = inject(Store);
     private _router = inject(Router);
     private _snackBar = inject(MatSnackBar);
+    private _dialog = inject(MatDialog);
     private readonly _selectVariantService = inject(SelectVariantService);
     private _notesReturnService = inject(NotesReturnService);
 
@@ -270,10 +273,22 @@ export class LogScorePage {
 
         if (!id) return;
 
-        this._store.dispatch(new RemoveSessionPlay(id)).subscribe(() => {
-            this._openSnackBar();
-            this._store.dispatch(new ResetLogPlayState());
-            this._router.navigate(['/', 'plays']);
+        this._dialog.open(AlertDialog, {
+            data: {
+                title: 'Delete Play',
+                message: 'Are you sure you want to delete this play from your drafts?',
+                confirmButtonText: 'Delete',
+                cancelButtonText: 'Cancel',
+                confirmColor: 'warn'
+            }
+        }).afterClosed().subscribe((confirmed) => {
+            if (confirmed) {
+                this._store.dispatch(new RemoveSessionPlay(id)).subscribe(() => {
+                    this._openSnackBar();
+                    this._store.dispatch(new ResetLogPlayState());
+                    this._router.navigate(['/', 'plays']);
+                });
+            }
         });
     }
 
