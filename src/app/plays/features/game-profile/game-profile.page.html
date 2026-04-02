@@ -114,8 +114,8 @@
                     <span class="ai-feedback-title">Positive Trend</span>
                 </div>
 
-                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.positiveTrend?.pattern }}</p>
-                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.positiveTrend?.evidence }}</p>
+                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.positiveTrend?.pattern || 'N/A' }}</p>
+                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.positiveTrend?.evidence || 'N/A' }}</p>
             </section>
 
             @if ($aiFeedback()?.commonPitfall) {
@@ -124,8 +124,8 @@
                     <mat-icon>trending_down</mat-icon>
                     <span class="ai-feedback-title">Common Pitfall</span>
                 </div>
-                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.commonPitfall?.pattern }}</p>
-                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.commonPitfall?.impact }}</p>
+                <p class="ai-feedback-text"><strong>Tendency:</strong> {{ $aiFeedback()?.commonPitfall?.pattern || 'N/A' }}</p>
+                <p class="ai-feedback-text"><strong>Result:</strong> {{ $aiFeedback()?.commonPitfall?.impact || 'N/A' }}</p>
             </section>
             }
 
