@@ -77,20 +77,15 @@ export const routes: Routes = [
             profile: GameProfileResolver
         }
     },
-    // {
-    //     path: 'game-profile/:gameId',
-    //     loadComponent: () => import('./plays/features/game-profile/game-profile.page').then(mod => mod.GameProfilePage),
-    //     canActivate: [AuthGuard],
-    //     data: { authGuardPipe: redirectUnauthorizedToLogin },
-    //     providers: [
-    //         SessionPlaysService,
-    //         AIFeedbackService,
-    //         importProvidersFrom(NgxsModule.forFeature([GameProfileState]))
-    //     ],
-    //     resolve: {
-    //         profile: GameProfileResolver
-    //     }
-    // },
+    {
+        path: 'pdf-upload',
+        loadComponent: () => import('./pdf-upload/features/pdf-upload.page').then(mod => mod.PdfUploadPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            BoardGameService,
+        ],
+    },
     {
         path: 'log-play',
         loadComponent: () => import('./log-play/features/log-play-shell/log-play-shell.page').then(mod => mod.LogPlayShellPage),
