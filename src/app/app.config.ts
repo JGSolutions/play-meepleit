@@ -10,6 +10,7 @@ import { UserState } from './shared/data-access/user/user.state';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { UserService } from './shared/services/user.service';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { getStorage, provideStorage } from '@angular/fire/storage';
 import { provideServiceWorker } from '@angular/service-worker';
 import { SessionPlaysService } from './shared/services/session-plays.service';
 import { NotesReturnService } from './log-play/features/log-notes/notes.service';
@@ -48,6 +49,7 @@ export const appConfig: ApplicationConfig = {
 
             return firestore;
         }),
+        provideStorage(() => getStorage()),
         provideAuth(() => getAuth()),
         provideServiceWorker('ngsw-worker.js', {
             enabled: !isDevMode(),

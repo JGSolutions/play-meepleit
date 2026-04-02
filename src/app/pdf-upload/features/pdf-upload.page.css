@@ -1,0 +1,234 @@
+:host {
+    display: block;
+    height: 100vh;
+    padding: 2rem;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    color: #e0e0e0;
+}
+
+.upload-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.upload-header p {
+    font-size: 1.1rem;
+    color: #8a8a8a;
+    font-weight: 400;
+}
+
+.upload-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff8a00;
+    margin: 0;
+}
+
+.form-section.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.results-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.results-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.results-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.results-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 122, 0, 0.4);
+    border-radius: 10px;
+}
+
+.selected-game-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 138, 0, 0.15);
+    border: 1px solid rgba(255, 138, 0, 0.4);
+    border-radius: 16px;
+    padding: 1rem;
+    animation: fadeInSlideUp 0.4s ease-out;
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.game-info img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.game-info span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.file-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.file-input-wrapper input {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+}
+
+.file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.file-label:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ff8a00;
+    transform: translateY(-2px);
+}
+
+.file-label mat-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #ff8a00;
+}
+
+.file-label span {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.progress-text {
+    align-self: flex-end;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ff8a00;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.action-bar button:first-child {
+    flex: 2;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff8a00, #ff2079);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 32, 121, 0.3);
+}
+
+.action-bar button:last-child {
+    flex: 1;
+    height: 54px;
+    line-height: 52px;
+    border-radius: 14px;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.action-bar button:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.empty-state mat-icon {
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
+    opacity: 0.5;
+}
+
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+::ng-deep .mat-mdc-progress-bar {
+    height: 12px !important;
+    border-radius: 6px !important;
+}
+
+::ng-deep .mat-mdc-progress-bar .mdc-linear-progress__bar-inner {
+    border-color: #ff8a00 !important;
+}

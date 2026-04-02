@@ -1,0 +1,83 @@
+<div class="upload-container">
+    <div class="upload-card">
+        <!-- Game Selection Section -->
+        <div class="form-section">
+            <h3>1. Select Board Game</h3>
+            @if (!selectedGame()) {
+            <app-search-input (searchHandler)="onSearch($event)"
+                (searchClear)="onSearchClear()"></app-search-input>
+
+            <div class="results-list">
+                @for (game of searchedGameResults(); track game.id) {
+                <app-game-item [id]="game.id"
+                    [name]="game.name"
+                    [image]="game.image"
+                    (itemClickHandler)="selectGame(game)"></app-game-item>
+                } @empty {
+                @if (searchedGameResults().length === 0) {
+                <div class="empty-state">
+                    <mat-icon>{{ noSearchResultsState.icon }}</mat-icon>
+                    <p>{{ noSearchResultsState.title }}</p>
+                </div>
+                }
+                }
+            </div>
+            } @else {
+            <div class="selected-game-chip">
+                <div class="game-info">
+                    <img [src]="selectedGame()?.image"
+                        alt="{{ selectedGame()?.name }}" />
+                    <span>{{ selectedGame()?.name }}</span>
+                </div>
+                <button mat-icon-button
+                    (click)="selectedGame.set(null)">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            }
+        </div>
+
+        <!-- File Selection Section -->
+        <div class="form-section"
+            [class.disabled]="!selectedGame()">
+            <h3>2. Choose PDF File</h3>
+            <div class="file-input-wrapper">
+                <input type="file"
+                    id="pdfFileInput"
+                    (change)="onFileSelected($event)"
+                    accept="application/pdf"
+                    [disabled]="!selectedGame() || isUploading()" />
+                <label for="pdfFileInput"
+                    class="file-label">
+                    <mat-icon>upload_file</mat-icon>
+                    <span>{{ selectedFile() ? selectedFile()?.name : 'Choose a PDF file' }}</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Upload Progress Section -->
+        @if (isUploading()) {
+        <div class="progress-section">
+            <mat-progress-bar mode="determinate"
+                [value]="uploadProgress()"></mat-progress-bar>
+            <span class="progress-text">{{ uploadProgress() }}%</span>
+        </div>
+        }
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button mat-flat-button
+                color="primary"
+                [disabled]="!selectedGame() || !selectedFile() || isUploading()"
+                (click)="uploadPdf()">
+                <mat-icon ripple>cloud_upload</mat-icon>
+                <span>Upload Rulebook</span>
+            </button>
+            <button mat-stroked-button
+                (click)="resetForm()"
+                [disabled]="isUploading()">
+                Reset
+            </button>
+        </div>
+    </div>
+</div>
