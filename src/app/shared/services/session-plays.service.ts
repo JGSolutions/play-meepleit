@@ -105,8 +105,8 @@ export class SessionPlaysService {
         });
     }
 
-    public async migrateGameStats(uid: string, gameId: string): Promise<void> {
-        const plays = await this.fetchSessionsPlaysForGame(uid, gameId)
+    public async migrateGameStats(uid: string): Promise<void> {
+        const plays = await this.fetchSessionsPlays(uid);
 
         const gameStatsMap = new Map<string, { totalScore: number; totalPlays: number }>();
 
@@ -124,7 +124,10 @@ export class SessionPlaysService {
 
         const batchPromises = Array.from(gameStatsMap.entries()).map(async ([gid, stats]) => {
             const avg = stats.totalPlays > 0 ? stats.totalScore / stats.totalPlays : 0;
-            const statsRef = doc(this.firestore, `users/${uid}/games/${gid}`);
+
+            // New path for separated analytical data
+            const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gid}`);
+
             return setDoc(statsRef, {
                 totalScore: stats.totalScore,
                 totalPlays: stats.totalPlays,
