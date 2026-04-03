@@ -105,6 +105,36 @@ export class SessionPlaysService {
         });
     }
 
+    public async migrateGameStats(uid: string, gameId: string): Promise<void> {
+        const plays = await this.fetchSessionsPlaysForGame(uid, gameId)
+
+        const gameStatsMap = new Map<string, { totalScore: number; totalPlays: number }>();
+
+        plays.forEach(play => {
+            const gID = play.gameId;
+            const userPlayer = play.players.find(p => p.uid === uid);
+            const score = userPlayer?.score || 0;
+
+            const existing = gameStatsMap.get(gID) || { totalScore: 0, totalPlays: 0 };
+            gameStatsMap.set(gID, {
+                totalScore: existing.totalScore + score,
+                totalPlays: existing.totalPlays + 1
+            });
+        });
+
+        const batchPromises = Array.from(gameStatsMap.entries()).map(async ([gid, stats]) => {
+            const avg = stats.totalPlays > 0 ? stats.totalScore / stats.totalPlays : 0;
+            const statsRef = doc(this.firestore, `users/${uid}/games/${gid}`);
+            return setDoc(statsRef, {
+                totalScore: stats.totalScore,
+                totalPlays: stats.totalPlays,
+                avg
+            }, { merge: true });
+        });
+
+        await Promise.all(batchPromises);
+    }
+
     public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const refq = query(ref, where('uid', '==', uid),
@@ -134,28 +164,4 @@ export class SessionPlaysService {
 
         return count;
     }
-
-    // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
-    //     const plays = await this.fetchSessionsPlays(uid);
-    //     if (plays.length === 0) return;
-
-    //     const batch = writeBatch(this.firestore);
-
-    //     plays.forEach(play => {
-    //         if (!play.id) return;
-
-    //         const players = [{
-    //             uid: uid,
-    //             name: name,
-    //             score: play.score ?? null,
-    //             outcome: play.outcome ?? IOutcome.LOSE,
-    //             variantComponent: ''
-    //         }];
-
-    //         const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
-    //         batch.update(ref, { players });
-    //     });
-
-    //     await batch.commit();
-    // }
 }
