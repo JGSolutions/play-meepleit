@@ -167,4 +167,28 @@ export class SessionPlaysService {
 
         return count;
     }
+
+    public async fetchGameStats(uid: string): Promise<any[]> {
+        const ref = collection(this.firestore, `gameStats/${uid}/games`);
+        const snapshot = await getDocs(ref);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+    }
+
+    public async fetchGameStatsForId(uid: string, gameId: string): Promise<any | undefined> {
+        const ref = doc(this.firestore, `gameStats/${uid}/games/${gameId}`);
+        const snapshot = await getDoc(ref);
+
+        if (!snapshot.exists()) return undefined;
+
+        return {
+            id: snapshot.id,
+            ...snapshot.data()
+        };
+    }
 }
