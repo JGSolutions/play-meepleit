@@ -4,10 +4,3 @@ export interface NotesStateModel {
     content: string;
     saving: boolean;
 }
-
-export const notesStateDefaults: NotesStateModel = {
-    id: null,
-    type: null,
-    content: '',
-    saving: false,
-};
