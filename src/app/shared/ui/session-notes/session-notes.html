@@ -31,7 +31,7 @@
                     <div class="d-flex flex-wrap gap-2">
                         @for (pos of analysis.positives; track $index) {
                         <div class="positive-chip p-2 rounded-3 small">
-                            <span class="fw-bold">{{ pos.category }}:</span> {{ pos.text }}
+                            <!-- <span class="fw-bold">{{ pos.category }}:</span> --> {{ pos.text }}
                         </div>
                         }
                     </div>
@@ -46,7 +46,7 @@
                     <div class="d-flex flex-wrap gap-2">
                         @for (neg of analysis.negatives; track $index) {
                         <div class="negative-chip p-2 rounded-3 small">
-                            <span class="fw-bold">{{ neg.category }}:</span> {{ neg.text }}
+                            {{ neg.text }}
                             <span class="severity-badge ms-1 small">{{ neg.severity }}</span>
                         </div>
                         }
