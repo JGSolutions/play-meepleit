@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -10,7 +10,6 @@ import { Store } from '@ngxs/store';
 import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
-import { NotesReturnService } from '../log-notes/notes.service';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
 import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
@@ -53,7 +52,6 @@ export class LogScorePage {
     private _snackBar = inject(MatSnackBar);
     private _dialog = inject(MatDialog);
     private readonly _selectVariantService = inject(SelectVariantService);
-    private _notesReturnService = inject(NotesReturnService);
 
     private _navigationState: NotesPageConfig | null = null;
     private _returnUrl: string;
@@ -108,22 +106,6 @@ export class LogScorePage {
     });
 
     constructor() {
-        let notesRedeemed = false;
-        const returnedNotes = this._notesReturnService.getNotes();
-
-        effect(() => {
-            const selectedLogPlay = this.$selectedLogPlay();
-
-            if (!selectedLogPlay?.id || !selectedLogPlay?.gameId) {
-                return;
-            }
-
-            if (returnedNotes && !notesRedeemed) {
-                this._store.dispatch(new SetSessionPlayByProperty(selectedLogPlay.id, returnedNotes.notes ?? '', 'notes'));
-                notesRedeemed = true;
-            }
-        });
-
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
@@ -156,7 +138,7 @@ export class LogScorePage {
     }
 
     protected navigateToNotes() {
-        this._router.navigate(['/', 'log-play', 'notes'], {
+        this._router.navigate(['/', 'notes', this.$selectedLogPlay()?.id], {
             state: {
                 initialValue: this.$selectedLogPlay()?.notes,
                 returnUrl: '/log-play/summary',

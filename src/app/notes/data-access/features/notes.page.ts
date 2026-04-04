@@ -6,10 +6,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { SessionPlayState } from '../log-play/data-access/session-play/session-play.state';
-import { NotesPageConfig } from '../log-play/features/log-notes/notes.types';
-import { injectNavigationState } from '../shared/utils/navigation.utils';
-import { SetSessionPlayByProperty } from '../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
+import { injectNavigationState } from '../../../shared/utils/navigation.utils';
+import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
 
 @Component({
     selector: 'app-notes',

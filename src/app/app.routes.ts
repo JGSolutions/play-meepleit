@@ -12,11 +12,11 @@ import { ListPlaysState } from './plays/data-access/list-plays/list-plays.state'
 import { LogGamePage } from './log-play/features/log-game/log-game.page';
 import { ProfileResolver } from './profile/resolvers/profile.resolver';
 import { ProfileState } from './profile/data-access/profile/profile.state';
-import { LogNotesPage } from './log-play/features/log-notes/log-notes.page';
 import { GameProfileState } from './plays/data-access/game-profile/game-profile.state';
 import { AIFeedbackService } from './shared/services/ai-feedback.service';
 import { GameProfileResolver } from './profile/resolvers/game-profile.resolver';
 import { PlayersState } from './players/data-access/players/players.state';
+import { NotesState } from './notes/data-access/notes.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -101,8 +101,17 @@ export const routes: Routes = [
             { path: 'search', component: LogGamePage },
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogScorePage },
-            { path: 'notes', component: LogNotesPage },
+            // { path: 'notes', component: LogNotesPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
+        ],
+    },
+    {
+        path: 'notes/:id',
+        loadComponent: () => import('./notes/data-access/features/notes.page').then(mod => mod.NotesPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+        providers: [
+            importProvidersFrom(NgxsModule.forFeature([NotesState]))
         ],
     },
     {
