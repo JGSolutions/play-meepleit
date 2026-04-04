@@ -16,7 +16,6 @@ import { FieldButton } from '../../../shared/ui/field-button/field-button';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
-import { UserState } from '../../../shared/data-access/user/user.state';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
 import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
@@ -61,8 +60,7 @@ export class LogScorePage {
     public scoringType = IScoringType;
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $players = this._store.selectSignal(SessionPlayState.players);
-    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
-    private _$autUser = this._store.selectSignal(UserState.userState);
+    // protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
 
