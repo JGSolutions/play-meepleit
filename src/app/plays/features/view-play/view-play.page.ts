@@ -125,9 +125,9 @@ export class ViewPlayPage implements OnInit {
 
     protected navigateToNotes() {
         const sessionPlay = this.$sessionPlay();
-        this._router.navigate(['/', 'log-play', 'notes'], {
+        this._router.navigate(['/', 'notes', sessionPlay?.id], {
             state: {
-                initialValue: sessionPlay?.notes,
+                // initialValue: sessionPlay?.notes,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
                 previousReturnUrl: this._navigationState?.returnUrl,
             },

@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef, DestroyRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
-import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import { injectNavigationState } from '../../../shared/utils/navigation.utils';
-import { SetSessionPlayByProperty } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../log-play/data-access/session-play/session-play.state';
+import { NotesPageConfig } from '../../log-play/features/log-notes/notes.types';
+import { injectNavigationState } from '../../shared/utils/navigation.utils';
+import { SetSessionPlayByProperty } from '../../log-play/data-access/session-play/session-play.actions';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-notes',
@@ -30,6 +31,8 @@ export class NotesPage implements AfterViewInit {
     private fb = inject(FormBuilder);
     private _store = inject(Store);
     private router = inject(Router);
+    private _route = inject(ActivatedRoute);
+    private _destroyRef = inject(DestroyRef);
 
     private _returnUrl: string;
     private _navigationState: NotesPageConfig | null = null;
@@ -44,20 +47,29 @@ export class NotesPage implements AfterViewInit {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         console.log(this._navigationState?.initialValue);
 
-        this.ss$.subscribe((data) => {
-            console.log('ss$', data);
-        });
+        // this.ss$.subscribe((data) => {
+        //     console.log('ss$', data);
+        // });
 
         this.frmPlay = this.fb.group({
             comments: [this._navigationState?.initialValue || '', []]
         });
 
         this._returnUrl = this._navigationState?.returnUrl || '';
+
+        this._route.paramMap.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((params) => {
+            const id = params.get('id');
+
+            if (id) {
+                // this._store.dispatch(new FetchPlaysForGame(this.profile.uid || '', id));
+            }
+        });
     }
 
     ngAfterViewInit(): void {
         setTimeout(() => {
-            console.log('after view init', this.$selectedLogPlay());
             this.commentsTextarea.nativeElement.focus();
         }, 0);
     }

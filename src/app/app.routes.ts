@@ -107,7 +107,7 @@ export const routes: Routes = [
     },
     {
         path: 'notes/:id',
-        loadComponent: () => import('./notes/data-access/features/notes.page').then(mod => mod.NotesPage),
+        loadComponent: () => import('./notes/features/notes.page').then(mod => mod.NotesPage),
         canActivate: [AuthGuard],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
         providers: [
