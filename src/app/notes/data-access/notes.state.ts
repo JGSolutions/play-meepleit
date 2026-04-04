@@ -39,6 +39,7 @@ export class NotesState {
         const play = await this._sessionPlayService.getSessionPlayForId(id);
 
         return ctx.patchState({
+            id,
             content: play?.notes,
         });
     }

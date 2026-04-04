@@ -9,7 +9,7 @@ import { Store } from '@ngxs/store';
 import { NotesPageConfig } from '../../log-play/features/log-notes/notes.types';
 import { injectNavigationState } from '../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FetchNotes } from '../data-access/notes.actions';
+import { FetchNotes, SaveNote, UpdateNoteContent } from '../data-access/notes.actions';
 import { NotesState } from '../data-access/notes.state';
 import { filter } from 'rxjs';
 
@@ -40,7 +40,9 @@ export class NotesPage implements AfterViewInit {
 
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
-    protected frmPlay: FormGroup;
+    protected frmPlay: FormGroup = this.fb.group({
+        comments: ['', []]
+    });
     // protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected content$ = this._store.select(NotesState.selectors.content);
 
@@ -49,13 +51,18 @@ export class NotesPage implements AfterViewInit {
         console.log(this._navigationState?.initialValue);
 
         this.content$.pipe(
-            filter((content) => content !== ''),
+            filter((content) => !!content),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((data) => {
-            console.log('ss$', data);
-            this.frmPlay = this.fb.group({
-                comments: [data || '', []]
-            });
+            this.frmPlay.patchValue({
+                comments: data
+            }, { emitEvent: false });
+        });
+
+        this.frmPlay.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((val) => {
+            this._store.dispatch(new UpdateNoteContent(val.comments));
         });
 
 
@@ -79,13 +86,9 @@ export class NotesPage implements AfterViewInit {
     }
 
     protected handlerSave() {
-        // this._store.dispatch(new SetSessionPlayByProperty(
-        //     this.$selectedLogPlay()?.id as string,
-        //     this.frmPlay.value.comments,
-        //     'notes'
-        // )).subscribe(() => {
-        //     this.onBackHandler();
-        // });
+        this._store.dispatch(new SaveNote()).subscribe(() => {
+            this.onBackHandler();
+        });
     }
 
     protected onBackHandler() {
