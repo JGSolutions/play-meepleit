@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, OnInit, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -105,21 +105,6 @@ export class ViewPlayPage implements OnInit {
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
-
-        effect(() => {
-            const sessionPlay = this.$sessionPlay();
-            if (!sessionPlay?.id) return;
-
-            const returnedData = untracked(() => this._notesReturnService.getNotes());
-
-            if (returnedData && returnedData.notes !== sessionPlay?.notes) {
-                this._store.dispatch(new SetSessionPlayByProperty(
-                    sessionPlay?.id as string,
-                    returnedData.notes ?? '',
-                    'notes'
-                ));
-            }
-        });
     }
 
     ngOnInit(): void {
