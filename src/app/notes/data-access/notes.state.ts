@@ -17,9 +17,7 @@ export class NotesState {
         return ctx.patchState({
             id: payload.id,
             type: payload.type,
-            content: payload.initialValue,
-            returnUrl: payload.returnUrl,
-            previousReturnUrl: payload.previousReturnUrl
+            content: payload.initialValue
         });
     }
 

@@ -75,7 +75,6 @@ export class NotesPage implements AfterViewInit {
     }
 
     protected handlerSave() {
-        console.log(this.frmPlay.value.comments,  this.$selectedLogPlay())
         this._store.dispatch(new SetSessionPlayByProperty(
             this.$selectedLogPlay()?.id as string,
             this.frmPlay.value.comments,
