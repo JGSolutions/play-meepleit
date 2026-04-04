@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef, DestroyRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, AfterViewInit, ViewChild, ElementRef, DestroyRef, OnDestroy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -9,7 +9,7 @@ import { Store } from '@ngxs/store';
 import { NotesPageConfig } from '../../log-play/features/log-notes/notes.types';
 import { injectNavigationState } from '../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FetchNotes, SaveNote, UpdateNoteContent } from '../data-access/notes.actions';
+import { ClearNotes, FetchNotes, SaveNote, UpdateNoteContent } from '../data-access/notes.actions';
 import { NotesState } from '../data-access/notes.state';
 import { filter } from 'rxjs';
 
@@ -28,7 +28,7 @@ import { filter } from 'rxjs';
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotesPage implements AfterViewInit {
+export class NotesPage implements AfterViewInit, OnDestroy {
     private fb = inject(FormBuilder);
     private _store = inject(Store);
     private router = inject(Router);
@@ -75,6 +75,10 @@ export class NotesPage implements AfterViewInit {
                 this._store.dispatch(new FetchNotes(id));
             }
         });
+    }
+
+    ngOnDestroy(): void {
+        this._store.dispatch(new ClearNotes());
     }
 
     ngAfterViewInit(): void {

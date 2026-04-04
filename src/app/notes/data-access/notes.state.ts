@@ -1,7 +1,7 @@
 import { Action, State, StateContext, createPropertySelectors } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { NotesStateModel } from './notes.types';
-import { FetchNotes, SaveNote, UpdateNoteContent } from './notes.actions';
+import { ClearNotes, FetchNotes, SaveNote, UpdateNoteContent } from './notes.actions';
 import { notesStateDefaults } from './notes.utils';
 import { StateSliceName } from '../../shared/data-access/user/store.models';
 import { SessionPlaysService } from '../../shared/services/session-plays.service';
@@ -42,5 +42,10 @@ export class NotesState {
             id,
             content: play?.notes,
         });
+    }
+
+    @Action(ClearNotes)
+    clearNotes(ctx: StateContext<NotesStateModel>) {
+        return ctx.setState(notesStateDefaults);
     }
 }

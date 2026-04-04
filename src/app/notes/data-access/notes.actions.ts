@@ -11,3 +11,7 @@ export class FetchNotes {
 export class SaveNote {
     static readonly type = '[Notes] Save';
 }
+
+export class ClearNotes {
+    static readonly type = '[Notes] Clear';
+}
