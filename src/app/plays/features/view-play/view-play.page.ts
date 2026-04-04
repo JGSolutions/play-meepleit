@@ -7,7 +7,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -19,7 +18,6 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
@@ -28,6 +26,7 @@ import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/pla
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { SectionHero } from '../../ui/section-hero/section-hero';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 
 @Component({
     selector: 'app-view-play',
@@ -56,7 +55,6 @@ export class ViewPlayPage implements OnInit {
     private readonly _route = inject(ActivatedRoute);
     private readonly _selectVariantService = inject(SelectVariantService);
 
-    private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
     private _returnUrl: string;
     private _navigationState: NotesPageConfig | null = null;

@@ -10,10 +10,6 @@
 </mat-toolbar>
 
 <div class="content content-layout">
-    <span class="description">
-        Share the key decisions and events from your game. The more details you provide,
-        the better AI insights you'll receive.
-    </span>
     <form class="frmPlay"
         [formGroup]="frmPlay">
         <textarea cdkTextareaAutosize
@@ -21,7 +17,7 @@
             class="textarea"
             #autosize="cdkTextareaAutosize"
             formControlName="comments"
-            placeholder="Describe your events here..."
+            placeholder="Describe your session events here..."
             cdkAutosizeMinRows="7"
             cdkAutosizeMaxRows="45"></textarea>
     </form>
