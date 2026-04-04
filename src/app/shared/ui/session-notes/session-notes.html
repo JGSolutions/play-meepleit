@@ -24,14 +24,20 @@
         <div class="row g-4 mt-2">
             <div class="col-12 col-md-6">
                 <div class="positives-section">
-                    <h5 class="fs-6 fw-bold d-flex align-items-center gap-2 mb-3">
-                        <mat-icon class="fs-5">thumb_up</mat-icon>
+                    <h5 class="d-flex align-items-center"
+                        style="gap: 10px; font: var(--mat-sys-title-medium);">
+                        <mat-icon>thumb_up</mat-icon>
                         What went well
                     </h5>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="d-flex flex-wrap"
+                        style="gap: 10px;">
                         @for (pos of analysis.positives; track $index) {
-                        <div class="positive-chip p-2 rounded-3 small">
-                            <!-- <span class="fw-bold">{{ pos.category }}:</span> --> {{ pos.text }}
+                        <div class="positive-chip">
+                            <mat-icon>check_circle</mat-icon>
+                            <!-- <span class="fw-bold">{{ pos.category }}:</span> -->
+                            <span>
+                                {{ pos.text }}
+                            </span>
                         </div>
                         }
                     </div>
@@ -39,8 +45,9 @@
             </div>
             <div class="col-12 col-md-6">
                 <div class="negatives-section">
-                    <h5 class="fs-6 fw-bold d-flex align-items-center gap-2 mb-3">
-                        <mat-icon class="fs-5">thumb_down</mat-icon>
+                    <h5 class="d-flex align-items-center"
+                        style="gap: 10px; font: var(--mat-sys-title-medium);">
+                        <mat-icon>thumb_down</mat-icon>
                         Room for improvement
                     </h5>
                     <div class="d-flex flex-wrap gap-2">
