@@ -43,12 +43,11 @@ export class NotesPage implements AfterViewInit {
     protected frmPlay: FormGroup = this.fb.group({
         comments: ['', []]
     });
-    // protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+
     protected content$ = this._store.select(NotesState.selectors.content);
 
     constructor() {
         this._navigationState = injectNavigationState<NotesPageConfig>();
-        console.log(this._navigationState?.initialValue);
 
         this.content$.pipe(
             filter((content) => !!content),
@@ -64,7 +63,6 @@ export class NotesPage implements AfterViewInit {
         ).subscribe((val) => {
             this._store.dispatch(new UpdateNoteContent(val.comments));
         });
-
 
         this._returnUrl = this._navigationState?.returnUrl || '';
 

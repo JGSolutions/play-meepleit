@@ -2,7 +2,6 @@ import { Action, State, StateContext, createPropertySelectors } from '@ngxs/stor
 import { inject, Injectable } from '@angular/core';
 import { NotesStateModel } from './notes.types';
 import { FetchNotes, SaveNote, UpdateNoteContent } from './notes.actions';
-import { SetSessionPlayByProperty } from '../../log-play/data-access/session-play/session-play.actions';
 import { notesStateDefaults } from './notes.utils';
 import { StateSliceName } from '../../shared/data-access/user/store.models';
 import { SessionPlaysService } from '../../shared/services/session-plays.service';
@@ -26,9 +25,10 @@ export class NotesState {
     async saveNote(ctx: StateContext<NotesStateModel>) {
         const state = ctx.getState();
         ctx.patchState({ saving: true });
-
         try {
-            return ctx.dispatch(new SetSessionPlayByProperty(state.id as string, state.content, 'notes'));
+            await this._sessionPlayService.updateSessionPlay(state.id as string, {
+                notes: state.content
+            });
         } finally {
             ctx.patchState({ saving: false });
         }
