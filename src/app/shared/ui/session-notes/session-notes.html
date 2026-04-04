@@ -1,0 +1,80 @@
+@if (notesAnalysis(); as analysis) {
+<div class="session-notes-container">
+    <!-- Main Analysis Content -->
+    <div class="analysis-main p-4 rounded-4 mb-4">
+        <h2 class="fs-4 fw-bold mb-3">Session Breakdown</h2>
+        <p class="lead mb-4">{{ analysis.summary }}</p>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="analysis-box h-100">
+                    <h4 class="fs-6 text-uppercase fw-bold mb-3">Key Moment</h4>
+                    <p class="small">{{ analysis.keyMoment }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="analysis-box h-100">
+                    <h4 class="fs-6 text-uppercase fw-bold mb-3">Core Lessons</h4>
+                    <p class="small">{{ analysis.lessonCandidate }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Positives & Negatives -->
+        <div class="row g-4 mt-2">
+            <div class="col-12 col-md-6">
+                <div class="positives-section">
+                    <h5 class="fs-6 fw-bold d-flex align-items-center gap-2 mb-3">
+                        <mat-icon class="fs-5">thumb_up</mat-icon>
+                        What went well
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        @for (pos of analysis.positives; track $index) {
+                        <div class="positive-chip p-2 rounded-3 small">
+                            <span class="fw-bold">{{ pos.category }}:</span> {{ pos.text }}
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="negatives-section">
+                    <h5 class="fs-6 fw-bold d-flex align-items-center gap-2 mb-3">
+                        <mat-icon class="fs-5">thumb_down</mat-icon>
+                        Room for improvement
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        @for (neg of analysis.negatives; track $index) {
+                        <div class="negative-chip p-2 rounded-3 small">
+                            <span class="fw-bold">{{ neg.category }}:</span> {{ neg.text }}
+                            <span class="severity-badge ms-1 small">{{ neg.severity }}</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Potential Weakness Alert -->
+    @if (analysis.potentialWeaknessFlag) {
+    <div class="weakness-alert p-3 rounded-4 d-flex gap-3">
+        <mat-icon class="fs-3">priority_high</mat-icon>
+        <div>
+            <h6 class="fw-bold mb-1">Flagged Weakness: {{ analysis.potentialWeaknessFlag.category }}</h6>
+            <p class="mb-2 small">{{ analysis.potentialWeaknessFlag.weakness }}</p>
+            <div class="recommendation-box p-2 rounded-3 small">
+                <span class="fw-bold">Recommendation:</span> {{ analysis.potentialWeaknessFlag.recommendation }}
+            </div>
+        </div>
+    </div>
+    }
+</div>
+} @else {
+<div class="logo-placeholder text-center py-4">
+    <img src="assets/new-meepleit-logo.svg"
+        alt="logo"
+        [width]="width()">
+    <p class="small mt-2">No analysis data available yet.</p>
+</div>
+}

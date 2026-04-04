@@ -6,6 +6,26 @@ export enum IOutcome {
     LOSE = 'lose',
     DRAW = 'draw'
 }
+export interface INotesAnalysis {
+    keyMoment: string;
+    lessonCandidate: string;
+    summary: string;
+    negatives: {
+        severity: string;
+        category: string;
+        text: string;
+    }[];
+    positives: {
+        category: string;
+        text: string;
+    }[];
+    potentialWeaknessFlag: {
+        recommendation: string;
+        category: string;
+        weakness: string;
+    };
+}
+
 export interface ILogPlay {
     gameId: string;
     gameName: string;
@@ -23,6 +43,7 @@ export interface ILogPlay {
     isDraft: boolean;
     notes?: string;
     players: IPlayer[];
+    notesAnalysis?: INotesAnalysis;
 }
 
 export interface IPlayer {

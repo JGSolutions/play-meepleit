@@ -71,4 +71,10 @@
             </section>
         </div>
     </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="col-12">
+            <app-session-notes [notesAnalysis]="$sessionPlay()?.notesAnalysis ?? null"></app-session-notes>
+        </div>
+    </div>
 </div>
