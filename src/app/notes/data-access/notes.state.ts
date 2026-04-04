@@ -1,10 +1,11 @@
 import { Action, State, StateContext, createPropertySelectors } from '@ngxs/store';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { NotesStateModel } from './notes.types';
-import { SaveNote, UpdateNoteContent } from './notes.actions';
+import { FetchNotes, SaveNote, UpdateNoteContent } from './notes.actions';
 import { SetSessionPlayByProperty } from '../../log-play/data-access/session-play/session-play.actions';
 import { notesStateDefaults } from './notes.utils';
 import { StateSliceName } from '../../shared/data-access/user/store.models';
+import { SessionPlaysService } from '../../shared/services/session-plays.service';
 
 @State<NotesStateModel>({
     name: StateSliceName.NOTES,
@@ -12,6 +13,8 @@ import { StateSliceName } from '../../shared/data-access/user/store.models';
 })
 @Injectable()
 export class NotesState {
+    private _sessionPlayService = inject(SessionPlaysService);
+
     public static selectors = createPropertySelectors<NotesStateModel>(NotesState);
 
     @Action(UpdateNoteContent)
@@ -22,17 +25,21 @@ export class NotesState {
     @Action(SaveNote)
     async saveNote(ctx: StateContext<NotesStateModel>) {
         const state = ctx.getState();
-        if (!state.id || !state.type) return;
-
         ctx.patchState({ saving: true });
 
         try {
-            if (state.type === 'play') {
-                return ctx.dispatch(new SetSessionPlayByProperty(state.id, state.content, 'notes'));
-            }
+            return ctx.dispatch(new SetSessionPlayByProperty(state.id as string, state.content, 'notes'));
         } finally {
             ctx.patchState({ saving: false });
         }
-        return;
+    }
+
+    @Action(FetchNotes)
+    async fetchPlay(ctx: StateContext<NotesStateModel>, { id }: FetchNotes) {
+        const play = await this._sessionPlayService.getSessionPlayForId(id);
+
+        return ctx.patchState({
+            content: play?.notes,
+        });
     }
 }

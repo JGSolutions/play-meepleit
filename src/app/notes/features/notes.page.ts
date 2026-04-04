@@ -6,11 +6,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { Store } from '@ngxs/store';
-import { SessionPlayState } from '../../log-play/data-access/session-play/session-play.state';
 import { NotesPageConfig } from '../../log-play/features/log-notes/notes.types';
 import { injectNavigationState } from '../../shared/utils/navigation.utils';
-import { SetSessionPlayByProperty } from '../../log-play/data-access/session-play/session-play.actions';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FetchNotes } from '../data-access/notes.actions';
+import { NotesState } from '../data-access/notes.state';
+import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-notes',
@@ -40,20 +41,23 @@ export class NotesPage implements AfterViewInit {
     @ViewChild('commentsTextarea') commentsTextarea!: ElementRef;
 
     protected frmPlay: FormGroup;
-    protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
-    protected ss$ = this._store.select(SessionPlayState.selectors.selectedLogPlay);
+    // protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
+    protected content$ = this._store.select(NotesState.selectors.content);
 
     constructor() {
         this._navigationState = injectNavigationState<NotesPageConfig>();
         console.log(this._navigationState?.initialValue);
 
-        // this.ss$.subscribe((data) => {
-        //     console.log('ss$', data);
-        // });
-
-        this.frmPlay = this.fb.group({
-            comments: [this._navigationState?.initialValue || '', []]
+        this.content$.pipe(
+            filter((content) => content !== ''),
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((data) => {
+            console.log('ss$', data);
+            this.frmPlay = this.fb.group({
+                comments: [data || '', []]
+            });
         });
+
 
         this._returnUrl = this._navigationState?.returnUrl || '';
 
@@ -63,7 +67,7 @@ export class NotesPage implements AfterViewInit {
             const id = params.get('id');
 
             if (id) {
-                // this._store.dispatch(new FetchPlaysForGame(this.profile.uid || '', id));
+                this._store.dispatch(new FetchNotes(id));
             }
         });
     }
@@ -75,13 +79,13 @@ export class NotesPage implements AfterViewInit {
     }
 
     protected handlerSave() {
-        this._store.dispatch(new SetSessionPlayByProperty(
-            this.$selectedLogPlay()?.id as string,
-            this.frmPlay.value.comments,
-            'notes'
-        )).subscribe(() => {
-            this.onBackHandler();
-        });
+        // this._store.dispatch(new SetSessionPlayByProperty(
+        //     this.$selectedLogPlay()?.id as string,
+        //     this.frmPlay.value.comments,
+        //     'notes'
+        // )).subscribe(() => {
+        //     this.onBackHandler();
+        // });
     }
 
     protected onBackHandler() {
