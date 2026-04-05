@@ -1,0 +1,36 @@
+:host {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.textarea {
+    border: none;
+    outline: none;
+    background: transparent;
+    font: var(--mat-sys-body-large);
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    flex: 1;
+    resize: none;
+}
+
+.frmPlay {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.content {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+}
