@@ -63,13 +63,15 @@
 
     <!-- Potential Weakness Alert -->
     @if (analysis.potentialWeaknessFlag) {
-    <div class="analysis-main p-3 d-flex">
-        <mat-icon class="fs-3">priority_`high</mat-icon>
-        <div>
-            <h6 class="fw-bold mb-1">Flagged Weakness: {{ analysis.potentialWeaknessFlag.category }}</h6>
-            <p class="mb-2 small">{{ analysis.potentialWeaknessFlag.weakness }}</p>
-            <div class="recommendation-box p-2 rounded-3">
-                <span class="fw-bold">Recommendation:</span> {{ analysis.potentialWeaknessFlag.recommendation }}
+    <div class="analysis-main p-2 d-flex">
+        <div class="p-2">
+            <div class="d-flex"
+                style="gap: 10px;">
+                <mat-icon>auto_awesome</mat-icon>
+                <h6 class="section-title">Recommendation</h6>
+            </div>
+            <div class="recommendation-box p-2">
+                {{ analysis.potentialWeaknessFlag.recommendation }}
             </div>
         </div>
     </div>
