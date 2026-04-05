@@ -1,6 +1,11 @@
 .session-notes-container {
-    max-width: 900px;
+    // max-width: 900px;
     margin: 0 auto;
+
+    .section-title {
+        font: var(--mat-sys-title-medium);
+        gap: 10px;
+    }
 
     .analysis-main {
         background: var(--mat-sys-surface-container);
@@ -15,17 +20,10 @@
 
     .positive-chip {
         display: flex;
-        align-items: center;
         gap: 10px;
         border-radius: 12px;
         background: var(--mat-sys-surface-container-high);
         padding: 10px;
-    }
-
-    .negative-chip {
-        background: color-mix(in srgb, var(--mat-sys-error) 15%, var(--mat-sys-surface-container-high));
-        border: 1px solid color-mix(in srgb, var(--mat-sys-error) 30%, transparent);
-        color: var(--mat-sys-on-error-container);
     }
 
     .severity-badge {
@@ -38,26 +36,15 @@
 
     .weakness-alert {
         background: color-mix(in srgb, var(--mat-sys-error) 10%, var(--mat-sys-surface-container-high));
-        border: 1px solid var(--mat-sys-error);
-        box-shadow: 0 8px 32px color-mix(in srgb, var(--mat-sys-error) 10%, transparent);
-
-        mat-icon {
-            color: var(--mat-sys-error);
-        }
     }
 
     .recommendation-box {
-        background: var(--mat-sys-surface);
-        border: 1px solid color-mix(in srgb, var(--mat-sys-error) 20%, transparent);
-        color: var(--mat-sys-on-surface);
+        background: var(--mat-sys-surface-container-high);
+        border-radius: 12px;
     }
 
-    .positives-section mat-icon {
+    .positive-section mat-icon {
         color: var(--mat-sys-tertiary);
-    }
-
-    .negatives-section mat-icon {
-        color: var(--mat-sys-error);
     }
 
     mat-icon {
@@ -65,18 +52,6 @@
         align-items: center;
         justify-content: center;
         overflow: visible; // Prevent clipping if icon is slightly larger or has stroke
-
-        &.fs-3 {
-            font-size: 32px;
-            width: 32px;
-            height: 32px;
-        }
-
-        &.fs-6 {
-            font-size: 16px;
-            width: 16px;
-            height: 16px;
-        }
     }
 
     h2,
