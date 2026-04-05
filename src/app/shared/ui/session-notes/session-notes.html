@@ -20,6 +20,19 @@
             </div>
         </div>
 
+        <!-- Potential Weakness Alert (Moved Inside) -->
+        @if (analysis.potentialWeaknessFlag) {
+        <div class="pt-3">
+            <div class="d-flex"
+                style="gap: 10px;">
+                <mat-icon>auto_awesome</mat-icon>
+                <h6 class="section-title">Recommendation</h6>
+            </div>
+            <div class="recommendation-box p-3 mt-2">
+                {{ analysis.potentialWeaknessFlag.recommendation }}
+            </div>
+        </div>
+        }
         <!-- Positives & Negatives -->
         <div class="row g-4 mt-2">
             <div class="col-12 col-md-6">
@@ -60,22 +73,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Potential Weakness Alert -->
-    @if (analysis.potentialWeaknessFlag) {
-    <div class="analysis-main p-2 d-flex">
-        <div class="p-2">
-            <div class="d-flex"
-                style="gap: 10px;">
-                <mat-icon>auto_awesome</mat-icon>
-                <h6 class="section-title">Recommendation</h6>
-            </div>
-            <div class="recommendation-box p-2">
-                {{ analysis.potentialWeaknessFlag.recommendation }}
-            </div>
-        </div>
-    </div>
-    }
 </div>
 } @else {
 <div class="logo-placeholder text-center py-4">
