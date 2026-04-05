@@ -7,8 +7,9 @@ export enum IOutcome {
     DRAW = 'draw'
 }
 export interface INotesAnalysis {
-    keyMoment: string;
-    lessonCandidate: string;
+    keyMoment?: string;
+    lessonCandidate?: string;
+    aiInsights: string;
     summary: string;
     negatives: {
         severity: string;
