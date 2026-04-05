@@ -69,11 +69,11 @@
         padding: 0;
     }
 }
-
 .logo-placeholder {
     opacity: 0.4;
     filter: grayscale(0.8) brightness(0.8);
     transition: opacity 0.3s ease;
+    text-align: center;
 
     &:hover {
         opacity: 0.6;

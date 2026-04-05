@@ -75,10 +75,10 @@
     </div>
 </div>
 } @else {
-<div class="logo-placeholder text-center py-4">
-    <img src="assets/new-meepleit-logo.svg"
-        alt="logo"
-        [width]="width()">
-    <p class="small mt-2">No analysis data available yet.</p>
+<div class="logo-placeholder">
+    <mat-icon [style.font-size.px]="width()"
+        [style.width.px]="width()"
+        [style.height.px]="width()">auto_awesome</mat-icon>
+    <p class="small mt-2">No session analysis data available yet.</p>
 </div>
 }
