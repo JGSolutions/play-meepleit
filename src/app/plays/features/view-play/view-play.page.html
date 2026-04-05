@@ -12,7 +12,8 @@
 
 <div class="content">
     <div class="row g-4">
-        <div class="col-12 col-md-6 d-flex flex-column gap-4">
+        <div class="col-12 col-md-6 d-flex flex-column"
+            style="gap: 24px;">
             <mat-chip-listbox (change)="toggleScoringType($event)"
                 [selectable]="true"
                 [value]="$sessionPlay()?.scoringType">
@@ -25,13 +26,6 @@
                 (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
             <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
-
-            <app-field-button [icon]="'description'"
-                [label]="$sessionPlay()?.notes ?? undefined"
-                [mainLabel]="'Add Events'"
-                [secondaryLabel]="'Add events to receive AI feedback'"
-                [isLoading]="!$sessionPlay()?.gameId"
-                (itemClickHandler)="navigateToNotes()"></app-field-button>
         </div>
 
         <div class="col-12 col-md-6">
@@ -69,6 +63,21 @@
                     }
                 </div>
             </section>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="col-12 d-flex flex-column"
+            style="gap: 16px;">
+
+            <app-field-button [icon]="'description'"
+                [label]="$sessionPlay()?.notes ?? undefined"
+                [mainLabel]="'Add Events'"
+                [secondaryLabel]="'Add events to receive AI feedback'"
+                [isLoading]="!$sessionPlay()?.gameId"
+                (itemClickHandler)="navigateToNotes()"></app-field-button>
+
+            <app-session-notes [notesAnalysis]="$sessionPlay()?.notesAnalysis ?? null"></app-session-notes>
         </div>
     </div>
 </div>

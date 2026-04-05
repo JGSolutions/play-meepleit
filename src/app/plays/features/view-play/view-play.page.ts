@@ -26,6 +26,7 @@ import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/pla
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { SectionHero } from '../../ui/section-hero/section-hero';
+import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 
 @Component({
@@ -45,7 +46,8 @@ import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.type
         FieldButton,
         PlayerItem,
         RouterModule,
-        CollapsibleToolbarDirective
+        CollapsibleToolbarDirective,
+        SessionNotes
     ],
 })
 export class ViewPlayPage implements OnInit {
