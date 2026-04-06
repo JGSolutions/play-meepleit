@@ -27,6 +27,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
 import { FetchGameStatsForId } from '../../../plays/data-access/game-stats/game-stats.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
+import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
+import { IOutcome } from '../../../shared/types/plays.types';
 
 @Component({
     selector: 'app-log-score',
@@ -64,6 +66,7 @@ export class LogScorePage {
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
     protected $authUser = this._store.selectSignal(UserState.userState);
+    protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
 
     protected $expansionOptions = computed(() => {
         const getVariants = this.$getVariantsForGame();
@@ -124,10 +127,18 @@ export class LogScorePage {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        const stats = this.$getGameStatsById()(this.$selectedLogPlay()?.gameId || '');
+
+        const outcome = (stats?.avg && stats?.avg < evt.score) ? IOutcome.WIN : IOutcome.LOSE;
+
+        this._store.dispatch([
+            new UpdateSelectedPlayer(evt.uid, 'outcome', outcome),
+            new UpdateSelectedPlayer(evt.uid, 'score', evt.score)
+        ]);
     }
 
     protected toggleOutcome(evt: IPlayerOutcome) {
+        console.log('IIISS ITTT');
         this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'outcome', evt.outcome));
     }
 

@@ -1,4 +1,4 @@
-import { Action, createPropertySelectors, State, StateContext } from '@ngxs/store';
+import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
 import { patch } from '@ngxs/store/operators';
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
@@ -15,6 +15,19 @@ export class GameStatsState {
     private _sessionPlayService = inject(SessionPlaysService);
 
     public static selectors = createPropertySelectors<GameStatsStateModel>(GameStatsState);
+
+    // public static getGameStatsById(gameId: string) {
+    //     return createSelector([GameStatsState], (state: GameStatsStateModel) => {
+    //         return state.stats ? state.stats[gameId] : undefined;
+    //     });
+    // }
+
+    @Selector([GameStatsState.selectors.stats])
+    static getGameStatsById(stats: Record<string, IGameStats>): (gameId: string) => IGameStats | undefined {
+        return (gameId: string) => {
+            return stats[gameId];
+        }
+    }
 
     @Action(FetchAllGameStats)
     async fetchAllGameStats(ctx: StateContext<GameStatsStateModel>, { uid }: FetchAllGameStats) {
