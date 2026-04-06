@@ -76,7 +76,6 @@ export class ListPlaysState {
     @Action(FetchPlays)
     async fetchPlays(ctx: StateContext<ListPlaysStateModel>, { authUserId }: FetchPlays) {
         const plays = await this._sessionPlayService.fetchSessionsPlays(authUserId);
-        // await this._sessionPlayService.migrateGameStats(authUserId);
 
         return ctx.patchState({
             plays,

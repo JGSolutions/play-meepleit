@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
@@ -25,6 +25,8 @@ import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
+import { FetchGameStatsForId } from '../../../plays/data-access/game-stats/game-stats.actions';
+import { UserState } from '../../../shared/data-access/user/user.state';
 
 @Component({
     selector: 'app-log-score',
@@ -61,6 +63,7 @@ export class LogScorePage {
     // protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
+    protected $authUser = this._store.selectSignal(UserState.userState);
 
     protected $expansionOptions = computed(() => {
         const getVariants = this.$getVariantsForGame();
@@ -109,6 +112,15 @@ export class LogScorePage {
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
+
+        effect(() => {
+            if (this.$selectedLogPlay()) {
+                this._store.dispatch(new FetchGameStatsForId(
+                    this.$authUser()?.uid as string,
+                    this.$selectedLogPlay()?.gameId as string
+                ));
+            }
+        });
     }
 
     protected handleScoreChange(evt: IPlayerScore) {

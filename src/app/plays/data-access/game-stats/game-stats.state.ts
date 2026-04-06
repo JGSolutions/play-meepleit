@@ -1,4 +1,5 @@
 import { Action, createPropertySelectors, State, StateContext } from '@ngxs/store';
+import { patch } from '@ngxs/store/operators';
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { GameStatsStateModel, IGameStats } from './game-stats.types';
@@ -20,7 +21,7 @@ export class GameStatsState {
         try {
             const statsArray = await this._sessionPlayService.fetchGameStats(uid);
             const statsMap: Record<string, IGameStats> = {};
-            
+
             statsArray.forEach(stat => {
                 statsMap[stat.id] = stat;
             });
@@ -38,13 +39,13 @@ export class GameStatsState {
     async fetchGameStatsForId(ctx: StateContext<GameStatsStateModel>, { uid, gameId }: FetchGameStatsForId) {
         const stats = await this._sessionPlayService.fetchGameStatsForId(uid, gameId);
         if (stats) {
-            const state = ctx.getState();
-            ctx.patchState({
-                stats: {
-                    ...state.stats,
-                    [gameId]: stats
-                }
-            });
+            ctx.setState(
+                patch({
+                    stats: patch({
+                        [gameId]: stats
+                    })
+                })
+            );
         }
     }
 
