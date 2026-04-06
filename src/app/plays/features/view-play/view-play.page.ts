@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, OnInit, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -7,7 +7,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { NotesReturnService } from '../../../log-play/features/log-notes/notes.service';
 import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -19,7 +18,6 @@ import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { IScoringType } from '../../../shared/types/board-game.types';
 import { PlayerItem } from '../../../shared/ui/player-item/player-item';
 import { UserState } from '../../../shared/data-access/user/user.state';
-import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
@@ -28,6 +26,8 @@ import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/pla
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { SectionHero } from '../../ui/section-hero/section-hero';
+import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
+import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 
 @Component({
     selector: 'app-view-play',
@@ -46,7 +46,8 @@ import { SectionHero } from '../../ui/section-hero/section-hero';
         FieldButton,
         PlayerItem,
         RouterModule,
-        CollapsibleToolbarDirective
+        CollapsibleToolbarDirective,
+        SessionNotes
     ],
 })
 export class ViewPlayPage implements OnInit {
@@ -56,7 +57,6 @@ export class ViewPlayPage implements OnInit {
     private readonly _route = inject(ActivatedRoute);
     private readonly _selectVariantService = inject(SelectVariantService);
 
-    private readonly _notesReturnService = inject(NotesReturnService);
     private readonly _destroyRef = inject(DestroyRef);
     private _returnUrl: string;
     private _navigationState: NotesPageConfig | null = null;
@@ -105,21 +105,6 @@ export class ViewPlayPage implements OnInit {
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
-
-        effect(() => {
-            const sessionPlay = this.$sessionPlay();
-            if (!sessionPlay?.id) return;
-
-            const returnedData = untracked(() => this._notesReturnService.getNotes());
-
-            if (returnedData && returnedData.notes !== sessionPlay?.notes) {
-                this._store.dispatch(new SetSessionPlayByProperty(
-                    sessionPlay?.id as string,
-                    returnedData.notes ?? '',
-                    'notes'
-                ));
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -140,9 +125,9 @@ export class ViewPlayPage implements OnInit {
 
     protected navigateToNotes() {
         const sessionPlay = this.$sessionPlay();
-        this._router.navigate(['/', 'log-play', 'notes'], {
+        this._router.navigate(['/', 'notes', sessionPlay?.id], {
             state: {
-                initialValue: sessionPlay?.notes,
+                // initialValue: sessionPlay?.notes,
                 returnUrl: `/view-play/${sessionPlay?.id}/${sessionPlay?.gameId}`,
                 previousReturnUrl: this._navigationState?.returnUrl,
             },

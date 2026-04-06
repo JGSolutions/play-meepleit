@@ -3,17 +3,13 @@
         (click)="onBackHandler()">
         <mat-icon>arrow_back</mat-icon>
     </button>
-    <span>Events</span>
+    <span>Session Notes</span>
     <span class="toolbar-spacer"></span>
-    <button mat-button
+    <button matButton
         (click)="handlerSave()">Done</button>
 </mat-toolbar>
 
 <div class="content content-layout">
-    <span class="description">
-        Share the key decisions and events from your game. The more details you provide,
-        the better AI insights you'll receive.
-    </span>
     <form class="frmPlay"
         [formGroup]="frmPlay">
         <textarea cdkTextareaAutosize
@@ -21,7 +17,7 @@
             class="textarea"
             #autosize="cdkTextareaAutosize"
             formControlName="comments"
-            placeholder="Describe your events here..."
+            placeholder="Describe your session events. Let AI provide you with insights!"
             cdkAutosizeMinRows="7"
             cdkAutosizeMaxRows="45"></textarea>
     </form>
