@@ -149,28 +149,31 @@ export class LogScorePage {
     }
 
     protected handleLogPlay() {
-        const stats = this.$getGameStatsById()?.(this.$selectedLogPlay()?.gameId || '');
-        const currentPlayer = this.$selectedLogPlay()?.players?.find(p => p.uid === this.$authUser()?.uid);
+        const sessionPlay = this.$selectedLogPlay();
+        const stats = this.$getGameStatsById()?.(sessionPlay?.gameId || '');
+        const currentPlayer = sessionPlay?.players?.find(p => p.uid === this.$authUser()?.uid);
 
-        if (stats && currentPlayer) {
-            const newTotalPlays = (stats.totalPlays ?? 0) + 1;
-            const newTotalScore = (stats.totalScore ?? 0) + (currentPlayer.score ?? 0);
+        if (currentPlayer) {
+            const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
+            const newTotalScore = (stats?.totalScore ?? 0) + (currentPlayer.score ?? 0);
             const newAvg = newTotalScore / newTotalPlays;
 
-            this._store.dispatch(new UpdateGameStats(
-                this.$authUser()?.uid as string,
-                this.$selectedLogPlay()?.gameId as string,
-                {
-                    totalPlays: newTotalPlays,
-                    totalScore: newTotalScore,
-                    avg: newAvg
-                }
-            ));
+            this._store.dispatch([
+                new UpdateGameStats(
+                    this.$authUser()?.uid as string,
+                    sessionPlay?.gameId as string,
+                    {
+                        totalPlays: newTotalPlays,
+                        totalScore: newTotalScore,
+                        avg: newAvg
+                    }
+                ),
+                new SetSessionPlayByProperty(sessionPlay?.id || '', false, 'isDraft')
+            ]).subscribe(() => {
+                this._router.navigate(['/', 'game-profile', sessionPlay?.gameId, this.$authUser()?.uid]);
+                this._store.dispatch(new ResetLogPlayState());
+            });
         }
-        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
-        //     this._store.dispatch(new ResetLogPlayState());
-        //     this._router.navigate(['/', 'plays']);
-        // });
     }
 
     protected addDateEvent(event: Date) {
