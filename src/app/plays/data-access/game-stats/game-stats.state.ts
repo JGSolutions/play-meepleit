@@ -2,6 +2,7 @@ import { Action, createPropertySelectors, Selector, State, StateContext } from '
 import { patch } from '@ngxs/store/operators';
 import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
+import { GameStatsService } from '../../../shared/services/game-stats.service';
 import { GameStatsStateModel, IGameStats } from './game-stats.types';
 import { FetchAllGameStats, FetchGameStatsForId, MigrateStats, UpdateGameStats } from './game-stats.actions';
 import { gameStatsStateDefaults } from './game-stats.utils';
@@ -13,6 +14,7 @@ import { gameStatsStateDefaults } from './game-stats.utils';
 @Injectable()
 export class GameStatsState {
     private _sessionPlayService = inject(SessionPlaysService);
+    private _gameStatsService = inject(GameStatsService);
 
     public static selectors = createPropertySelectors<GameStatsStateModel>(GameStatsState);
 
@@ -26,7 +28,7 @@ export class GameStatsState {
     @Action(FetchAllGameStats)
     async fetchAllGameStats(ctx: StateContext<GameStatsStateModel>, { uid }: FetchAllGameStats) {
         try {
-            const statsArray = await this._sessionPlayService.fetchGameStats(uid);
+            const statsArray = await this._gameStatsService.fetchGameStats(uid);
             const statsMap: Record<string, IGameStats> = {};
 
             statsArray.forEach(stat => {
@@ -44,7 +46,7 @@ export class GameStatsState {
 
     @Action(FetchGameStatsForId)
     async fetchGameStatsForId(ctx: StateContext<GameStatsStateModel>, { uid, gameId }: FetchGameStatsForId) {
-        const stats = await this._sessionPlayService.fetchGameStatsForId(uid, gameId);
+        const stats = await this._gameStatsService.fetchGameStatsForId(uid, gameId);
 
         if (stats) {
             ctx.setState(
@@ -72,7 +74,7 @@ export class GameStatsState {
     @Action(UpdateGameStats)
     async updateGameStats(ctx: StateContext<GameStatsStateModel>, { uid, gameId, stats }: UpdateGameStats) {
         try {
-            await this._sessionPlayService.updateGameStats(uid, gameId, stats);
+            await this._gameStatsService.updateGameStats(uid, gameId, stats);
 
             const currentState = ctx.getState();
             const currentStats = currentState.stats[gameId];
