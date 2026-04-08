@@ -138,11 +138,6 @@ export class SessionPlaysService {
         await Promise.all(batchPromises);
     }
 
-    public async updateGameStats(uid: string, gameId: string, stats: Partial<{ totalPlays: number; totalScore: number; avg: number }>): Promise<void> {
-        const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gameId}`);
-        return setDoc(statsRef, stats, { merge: true });
-    }
-
     public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const refq = query(ref, where('uid', '==', uid),
@@ -195,5 +190,10 @@ export class SessionPlaysService {
             id: snapshot.id,
             ...snapshot.data()
         };
+    }
+
+    public async updateGameStats(uid: string, gameId: string, stats: Partial<{ totalPlays: number; totalScore: number; avg: number }>): Promise<void> {
+        const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gameId}`);
+        return setDoc(statsRef, stats, { merge: true });
     }
 }
