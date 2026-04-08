@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -127,18 +127,24 @@ export class LogScorePage {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        const stats = this.$getGameStatsById()(this.$selectedLogPlay()?.gameId || '');
+        const players = this.$players() ?? [];
+        const isSolo = players.length === 1;
 
-        const outcome = (stats?.avg && stats?.avg < evt.score) ? IOutcome.WIN : IOutcome.LOSE;
+        if (isSolo) {
+            const stats = this.$getGameStatsById()(this.$selectedLogPlay()?.gameId || '');
 
-        this._store.dispatch([
-            new UpdateSelectedPlayer(evt.uid, 'outcome', outcome),
-            new UpdateSelectedPlayer(evt.uid, 'score', evt.score)
-        ]);
+            const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
+
+            this._store.dispatch(new UpdateSoloPlayer(evt.uid, {
+                score: evt.score,
+                outcome
+            }));
+        } else {
+            this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        }
     }
 
     protected toggleOutcome(evt: IPlayerOutcome) {
-        console.log('IIISS ITTT');
         this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'outcome', evt.outcome));
     }
 

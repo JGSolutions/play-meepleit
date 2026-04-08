@@ -1,4 +1,5 @@
 import { IUser } from "../../../shared/data-access/user/user.types";
+import { IOutcome } from "../../../shared/types/plays.types";
 
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
@@ -72,4 +73,12 @@ export class RemovePlayerFromSessionPlay {
     static readonly type = '[SessionPlay] RemovePlayerFromSessionPlay';
 
     constructor(public uid: string) {}
+}
+
+export class UpdateSoloPlayer {
+    static readonly type = '[SessionPlay] UpdateSoloPlayer';
+    constructor(public uid: string, public value: {
+        score: number;
+        outcome: IOutcome;
+    }) { }
 }

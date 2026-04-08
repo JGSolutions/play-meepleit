@@ -17,6 +17,7 @@ import {
     UpdateSelectedPlayer,
     AddPlayersToSessionPlay,
     RemovePlayerFromSessionPlay,
+    UpdateSoloPlayer,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -316,6 +317,31 @@ export class SessionPlayState {
         if (property === 'score' && selectedLogPlay?.scoringType === IScoringType.POINTS) {
             updatedPlayers = playersWithOutcomesFromScores(updatedPlayers);
         }
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: updatedPlayers,
+            });
+        }
+
+        return ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    players: updatedPlayers,
+                }),
+            }),
+        );
+    }
+
+    @Action(UpdateSoloPlayer)
+    async updateSoloPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value }: UpdateSoloPlayer) {
+        const selectedLogPlay = ctx.getState().selectedLogPlay;
+        const sessionPlayId = selectedLogPlay?.id;
+        const currentPlayers = selectedLogPlay?.players ?? [];
+
+        const updatedPlayers = currentPlayers.map((player) =>
+            player.uid === uid ? { ...player, score: value.score, outcome: value.outcome } : player
+        );
 
         if (sessionPlayId) {
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
