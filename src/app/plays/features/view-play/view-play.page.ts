@@ -28,7 +28,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import { FetchGameStatsForId } from '../../data-access/game-stats/game-stats.actions';
+import { FetchGameStatsForId, UpdateGameStats } from '../../data-access/game-stats/game-stats.actions';
 import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
 
 @Component({
@@ -233,24 +233,32 @@ export class ViewPlayPage implements OnInit {
     protected handleScoreChange(evt: IPlayerScore) {
         const players = this.$players() ?? [];
         const isSolo = players.length === 1;
-
         const sessionPlay = this.$sessionPlay();
-        const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
-        // const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
-        // const newTotalScore = (stats?.totalScore ?? 0) + (evt.score ?? 0);
-        // const newAvg = newTotalScore / newTotalPlays;
 
         if (isSolo) {
+            const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
+            const newTotalScore = (stats?.totalScore ?? 0) + (evt.score ?? 0);
+            const newAvg = newTotalScore / (stats?.totalPlays ?? 0);
             const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
 
-            this._store.dispatch(new UpdateSoloPlayer(evt.uid, {
-                score: evt.score,
-                outcome
-            }));
+            this._store.dispatch([
+                new UpdateSoloPlayer(evt.uid, {
+                    score: evt.score,
+                    outcome
+                }),
+                new UpdateGameStats(
+                    this.$authUser()?.uid as string,
+                    sessionPlay?.gameId as string,
+                    {
+                        totalPlays: (stats?.totalPlays ?? 0),
+                        totalScore: newTotalScore,
+                        avg: newAvg
+                    }
+                ),
+            ]);
         } else {
             this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
         }
-
     }
 
     protected removePlayer(uid: string) {

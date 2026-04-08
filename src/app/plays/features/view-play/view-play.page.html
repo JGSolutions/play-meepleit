@@ -54,7 +54,7 @@
                         [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
                         [faction]="$factionById()[player.variantComponent]?.name"
-                        [removable]="($players()?.length ?? 0) > 1"
+                        [removable]="$players().length > 1"
                         (scoreChange)="handleScoreChange($event)"
                         (outcomeChange)="toggleOutcome($event)"
                         (roleChange)="handleFactionSelection($event)"
