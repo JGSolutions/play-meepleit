@@ -306,31 +306,32 @@ export class SessionPlayState {
 
     @Action(UpdateSelectedPlayer)
     async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
-        const selectedLogPlay = ctx.getState().selectedLogPlay;
-        const sessionPlayId = selectedLogPlay?.id;
-        const currentPlayers = selectedLogPlay?.players ?? [];
+        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
+        const scoringType = ctx.getState().selectedLogPlay?.scoringType;
 
-        let updatedPlayers = currentPlayers.map((player) =>
-            player.uid === uid ? { ...player, [property]: value } : player
+        ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    players: (currentPlayers: readonly IPlayer[] = []) => {
+                        let nextPlayers = currentPlayers.map((player) =>
+                            player.uid === uid ? { ...player, [property]: value } : player
+                        );
+
+                        if (property === 'score' && scoringType === IScoringType.POINTS) {
+                            nextPlayers = playersWithOutcomesFromScores(nextPlayers);
+                        }
+
+                        return nextPlayers;
+                    },
+                }),
+            })
         );
-
-        if (property === 'score' && selectedLogPlay?.scoringType === IScoringType.POINTS) {
-            updatedPlayers = playersWithOutcomesFromScores(updatedPlayers);
-        }
 
         if (sessionPlayId) {
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: updatedPlayers,
+                players: ctx.getState().selectedLogPlay?.players ?? [],
             });
         }
-
-        return ctx.setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    players: updatedPlayers,
-                }),
-            }),
-        );
     }
 
     @Action(UpdateSoloPlayer)
