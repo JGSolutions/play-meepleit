@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -28,6 +28,8 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
+import { FetchGameStatsForId } from '../../data-access/game-stats/game-stats.actions';
+import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
 
 @Component({
     selector: 'app-view-play',
@@ -64,13 +66,15 @@ export class ViewPlayPage implements OnInit {
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
 
-    protected $autUser = this._store.selectSignal(UserState.userState);
+    protected $authUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected $expansionOptions = this._store.selectSignal(SessionPlayState.variantExpansionList);
     protected $players = this._store.selectSignal(SessionPlayState.players);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
+
     protected $factionById = computed((): Record<string, IVariant> => {
         const getVariantsById = this.$getVariantsById();
         const sessionPlay = this.$sessionPlay();
@@ -105,6 +109,15 @@ export class ViewPlayPage implements OnInit {
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
+
+        effect(() => {
+            if (this.$sessionPlay()) {
+                this._store.dispatch(new FetchGameStatsForId(
+                    this.$authUser()?.uid as string,
+                    this.$sessionPlay()?.gameId as string
+                ));
+            }
+        });
     }
 
     ngOnInit(): void {
