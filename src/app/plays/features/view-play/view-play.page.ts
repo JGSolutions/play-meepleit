@@ -237,8 +237,15 @@ export class ViewPlayPage implements OnInit {
 
         if (isSolo) {
             const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
-            const newTotalScore = (stats?.totalScore ?? 0) + (evt.score ?? 0);
-            const newAvg = newTotalScore / (stats?.totalPlays ?? 0);
+            
+            // Calculate the score difference between the new input and previous score
+            const currentPlayer = players.find(p => p.uid === evt.uid);
+            const previousScore = currentPlayer?.score ?? 0;
+            const scoreDifference = (evt.score ?? 0) - previousScore;
+            
+            const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
+            const totalPlays = stats?.totalPlays ?? 0;
+            const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
             const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
 
             this._store.dispatch([
@@ -250,7 +257,7 @@ export class ViewPlayPage implements OnInit {
                     this.$authUser()?.uid as string,
                     sessionPlay?.gameId as string,
                     {
-                        totalPlays: (stats?.totalPlays ?? 0),
+                        totalPlays: totalPlays,
                         totalScore: newTotalScore,
                         avg: newAvg
                     }
