@@ -21,7 +21,7 @@ import {
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
-import { append, patch } from '@ngxs/store/operators';
+import { append, patch, updateItem } from '@ngxs/store/operators';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { playersWithOutcomesFromScores, sessionPlayStateDefaults } from './session-play.utils';
@@ -335,27 +335,24 @@ export class SessionPlayState {
 
     @Action(UpdateSoloPlayer)
     async updateSoloPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value }: UpdateSoloPlayer) {
-        const selectedLogPlay = ctx.getState().selectedLogPlay;
-        const sessionPlayId = selectedLogPlay?.id;
-        const currentPlayers = selectedLogPlay?.players ?? [];
+        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
 
-        const updatedPlayers = currentPlayers.map((player) =>
-            player.uid === uid ? { ...player, score: value.score, outcome: value.outcome } : player
+        ctx.setState(
+            patch<SessionPlayStateModel>({
+                selectedLogPlay: patch({
+                    players: updateItem<IPlayer>(
+                        (player) => player?.uid === uid,
+                        patch({ score: value.score, outcome: value.outcome })
+                    ),
+                }),
+            })
         );
 
         if (sessionPlayId) {
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: updatedPlayers,
+                players: ctx.getState().selectedLogPlay?.players ?? [],
             });
         }
-
-        return ctx.setState(
-            patch<SessionPlayStateModel>({
-                selectedLogPlay: patch({
-                    players: updatedPlayers,
-                }),
-            }),
-        );
     }
 
     @Action(AddPlayersToSessionPlay)
