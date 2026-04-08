@@ -117,10 +117,11 @@ export class LogScorePage {
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
 
         effect(() => {
-            if (this.$selectedLogPlay()) {
+            const sessionPlay = this.$selectedLogPlay();
+            if (sessionPlay) {
                 this._store.dispatch(new FetchGameStatsForId(
                     this.$authUser()?.uid as string,
-                    this.$selectedLogPlay()?.gameId as string
+                    sessionPlay.gameId as string
                 ));
             }
         });

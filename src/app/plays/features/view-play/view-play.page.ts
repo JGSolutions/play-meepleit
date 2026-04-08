@@ -7,7 +7,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
@@ -231,7 +231,26 @@ export class ViewPlayPage implements OnInit {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        const players = this.$players() ?? [];
+        const isSolo = players.length === 1;
+
+        const sessionPlay = this.$sessionPlay();
+        const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
+        // const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
+        // const newTotalScore = (stats?.totalScore ?? 0) + (evt.score ?? 0);
+        // const newAvg = newTotalScore / newTotalPlays;
+
+        if (isSolo) {
+            const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
+
+            this._store.dispatch(new UpdateSoloPlayer(evt.uid, {
+                score: evt.score,
+                outcome
+            }));
+        } else {
+            this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        }
+
     }
 
     protected removePlayer(uid: string) {

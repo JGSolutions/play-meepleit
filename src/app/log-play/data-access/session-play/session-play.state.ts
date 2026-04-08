@@ -43,12 +43,12 @@ export class SessionPlayState {
     public static selectors = createPropertySelectors<SessionPlayStateModel>(SessionPlayState);
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
-    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] | undefined {
+    static players(selectedLogPlay: Partial<ILogPlay> | undefined): IPlayer[] {
         if (!selectedLogPlay) {
             return [];
         }
 
-        return selectedLogPlay.players;
+        return selectedLogPlay.players ?? [];
     }
 
     @Selector([SessionPlayState.selectors.selectedLogPlay])
