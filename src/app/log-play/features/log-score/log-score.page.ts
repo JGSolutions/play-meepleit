@@ -25,7 +25,7 @@ import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
-import { FetchGameStatsForId } from '../../../plays/data-access/game-stats/game-stats.actions';
+import { FetchGameStatsForId, UpdateGameStats } from '../../../plays/data-access/game-stats/game-stats.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
 import { IOutcome } from '../../../shared/types/plays.types';
@@ -131,7 +131,7 @@ export class LogScorePage {
         const isSolo = players.length === 1;
 
         if (isSolo) {
-            const stats = this.$getGameStatsById()(this.$selectedLogPlay()?.gameId || '');
+            const stats = this.$getGameStatsById()?.(this.$selectedLogPlay()?.gameId || '');
 
             const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
 
@@ -149,14 +149,36 @@ export class LogScorePage {
     }
 
     protected handleLogPlay() {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
-            this._store.dispatch(new ResetLogPlayState());
-            this._router.navigate(['/', 'plays']);
-        })
+        const stats = this.$getGameStatsById()?.(this.$selectedLogPlay()?.gameId || '');
+        const currentPlayer = this.$selectedLogPlay()?.players?.find(p => p.uid === this.$authUser()?.uid);
+
+        if (stats && currentPlayer) {
+            const newTotalPlays = (stats.totalPlays ?? 0) + 1;
+            const newTotalScore = (stats.totalScore ?? 0) + (currentPlayer.score ?? 0);
+            const newAvg = newTotalScore / newTotalPlays;
+
+            this._store.dispatch(new UpdateGameStats(
+                this.$authUser()?.uid as string,
+                this.$selectedLogPlay()?.gameId as string,
+                {
+                    totalPlays: newTotalPlays,
+                    totalScore: newTotalScore,
+                    avg: newAvg
+                }
+            ));
+        }
+        // this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
+        //     this._store.dispatch(new ResetLogPlayState());
+        //     this._router.navigate(['/', 'plays']);
+        // });
     }
 
     protected addDateEvent(event: Date) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$selectedLogPlay()?.id || '',
+            Timestamp.fromDate(event),
+            'loggedDate'
+        ));
     }
 
     protected onBackHandler() {
