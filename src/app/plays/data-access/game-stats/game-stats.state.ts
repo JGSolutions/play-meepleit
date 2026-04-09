@@ -79,28 +79,16 @@ export class GameStatsState {
             const currentState = ctx.getState();
             const currentStats = currentState.stats[gameId];
 
-            if (currentStats) {
-                ctx.setState(
-                    patch({
-                        stats: patch({
-                            [gameId]: patch({
-                                ...stats
-                            })
-                        })
+            ctx.setState(
+                patch({
+                    stats: patch({
+                        [gameId]: {
+                            ...(currentStats || { id: gameId }),
+                            ...stats
+                        } as IGameStats
                     })
-                );
-            } else {
-                ctx.setState(
-                    patch({
-                        stats: patch({
-                            [gameId]: {
-                                id: gameId,
-                                ...stats
-                            }
-                        })
-                    })
-                );
-            }
+                })
+            );
         } catch (error) {
             console.error('Error updating game stats:', error);
             throw error;
