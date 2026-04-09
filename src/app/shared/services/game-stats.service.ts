@@ -32,7 +32,7 @@ export class GameStatsService {
         } as IGameStats;
     }
 
-    public async updateGameStats(uid: string, gameId: string, stats: Partial<{ totalPlays: number; totalScore: number; avg: number }>): Promise<void> {
+    public async updateGameStats(uid: string, gameId: string, stats: Partial<IGameStats>): Promise<void> {
         const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gameId}`);
         return setDoc(statsRef, stats, { merge: true });
     }
