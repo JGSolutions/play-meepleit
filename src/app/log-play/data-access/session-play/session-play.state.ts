@@ -18,6 +18,7 @@ import {
     AddPlayersToSessionPlay,
     RemovePlayerFromSessionPlay,
     UpdateSoloPlayer,
+    FetchHighestScoreForGameByUser,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -121,6 +122,16 @@ export class SessionPlayState {
 
         return ctx.patchState({
             selectedLogPlay: sessionPlayDraft,
+        });
+    }
+
+    @Action(FetchHighestScoreForGameByUser)
+    async fetchHighestScoreForGameByUser(ctx: StateContext<SessionPlayStateModel>, { gameId, uid }: FetchHighestScoreForGameByUser) {
+        const plays = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
+        const personalBestScore = plays.length > 0 ? plays[0].userScore ?? null : null;
+
+        return ctx.patchState({
+            personalBestScore,
         });
     }
 
