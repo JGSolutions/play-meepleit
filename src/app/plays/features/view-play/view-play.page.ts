@@ -235,17 +235,18 @@ export class ViewPlayPage implements OnInit {
         const isSolo = players.length === 1;
         const sessionPlay = this.$sessionPlay();
 
+        const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
+
+        // Calculate the score difference between the new input and previous score
+        const currentPlayer = players.find(p => p.uid === evt.uid);
+        const previousScore = currentPlayer?.score ?? 0;
+        const scoreDifference = (evt.score ?? 0) - previousScore;
+
+        const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
+        const totalPlays = stats?.totalPlays ?? 0;
+        const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
+
         if (isSolo) {
-            const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
-            
-            // Calculate the score difference between the new input and previous score
-            const currentPlayer = players.find(p => p.uid === evt.uid);
-            const previousScore = currentPlayer?.score ?? 0;
-            const scoreDifference = (evt.score ?? 0) - previousScore;
-            
-            const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
-            const totalPlays = stats?.totalPlays ?? 0;
-            const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
             const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
 
             this._store.dispatch([
@@ -264,7 +265,18 @@ export class ViewPlayPage implements OnInit {
                 ),
             ]);
         } else {
-            this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+            this._store.dispatch([
+                new UpdateSelectedPlayer(evt.uid, 'score', evt.score),
+                new UpdateGameStats(
+                    this.$authUser()?.uid as string,
+                    sessionPlay?.gameId as string,
+                    {
+                        totalPlays: totalPlays,
+                        totalScore: newTotalScore,
+                        avg: newAvg
+                    }
+                ),
+            ]);
         }
     }
 
