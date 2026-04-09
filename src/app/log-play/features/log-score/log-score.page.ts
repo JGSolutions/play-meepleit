@@ -29,6 +29,7 @@ import { FetchGameStatsForId, UpdateGameStats } from '../../../plays/data-access
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { StatCard } from "../../../profile/ui/stat-card/stat-card";
 
 @Component({
     selector: 'app-log-score',
@@ -36,18 +37,19 @@ import { IOutcome } from '../../../shared/types/plays.types';
     styleUrls: ['./log-score.page.scss'],
     providers: [SelectVariantService],
     imports: [
-        MatButtonModule,
-        MatToolbarModule,
-        MatIconModule,
-        MatChipsModule,
-        RouterModule,
-        DatePicker,
-        FieldButton,
-        PlayerItem,
-        ExpansionsChipList,
-        SectionHero,
-        ScrollOpacityDirective
-    ],
+    MatButtonModule,
+    MatToolbarModule,
+    MatIconModule,
+    MatChipsModule,
+    RouterModule,
+    DatePicker,
+    FieldButton,
+    PlayerItem,
+    ExpansionsChipList,
+    SectionHero,
+    StatCard,
+    ScrollOpacityDirective
+],
 })
 export class LogScorePage {
     private _titleService = inject(Title);
