@@ -63,6 +63,7 @@ export class GameStatsState {
     async migrateStats(ctx: StateContext<GameStatsStateModel>, { uid }: MigrateStats) {
         try {
             await this._sessionPlayService.migrateGameStats(uid);
+            await this._sessionPlayService.denormalizeExistingPlays(uid);
             // After migration, refresh all stats
             ctx.dispatch(new FetchAllGameStats(uid));
         } catch (error) {
