@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, deleteField } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -112,8 +112,8 @@ export class SessionPlaysService {
 
         plays.forEach(play => {
             const gID = play.gameId;
-            const userPlayer = play.players.find(p => p.uid === uid);
-            const score = userPlayer?.score || 0;
+            // Use denormalized userScore if available, otherwise fallback to array search for backward compatibility
+            const score = play.userScore ?? play.players.find(p => p.uid === uid)?.score ?? 0;
 
             const existing = gameStatsMap.get(gID);
             gameStatsMap.set(gID, {
@@ -140,6 +140,33 @@ export class SessionPlaysService {
         });
 
         await Promise.all(batchPromises);
+    }
+
+    public async denormalizeExistingPlays(uid: string): Promise<void> {
+        const plays = await this.fetchSessionsPlays(uid);
+
+        const updatePromises = plays.map(async (play) => {
+            if (!play.id) return;
+
+            const userPlayer = play.players.find(p => p.uid === uid);
+            const userScore = userPlayer?.score ?? 0;
+            const userOutcome = userPlayer?.outcome;
+            const playerCount = play.players.length;
+            const legacyScore = (play as any).score;
+
+            // Only update if fields are missing or different, or if legacy score exists
+            if (play.userScore === undefined || play.userOutcome === undefined || play.playerCount === undefined || legacyScore !== undefined) {
+                return this.updateSessionPlay(play.id, {
+                    userScore,
+                    userOutcome,
+                    playerCount,
+                    score: deleteField()
+                } as any);
+            }
+            return Promise.resolve();
+        });
+
+        await Promise.all(updatePromises);
     }
 
     public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
