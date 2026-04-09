@@ -18,6 +18,7 @@ import {
     AddPlayersToSessionPlay,
     RemovePlayerFromSessionPlay,
     UpdateSoloPlayer,
+    FetchHighestScoreForGameByUser,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -124,6 +125,16 @@ export class SessionPlayState {
         });
     }
 
+    @Action(FetchHighestScoreForGameByUser)
+    async fetchHighestScoreForGameByUser(ctx: StateContext<SessionPlayStateModel>, { gameId, uid }: FetchHighestScoreForGameByUser) {
+        const plays = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
+        const personalBestScore = plays.length > 0 ? plays[0].userScore ?? null : null;
+
+        return ctx.patchState({
+            personalBestScore,
+        });
+    }
+
     @Action(StartDraftSessionPlay)
     async startDraftSessionPlay(
         { setState, getState }: StateContext<SessionPlayStateModel>,
@@ -155,6 +166,9 @@ export class SessionPlayState {
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
             uid: authUser.uid,
+            userScore: 0,
+            userOutcome: IOutcome.WIN,
+            playerCount: 1,
             isDraft: true,
         };
 
@@ -201,17 +215,6 @@ export class SessionPlayState {
             }),
         );
     }
-
-    // @Action(FetchPersonalBestScoreForGame)
-    // async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
-    //     const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
-
-    //     return setState(
-    //         patch<SessionPlayStateModel>({
-    //             personalBestScore: 0,
-    //         }),
-    //     );
-    // }
 
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {
@@ -306,30 +309,39 @@ export class SessionPlayState {
 
     @Action(UpdateSelectedPlayer)
     async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
-        const sessionPlayId = ctx.getState().selectedLogPlay?.id;
-        const scoringType = ctx.getState().selectedLogPlay?.scoringType;
+        const state = ctx.getState();
+        const sessionPlayId = state.selectedLogPlay?.id;
+        const scoringType = state.selectedLogPlay?.scoringType;
+        const rootUid = state.selectedLogPlay?.uid;
+
+        let nextPlayers = (state.selectedLogPlay?.players ?? []).map((player) =>
+            player.uid === uid ? { ...player, [property]: value } : player
+        );
+
+        if (property === 'score' && scoringType === IScoringType.POINTS) {
+            nextPlayers = playersWithOutcomesFromScores(nextPlayers);
+        }
+
+        const owner = nextPlayers.find(p => p.uid === rootUid);
 
         ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
-                    players: (currentPlayers: readonly IPlayer[] = []) => {
-                        let nextPlayers = currentPlayers.map((player) =>
-                            player.uid === uid ? { ...player, [property]: value } : player
-                        );
-
-                        if (property === 'score' && scoringType === IScoringType.POINTS) {
-                            nextPlayers = playersWithOutcomesFromScores(nextPlayers);
-                        }
-
-                        return nextPlayers;
-                    },
+                    players: nextPlayers,
+                    userScore: owner?.score,
+                    userOutcome: owner?.outcome,
+                    playerCount: nextPlayers.length
                 }),
             })
         );
 
         if (sessionPlayId) {
+            const logPlay = ctx.getState().selectedLogPlay;
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: ctx.getState().selectedLogPlay?.players ?? [],
+                players: logPlay?.players ?? [],
+                userScore: logPlay?.userScore,
+                userOutcome: logPlay?.userOutcome,
+                playerCount: logPlay?.playerCount
             });
         }
     }
@@ -345,13 +357,20 @@ export class SessionPlayState {
                         (player) => player?.uid === uid,
                         patch({ score: value.score, outcome: value.outcome })
                     ),
+                    userScore: value.score,
+                    userOutcome: value.outcome,
+                    playerCount: 1
                 }),
             })
         );
 
         if (sessionPlayId) {
+            const logPlay = ctx.getState().selectedLogPlay;
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: ctx.getState().selectedLogPlay?.players ?? [],
+                players: logPlay?.players ?? [],
+                userScore: logPlay?.userScore,
+                userOutcome: logPlay?.userOutcome,
+                playerCount: logPlay?.playerCount
             });
         }
     }
@@ -391,15 +410,23 @@ export class SessionPlayState {
         }
 
         if (sessionPlayId) {
+            const logPlay = ctx.getState().selectedLogPlay;
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: [...currentPlayers, ...playersToAppend],
+                players: logPlay?.players ?? [],
+                playerCount: logPlay?.playerCount,
+                userOutcome: logPlay?.userOutcome
             });
         }
 
-        return ctx.setState(
+        const nextPlayers = [...currentPlayers, ...playersToAppend];
+        const owner = nextPlayers.find(p => p.uid === selectedLogPlay?.uid);
+
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
-                    players: append<IPlayer>(playersToAppend),
+                    players: nextPlayers,
+                    playerCount: nextPlayers.length,
+                    userOutcome: owner?.outcome
                 }),
             }),
         );
@@ -413,6 +440,7 @@ export class SessionPlayState {
         const selectedLogPlay = ctx.getState().selectedLogPlay;
         const sessionPlayId = selectedLogPlay?.id;
         const currentPlayers = selectedLogPlay?.players ?? [];
+
         let nextPlayers = currentPlayers.filter((p) => p.uid !== uid);
 
         if (nextPlayers.length === currentPlayers.length) {
@@ -426,6 +454,7 @@ export class SessionPlayState {
         if (sessionPlayId) {
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
                 players: nextPlayers,
+                playerCount: nextPlayers.length
             });
         }
 
@@ -433,6 +462,7 @@ export class SessionPlayState {
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     players: nextPlayers,
+                    playerCount: nextPlayers.length
                 }),
             }),
         );

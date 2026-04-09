@@ -29,6 +29,14 @@ export class FetchSessionPlayDraft {
     ) {}
 }
 
+export class FetchHighestScoreForGameByUser {
+    static readonly type = '[SessionPlay] FetchHighestScoreForGameByUser';
+    constructor(
+        public gameId: string,
+        public uid: string
+    ) {}
+}
+
 export class FetchedRecentPlayedGames {
     static readonly type = '[LogPlay] FetchedRecentPlayedGames';
     constructor(public uid: string, public limit?: number) {}

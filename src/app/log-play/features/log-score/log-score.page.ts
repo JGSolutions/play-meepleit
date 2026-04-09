@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer, FetchHighestScoreForGameByUser } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -64,7 +64,7 @@ export class LogScorePage {
     public scoringType = IScoringType;
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $players = this._store.selectSignal(SessionPlayState.players);
-    // protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
     protected $authUser = this._store.selectSignal(UserState.userState);
@@ -120,11 +120,18 @@ export class LogScorePage {
 
         effect(() => {
             const sessionPlay = this.$selectedLogPlay();
-            if (sessionPlay) {
-                this._store.dispatch(new FetchGameStatsForId(
-                    this.$authUser()?.uid as string,
-                    sessionPlay.gameId as string
-                ));
+
+            if (sessionPlay?.id) {
+                this._store.dispatch([
+                    new FetchGameStatsForId(
+                        this.$authUser()?.uid as string,
+                        sessionPlay.gameId as string
+                    ),
+                    new FetchHighestScoreForGameByUser(
+                        sessionPlay.gameId as string,
+                        this.$authUser()?.uid as string
+                    )
+                ]);
             }
         });
     }

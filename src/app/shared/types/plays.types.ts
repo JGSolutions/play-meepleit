@@ -43,6 +43,9 @@ export interface ILogPlay {
     loggedDate: Timestamp | undefined;
     isDraft: boolean;
     notes?: string;
+    userScore?: number;
+    userOutcome?: IOutcome;
+    playerCount: number;
     players: IPlayer[];
     notesAnalysis?: INotesAnalysis;
 }

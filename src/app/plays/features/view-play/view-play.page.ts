@@ -232,40 +232,45 @@ export class ViewPlayPage implements OnInit {
 
     protected handleScoreChange(evt: IPlayerScore) {
         const players = this.$players() ?? [];
-        const isSolo = players.length === 1;
         const sessionPlay = this.$sessionPlay();
+        const userId = this.$authUser()?.uid;
+        const gameId = sessionPlay?.gameId;
 
-        if (isSolo) {
-            const stats = this.$getGameStatsById()(sessionPlay?.gameId as string);
-            
-            // Calculate the score difference between the new input and previous score
-            const currentPlayer = players.find(p => p.uid === evt.uid);
-            const previousScore = currentPlayer?.score ?? 0;
-            const scoreDifference = (evt.score ?? 0) - previousScore;
-            
-            const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
-            const totalPlays = stats?.totalPlays ?? 0;
-            const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
-            const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
+        if (!gameId || !userId || !evt.uid) return;
 
-            this._store.dispatch([
-                new UpdateSoloPlayer(evt.uid, {
-                    score: evt.score,
-                    outcome
-                }),
-                new UpdateGameStats(
-                    this.$authUser()?.uid as string,
-                    sessionPlay?.gameId as string,
-                    {
-                        totalPlays: totalPlays,
-                        totalScore: newTotalScore,
-                        avg: newAvg
-                    }
-                ),
-            ]);
-        } else {
-            this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
-        }
+        const currentPlayer = players.find(p => p.uid === evt.uid);
+        const previousScore = currentPlayer?.score ?? 0;
+        const newScore = evt.score ?? 0;
+
+        // Skip unnecessary state updates if score hasn't changed
+        if (newScore === previousScore) return;
+
+        const stats = this.$getGameStatsById()(gameId);
+
+        // Calculate the score difference between the new input and previous score
+        const scoreDifference = newScore - previousScore;
+        const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
+        const totalPlays = stats?.totalPlays ?? 0; // keep the same totalPlays as it is not changing
+        const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
+
+        const isSolo = players.length === 1;
+        const avg = stats?.avg;
+
+        const playerUpdateAction = isSolo
+            ? new UpdateSoloPlayer(evt.uid, {
+                score: newScore,
+                outcome: avg != null && newScore > avg ? IOutcome.WIN : IOutcome.LOSE
+            })
+            : new UpdateSelectedPlayer(evt.uid, 'score', newScore);
+
+        this._store.dispatch([
+            playerUpdateAction,
+            new UpdateGameStats(userId, gameId, {
+                totalPlays,
+                totalScore: newTotalScore,
+                avg: newAvg
+            }),
+        ]);
     }
 
     protected removePlayer(uid: string) {

@@ -63,8 +63,9 @@ export class GameStatsState {
     async migrateStats(ctx: StateContext<GameStatsStateModel>, { uid }: MigrateStats) {
         try {
             await this._sessionPlayService.migrateGameStats(uid);
-            // After migration, refresh all stats
-            ctx.dispatch(new FetchAllGameStats(uid));
+            await this._sessionPlayService.denormalizeExistingPlays(uid);
+
+            // ctx.dispatch(new FetchAllGameStats(uid));
         } catch (error) {
             console.error('Error migrating stats:', error);
             throw error;
@@ -79,28 +80,16 @@ export class GameStatsState {
             const currentState = ctx.getState();
             const currentStats = currentState.stats[gameId];
 
-            if (currentStats) {
-                ctx.setState(
-                    patch({
-                        stats: patch({
-                            [gameId]: patch({
-                                ...stats
-                            })
-                        })
+            ctx.setState(
+                patch({
+                    stats: patch({
+                        [gameId]: {
+                            ...(currentStats || { id: gameId }),
+                            ...stats
+                        } as IGameStats
                     })
-                );
-            } else {
-                ctx.setState(
-                    patch({
-                        stats: patch({
-                            [gameId]: {
-                                id: gameId,
-                                ...stats
-                            }
-                        })
-                    })
-                );
-            }
+                })
+            );
         } catch (error) {
             console.error('Error updating game stats:', error);
             throw error;
