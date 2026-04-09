@@ -202,17 +202,6 @@ export class SessionPlayState {
         );
     }
 
-    // @Action(FetchPersonalBestScoreForGame)
-    // async fetchPersonalBestScoreForGame({ setState }: StateContext<SessionPlayStateModel>, { uid, gameId }: FetchPersonalBestScoreForGame) {
-    //     const data = await this._sessionPlayService.getHighestScoreForGameByUser(gameId, uid);
-
-    //     return setState(
-    //         patch<SessionPlayStateModel>({
-    //             personalBestScore: 0,
-    //         }),
-    //     );
-    // }
-
     @Action(ResetLogPlayState)
     resetLogPlayState(ctx: StateContext<SessionPlayStateModel>) {
         return ctx.patchState(sessionPlayStateDefaults.defaults);
