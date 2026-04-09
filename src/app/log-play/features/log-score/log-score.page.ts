@@ -37,19 +37,19 @@ import { StatCard } from "../../../profile/ui/stat-card/stat-card";
     styleUrls: ['./log-score.page.scss'],
     providers: [SelectVariantService],
     imports: [
-    MatButtonModule,
-    MatToolbarModule,
-    MatIconModule,
-    MatChipsModule,
-    RouterModule,
-    DatePicker,
-    FieldButton,
-    PlayerItem,
-    ExpansionsChipList,
-    SectionHero,
-    StatCard,
-    ScrollOpacityDirective
-],
+        MatButtonModule,
+        MatToolbarModule,
+        MatIconModule,
+        MatChipsModule,
+        RouterModule,
+        DatePicker,
+        FieldButton,
+        PlayerItem,
+        ExpansionsChipList,
+        SectionHero,
+        StatCard,
+        ScrollOpacityDirective
+    ],
 })
 export class LogScorePage {
     private _titleService = inject(Title);
