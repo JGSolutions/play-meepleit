@@ -11,7 +11,7 @@ export class SessionPlaysService {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
-    async removeSessionPlay(id: string): Promise<void> {
+    public async removeSessionPlay(id: string): Promise<void> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return deleteDoc(ref);
     }
@@ -21,7 +21,7 @@ export class SessionPlaysService {
         return setDoc(ref, payload, { merge: true });
     }
 
-    async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
+    public async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('isDraft', '==', true),
@@ -39,7 +39,7 @@ export class SessionPlaysService {
         } as ILogPlay;
     }
 
-    async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
+    public async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         const snapshot = await getDoc(ref);
 
@@ -51,7 +51,7 @@ export class SessionPlaysService {
         } as ILogPlay;
     }
 
-    async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
+    public async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -70,7 +70,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
+    public async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -87,7 +87,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
+    public async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -171,5 +171,4 @@ export class SessionPlaysService {
 
         return count;
     }
-
 }
