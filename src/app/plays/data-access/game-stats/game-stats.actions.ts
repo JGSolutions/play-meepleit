@@ -1,3 +1,5 @@
+import { IGameStats } from './game-stats.types';
+
 export class FetchAllGameStats {
     static readonly type = '[GameStats] FetchAllGameStats';
     constructor(public uid: string) {}
@@ -18,6 +20,6 @@ export class UpdateGameStats {
     constructor(
         public uid: string,
         public gameId: string,
-        public stats: { totalPlays: number; totalScore: number; avg: number }
+        public stats: Partial<IGameStats>
     ) {}
 }
