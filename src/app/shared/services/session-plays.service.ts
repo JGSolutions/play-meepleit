@@ -198,4 +198,42 @@ export class SessionPlaysService {
 
         return count;
     }
+
+    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const refq = query(ref,
+            where('gameId', '==', gameId),
+            where('uid', '==', uid),
+            orderBy('userScore', 'desc'),
+            limit(1)
+        );
+
+        const snapshot = await getDocs(refq);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+    }
+
+    public async getLowestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const refq = query(ref,
+            where('gameId', '==', gameId),
+            where('uid', '==', uid),
+            orderBy('userScore', 'asc'),
+            limit(1)
+        );
+
+        const snapshot = await getDocs(refq);
+
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+    }
 }
