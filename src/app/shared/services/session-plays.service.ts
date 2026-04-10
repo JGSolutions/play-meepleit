@@ -108,7 +108,7 @@ export class SessionPlaysService {
     public async migrateGameStats(uid: string): Promise<void> {
         const plays = await this.fetchSessionsPlays(uid);
 
-        const gameStatsMap = new Map<string, { totalScore: number; totalPlays: number; highestScore: number; lowestScore: number }>();
+        const gameStatsMap = new Map<string, { totalScore: number; totalPlays: number }>();
 
         plays.forEach(play => {
             const gID = play.gameId;
@@ -119,8 +119,6 @@ export class SessionPlaysService {
             gameStatsMap.set(gID, {
                 totalScore: (existing?.totalScore || 0) + score,
                 totalPlays: (existing?.totalPlays || 0) + 1,
-                highestScore: existing ? Math.max(existing.highestScore, score) : score,
-                lowestScore: existing ? Math.min(existing.lowestScore, score) : score
             });
         });
 
@@ -133,8 +131,6 @@ export class SessionPlaysService {
             return setDoc(statsRef, {
                 totalScore: stats.totalScore,
                 totalPlays: stats.totalPlays,
-                highestScore: stats.highestScore,
-                lowestScore: stats.lowestScore,
                 avg
             }, { merge: true });
         });
