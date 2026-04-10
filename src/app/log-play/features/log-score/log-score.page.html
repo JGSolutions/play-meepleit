@@ -45,7 +45,19 @@
         </div>
 
         <div class="col-12 col-md-6">
-            <app-stat-card></app-stat-card>
+            <app-stat-card [value]="$overviewStats()?.avg ?? 0"
+                [caption2]="''"
+                [caption]="'Avg'">
+            </app-stat-card>
+            <app-stat-card [value]="$personalBestScore() ?? 0"
+                [caption2]="''"
+                [caption]="'Personal Best'">
+            </app-stat-card>
+            <app-stat-card [value]="$overviewStats()?.totalPlays ?? 0"
+                [caption2]="''"
+                [caption]="'Plays'">
+            </app-stat-card>
+
             <section class="players-section">
                 <div class="players-section__header">
                     <h2 class="section-title players-section__title">Players</h2>

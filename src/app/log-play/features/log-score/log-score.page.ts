@@ -30,6 +30,7 @@ import { UserState } from '../../../shared/data-access/user/user.state';
 import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { StatCard } from "../../../profile/ui/stat-card/stat-card";
+import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-log-score',
@@ -111,6 +112,14 @@ export class LogScorePage {
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? {};
+    });
+
+    protected $overviewStats = computed((): IGameStats | undefined => {
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!sessionPlay || !sessionPlay.gameId) return undefined;
+
+        return this.$getGameStatsById()(sessionPlay.gameId);
     });
 
     constructor() {
