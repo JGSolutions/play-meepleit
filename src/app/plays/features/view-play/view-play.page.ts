@@ -1,4 +1,5 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -7,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, FetchHighestScoreForGameByUser, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
@@ -30,6 +31,8 @@ import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { FetchGameStatsForId, UpdateGameStats } from '../../data-access/game-stats/game-stats.actions';
 import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
+import { StatCard } from '../../../profile/ui/stat-card/stat-card';
+import { IGameStats } from '../../data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-view-play',
@@ -49,7 +52,9 @@ import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
         PlayerItem,
         RouterModule,
         CollapsibleToolbarDirective,
-        SessionNotes
+        SessionNotes,
+        StatCard,
+        DecimalPipe
     ],
 })
 export class ViewPlayPage implements OnInit {
@@ -74,6 +79,15 @@ export class ViewPlayPage implements OnInit {
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+
+    protected $overviewStats = computed((): IGameStats | undefined => {
+        const sessionPlay = this.$sessionPlay();
+
+        if (!sessionPlay || !sessionPlay.gameId) return undefined;
+
+        return this.$getGameStatsById()(sessionPlay.gameId);
+    });
 
     protected $factionById = computed((): Record<string, IVariant> => {
         const getVariantsById = this.$getVariantsById();
@@ -112,10 +126,16 @@ export class ViewPlayPage implements OnInit {
 
         effect(() => {
             if (this.$sessionPlay()) {
-                this._store.dispatch(new FetchGameStatsForId(
-                    this.$authUser()?.uid as string,
-                    this.$sessionPlay()?.gameId as string
-                ));
+                this._store.dispatch([
+                    new FetchGameStatsForId(
+                        this.$authUser()?.uid as string,
+                        this.$sessionPlay()?.gameId as string
+                    ),
+                    new FetchHighestScoreForGameByUser(
+                        this.$sessionPlay()?.gameId as string,
+                        this.$authUser()?.uid as string
+                    )
+                ]);
             }
         });
     }

@@ -3,6 +3,16 @@
     display: block;
 }
 
+.overview-section {
+    margin-bottom: 24px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
 .players-section {
     box-sizing: border-box;
     background-color: var(--mat-sys-surface-container-low);
