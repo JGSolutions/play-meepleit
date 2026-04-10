@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
+import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
@@ -49,7 +50,8 @@ import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.typ
         ExpansionsChipList,
         SectionHero,
         StatCard,
-        ScrollOpacityDirective
+        ScrollOpacityDirective,
+        DecimalPipe
     ],
 })
 export class LogScorePage {
