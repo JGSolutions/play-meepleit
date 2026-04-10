@@ -51,10 +51,10 @@
                     @for (player of $players(); track player.uid) {
                     <app-player-item [name]="player.name"
                         [uid]="player.uid"
-                        [hideInput]="$sessionPlay()?.scoringType === scoringType.NO_POINTS"
+                        [hideInput]="($sessionPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
-                        [faction]="$factionById()[player.variantComponent]?.name"
-                        [removable]="$players().length > 1"
+                        [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
+                        [removable]="($sessionPlay()?.playerCount ?? 0) > 1"
                         (scoreChange)="handleScoreChange($event)"
                         (outcomeChange)="toggleOutcome($event)"
                         (roleChange)="handleFactionSelection($event)"

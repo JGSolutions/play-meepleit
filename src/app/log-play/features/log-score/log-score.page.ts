@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
+import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,6 +30,8 @@ import { FetchGameStatsForId, UpdateGameStats } from '../../../plays/data-access
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
 import { IOutcome } from '../../../shared/types/plays.types';
+import { StatCard } from "../../../profile/ui/stat-card/stat-card";
+import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-log-score',
@@ -46,7 +49,9 @@ import { IOutcome } from '../../../shared/types/plays.types';
         PlayerItem,
         ExpansionsChipList,
         SectionHero,
-        ScrollOpacityDirective
+        StatCard,
+        ScrollOpacityDirective,
+        DecimalPipe
     ],
 })
 export class LogScorePage {
@@ -72,10 +77,10 @@ export class LogScorePage {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.MODULE,
             EVariantSource.EXPANSION
         ) ?? [];
@@ -87,10 +92,10 @@ export class LogScorePage {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? [];
@@ -102,13 +107,21 @@ export class LogScorePage {
         const getVariantsById = this.$getVariantsById();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!sessionPlay) return {};
+        if (!getVariantsById || !sessionPlay || !sessionPlay.gameId) return {};
 
         return getVariantsById(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? {};
+    });
+
+    protected $overviewStats = computed((): IGameStats | undefined => {
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!sessionPlay || !sessionPlay.gameId) return undefined;
+
+        return this.$getGameStatsById()(sessionPlay.gameId);
     });
 
     constructor() {
@@ -169,10 +182,10 @@ export class LogScorePage {
             return;
         }
 
-        const stats = this.$getGameStatsById()(sessionPlay.gameId);
+        const stats = this.$getGameStatsById()?.(sessionPlay.gameId);
         const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
         const newTotalScore = (stats?.totalScore ?? 0) + (currentPlayer.score ?? 0);
-        const newAvg = newTotalScore / newTotalPlays;
+        const newAvg = newTotalScore / (newTotalPlays || 1);
 
         this._store.dispatch([
             new UpdateGameStats(

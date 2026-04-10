@@ -17,7 +17,6 @@ import { AIFeedbackService } from './shared/services/ai-feedback.service';
 import { GameProfileResolver } from './profile/resolvers/game-profile.resolver';
 import { PlayersState } from './players/data-access/players/players.state';
 import { NotesState } from './notes/data-access/notes.state';
-import { GameStatsState } from './plays/data-access/game-stats/game-stats.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -54,7 +53,7 @@ export const routes: Routes = [
             BoardGameService,
             SessionPlaysService,
             VariantService,
-            importProvidersFrom(NgxsModule.forFeature([SessionPlayState, GameStatsState]))
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
     },
     {
@@ -96,7 +95,7 @@ export const routes: Routes = [
             BoardGameService,
             SessionPlaysService,
             VariantService,
-            importProvidersFrom(NgxsModule.forFeature([SessionPlayState, GameStatsState]))
+            importProvidersFrom(NgxsModule.forFeature([SessionPlayState]))
         ],
         children: [
             { path: 'search', component: LogGamePage },
