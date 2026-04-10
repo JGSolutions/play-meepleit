@@ -23,8 +23,8 @@
     </div>
 </mat-toolbar>
 
-<app-section-hero [gameImage]="$selectedLogPlay()?.gameImage"
-    [gameName]="$selectedLogPlay()?.gameName"></app-section-hero>
+<app-section-hero [gameImage]="$selectedLogPlay()?.gameImage ?? ''"
+    [gameName]="$selectedLogPlay()?.gameName ?? ''"></app-section-hero>
 
 <div class="content">
     <div class="row g-4">
@@ -38,7 +38,7 @@
             </mat-chip-listbox>
 
             <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
-                [isLoading]="!$selectedLogPlay()?.loggedDate"
+                [isLoading]="!($selectedLogPlay()?.loggedDate)"
                 (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
             <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
@@ -68,10 +68,10 @@
                     @for (player of $players(); track player.uid) {
                     <app-player-item [name]="player.name"
                         [uid]="player.uid"
-                        [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
+                        [hideInput]="($selectedLogPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
-                        [faction]="$factionById()[player.variantComponent]?.name"
-                        [removable]="$players().length > 1"
+                        [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
+                        [removable]="($selectedLogPlay()?.playerCount ?? 0) > 1"
                         (scoreChange)="handleScoreChange($event)"
                         (outcomeChange)="toggleOutcome($event)"
                         (roleChange)="handleFactionSelection($event)"

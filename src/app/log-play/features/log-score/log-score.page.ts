@@ -74,10 +74,10 @@ export class LogScorePage {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.MODULE,
             EVariantSource.EXPANSION
         ) ?? [];
@@ -89,10 +89,10 @@ export class LogScorePage {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? [];
@@ -104,10 +104,10 @@ export class LogScorePage {
         const getVariantsById = this.$getVariantsById();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!sessionPlay) return {};
+        if (!getVariantsById || !sessionPlay || !sessionPlay.gameId) return {};
 
         return getVariantsById(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? {};
@@ -171,10 +171,10 @@ export class LogScorePage {
             return;
         }
 
-        const stats = this.$getGameStatsById()(sessionPlay.gameId);
+        const stats = this.$getGameStatsById()?.(sessionPlay.gameId);
         const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
         const newTotalScore = (stats?.totalScore ?? 0) + (currentPlayer.score ?? 0);
-        const newAvg = newTotalScore / newTotalPlays;
+        const newAvg = newTotalScore / (newTotalPlays || 1);
 
         this._store.dispatch([
             new UpdateGameStats(
