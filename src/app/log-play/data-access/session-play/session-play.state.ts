@@ -409,24 +409,19 @@ export class SessionPlayState {
             return;
         }
 
+        const nextPlayers = [...currentPlayers, ...playersToAppend];
         if (sessionPlayId) {
-            const logPlay = ctx.getState().selectedLogPlay;
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: logPlay?.players ?? [],
-                playerCount: logPlay?.playerCount,
-                userOutcome: logPlay?.userOutcome
+                players: nextPlayers,
+                playerCount: nextPlayers.length,
             });
         }
 
-        const nextPlayers = [...currentPlayers, ...playersToAppend];
-        const owner = nextPlayers.find(p => p.uid === selectedLogPlay?.uid);
-
-        ctx.setState(
+        return ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     players: nextPlayers,
                     playerCount: nextPlayers.length,
-                    userOutcome: owner?.outcome
                 }),
             }),
         );
