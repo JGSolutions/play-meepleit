@@ -310,11 +310,12 @@ export class SessionPlayState {
     @Action(UpdateSelectedPlayer)
     async updateSelectedPlayer(ctx: StateContext<SessionPlayStateModel>, { uid, value, property }: UpdateSelectedPlayer) {
         const state = ctx.getState();
-        const sessionPlayId = state.selectedLogPlay?.id;
-        const scoringType = state.selectedLogPlay?.scoringType;
-        const rootUid = state.selectedLogPlay?.uid;
+        const logPlay = state.selectedLogPlay;
+        const sessionPlayId = logPlay?.id;
+        const scoringType = logPlay?.scoringType;
+        const rootUid = logPlay?.uid;
 
-        let nextPlayers = (state.selectedLogPlay?.players ?? []).map((player) =>
+        let nextPlayers = (logPlay?.players ?? []).map((player) =>
             player.uid === uid ? { ...player, [property]: value } : player
         );
 
@@ -336,12 +337,11 @@ export class SessionPlayState {
         );
 
         if (sessionPlayId) {
-            const logPlay = ctx.getState().selectedLogPlay;
             await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: logPlay?.players ?? [],
-                userScore: logPlay?.userScore,
-                userOutcome: logPlay?.userOutcome,
-                playerCount: logPlay?.playerCount
+                players: nextPlayers,
+                userScore: owner?.score,
+                userOutcome: owner?.outcome,
+                playerCount: nextPlayers.length
             });
         }
     }
