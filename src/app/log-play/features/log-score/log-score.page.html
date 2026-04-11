@@ -23,8 +23,8 @@
     </div>
 </mat-toolbar>
 
-<app-section-hero [gameImage]="$selectedLogPlay()?.gameImage"
-    [gameName]="$selectedLogPlay()?.gameName"></app-section-hero>
+<app-section-hero [gameImage]="$selectedLogPlay()?.gameImage ?? ''"
+    [gameName]="$selectedLogPlay()?.gameName ?? ''"></app-section-hero>
 
 <div class="content">
     <div class="row g-4">
@@ -38,13 +38,31 @@
             </mat-chip-listbox>
 
             <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
-                [isLoading]="!$selectedLogPlay()?.loggedDate"
+                [isLoading]="!($selectedLogPlay()?.loggedDate)"
                 (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
             <app-expansions-chip-list (add)="selectExpansion()"></app-expansions-chip-list>
         </div>
 
         <div class="col-12 col-md-6">
+            <section class="overview-section">
+                <h2 class="section-title">Overview Personal Stats</h2>
+                <div class="stats-grid">
+                    <app-stat-card [value]="($overviewStats()?.avg | number:'1.0-1') ?? 0"
+                        [caption2]="''"
+                        [caption]="'Averaging'">
+                    </app-stat-card>
+                    <app-stat-card [value]="$personalBestScore() ?? 0"
+                        [caption2]="''"
+                        [caption]="'Highest'">
+                    </app-stat-card>
+                    <app-stat-card [value]="$overviewStats()?.totalPlays ?? 0"
+                        [caption2]="''"
+                        [caption]="'Plays'">
+                    </app-stat-card>
+                </div>
+            </section>
+
             <section class="players-section">
                 <div class="players-section__header">
                     <h2 class="section-title players-section__title">Players</h2>
@@ -67,10 +85,10 @@
                     @for (player of $players(); track player.uid) {
                     <app-player-item [name]="player.name"
                         [uid]="player.uid"
-                        [hideInput]="$selectedLogPlay()?.scoringType === scoringType.NO_POINTS"
+                        [hideInput]="($selectedLogPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
-                        [faction]="$factionById()[player.variantComponent]?.name"
-                        [removable]="($players()?.length ?? 0) > 1"
+                        [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
+                        [removable]="($selectedLogPlay()?.playerCount ?? 0) > 1"
                         (scoreChange)="handleScoreChange($event)"
                         (outcomeChange)="toggleOutcome($event)"
                         (roleChange)="handleFactionSelection($event)"

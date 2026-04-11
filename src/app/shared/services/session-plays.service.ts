@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from '@angular/core';
 import { ILogPlay } from '../types/plays.types';
-import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where } from '@angular/fire/firestore';
+import { addDoc, collection, deleteDoc, doc, DocumentData, DocumentReference, Firestore, getCountFromServer, getDoc, getDocs, limit, orderBy, query, setDoc, Timestamp, where, deleteField } from '@angular/fire/firestore';
 @Injectable()
 export class SessionPlaysService {
     private firestore = inject(Firestore);
@@ -11,7 +11,7 @@ export class SessionPlaysService {
         return addDoc(collection(this.firestore, this._firestorePath), data);
     }
 
-    async removeSessionPlay(id: string): Promise<void> {
+    public async removeSessionPlay(id: string): Promise<void> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         return deleteDoc(ref);
     }
@@ -21,7 +21,7 @@ export class SessionPlaysService {
         return setDoc(ref, payload, { merge: true });
     }
 
-    async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
+    public async fetchSessionPlayDraft(uid: string): Promise<ILogPlay | undefined> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('isDraft', '==', true),
@@ -39,7 +39,7 @@ export class SessionPlaysService {
         } as ILogPlay;
     }
 
-    async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
+    public async getSessionPlayForId(id: string): Promise<ILogPlay | undefined> {
         const ref = doc(this.firestore, `sessionPlays/${id}`);
         const snapshot = await getDoc(ref);
 
@@ -51,7 +51,7 @@ export class SessionPlaysService {
         } as ILogPlay;
     }
 
-    async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
+    public async fetchRecentPlays(uid: string, limitNumber = 3): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -70,7 +70,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
+    public async fetchSessionsPlays(uid: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -87,7 +87,7 @@ export class SessionPlaysService {
         });
     }
 
-    async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
+    public async fetchSessionsPlaysForGame(uid: string, gameId: string): Promise<ILogPlay[]> {
         const ref = collection(this.firestore, this._firestorePath);
         const q = query(ref,
             where('uid', '==', uid),
@@ -103,6 +103,66 @@ export class SessionPlaysService {
                 ...doc.data()
             }
         });
+    }
+
+    public async migrateGameStats(uid: string): Promise<void> {
+        const plays = await this.fetchSessionsPlays(uid);
+
+        const gameStatsMap = new Map<string, { totalScore: number; totalPlays: number }>();
+
+        plays.forEach(play => {
+            const gID = play.gameId;
+            // Use denormalized userScore if available, otherwise fallback to array search for backward compatibility
+            const score = play.userScore ?? play.players.find(p => p.uid === uid)?.score ?? 0;
+
+            const existing = gameStatsMap.get(gID);
+            gameStatsMap.set(gID, {
+                totalScore: (existing?.totalScore || 0) + score,
+                totalPlays: (existing?.totalPlays || 0) + 1,
+            });
+        });
+
+        const batchPromises = Array.from(gameStatsMap.entries()).map(async ([gid, stats]) => {
+            const avg = stats.totalPlays > 0 ? stats.totalScore / stats.totalPlays : 0;
+
+            // New path for separated analytical data
+            const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gid}`);
+
+            return setDoc(statsRef, {
+                totalScore: stats.totalScore,
+                totalPlays: stats.totalPlays,
+                avg
+            }, { merge: true });
+        });
+
+        await Promise.all(batchPromises);
+    }
+
+    public async denormalizeExistingPlays(uid: string): Promise<void> {
+        const plays = await this.fetchSessionsPlays(uid);
+
+        const updatePromises = plays.map(async (play) => {
+            if (!play.id) return;
+
+            const userPlayer = play.players.find(p => p.uid === uid);
+            const userScore = userPlayer?.score ?? 0;
+            const userOutcome = userPlayer?.outcome;
+            const playerCount = play.players.length;
+            const legacyScore = (play as any).score;
+
+            // Only update if fields are missing or different, or if legacy score exists
+            if (play.userScore === undefined || play.userOutcome === undefined || play.playerCount === undefined || legacyScore !== undefined) {
+                return this.updateSessionPlay(play.id, {
+                    userScore,
+                    userOutcome,
+                    playerCount,
+                    score: deleteField()
+                } as any);
+            }
+            return Promise.resolve();
+        });
+
+        await Promise.all(updatePromises);
     }
 
     public async getSessionPlaysForUser(uid: string, dates: { start: Date, end: Date }): Promise<ILogPlay[]> {
@@ -135,27 +195,41 @@ export class SessionPlaysService {
         return count;
     }
 
-    // async migratePlaysToPlayersArray(uid: string, name: string): Promise<void> {
-    //     const plays = await this.fetchSessionsPlays(uid);
-    //     if (plays.length === 0) return;
+    public async getHighestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const refq = query(ref,
+            where('gameId', '==', gameId),
+            where('uid', '==', uid),
+            orderBy('userScore', 'desc'),
+            limit(1)
+        );
 
-    //     const batch = writeBatch(this.firestore);
+        const snapshot = await getDocs(refq);
 
-    //     plays.forEach(play => {
-    //         if (!play.id) return;
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+    }
 
-    //         const players = [{
-    //             uid: uid,
-    //             name: name,
-    //             score: play.score ?? null,
-    //             outcome: play.outcome ?? IOutcome.LOSE,
-    //             variantComponent: ''
-    //         }];
+    public async getLowestScoreForGameByUser(gameId: string, uid: string): Promise<ILogPlay[]> {
+        const ref = collection(this.firestore, this._firestorePath);
+        const refq = query(ref,
+            where('gameId', '==', gameId),
+            where('uid', '==', uid),
+            orderBy('userScore', 'asc'),
+            limit(1)
+        );
 
-    //         const ref = doc(this.firestore, `${this._firestorePath}/${play.id}`);
-    //         batch.update(ref, { players });
-    //     });
+        const snapshot = await getDocs(refq);
 
-    //     await batch.commit();
-    // }
+        return snapshot.docs.map((doc: any) => {
+            return {
+                id: doc.id,
+                ...doc.data()
+            }
+        });
+    }
 }

@@ -1,4 +1,5 @@
 import { IUser } from "../../../shared/data-access/user/user.types";
+import { IOutcome } from "../../../shared/types/plays.types";
 
 export class FetchPlay {
     static readonly type = '[SessionPlay] FetchPlay';
@@ -24,6 +25,14 @@ export class StartDraftSessionPlay {
 export class FetchSessionPlayDraft {
     static readonly type = '[SessionPlay] FetchSessionPlayDraft';
     constructor(
+        public uid: string
+    ) {}
+}
+
+export class FetchHighestScoreForGameByUser {
+    static readonly type = '[SessionPlay] FetchHighestScoreForGameByUser';
+    constructor(
+        public gameId: string,
         public uid: string
     ) {}
 }
@@ -72,4 +81,12 @@ export class RemovePlayerFromSessionPlay {
     static readonly type = '[SessionPlay] RemovePlayerFromSessionPlay';
 
     constructor(public uid: string) {}
+}
+
+export class UpdateSoloPlayer {
+    static readonly type = '[SessionPlay] UpdateSoloPlayer';
+    constructor(public uid: string, public value: {
+        score: number;
+        outcome: IOutcome;
+    }) { }
 }

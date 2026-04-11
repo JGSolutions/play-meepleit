@@ -1,5 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
+import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer, FetchHighestScoreForGameByUser } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -25,6 +26,12 @@ import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
+import { FetchGameStatsForId, UpdateGameStats } from '../../../plays/data-access/game-stats/game-stats.actions';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
+import { IOutcome } from '../../../shared/types/plays.types';
+import { StatCard } from "../../../profile/ui/stat-card/stat-card";
+import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-log-score',
@@ -42,7 +49,9 @@ import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
         PlayerItem,
         ExpansionsChipList,
         SectionHero,
-        ScrollOpacityDirective
+        StatCard,
+        ScrollOpacityDirective,
+        DecimalPipe
     ],
 })
 export class LogScorePage {
@@ -58,18 +67,20 @@ export class LogScorePage {
     public scoringType = IScoringType;
     protected $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $players = this._store.selectSignal(SessionPlayState.players);
-    // protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
+    protected $authUser = this._store.selectSignal(UserState.userState);
+    protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
 
     protected $expansionOptions = computed(() => {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.MODULE,
             EVariantSource.EXPANSION
         ) ?? [];
@@ -81,10 +92,10 @@ export class LogScorePage {
         const getVariants = this.$getVariantsForGame();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!getVariants || !sessionPlay) return [];
+        if (!getVariants || !sessionPlay || !sessionPlay.gameId) return [];
 
         const variantsForGame = getVariants(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? [];
@@ -96,23 +107,62 @@ export class LogScorePage {
         const getVariantsById = this.$getVariantsById();
         const sessionPlay = this.$selectedLogPlay();
 
-        if (!sessionPlay) return {};
+        if (!getVariantsById || !sessionPlay || !sessionPlay.gameId) return {};
 
         return getVariantsById(
-            sessionPlay.gameId || '',
+            sessionPlay.gameId,
             EVariantType.FACTION,
             EVariantSource.BASE
         ) ?? {};
+    });
+
+    protected $overviewStats = computed((): IGameStats | undefined => {
+        const sessionPlay = this.$selectedLogPlay();
+
+        if (!sessionPlay || !sessionPlay.gameId) return undefined;
+
+        return this.$getGameStatsById()(sessionPlay.gameId);
     });
 
     constructor() {
         this._titleService.setTitle('Log Play Session');
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '/plays';
+
+        effect(() => {
+            const sessionPlay = this.$selectedLogPlay();
+
+            if (sessionPlay?.id) {
+                this._store.dispatch([
+                    new FetchGameStatsForId(
+                        this.$authUser()?.uid as string,
+                        sessionPlay.gameId as string
+                    ),
+                    new FetchHighestScoreForGameByUser(
+                        sessionPlay.gameId as string,
+                        this.$authUser()?.uid as string
+                    )
+                ]);
+            }
+        });
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        const players = this.$players() ?? [];
+        const isSolo = players.length === 1;
+
+        if (isSolo) {
+            const stats = this.$getGameStatsById()?.(this.$selectedLogPlay()?.gameId || '');
+
+            const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
+
+            this._store.dispatch(new UpdateSoloPlayer(evt.uid, {
+                score: evt.score,
+                outcome
+            }));
+        } else {
+            this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        }
     }
 
     protected toggleOutcome(evt: IPlayerOutcome) {
@@ -120,14 +170,46 @@ export class LogScorePage {
     }
 
     protected handleLogPlay() {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', false, 'isDraft')).subscribe(() => {
+        const sessionPlay = this.$selectedLogPlay();
+        const user = this.$authUser();
+
+        if (!sessionPlay?.gameId || !sessionPlay?.id || !user?.uid) {
+            return;
+        }
+
+        const currentPlayer = sessionPlay.players?.find(p => p.uid === user.uid);
+        if (!currentPlayer) {
+            return;
+        }
+
+        const stats = this.$getGameStatsById()?.(sessionPlay.gameId);
+        const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
+        const newTotalScore = (stats?.totalScore ?? 0) + (currentPlayer.score ?? 0);
+        const newAvg = newTotalScore / (newTotalPlays || 1);
+
+        this._store.dispatch([
+            new UpdateGameStats(
+                user.uid,
+                sessionPlay.gameId,
+                {
+                    totalPlays: newTotalPlays,
+                    totalScore: newTotalScore,
+                    avg: newAvg
+                }
+            ),
+            new SetSessionPlayByProperty(sessionPlay.id, false, 'isDraft')
+        ]).subscribe(() => {
+            this._router.navigate(['/', 'game-profile', sessionPlay.gameId, user.uid]);
             this._store.dispatch(new ResetLogPlayState());
-            this._router.navigate(['/', 'plays']);
-        })
+        });
     }
 
     protected addDateEvent(event: Date) {
-        this._store.dispatch(new SetSessionPlayByProperty(this.$selectedLogPlay()?.id || '', Timestamp.fromDate(event), 'loggedDate'));
+        this._store.dispatch(new SetSessionPlayByProperty(
+            this.$selectedLogPlay()?.id || '',
+            Timestamp.fromDate(event),
+            'loggedDate'
+        ));
     }
 
     protected onBackHandler() {

@@ -18,6 +18,7 @@ import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
 
 @Component({
     selector: 'app-list-plays',
@@ -51,6 +52,7 @@ export class ListPlaysPage {
         this._titleService.setTitle('Plays - MeepleIt Stats');
 
         this._store.dispatch([
+            new MigrateStats(this.$authUser()?.uid as string),
             new FetchPlays(this.$authUser()?.uid as string),
             new FetchSessionPlayDraft(this.$authUser()?.uid as string)
         ]);

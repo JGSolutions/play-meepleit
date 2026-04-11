@@ -101,7 +101,6 @@ export const routes: Routes = [
             { path: 'search', component: LogGamePage },
             { path: 'expansion', component: LogExpansionPage },
             { path: 'summary', component: LogScorePage },
-            // { path: 'notes', component: LogNotesPage },
             { path: '', redirectTo: 'search', pathMatch: 'full' },
         ],
     },

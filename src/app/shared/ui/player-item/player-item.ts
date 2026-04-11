@@ -51,6 +51,11 @@ export class PlayerItem {
     }
 
     protected onScoreBlur() {
+        if (this.scoreControl.value === null) {
+            this.scoreControl.setValue(this.score() ?? 0, { emitEvent: false });
+            return;
+        }
+
         let n = Number(this.scoreControl.value);
         if (!Number.isFinite(n)) n = 0;
         n = Math.max(0, Math.min(999, n));

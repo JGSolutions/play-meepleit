@@ -14,7 +14,7 @@ import { FetchAIFeedback, FetchPlaysForGame, ResetGameProfileState } from '../..
 import { GameProfileState } from '../../data-access/game-profile/game-profile.state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IOutcome } from '../../../shared/types/plays.types';
-import { StatCardComponent } from '../../../profile/ui/stat-card/stat-card';
+import { StatCard } from '../../../profile/ui/stat-card/stat-card';
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import { EChartsCoreOption } from 'echarts/core';
@@ -47,7 +47,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         MatCardModule,
         MatIconModule,
         RouterModule,
-        StatCardComponent,
+        StatCard,
         MatExpansionModule,
         SectionHero,
         NgxEchartsDirective,

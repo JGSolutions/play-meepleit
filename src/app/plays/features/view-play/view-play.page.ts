@@ -1,4 +1,5 @@
-import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngxs/store';
@@ -7,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { AddPlayersToSessionPlay, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, FetchHighestScoreForGameByUser, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
@@ -28,6 +29,10 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
+import { FetchGameStatsForId, UpdateGameStats } from '../../data-access/game-stats/game-stats.actions';
+import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
+import { StatCard } from '../../../profile/ui/stat-card/stat-card';
+import { IGameStats } from '../../data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-view-play',
@@ -47,7 +52,9 @@ import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.type
         PlayerItem,
         RouterModule,
         CollapsibleToolbarDirective,
-        SessionNotes
+        SessionNotes,
+        StatCard,
+        DecimalPipe
     ],
 })
 export class ViewPlayPage implements OnInit {
@@ -64,13 +71,24 @@ export class ViewPlayPage implements OnInit {
     protected readonly outcome = IOutcome;
     protected readonly scoringType = IScoringType;
 
-    protected $autUser = this._store.selectSignal(UserState.userState);
+    protected $authUser = this._store.selectSignal(UserState.userState);
     protected $sessionPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     protected $selectedVariantComponents = this._store.selectSignal(SessionPlayState.resolvedVariantComponents);
     protected $expansionOptions = this._store.selectSignal(SessionPlayState.variantExpansionList);
     protected $players = this._store.selectSignal(SessionPlayState.players);
     protected $getVariantsById = this._store.selectSignal(VariantState.getVariantsById);
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
+    protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
+    protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+
+    protected $overviewStats = computed((): IGameStats | undefined => {
+        const sessionPlay = this.$sessionPlay();
+
+        if (!sessionPlay || !sessionPlay.gameId) return undefined;
+
+        return this.$getGameStatsById()(sessionPlay.gameId);
+    });
+
     protected $factionById = computed((): Record<string, IVariant> => {
         const getVariantsById = this.$getVariantsById();
         const sessionPlay = this.$sessionPlay();
@@ -105,6 +123,21 @@ export class ViewPlayPage implements OnInit {
 
         this._navigationState = injectNavigationState<NotesPageConfig>();
         this._returnUrl = this._navigationState?.returnUrl || '';
+
+        effect(() => {
+            if (this.$sessionPlay()) {
+                this._store.dispatch([
+                    new FetchGameStatsForId(
+                        this.$authUser()?.uid as string,
+                        this.$sessionPlay()?.gameId as string
+                    ),
+                    new FetchHighestScoreForGameByUser(
+                        this.$sessionPlay()?.gameId as string,
+                        this.$authUser()?.uid as string
+                    )
+                ]);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -218,7 +251,46 @@ export class ViewPlayPage implements OnInit {
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
-        this._store.dispatch(new UpdateSelectedPlayer(evt.uid, 'score', evt.score));
+        const players = this.$players() ?? [];
+        const sessionPlay = this.$sessionPlay();
+        const userId = this.$authUser()?.uid;
+        const gameId = sessionPlay?.gameId;
+
+        if (!gameId || !userId || !evt.uid) return;
+
+        const currentPlayer = players.find(p => p.uid === evt.uid);
+        const previousScore = currentPlayer?.score ?? 0;
+        const newScore = evt.score ?? 0;
+
+        // Skip unnecessary state updates if score hasn't changed
+        if (newScore === previousScore) return;
+
+        const stats = this.$getGameStatsById()(gameId);
+
+        // Calculate the score difference between the new input and previous score
+        const scoreDifference = newScore - previousScore;
+        const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
+        const totalPlays = stats?.totalPlays ?? 0; // keep the same totalPlays as it is not changing
+        const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
+
+        const isSolo = players.length === 1;
+        const avg = stats?.avg;
+
+        const playerUpdateAction = isSolo
+            ? new UpdateSoloPlayer(evt.uid, {
+                score: newScore,
+                outcome: avg != null && newScore > avg ? IOutcome.WIN : IOutcome.LOSE
+            })
+            : new UpdateSelectedPlayer(evt.uid, 'score', newScore);
+
+        this._store.dispatch([
+            playerUpdateAction,
+            new UpdateGameStats(userId, gameId, {
+                totalPlays,
+                totalScore: newTotalScore,
+                avg: newAvg
+            }),
+        ]);
     }
 
     protected removePlayer(uid: string) {

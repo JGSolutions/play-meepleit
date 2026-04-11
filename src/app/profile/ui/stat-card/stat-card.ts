@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
     styleUrls: ['./stat-card.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StatCardComponent {
+export class StatCard {
     @Input() caption!: string | undefined;
     @Input() caption2!: string | undefined;
     @Input() value: string | number;

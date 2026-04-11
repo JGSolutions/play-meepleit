@@ -7,7 +7,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/router';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IProfile } from '../../../shared/data-access/user/user.types';
-import { StatCardComponent } from '../../ui/stat-card/stat-card';
+import { StatCard } from '../../ui/stat-card/stat-card';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
@@ -47,7 +47,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         MatIconModule,
         RouterModule,
         RouterLink,
-        StatCardComponent,
+        StatCard,
         GameItem,
         CollapsibleToolbarDirective,
         Logo,

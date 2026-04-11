@@ -16,7 +16,6 @@ export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel
     }
 });
 
-/** Highest score wins; sole leader → WIN, tied leaders → DRAW, others → LOSE. */
 export const playersWithOutcomesFromScores = (players: IPlayer[]): IPlayer[] => {
     if (players.length === 0) return players;
 
