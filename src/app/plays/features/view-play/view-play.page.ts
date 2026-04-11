@@ -125,7 +125,7 @@ export class ViewPlayPage implements OnInit {
         this._returnUrl = this._navigationState?.returnUrl || '';
 
         effect(() => {
-            if (this.$sessionPlay()) {
+            if (this.$sessionPlay()?.gameId) {
                 this._store.dispatch([
                     new FetchGameStatsForId(
                         this.$authUser()?.uid as string,
