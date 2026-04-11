@@ -315,9 +315,15 @@ export class SessionPlayState {
         const scoringType = logPlay?.scoringType;
         const rootUid = logPlay?.uid;
 
-        let nextPlayers = (logPlay?.players ?? []).map((player) =>
-            player.uid === uid ? { ...player, [property]: value } : player
-        );
+        let nextPlayers = (logPlay?.players ?? []).map((player) => {
+            if (player.uid === uid) {
+                return { ...player, [property]: value };
+            }
+            if (property === 'outcome' && value === IOutcome.WIN) {
+                return { ...player, outcome: IOutcome.LOSE };
+            }
+            return player;
+        });
 
         if (property === 'score' && scoringType === IScoringType.POINTS) {
             nextPlayers = playersWithOutcomesFromScores(nextPlayers);
