@@ -9,10 +9,56 @@
         border-radius: 12px;
     }
 
-    .analysis-box {
-        padding: 1rem;
+    .takeaway-card {
         background: var(--mat-sys-surface-container-high);
-        border-radius: 12px;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 10%, transparent);
+
+        .label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--mat-sys-on-surface-variant);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .insight-text {
+            font: var(--mat-sys-body-large);
+            line-height: 1.5;
+            color: var(--mat-sys-on-surface);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .divider {
+            height: 1px;
+            background: color-mix(in srgb, var(--mat-sys-outline-variant) 20%, transparent);
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+
+            mat-icon {
+                color: #3b82f6; // Vibrant blue as seen in image
+                font-size: 20px;
+                width: 20px;
+                height: 20px;
+                margin-top: 2px;
+            }
+
+            .recommendation-text {
+                font-size: 0.95rem;
+                line-height: 1.4;
+                color: var(--mat-sys-on-surface-variant);
+            }
+        }
     }
 
     .positive-chip {
@@ -74,15 +120,6 @@
         font-weight: bold;
     }
 
-    .weakness-alert {
-        background: color-mix(in srgb, var(--mat-sys-error) 10%, var(--mat-sys-surface-container-high));
-    }
-
-    .recommendation-box {
-        background: var(--mat-sys-surface-container-high);
-        border-radius: 12px;
-    }
-
     .positives-section mat-icon {
         color: #10b981;
     }
@@ -116,6 +153,7 @@
         padding: 0;
     }
 }
+
 .logo-placeholder {
     opacity: 0.4;
     filter: grayscale(0.8) brightness(0.8);

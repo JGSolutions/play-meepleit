@@ -8,9 +8,19 @@
         <div class="row g-4">
             @if (analysis.aiInsights) {
             <div class="col-12">
-                <div class="analysis-box">
-                    <h4 class="section-title text-uppercase">AI Insights</h4>
-                    <p class="small">{{ analysis.aiInsights }}</p>
+                <div class="takeaway-card">
+                    <span class="label">Key Takeaway</span>
+                    <span class="insight-text">{{ analysis.aiInsights }}</span>
+
+                    @if (analysis.potentialWeaknessFlag.recommendation) {
+                    <div class="divider"></div>
+                    <div class="recommendation-row">
+                        <mat-icon>info_outline</mat-icon>
+                        <div class="recommendation-text">
+                            {{ analysis.potentialWeaknessFlag.recommendation }}
+                        </div>
+                    </div>
+                    }
                 </div>
             </div>
             } @else {
@@ -26,22 +36,21 @@
                     <p class="small">{{ analysis.lessonCandidate }}</p>
                 </div>
             </div>
+
+            @if (analysis.potentialWeaknessFlag.recommendation) {
+            <div class="col-12 pt-1">
+                <div class="takeaway-card">
+                    <div class="recommendation-row"
+                        style="margin: 0">
+                        <div class="recommendation-text">
+                            {{ analysis.potentialWeaknessFlag.recommendation }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
             }
         </div>
-
-        <!-- Potential Weakness Alert (Moved Inside) -->
-        @if (analysis.potentialWeaknessFlag) {
-        <div class="pt-3">
-            <div class="d-flex"
-                style="gap: 10px;">
-                <mat-icon>auto_awesome</mat-icon>
-                <h6 class="section-title">Recommendation</h6>
-            </div>
-            <div class="recommendation-box p-3 mt-2">
-                {{ analysis.potentialWeaknessFlag.recommendation }}
-            </div>
-        </div>
-        }
         <!-- Positives & Negatives -->
         <div class="row g-4 mt-2">
             <div class="col-12 col-md-6">
@@ -72,7 +81,7 @@
                     <div class="d-flex flex-wrap">
                         @for (neg of analysis.negatives; track $index) {
                         <div class="warning-chip">
-                            <mat-icon>report_problem</mat-icon>
+                            <!-- <mat-icon>report_problem</mat-icon> -->
                             <span>{{ neg.text }}</span>
                             <!-- <span class="severity-badge ms-1 small">{{ neg.severity }}</span> -->
                         </div>
