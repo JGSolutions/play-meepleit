@@ -47,14 +47,14 @@
             <div class="col-12 col-md-6">
                 <div class="positives-section">
                     <h5 class="d-flex align-items-center section-title">
-                        <mat-icon>check</mat-icon>
+                        <mat-icon>check_circle</mat-icon>
                         What went well
                     </h5>
                     <div class="d-flex flex-wrap"
                         style="gap: 10px;">
                         @for (pos of analysis.positives; track $index) {
                         <div class="positive-chip">
-                            <mat-icon>check_circle</mat-icon>
+                            <!-- <mat-icon>check_circle</mat-icon> -->
                             <span>
                                 {{ pos.text }}
                             </span>
@@ -64,15 +64,15 @@
                 </div>
             </div>
             <div class="col-12 col-md-6">
-                <div class="positives-section">
+                <div class="negatives-section">
                     <h5 class="d-flex align-items-center section-title">
                         <mat-icon>error_outline</mat-icon>
                         Room for improvement
                     </h5>
                     <div class="d-flex flex-wrap">
                         @for (neg of analysis.negatives; track $index) {
-                        <div class="positive-chip">
-                            <mat-icon>check_circle</mat-icon>
+                        <div class="warning-chip">
+                            <mat-icon>report_problem</mat-icon>
                             <span>{{ neg.text }}</span>
                             <!-- <span class="severity-badge ms-1 small">{{ neg.severity }}</span> -->
                         </div>
