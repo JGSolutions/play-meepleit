@@ -1,0 +1,119 @@
+.page-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.bgg-hero {
+    margin-bottom: 2rem;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    .hero-icon {
+        font-size: 4rem;
+        width: 4rem;
+        height: 4rem;
+        color: #ff5722; // BGG-like orange
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        background: linear-gradient(90deg, #fff 0%, #ccc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    p {
+        color: #aaa;
+        font-size: 1.1rem;
+        max-width: 400px;
+        line-height: 1.6;
+    }
+}
+
+.bgg-status-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .status-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #f44336;
+        box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+    }
+
+    .status-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .status-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ddd;
+        }
+    }
+}
+
+.connect-btn {
+    padding: 1.5rem 2rem;
+    height: auto;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: #ff5722;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+    }
+
+    mat-icon {
+        margin-right: 0.5rem;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 0;
+    color: #555;
+
+    .empty-icon {
+        font-size: 3rem;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+}

@@ -45,6 +45,12 @@ export const routes: Routes = [
         ],
     },
     {
+        path: 'bgg-plays',
+        loadComponent: () => import('./bgg-plays/features/bgg-plays.page').then(mod => mod.BggPlaysPage),
+        canActivate: [AuthGuard],
+        data: { authGuardPipe: redirectUnauthorizedToLogin },
+    },
+    {
         path: 'view-play/:id/:gameId',
         loadComponent: () => import('./plays/features/view-play/view-play.page').then(mod => mod.ViewPlayPage),
         canActivate: [AuthGuard],
