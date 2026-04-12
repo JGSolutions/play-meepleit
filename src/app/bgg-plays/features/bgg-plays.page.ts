@@ -11,6 +11,8 @@ import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
+import { formatDate, previousDays } from '../../shared/utils/date.utls';
+import { ImportBggPlays } from '../data-access/import-plays/import-plays.actions';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -41,6 +43,12 @@ export class BggPlaysPage {
     }
 
     protected onSyncPlays() {
-        // this.store.dispatch(new SyncBggPlays(this.bggUsername()));
+        const previous = previousDays(100000);
+
+        this.store.dispatch(new ImportBggPlays(
+            this.bggUsername(),
+            formatDate(previous.start),
+            formatDate(previous.end)
+        ));
     }
 }

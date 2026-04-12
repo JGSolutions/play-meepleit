@@ -9,7 +9,7 @@ import {
     ImportBggPlays
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
-
+import { map } from 'rxjs/operators';
 @State<ImportPlaysStateModel>({
     name: 'importPlays',
     defaults: importPlaysStateDefaults
@@ -26,17 +26,19 @@ export class ImportPlaysState {
     }
 
     @Action(ImportBggPlays)
-    async syncBggPlays(ctx: StateContext<ImportPlaysStateModel>, { username, startDate, endDate }: ImportBggPlays) {
+    importBggPlays(ctx: StateContext<ImportPlaysStateModel>, { username, startDate, endDate }: ImportBggPlays) {
         ctx.patchState({ isSyncing: true, error: null });
 
-        try {
-            const plays = await this._importPlaysService.getImportedPlays(username, startDate, endDate);
-
-            console.log('plays', plays);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } catch (error: any) {
-            ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to sync plays'));
-        }
+        return this._importPlaysService.getImportedPlays(username, startDate, endDate).pipe(
+            map((response) => {
+                console.log('plays', response);
+                return [];
+            })
+            // catchError((error) => {
+            //     ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to sync plays'));
+            //     return of(null);
+            // })
+        );
     }
 
     @Action(SyncBggPlaysSuccess)
