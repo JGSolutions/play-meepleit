@@ -1,6 +1,6 @@
 <div class="list-scroll">
     <mat-list>
-        @for (item of list(); track item.id || $index) {
+        @for (item of list(); track item.id) {
         <mat-list-item (click)="onSelectionChange(item)"
             class="variant-list-option">
             <div matListItemAvatar
@@ -8,7 +8,7 @@
                 {{ item.name.charAt(0) }}
             </div>
             <span matListItemTitle
-                [innerHTML]="item.name">{{ item.name }}</span>
+                [innerHTML]="item.name"></span>
             @if (item.subtitle) {
             <span matListItemLine
                 class="list-item-subtitle">{{ item.subtitle }}</span>

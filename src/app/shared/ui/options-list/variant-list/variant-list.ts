@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { IVariantList } from './variant-list.types';
@@ -8,6 +8,7 @@ import { IVariantList } from './variant-list.types';
     templateUrl: 'variant-list.html',
     styleUrl: 'variant-list.scss',
     imports: [MatListModule, MatIconModule],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VariantList {
     public list = input<IVariantList[]>([]);
