@@ -1,6 +1,6 @@
-export class SyncBggPlays {
-    static readonly type = '[ImportPlays] Sync BGG Plays';
-    constructor(public username: string) {}
+export class ImportBggPlays {
+    static readonly type = '[ImportPlays] ImportBggPlays';
+    constructor(public username: string, public startDate: string, public endDate: string) {}
 }
 
 export class SyncBggPlaysSuccess {

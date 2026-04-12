@@ -4,6 +4,7 @@ export interface ImportPlaysStateModel {
     bggUsername: string | null;
     isSyncing: boolean;
     importedPlays: ILogPlay[];
+    // importedPlaysByGameId: Record<string, ILogPlay[]>;
     error: string | null;
 }
 

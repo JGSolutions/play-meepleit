@@ -11,7 +11,6 @@ import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
-import { SyncBggPlays } from '../data-access/import-plays/import-plays.actions';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -42,6 +41,6 @@ export class BggPlaysPage {
     }
 
     protected onSyncPlays() {
-        this.store.dispatch(new SyncBggPlays(this.bggUsername()));
+        // this.store.dispatch(new SyncBggPlays(this.bggUsername()));
     }
 }
