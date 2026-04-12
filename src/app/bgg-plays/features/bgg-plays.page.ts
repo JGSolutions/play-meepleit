@@ -9,6 +9,9 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
+import { Store } from '@ngxs/store';
+import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
+import { SyncBggPlays } from '../data-access/import-plays/import-plays.actions';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -29,15 +32,16 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 })
 export class BggPlaysPage {
     private titleService = inject(Title);
+    private store = inject(Store);
 
     public bggUsername = signal('');
+    public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
 
     constructor() {
         this.titleService.setTitle('BGG Plays - Meepleit');
     }
 
     protected onSyncPlays() {
-        console.log('Syncing plays for:', this.bggUsername());
-        // TODO: Implement BGG sync logic
+        this.store.dispatch(new SyncBggPlays(this.bggUsername()));
     }
 }

@@ -17,6 +17,7 @@ import { AIFeedbackService } from './shared/services/ai-feedback.service';
 import { GameProfileResolver } from './profile/resolvers/game-profile.resolver';
 import { PlayersState } from './players/data-access/players/players.state';
 import { NotesState } from './notes/data-access/notes.state';
+import { ImportPlaysState } from './bgg-plays/data-access/import-plays/import-plays.state';
 
 const redirectUnauthorizedToLogin = () => redirectUnauthorizedTo(['/login']);
 
@@ -48,6 +49,9 @@ export const routes: Routes = [
         path: 'bgg-plays',
         loadComponent: () => import('./bgg-plays/features/bgg-plays.page').then(mod => mod.BggPlaysPage),
         canActivate: [AuthGuard],
+        providers: [
+            importProvidersFrom(NgxsModule.forFeature([ImportPlaysState]))
+        ],
         data: { authGuardPipe: redirectUnauthorizedToLogin },
     },
     {
