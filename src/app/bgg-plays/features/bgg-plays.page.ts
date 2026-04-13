@@ -12,7 +12,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { ImportBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { ImportBggPlays, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -45,10 +45,13 @@ export class BggPlaysPage {
     protected onSyncPlays() {
         const previous = previousDays(100000);
 
-        this.store.dispatch(new ImportBggPlays(
-            this.bggUsername(),
-            formatDate(previous.start),
-            formatDate(previous.end)
-        ));
+        this.store.dispatch([
+            new SetBggUsername(this.bggUsername()),
+            new ImportBggPlays(
+                this.bggUsername(),
+                formatDate(previous.start),
+                formatDate(previous.end)
+            )
+        ]);
     }
 }
