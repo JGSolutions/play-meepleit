@@ -1,8 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { Action, createPropertySelectors, State, StateContext } from '@ngxs/store';
-import { ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
+import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
+import { IBGGPlay, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
 import {
-    SyncBggPlaysSuccess,
     SyncBggPlaysFailure,
     SetBggUsername,
     ResetImportState,
@@ -20,6 +19,23 @@ export class ImportPlaysState {
 
     public static selectors = createPropertySelectors<ImportPlaysStateModel>(ImportPlaysState);
 
+    @Selector([ImportPlaysState.selectors.importedPlays])
+    static importedPlays(importedPlays: IBGGPlay[] | undefined) {
+        if (!importedPlays) {
+            return;
+        }
+
+        return importedPlays.map((bgg: IBGGPlay) => {
+            return {
+                bggPlayId: bgg.id,
+                date: bgg.date,
+                gameName: bgg.item.name,
+                bggId: bgg.item.objectid,
+            }
+        })
+        // importedPlays.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    }
+
     @Action(SetBggUsername)
     setBggUsername(ctx: StateContext<ImportPlaysStateModel>, { username }: SetBggUsername) {
         ctx.patchState({ bggUsername: username });
@@ -27,27 +43,21 @@ export class ImportPlaysState {
 
     @Action(ImportBggPlays)
     importBggPlays(ctx: StateContext<ImportPlaysStateModel>, { username, startDate, endDate }: ImportBggPlays) {
-        ctx.patchState({ isSyncing: true, error: null });
+        ctx.patchState({ isSyncing: true });
 
         return this._importPlaysService.getImportedPlays(username, startDate, endDate).pipe(
             map((response) => {
-                console.log('plays', response);
-                return [];
+                ctx.patchState({
+                    importedPlays: response,
+                    isSyncing: false,
+                    error: null
+                })
             })
             // catchError((error) => {
             //     ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to sync plays'));
             //     return of(null);
             // })
         );
-    }
-
-    @Action(SyncBggPlaysSuccess)
-    syncBggPlaysSuccess(ctx: StateContext<ImportPlaysStateModel>, { plays }: SyncBggPlaysSuccess) {
-        ctx.patchState({
-            isSyncing: false,
-            importedPlays: plays,
-            error: null
-        });
     }
 
     @Action(SyncBggPlaysFailure)

@@ -1,7 +1,6 @@
-import { ILogPlay } from "../../../shared/types/plays.types";
-
-export interface IImportPlaysResponse {
+export interface IBGGPlay {
     comments: string;
+    id: number;
     date: string;
     bggImportId: string;
     plays: string;
@@ -33,14 +32,15 @@ export interface IImportPlaysResponse {
 export interface ImportPlaysStateModel {
     bggUsername: string | null;
     isSyncing: boolean;
-    importedPlays: ILogPlay[];
-    // importedPlaysByGameId: Record<string, ILogPlay[]>;
+    importedPlays: IBGGPlay[] | undefined;
+    selectedBggPlays: string[];
     error: string | null;
 }
 
 export const importPlaysStateDefaults: ImportPlaysStateModel = {
     bggUsername: null,
     isSyncing: false,
-    importedPlays: [],
+    importedPlays: undefined,
+    selectedBggPlays: [],
     error: null,
 };
