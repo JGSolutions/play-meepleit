@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
-import { IBGGPlay, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
+import { IBGGPlay, IBGGPlayer, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
 import {
     SyncBggPlaysFailure,
     SetBggUsername,
@@ -9,6 +9,9 @@ import {
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
 import { map } from 'rxjs/operators';
+import { IOutcome, IPlayer } from '../../../shared/types/plays.types';
+import { UserState } from '../../../shared/data-access/user/user.state';
+import { IUser } from '../../../shared/data-access/user/user.types';
 @State<ImportPlaysStateModel>({
     name: 'importPlays',
     defaults: importPlaysStateDefaults
@@ -19,21 +22,53 @@ export class ImportPlaysState {
 
     public static selectors = createPropertySelectors<ImportPlaysStateModel>(ImportPlaysState);
 
-    @Selector([ImportPlaysState.selectors.importedPlays])
-    static importedPlays(importedPlays: IBGGPlay[] | undefined) {
+    @Selector([
+        ImportPlaysState.selectors.importedPlays,
+        ImportPlaysState.selectors.bggUsername,
+        UserState.userState
+    ])
+    static importedPlaysFromBGG(
+        importedPlays: IBGGPlay[] | undefined,
+        bggUsername: string | null,
+        user: IUser | null | undefined
+    ) {
         if (!importedPlays) {
             return;
         }
 
         return importedPlays.map((bgg: IBGGPlay) => {
+            const rawPlayers = bgg.players?.player;
+            const players: IBGGPlayer[] = !rawPlayers
+                ? []
+                : Array.isArray(rawPlayers) ? rawPlayers : [rawPlayers];
+
             return {
                 bggPlayId: bgg.id,
                 date: bgg.date,
                 gameName: bgg.item.name,
                 bggId: bgg.item.objectid,
+                players: players.map((player: IBGGPlayer): IPlayer => ({
+                    uid: player.username === bggUsername ? (user?.uid as string) : '',
+                    name: player.username === bggUsername ? user?.displayName : player.name,
+                    score: player.score ?? 0,
+                    outcome: player.win === 1 ? IOutcome.WIN : IOutcome.LOSE,
+                    variantComponent: ''
+                }))
             }
-        })
-        // importedPlays.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        });
+    }
+
+    @Selector([
+        ImportPlaysState.importedPlaysFromBGG
+    ])
+    static getUniqueGames(
+        importedPlays: { gameName: string }[] | undefined,
+    ): string[] | undefined {
+        if (!importedPlays) {
+            return;
+        }
+
+        return [...new Set(importedPlays.map(play => play.gameName))];
     }
 
     @Action(SetBggUsername)

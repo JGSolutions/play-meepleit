@@ -52,7 +52,7 @@ export interface ILogPlay {
 
 export interface IPlayer {
     uid: string;
-    name: string;
+    name: string | undefined;
     score: number;
     outcome: IOutcome;
     variantComponent: string;
