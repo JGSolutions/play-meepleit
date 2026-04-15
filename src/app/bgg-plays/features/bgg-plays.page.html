@@ -59,10 +59,6 @@
         <section class="games-list">
             @for (play of filteredPlays; track play.bggPlayId) {
             <div class="game-card">
-                <div class="play-date-badge">
-                    <span class="day">{{ play.date.split('-')[2] }}</span>
-                    <span class="month">{{ play.date.split('-')[1] }}</span>
-                </div>
                 <div class="play-details">
                     <h3 class="game-name">{{ play.gameName }}</h3>
                     <div class="play-meta">
@@ -73,10 +69,6 @@
                         <span class="play-id">#{{ play.bggPlayId }}</span>
                     </div>
                 </div>
-                <button mat-icon-button
-                    class="import-play-btn">
-                    <mat-icon>chevron_right</mat-icon>
-                </button>
             </div>
             }
         </section>
