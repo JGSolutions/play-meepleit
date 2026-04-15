@@ -9,12 +9,15 @@ import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/ma
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatDividerModule } from '@angular/material/divider';
 import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { ImportBggPlays, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
+import { ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -27,6 +30,9 @@ import { ImportBggPlays, SetBggUsername } from '../data-access/import-plays/impo
         MatFormFieldModule,
         MatInputModule,
         MatAutocompleteModule,
+        MatProgressSpinnerModule,
+        MatProgressBarModule,
+        MatDividerModule,
         FormsModule,
         ReactiveFormsModule,
         Logo,
@@ -41,6 +47,7 @@ export class BggPlaysPage {
 
     public bggUsername = signal('');
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
+    public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
     public $uniqueGames = this.store.selectSignal(ImportPlaysState.getUniqueGames);
 
@@ -82,6 +89,8 @@ export class BggPlaysPage {
     }
 
     protected onSyncPlays() {
+        if (!this.bggUsername()) return;
+
         const previous = previousDays(100000);
 
         this.store.dispatch([
@@ -92,5 +101,11 @@ export class BggPlaysPage {
                 formatDate(previous.end)
             )
         ]);
+    }
+
+    public onReset() {
+        this.store.dispatch(new ResetImportState());
+        this.bggUsername.set('');
+        this.clearGameFilter();
     }
 }

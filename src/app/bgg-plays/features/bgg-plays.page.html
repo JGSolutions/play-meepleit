@@ -9,88 +9,135 @@
 </mat-toolbar>
 
 <div class="content fixed-header-content">
-    <section class="bgg-hero">
-        <div class="hero-content">
-            <img src="assets/BGG.webp"
-                alt="BGG Logo"
-                class="bgg-logo">
-
-            <div class="hero-text">
-                <h2>BoardGameGeek Sync</h2>
-                <p>Import your plays from BGG into Meepleit.</p>
+    @if (isSyncing()) {
+    <div class="syncing-state"
+        key="syncing">
+        <mat-progress-spinner mode="indeterminate"
+            diameter="64"
+            color="primary"></mat-progress-spinner>
+        <h2>Syncing with BGG</h2>
+        <p>Fetching your latest plays... this might take a moment.</p>
+    </div>
+    } @else if ($importedPlays(); as plays) {
+    <div class="results-phase"
+        key="results">
+        <header class="results-header">
+            <div class="summary-info">
+                <span class="username">{{ bggUsernameFromState() }}</span>
+                <span class="count">{{ plays.length }} plays found</span>
             </div>
-        </div>
-
-        <div class="sync-section">
-            <mat-form-field appearance="outline"
-                class="username-field">
-                <mat-label>BGG Username</mat-label>
-                <input matInput
-                    type="text"
-                    [(ngModel)]="bggUsername"
-                    placeholder="Enter your BGG username"
-                    (keyup.enter)="onSyncPlays()">
-                <mat-icon matPrefix>person</mat-icon>
-            </mat-form-field>
-
-            <button mat-flat-button
-                color="primary"
-                class="sync-btn"
-                [disabled]="!bggUsername()"
-                (click)="onSyncPlays()">
-                <mat-icon>sync</mat-icon>
-                Sync Plays
+            <button mat-button
+                (click)="onReset()">
+                <mat-icon>edit</mat-icon>
+                Change User
             </button>
-        </div>
-    </section>
+        </header>
 
-    @if ($importedPlays(); as plays) {
-    @if (plays.length > 0) {
-    <section class="games-filter-section">
-        <mat-form-field appearance="outline" class="game-filter-field">
-            <mat-label>Filter by game</mat-label>
-            <mat-icon matPrefix>sports_esports</mat-icon>
-            <input matInput
-                [matAutocomplete]="gameAuto"
-                [formControl]="gameFilterControl"
-                placeholder="Search games...">
-            @if (gameFilterControl.value) {
-                <button matSuffix mat-icon-button
+        <mat-divider class="header-divider"></mat-divider>
+
+        <section class="games-filter-section">
+            <mat-form-field appearance="outline"
+                class="game-filter-field">
+                <mat-label>Filter by game</mat-label>
+                <mat-icon matPrefix>sports_esports</mat-icon>
+                <input matInput
+                    [matAutocomplete]="gameAuto"
+                    [formControl]="gameFilterControl"
+                    placeholder="Search imported games...">
+                @if (gameFilterControl.value) {
+                <button matSuffix
+                    mat-icon-button
                     aria-label="Clear filter"
                     (click)="clearGameFilter()">
                     <mat-icon>close</mat-icon>
                 </button>
-            }
-            <mat-autocomplete #gameAuto
-                [displayWith]="displayGameName"
-                (optionSelected)="onGameSelected($event)">
-                @for (game of $filteredGameOptions(); track game.id) {
-                    <mat-option [value]="game">{{ game.gameName }}</mat-option>
                 }
-            </mat-autocomplete>
-        </mat-form-field>
-    </section>
+                <mat-autocomplete #gameAuto
+                    [displayWith]="displayGameName"
+                    (optionSelected)="onGameSelected($event)">
+                    @for (game of $filteredGameOptions(); track game.id) {
+                    <mat-option [value]="game">{{ game.gameName }}</mat-option>
+                    }
+                </mat-autocomplete>
+            </mat-form-field>
+        </section>
 
-    <section class="games-list">
-        @for (play of $filteredPlays(); track play.bggPlayId) {
-        <div class="game-item">
-            <div class="game-info">
-                <h3 class="game-name">{{ play.gameName }}</h3>
-                <span class="play-date">{{ play.date }}</span>
+        @if ($filteredPlays(); as filteredPlays) {
+        @if (filteredPlays.length > 0) {
+        <section class="games-list">
+            @for (play of filteredPlays; track play.bggPlayId) {
+            <div class="game-card">
+                <div class="play-date-badge">
+                    <span class="day">{{ play.date.split('-')[2] }}</span>
+                    <span class="month">{{ play.date.split('-')[1] }}</span>
+                </div>
+                <div class="play-details">
+                    <h3 class="game-name">{{ play.gameName }}</h3>
+                    <div class="play-meta">
+                        <span class="player-count">
+                            <mat-icon>people</mat-icon>
+                            {{ play.players.length }} players
+                        </span>
+                        <span class="play-id">#{{ play.bggPlayId }}</span>
+                    </div>
+                </div>
+                <button mat-icon-button
+                    class="import-play-btn">
+                    <mat-icon>chevron_right</mat-icon>
+                </button>
             </div>
+            }
+        </section>
+        } @else {
+        <div class="empty-state">
+            <mat-icon class="empty-icon">search_off</mat-icon>
+            <p>No plays match your filter.</p>
         </div>
         }
-    </section>
-    } @else {
-    <div class="empty-state">
-        <mat-icon class="empty-icon">cloud_download</mat-icon>
-        <p>No plays</p>
+        }
     </div>
-    }
     } @else {
-    <div class="empty-state">
-        <mat-icon class="empty-icon">cloud_download</mat-icon>
-        <p>Enter your username to start importing plays.</p>
+    <div class="input-phase"
+        key="input">
+        <section class="bgg-hero">
+            <div class="hero-content">
+                <img src="assets/BGG.webp"
+                    alt="BGG Logo"
+                    class="bgg-logo">
+
+                <div class="hero-text">
+                    <h2>BoardGameGeek Sync</h2>
+                    <p>Import your plays from BGG into Meepleit.</p>
+                </div>
+            </div>
+
+            <div class="sync-section">
+                <mat-form-field appearance="outline"
+                    class="username-field">
+                    <mat-label>BGG Username</mat-label>
+                    <input matInput
+                        type="text"
+                        [(ngModel)]="bggUsername"
+                        placeholder="Enter your BGG username"
+                        (keyup.enter)="onSyncPlays()">
+                    <mat-icon matPrefix>person</mat-icon>
+                </mat-form-field>
+
+                <button mat-flat-button
+                    color="primary"
+                    class="sync-btn"
+                    [disabled]="!bggUsername() || isSyncing()"
+                    (click)="onSyncPlays()">
+                    <mat-icon>sync</mat-icon>
+                    Sync Plays
+                </button>
+            </div>
+        </section>
+
+        <div class="info-card">
+            <mat-icon>info</mat-icon>
+            <p>We'll retrieve your most recent plays so you can log them here with one tap.</p>
+        </div>
     </div>
     }
 </div>
