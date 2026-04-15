@@ -1,3 +1,15 @@
+export interface IBGGPlayer {
+    username: string;
+    userid: number;
+    name: string;
+    startposition: string;
+    color: string;
+    score: number;
+    new: number;
+    rating: number;
+    win: number;
+}
+
 export interface IBGGPlay {
     comments: string;
     id: number;
@@ -15,17 +27,9 @@ export interface IBGGPlay {
         },
         length: number;
         location: string;
-        players: {
-            player: {
-                name: string;
-                new: number;
-                rating: number;
-                score: number;
-                win: number;
-                username: string
-                userid: number;
-            }[];
-        }
+    }
+    players: {
+        player: IBGGPlayer[];
     }
 }
 
