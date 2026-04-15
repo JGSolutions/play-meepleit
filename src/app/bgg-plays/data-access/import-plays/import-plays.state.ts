@@ -62,13 +62,19 @@ export class ImportPlaysState {
         ImportPlaysState.importedPlaysFromBGG
     ])
     static getUniqueGames(
-        importedPlays: { gameName: string }[] | undefined,
-    ): string[] | undefined {
+        importedPlays: { bggId: string; gameName: string }[] | undefined,
+    ): { id: string; gameName: string }[] | undefined {
         if (!importedPlays) {
             return;
         }
 
-        return [...new Set(importedPlays.map(play => play.gameName))];
+        const seen = new Map<string, { id: string; gameName: string }>();
+        for (const play of importedPlays) {
+            if (!seen.has(play.bggId)) {
+                seen.set(play.bggId, { id: play.bggId, gameName: play.gameName });
+            }
+        }
+        return [...seen.values()];
     }
 
     @Action(SetBggUsername)

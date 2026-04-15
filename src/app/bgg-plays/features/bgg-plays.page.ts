@@ -37,6 +37,8 @@ export class BggPlaysPage {
 
     public bggUsername = signal('');
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
+    public importedPlays$ = this.store.select(ImportPlaysState.importedPlaysFromBGG);
+    public uniqueGames$ = this.store.select(ImportPlaysState.getUniqueGames);
 
     constructor() {
         this.titleService.setTitle('BGG Plays - Meepleit');
