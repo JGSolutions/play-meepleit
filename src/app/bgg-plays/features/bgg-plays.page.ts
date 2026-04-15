@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +7,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
@@ -23,7 +22,6 @@ import { BggUsername } from '../ui/bgg-username';
     selector: 'app-bgg-plays',
     standalone: true,
     imports: [
-        CommonModule,
         MatToolbarModule,
         MatIconModule,
         MatButtonModule,
@@ -48,8 +46,8 @@ export class BggPlaysPage {
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
-    // Game filter
     public gameFilterControl = new FormControl<string>('');
+
     private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
 
     public $filteredPlays = computed(() => {
