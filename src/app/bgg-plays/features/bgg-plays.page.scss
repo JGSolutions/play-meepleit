@@ -1,7 +1,6 @@
 .page-title {
     margin: 0;
     font-size: 1.25rem;
-    font-weight: 600;
     color: var(--text-primary);
 }
 
@@ -15,13 +14,22 @@
 }
 
 // Phases & Transitions
-.input-phase, .results-phase, .syncing-state {
+.input-phase,
+.results-phase,
+.syncing-state {
     animation: fadeIn 0.3s ease-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 // Syncing State
@@ -51,7 +59,6 @@
     }
 }
 
-// HERO SECTION (Input Phase)
 .bgg-hero {
     margin-bottom: 1.5rem;
     background: linear-gradient(135deg, rgba(255, 87, 34, 0.15) 0%, rgba(26, 26, 26, 0.5) 100%);

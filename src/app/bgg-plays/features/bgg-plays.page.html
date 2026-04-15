@@ -41,7 +41,6 @@
                 <mat-label>Filter by game</mat-label>
                 <mat-icon matPrefix>sports_esports</mat-icon>
                 <input matInput
-                    [matAutocomplete]="gameAuto"
                     [formControl]="gameFilterControl"
                     placeholder="Search imported games...">
                 @if (gameFilterControl.value) {
@@ -52,13 +51,6 @@
                     <mat-icon>close</mat-icon>
                 </button>
                 }
-                <mat-autocomplete #gameAuto
-                    [displayWith]="displayGameName"
-                    (optionSelected)="onGameSelected($event)">
-                    @for (game of $filteredGameOptions(); track game.id) {
-                    <mat-option [value]="game">{{ game.gameName }}</mat-option>
-                    }
-                </mat-autocomplete>
             </mat-form-field>
         </section>
 

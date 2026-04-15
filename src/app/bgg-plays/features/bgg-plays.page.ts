@@ -5,7 +5,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
@@ -29,7 +28,6 @@ import { ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access
         MatButtonModule,
         MatFormFieldModule,
         MatInputModule,
-        MatAutocompleteModule,
         MatProgressSpinnerModule,
         MatProgressBarModule,
         MatDividerModule,
@@ -49,43 +47,23 @@ export class BggPlaysPage {
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
-    public $uniqueGames = this.store.selectSignal(ImportPlaysState.getUniqueGames);
-
     // Game filter
-    public gameFilterControl = new FormControl<{ id: string; gameName: string } | string | null>(null);
-    private $selectedGame = signal<{ id: string; gameName: string } | null>(null);
-    private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: null });
-
-    public $filteredGameOptions = computed(() => {
-        const input = this.$gameFilterValue();
-        const games = this.$uniqueGames() ?? [];
-        if (!input || typeof input !== 'string') return games;
-        const search = input.toLowerCase();
-        return games.filter(g => g.gameName.toLowerCase().includes(search));
-    });
+    public gameFilterControl = new FormControl<string>('');
+    private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
 
     public $filteredPlays = computed(() => {
-        const selected = this.$selectedGame();
+        const filterText = this.$gameFilterValue()?.toLowerCase() || '';
         const plays = this.$importedPlays();
-        if (!selected || !plays) return plays;
-        return plays.filter(p => p.bggId === selected.id);
+        if (!filterText || !plays) return plays;
+        return plays.filter(p => p.gameName.toLowerCase().includes(filterText));
     });
 
     constructor() {
         this.titleService.setTitle('Import BGG Plays - Meepleit');
     }
 
-    public displayGameName(game: { id: string; gameName: string } | null): string {
-        return game?.gameName ?? '';
-    }
-
-    public onGameSelected(event: MatAutocompleteSelectedEvent): void {
-        this.$selectedGame.set(event.option.value);
-    }
-
     public clearGameFilter(): void {
-        this.gameFilterControl.setValue(null);
-        this.$selectedGame.set(null);
+        this.gameFilterControl.setValue('');
     }
 
     protected onSyncPlays() {
