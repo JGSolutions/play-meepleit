@@ -37,11 +37,11 @@ export class BggPlaysPage {
 
     public bggUsername = signal('');
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
-    public importedPlays$ = this.store.select(ImportPlaysState.importedPlaysFromBGG);
-    public uniqueGames$ = this.store.select(ImportPlaysState.getUniqueGames);
+    public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
+    public $uniqueGames = this.store.selectSignal(ImportPlaysState.getUniqueGames);
 
     constructor() {
-        this.titleService.setTitle('BGG Plays - Meepleit');
+        this.titleService.setTitle('Import BGG Plays - Meepleit');
     }
 
     protected onSyncPlays() {
