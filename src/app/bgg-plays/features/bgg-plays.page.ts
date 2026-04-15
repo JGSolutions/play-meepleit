@@ -17,6 +17,7 @@ import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
+import { BggUsernameComponent } from '../ui/bgg-username';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -34,7 +35,8 @@ import { ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access
         FormsModule,
         ReactiveFormsModule,
         Logo,
-        CollapsibleToolbarDirective
+        CollapsibleToolbarDirective,
+        BggUsernameComponent
     ],
     templateUrl: './bgg-plays.page.html',
     styleUrl: './bgg-plays.page.scss'
@@ -43,7 +45,6 @@ export class BggPlaysPage {
     private titleService = inject(Title);
     private store = inject(Store);
 
-    public bggUsername = signal('');
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
@@ -66,15 +67,15 @@ export class BggPlaysPage {
         this.gameFilterControl.setValue('');
     }
 
-    protected onSyncPlays() {
-        if (!this.bggUsername()) return;
+    protected onSyncPlays(username: string) {
+        if (!username) return;
 
         const previous = previousDays(100000);
 
         this.store.dispatch([
-            new SetBggUsername(this.bggUsername()),
+            new SetBggUsername(username),
             new ImportBggPlays(
-                this.bggUsername(),
+                username,
                 formatDate(previous.start),
                 formatDate(previous.end)
             )
@@ -83,7 +84,6 @@ export class BggPlaysPage {
 
     public onReset() {
         this.store.dispatch(new ResetImportState());
-        this.bggUsername.set('');
         this.clearGameFilter();
     }
 }

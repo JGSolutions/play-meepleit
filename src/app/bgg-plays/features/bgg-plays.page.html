@@ -3,8 +3,6 @@
         <span style="display: flex; align-items: center;">
             <app-logo />
         </span>
-        <span class="toolbar-spacer"></span>
-        <h1 class="page-title">BGG Plays</h1>
     </div>
 </mat-toolbar>
 
@@ -81,42 +79,8 @@
         }
     </div>
     } @else {
-    <div class="input-phase"
-        key="input">
-        <section class="bgg-hero">
-            <div class="hero-content">
-                <img src="assets/BGG.webp"
-                    alt="BGG Logo"
-                    class="bgg-logo">
-
-                <div class="hero-text">
-                    <h2>BoardGameGeek Sync</h2>
-                    <p>Import your plays from BGG into Meepleit.</p>
-                </div>
-            </div>
-
-            <div class="sync-section">
-                <mat-form-field appearance="outline"
-                    class="username-field">
-                    <mat-label>BGG Username</mat-label>
-                    <input matInput
-                        type="text"
-                        [(ngModel)]="bggUsername"
-                        placeholder="Enter your BGG username"
-                        (keyup.enter)="onSyncPlays()">
-                    <mat-icon matPrefix>person</mat-icon>
-                </mat-form-field>
-
-                <button mat-flat-button
-                    color="primary"
-                    class="sync-btn"
-                    [disabled]="!bggUsername() || isSyncing()"
-                    (click)="onSyncPlays()">
-                    <mat-icon>sync</mat-icon>
-                    Sync Plays
-                </button>
-            </div>
-        </section>
-    </div>
+    <app-bgg-username [isSyncing]="isSyncing()"
+        (sync)="onSyncPlays($event)">
+    </app-bgg-username>
     }
 </div>
