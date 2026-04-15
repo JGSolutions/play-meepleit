@@ -46,11 +46,37 @@
 
     @if ($importedPlays(); as plays) {
     @if (plays.length > 0) {
+    <section class="games-filter-section">
+        <mat-form-field appearance="outline" class="game-filter-field">
+            <mat-label>Filter by game</mat-label>
+            <mat-icon matPrefix>sports_esports</mat-icon>
+            <input matInput
+                [matAutocomplete]="gameAuto"
+                [formControl]="gameFilterControl"
+                placeholder="Search games...">
+            @if (gameFilterControl.value) {
+                <button matSuffix mat-icon-button
+                    aria-label="Clear filter"
+                    (click)="clearGameFilter()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            }
+            <mat-autocomplete #gameAuto
+                [displayWith]="displayGameName"
+                (optionSelected)="onGameSelected($event)">
+                @for (game of $filteredGameOptions(); track game.id) {
+                    <mat-option [value]="game">{{ game.gameName }}</mat-option>
+                }
+            </mat-autocomplete>
+        </mat-form-field>
+    </section>
+
     <section class="games-list">
-        @for (game of $uniqueGames(); track game.id) {
+        @for (play of $filteredPlays(); track play.bggPlayId) {
         <div class="game-item">
             <div class="game-info">
-                <h3 class="game-name">{{ game.gameName }}</h3>
+                <h3 class="game-name">{{ play.gameName }}</h3>
+                <span class="play-date">{{ play.date }}</span>
             </div>
         </div>
         }
