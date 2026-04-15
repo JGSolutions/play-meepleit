@@ -10,6 +10,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatListModule } from '@angular/material/list';
 import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
@@ -30,6 +31,7 @@ import { BggUsername } from '../ui/bgg-username';
         MatProgressSpinnerModule,
         MatProgressBarModule,
         MatDividerModule,
+        MatListModule,
         FormsModule,
         ReactiveFormsModule,
         Logo,
