@@ -134,29 +134,6 @@
     }
 }
 
-.info-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    background: rgba(33, 150, 243, 0.08);
-    border: 1px solid rgba(33, 150, 243, 0.15);
-    border-radius: 1rem;
-    color: rgba(33, 150, 243, 0.9);
-
-    mat-icon {
-        flex-shrink: 0;
-        opacity: 0.8;
-    }
-
-    p {
-        margin: 0;
-        font-size: 0.9rem;
-        line-height: 1.4;
-    }
-}
-
-// RESULTS PHASE
 .results-header {
     display: flex;
     justify-content: space-between;
