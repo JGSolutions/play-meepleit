@@ -17,7 +17,7 @@ import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
-import { BggUsernameComponent } from '../ui/bgg-username';
+import { BggUsername } from '../ui/bgg-username';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -36,7 +36,7 @@ import { BggUsernameComponent } from '../ui/bgg-username';
         ReactiveFormsModule,
         Logo,
         CollapsibleToolbarDirective,
-        BggUsernameComponent
+        BggUsername
     ],
     templateUrl: './bgg-plays.page.html',
     styleUrl: './bgg-plays.page.scss'
