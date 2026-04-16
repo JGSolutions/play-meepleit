@@ -94,6 +94,18 @@
     }
 }
 
+.list-selection-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+    margin-right: 4px;
+
+    .selected-count {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+}
+
 .games-list {
     padding-bottom: 2rem;
 

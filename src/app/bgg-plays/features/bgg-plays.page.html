@@ -54,7 +54,12 @@
 
         @if ($filteredPlays(); as filteredPlays) {
         @if (filteredPlays.length > 0) {
-        <mat-selection-list class="games-list"
+        <div class="list-selection-header">
+            <span class="selected-count">
+                {{ playsList.selectedOptions.selected.length }} selected
+            </span>
+        </div>
+        <mat-selection-list #playsList class="games-list"
             [multiple]="true">
             @for (play of filteredPlays; track play.bggPlayId) {
             <mat-list-option [value]="play">
