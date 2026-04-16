@@ -21,7 +21,7 @@
         key="results">
         <header class="results-header">
             <div class="summary-info">
-                <span class="username">{{ bggUsernameFromState() }}</span>
+                <span class="username">BGG User: {{ bggUsernameFromState() }}</span>
                 <span class="count">{{ plays.length }} plays found</span>
             </div>
             <button mat-button
@@ -61,10 +61,16 @@
                 <span matListItemTitle>{{ play.gameName }}</span>
                 <span matListItemLine
                     class="play-meta">
-                    <span class="player-count">
-                        <mat-icon>people</mat-icon>
-                        {{ play.players.length }} players
-                    </span>
+                    <div style="display: flex; gap: 12px;">
+                        <span class="play-date">
+                            <mat-icon>calendar_today</mat-icon>
+                            {{ play.date | date:'mediumDate' }}
+                        </span>
+                        <span class="player-count">
+                            <mat-icon>people</mat-icon>
+                            {{ play.players.length }} players
+                        </span>
+                    </div>
                 </span>
             </mat-list-option>
             }

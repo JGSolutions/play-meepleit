@@ -63,17 +63,11 @@
         flex-direction: column;
 
         .username {
-            font-weight: 800;
-            font-size: 1.1rem;
-            color: #fff;
+            font: var(--mat-sys-title-medium);
         }
 
         .count {
-            font-size: 0.85rem;
-            color: #ff5722;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font: var(--mat-sys-title-small);
         }
     }
 
@@ -123,6 +117,7 @@
             display: flex;
             margin-top: 4px;
 
+            .play-date,
             .player-count {
                 display: flex;
                 align-items: center;
