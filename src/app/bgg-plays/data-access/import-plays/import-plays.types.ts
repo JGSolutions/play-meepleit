@@ -1,3 +1,13 @@
+import { IPlayer } from '../../../shared/types/plays.types';
+
+export interface IImportedPlay {
+    bggPlayId: number;
+    date: string;
+    gameName: string;
+    bggId: string;
+    players: IPlayer[];
+}
+
 export interface IBGGPlayer {
     username: string;
     userid: number;

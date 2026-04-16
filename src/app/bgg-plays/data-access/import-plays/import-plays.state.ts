@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
-import { IBGGPlay, IBGGPlayer, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
+import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
 import {
     SyncBggPlaysFailure,
     SetBggUsername,
@@ -31,7 +31,7 @@ export class ImportPlaysState {
         importedPlays: IBGGPlay[] | undefined,
         bggUsername: string | null,
         user: IUser | null | undefined
-    ) {
+    ): IImportedPlay[] | undefined {
         if (!importedPlays) {
             return;
         }
@@ -75,6 +75,20 @@ export class ImportPlaysState {
             }
         }
         return [...seen.values()];
+    }
+
+    @Selector([ImportPlaysState.importedPlaysFromBGG])
+    static importedPlaysById(
+        importedPlays: IImportedPlay[] | undefined
+    ): Record<string, IImportedPlay> | undefined {
+        if (!importedPlays) {
+            return;
+        }
+
+        return importedPlays.reduce((acc, play) => {
+            acc[play.bggPlayId] = play;
+            return acc;
+        }, {} as Record<string, IImportedPlay>);
     }
 
     @Action(SetBggUsername)

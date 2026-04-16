@@ -59,10 +59,11 @@
                 {{ playsList.selectedOptions.selected.length }} selected
             </span>
         </div>
-        <mat-selection-list #playsList class="games-list"
+        <mat-selection-list #playsList
+            (selectionChange)="onPlaysSelectionChange(playsList)"
             [multiple]="true">
             @for (play of filteredPlays; track play.bggPlayId) {
-            <mat-list-option [value]="play">
+            <mat-list-option [value]="play.bggPlayId">
                 <span matListItemTitle>{{ play.gameName }}</span>
                 <span matListItemLine
                     class="play-meta">

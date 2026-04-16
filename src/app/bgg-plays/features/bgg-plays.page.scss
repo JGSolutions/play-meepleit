@@ -106,42 +106,38 @@
     }
 }
 
-.games-list {
-    padding-bottom: 2rem;
+mat-list-option {
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    transition: all 0.2s ease;
 
-    mat-list-option {
-        margin-bottom: 0.5rem;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 6px;
-        transition: all 0.2s ease;
+    &:last-child {
+        margin-bottom: 0;
+    }
 
-        &:last-child {
-            margin-bottom: 0;
-        }
+    &:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+    }
 
-        &:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
+    .play-meta {
+        display: flex;
+        margin-top: 4px;
 
-        .play-meta {
+        .play-date,
+        .player-count {
             display: flex;
-            margin-top: 4px;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.45);
 
-            .play-date,
-            .player-count {
-                display: flex;
-                align-items: center;
-                gap: 4px;
-                font-size: 0.78rem;
-                color: rgba(255, 255, 255, 0.45);
-
-                mat-icon {
-                    font-size: 14px;
-                    width: 14px;
-                    height: 14px;
-                }
+            mat-icon {
+                font-size: 14px;
+                width: 14px;
+                height: 14px;
             }
         }
     }
