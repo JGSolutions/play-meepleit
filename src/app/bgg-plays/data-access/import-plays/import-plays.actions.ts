@@ -12,6 +12,11 @@ export class SetBggUsername {
     constructor(public username: string) {}
 }
 
+export class SetSelectedBggPlays {
+    static readonly type = '[ImportPlays] Set Selected BGG Plays';
+    constructor(public playIds: string[]) {}
+}
+
 export class ResetImportState {
     static readonly type = '[ImportPlays] Reset Import State';
 }

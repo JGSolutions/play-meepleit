@@ -4,14 +4,17 @@ import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlays
 import {
     SyncBggPlaysFailure,
     SetBggUsername,
+    SetSelectedBggPlays,
     ResetImportState,
     ImportBggPlays
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
 import { map } from 'rxjs/operators';
-import { IOutcome, IPlayer } from '../../../shared/types/plays.types';
+import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { IUser } from '../../../shared/data-access/user/user.types';
+import { Timestamp } from '@angular/fire/firestore';
+import { IScoringType } from '../../../shared/types/board-game.types';
 @State<ImportPlaysStateModel>({
     name: 'importPlays',
     defaults: importPlaysStateDefaults
@@ -91,9 +94,51 @@ export class ImportPlaysState {
         }, {} as Record<string, IImportedPlay>);
     }
 
+    @Selector([
+        ImportPlaysState.importedPlaysById,
+        ImportPlaysState.selectors.selectedBggPlays
+    ])
+    static selectedPlaysLogPlay(
+        importedPlaysById: Record<string, IImportedPlay> | undefined,
+        selectedBggPlays: string[]
+    ): ILogPlay[] | undefined {
+        if (!importedPlaysById) {
+            return;
+        }
+
+        return selectedBggPlays.map(playId => {
+            const play = importedPlaysById[playId];
+            return {
+                gameId: play.bggId,
+                gameName: play.gameName,
+                categories: [],
+                mechanics: [],
+                yearPublished: 0,
+                publisher: [],
+                designer: '',
+                loggedDate: Timestamp.now(),
+                gameImage: '',
+                scoringType: IScoringType.POINTS,
+                uid: '',
+                players: play.players,
+                playerCount: play.players.length,
+                isDraft: false,
+                outcome: IOutcome.LOSE,
+                notes: '',
+                variantComponent: [],
+                importedBGGId: play.bggPlayId
+            }
+        });
+    }
+
     @Action(SetBggUsername)
     setBggUsername(ctx: StateContext<ImportPlaysStateModel>, { username }: SetBggUsername) {
         ctx.patchState({ bggUsername: username });
+    }
+
+    @Action(SetSelectedBggPlays)
+    setSelectedBggPlays(ctx: StateContext<ImportPlaysStateModel>, { playIds }: SetSelectedBggPlays) {
+        ctx.patchState({ selectedBggPlays: playIds });
     }
 
     @Action(ImportBggPlays)

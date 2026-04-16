@@ -40,14 +40,15 @@ export interface ILogPlay {
     uid: string | undefined;
     id?: string;
     scoringType: IScoringType;
-    loggedDate: Timestamp | undefined;
     isDraft: boolean;
     notes?: string;
     userScore?: number;
     userOutcome?: IOutcome;
     playerCount: number;
     players: IPlayer[];
+    loggedDate?: Timestamp;
     notesAnalysis?: INotesAnalysis;
+    importedBGGId?: number;
 }
 
 export interface IPlayer {
