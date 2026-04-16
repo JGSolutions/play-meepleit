@@ -1,14 +1,16 @@
 import { inject, Injectable } from '@angular/core';
 import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
-import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlaysStateDefaults } from './import-plays.types';
+import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlaysStateDefaults, IBoardGameInfo } from './import-plays.types';
 import {
     SyncBggPlaysFailure,
     SetBggUsername,
     SetSelectedBggPlays,
     ResetImportState,
-    ImportBggPlays
+    ImportBggPlays,
+    GetBoardGameInfo
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
+import { BoardGameService } from '../../../shared/services/board-game.service';
 import { map } from 'rxjs/operators';
 import { ILogPlay, IOutcome, IPlayer } from '../../../shared/types/plays.types';
 import { UserState } from '../../../shared/data-access/user/user.state';
@@ -22,6 +24,7 @@ import { IScoringType } from '../../../shared/types/board-game.types';
 @Injectable()
 export class ImportPlaysState {
     private _importPlaysService = inject(ImportPlaysService);
+    private _boardGameService = inject(BoardGameService);
 
     public static selectors = createPropertySelectors<ImportPlaysStateModel>(ImportPlaysState);
 
@@ -171,5 +174,29 @@ export class ImportPlaysState {
     @Action(ResetImportState)
     resetImportState(ctx: StateContext<ImportPlaysStateModel>) {
         ctx.setState(importPlaysStateDefaults);
+    }
+
+    @Action(GetBoardGameInfo)
+    async getBoardGameInfo(ctx: StateContext<ImportPlaysStateModel>, { id }: GetBoardGameInfo) {
+        const boardGameDetails = await this._boardGameService.getBoardGameDetails(id);
+        if (boardGameDetails && boardGameDetails.length > 0) {
+            const detail = boardGameDetails[0];
+            const info: IBoardGameInfo = {
+                image: detail.gameImage || '',
+                categories: detail.categories || [],
+                mechanics: detail.mechanics || [],
+                yearPublished: detail.yearPublished || 0,
+                publisher: detail.publisher || [],
+                designer: detail.designer[0] || '',
+            };
+
+            const currentBoardGameInfo = ctx.getState().boardGameInfo;
+            const newBoardGameInfo = new Map(currentBoardGameInfo);
+            newBoardGameInfo.set(id, info);
+
+            ctx.patchState({
+                boardGameInfo: newBoardGameInfo
+            });
+        }
     }
 }

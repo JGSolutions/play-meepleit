@@ -17,7 +17,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { ImportBggPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 
 @Component({
@@ -91,6 +91,8 @@ export class BggPlaysPage {
 
     public onPlaysSelectionChange(playsList: MatSelectionList) {
         const selectedIds = playsList.selectedOptions.selected.map(option => option.value);
-        this.store.dispatch(new SetSelectedBggPlays(selectedIds));
+        this.store.dispatch(new GetBoardGameInfo(selectedIds[0])).subscribe(() => {
+            // this.store.dispatch(new SetSelectedBggPlays(selectedIds));
+        });
     }
 }

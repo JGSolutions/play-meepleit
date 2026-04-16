@@ -20,3 +20,8 @@ export class SetSelectedBggPlays {
 export class ResetImportState {
     static readonly type = '[ImportPlays] Reset Import State';
 }
+
+export class GetBoardGameInfo {
+    static readonly type = '[ImportPlays] Get Board Game Info';
+    constructor(public id: string) {}
+}
