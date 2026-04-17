@@ -121,6 +121,7 @@ export class ImportPlaysState {
             const gameInfo = boardGameInfo?.[play.bggId];
 
             if (play) {
+                const userPlayer = play.players.find((p) => p.uid === user?.uid);
                 acc.push({
                     gameId: play.bggId,
                     gameName: play.gameName,
@@ -136,7 +137,8 @@ export class ImportPlaysState {
                     players: play.players || [],
                     playerCount: play.players ? play.players.length : 0,
                     isDraft: false,
-                    userOutcome: IOutcome.LOSE,
+                    userOutcome: userPlayer?.outcome || IOutcome.LOSE,
+                    userScore: userPlayer?.score || 0,
                     notes: play.notes,
                     variantComponents: [],
                     importedBGGId: play.bggPlayId
