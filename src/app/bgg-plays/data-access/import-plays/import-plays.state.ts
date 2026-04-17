@@ -129,7 +129,7 @@ export class ImportPlaysState {
                     yearPublished: gameInfo?.yearPublished || 0,
                     publisher: gameInfo?.publisher || [],
                     designer: gameInfo?.designer || '',
-                    loggedDate: Timestamp.now(),
+                    loggedDate: Timestamp.fromDate(new Date(play.date)),
                     gameImage: gameInfo?.image || '',
                     scoringType: IScoringType.POINTS,
                     uid: user?.uid || '',
@@ -208,7 +208,7 @@ export class ImportPlaysState {
                         designer: detail.designer || '',
                     };
 
-                    ctx.setState(
+                    return ctx.setState(
                         patch<ImportPlaysStateModel>({
                             boardGameInfo: patch({
                                 [id]: info
