@@ -17,7 +17,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
+import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 
 @Component({
@@ -66,13 +66,13 @@ export class BggPlaysPage {
     constructor() {
         this.titleService.setTitle('Import BGG Plays - Meepleit');
 
-        // this.selectedPlaysLogPlay$.subscribe((plays) => {
-        //     console.log(plays);
-        // });
-
-        this.boardGameInfo$.subscribe((boardGameInfo) => {
-            console.log(boardGameInfo);
+        this.selectedPlaysLogPlay$.subscribe((plays) => {
+            console.log(plays);
         });
+
+        // this.boardGameInfo$.subscribe((boardGameInfo) => {
+        //     console.log(boardGameInfo);
+        // });
     }
 
     protected clearGameFilter(): void {
@@ -102,9 +102,11 @@ export class BggPlaysPage {
     protected onPlaysSelectionChange(playsList: MatSelectionList) {
         const selectedOptions = playsList.selectedOptions.selected.map(option => option.value);
 
-        const selectedIds = selectedOptions.map(option => option.bggId.toString());
-        this.store.dispatch(new GetBoardGameInfo(selectedIds)).subscribe(() => {
-            // this.store.dispatch(new SetSelectedBggPlays(selectedIds));
+        const gameIds = selectedOptions.map(option => option.bggId.toString());
+        const playIds = selectedOptions.map(option => option.bggPlayId.toString());
+
+        this.store.dispatch(new GetBoardGameInfo(gameIds)).subscribe(() => {
+            this.store.dispatch(new SetSelectedBggPlays(playIds));
         });
     }
 }

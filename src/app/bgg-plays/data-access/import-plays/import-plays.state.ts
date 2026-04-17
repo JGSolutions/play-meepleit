@@ -114,10 +114,10 @@ export class ImportPlaysState {
         if (!importedPlaysById || !selectedBggPlays) {
             return;
         }
-        console.log(boardGameInfo);
 
         return selectedBggPlays.reduce((acc, playId) => {
             const play = importedPlaysById[playId];
+
             const gameInfo = boardGameInfo?.[play.bggId];
 
             if (play) {
