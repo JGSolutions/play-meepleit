@@ -6,6 +6,7 @@ export interface IImportedPlay {
     gameName: string;
     bggId: string;
     players: IPlayer[];
+    disable: boolean;
     notes?: string;
 }
 

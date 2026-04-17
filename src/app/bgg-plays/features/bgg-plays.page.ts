@@ -65,14 +65,6 @@ export class BggPlaysPage {
 
     constructor() {
         this.titleService.setTitle('Import BGG Plays - Meepleit');
-
-        this.selectedPlaysLogPlay$.subscribe((plays) => {
-            console.log(plays);
-        });
-
-        // this.boardGameInfo$.subscribe((boardGameInfo) => {
-        //     console.log(boardGameInfo);
-        // });
     }
 
     protected clearGameFilter(): void {

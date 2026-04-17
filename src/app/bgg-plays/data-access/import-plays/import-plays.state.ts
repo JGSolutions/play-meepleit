@@ -49,12 +49,15 @@ export class ImportPlaysState {
                 ? []
                 : Array.isArray(rawPlayers) ? rawPlayers : [rawPlayers];
 
+            const userPlayer = players.find((player) => player.username === bggUsername);
+
             return {
                 bggPlayId: bgg.id,
                 date: bgg.date,
                 gameName: bgg.item.name,
                 bggId: bgg.item.objectid,
                 notes: bgg.comments,
+                disable: !userPlayer,
                 players: players.map((player: IBGGPlayer): IPlayer => ({
                     uid: player.username === bggUsername ? (user?.uid as string) : '',
                     name: player.username === bggUsername ? user?.displayName : player.name,
