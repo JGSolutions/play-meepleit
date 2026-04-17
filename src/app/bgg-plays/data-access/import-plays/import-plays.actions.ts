@@ -23,5 +23,5 @@ export class ResetImportState {
 
 export class GetBoardGameInfo {
     static readonly type = '[ImportPlays] Get Board Game Info';
-    constructor(public id: string) {}
+    constructor(public ids: string[]) {}
 }

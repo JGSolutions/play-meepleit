@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Action, createPropertySelectors, Selector, State, StateContext } from '@ngxs/store';
+import { patch } from '@ngxs/store/operators';
 import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlaysStateDefaults, IBoardGameInfo } from './import-plays.types';
 import {
     SyncBggPlaysFailure,
@@ -189,28 +190,33 @@ export class ImportPlaysState {
     }
 
     @Action(GetBoardGameInfo)
-    async getBoardGameInfo(ctx: StateContext<ImportPlaysStateModel>, { id }: GetBoardGameInfo) {
-        const boardGameDetails = await this._boardGameService.getBoardGameDetails(id);
-        console.log('boardGameDetails', id, boardGameDetails);
-        if (boardGameDetails && boardGameDetails.length > 0) {
-            const detail = boardGameDetails[0];
-            const info: IBoardGameInfo = {
-                image: detail.gameImage || '',
-                categories: detail.categories || [],
-                mechanics: detail.mechanics || [],
-                yearPublished: detail.yearPublished || 0,
-                publisher: detail.publisher || [],
-                designer: detail.designer[0] || '',
-            };
+    async getBoardGameInfo(ctx: StateContext<ImportPlaysStateModel>, { ids }: GetBoardGameInfo) {
+        for (const id of ids) {
+            const state = ctx.getState();
+            if (!state.boardGameInfo?.[id]) {
+                const boardGameDetails = await this._boardGameService.getBoardGameDetails(id);
 
-            const currentBoardGameInfo = ctx.getState().boardGameInfo;
-            // console.log('newBoardGameInfo', currentBoardGameInfo);
-            ctx.patchState({
-                boardGameInfo: {
-                    ...currentBoardGameInfo,
-                    [id]: info
+                if (boardGameDetails && boardGameDetails.length > 0) {
+                    const detail = boardGameDetails[0];
+
+                    const info: IBoardGameInfo = {
+                        image: detail.gameImage || '',
+                        categories: detail.categories || [],
+                        mechanics: detail.mechanics || [],
+                        yearPublished: detail.yearPublished || 0,
+                        publisher: detail.publisher || [],
+                        designer: detail.designer || '',
+                    };
+
+                    ctx.setState(
+                        patch<ImportPlaysStateModel>({
+                            boardGameInfo: patch({
+                                [id]: info
+                            })
+                        })
+                    );
                 }
-            });
+            }
         }
     }
 }

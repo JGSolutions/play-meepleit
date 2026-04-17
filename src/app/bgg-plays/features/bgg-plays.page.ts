@@ -17,7 +17,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 
 @Component({
@@ -51,6 +51,7 @@ export class BggPlaysPage {
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
     public selectedPlaysLogPlay$ = this.store.select(ImportPlaysState.selectedPlaysLogPlay);
+    public boardGameInfo$ = this.store.select(ImportPlaysState.selectors.boardGameInfo);
     public gameFilterControl = new FormControl<string>('');
 
     private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
@@ -65,12 +66,16 @@ export class BggPlaysPage {
     constructor() {
         this.titleService.setTitle('Import BGG Plays - Meepleit');
 
-        this.selectedPlaysLogPlay$.subscribe((plays) => {
-            console.log(plays);
+        // this.selectedPlaysLogPlay$.subscribe((plays) => {
+        //     console.log(plays);
+        // });
+
+        this.boardGameInfo$.subscribe((boardGameInfo) => {
+            console.log(boardGameInfo);
         });
     }
 
-    public clearGameFilter(): void {
+    protected clearGameFilter(): void {
         this.gameFilterControl.setValue('');
     }
 
@@ -89,16 +94,17 @@ export class BggPlaysPage {
         ]);
     }
 
-    public onReset() {
+    protected onReset() {
         this.store.dispatch(new ResetImportState());
         this.clearGameFilter();
     }
 
-    public onPlaysSelectionChange(playsList: MatSelectionList) {
-        const selectedIds = playsList.selectedOptions.selected.map(option => option.value);
+    protected onPlaysSelectionChange(playsList: MatSelectionList) {
+        const selectedOptions = playsList.selectedOptions.selected.map(option => option.value);
 
-        this.store.dispatch(new GetBoardGameInfo(selectedIds[0].bggId.toString())).subscribe(() => {
-            this.store.dispatch(new SetSelectedBggPlays(selectedIds));
+        const selectedIds = selectedOptions.map(option => option.bggId.toString());
+        this.store.dispatch(new GetBoardGameInfo(selectedIds)).subscribe(() => {
+            // this.store.dispatch(new SetSelectedBggPlays(selectedIds));
         });
     }
 }
