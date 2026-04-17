@@ -132,7 +132,7 @@ export class ImportPlaysState {
                     designer: gameInfo?.designer || '',
                     loggedDate: Timestamp.fromDate(new Date(play.date)),
                     gameImage: gameInfo?.image || '',
-                    scoringType: IScoringType.POINTS,
+                    scoringType: userPlayer?.score ? IScoringType.POINTS : IScoringType.NO_POINTS,
                     uid: user?.uid || '',
                     players: play.players || [],
                     playerCount: play.players ? play.players.length : 0,
