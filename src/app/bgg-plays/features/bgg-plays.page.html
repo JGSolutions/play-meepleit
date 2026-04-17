@@ -63,21 +63,23 @@
             (selectionChange)="onPlaysSelectionChange(playsList)"
             [multiple]="true">
             @for (play of filteredPlays; track play.bggPlayId) {
-            <mat-list-option [value]="play">
-                <span matListItemTitle>{{ play.gameName }}</span>
-                <span matListItemLine
-                    class="play-meta">
-                    <div style="display: flex; gap: 12px;">
+            <mat-list-option [value]="play"
+                [disabled]="play.disable">
+                <div style="display: flex; flex-direction: column; width: 100%; padding: 12px 0; gap: 6px;">
+                    <div>{{ play.gameName }}</div>
+                    <div class="player-chips">
+                        @for (player of play.players; track player.uid) {
+                        <div class="player-chip">{{ player.name }}</div>
+                        }
+                    </div>
+                    <div class="play-meta">
                         <span class="play-date">
                             <mat-icon>calendar_today</mat-icon>
                             {{ play.date | date:'mediumDate' }}
                         </span>
-                        <span class="player-count">
-                            <mat-icon>people</mat-icon>
-                            {{ play.players.length }} players
-                        </span>
                     </div>
-                </span>
+                </div>
+
             </mat-list-option>
             }
         </mat-selection-list>

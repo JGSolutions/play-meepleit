@@ -1,3 +1,5 @@
+@use '@angular/material'as mat;
+
 .content {
     padding: 1rem;
     max-width: 600px;
@@ -7,7 +9,6 @@
     flex-direction: column;
 }
 
-// Phases & Transitions
 .results-phase,
 .syncing-state {
     animation: fadeIn 0.3s ease-out;
@@ -112,6 +113,8 @@ mat-list-option {
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 6px;
     transition: all 0.2s ease;
+    height: auto !important;
+    min-height: 48px;
 
     &:last-child {
         margin-bottom: 0;
@@ -126,8 +129,7 @@ mat-list-option {
         display: flex;
         margin-top: 4px;
 
-        .play-date,
-        .player-count {
+        .play-date {
             display: flex;
             align-items: center;
             gap: 4px;
@@ -165,4 +167,27 @@ mat-list-option {
         color: rgba(255, 255, 255, 0.4);
         font-weight: 500;
     }
+}
+
+mat-selection-list {
+    @include mat.list-overrides((list-item-two-line-container-height: auto,
+            list-item-three-line-container-height: auto));
+}
+
+.player-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.player-chip {
+    font-size: 10px;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
 }
