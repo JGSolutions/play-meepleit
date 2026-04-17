@@ -53,6 +53,7 @@ export class ImportPlaysState {
                 date: bgg.date,
                 gameName: bgg.item.name,
                 bggId: bgg.item.objectid,
+                notes: bgg.comments,
                 players: players.map((player: IBGGPlayer): IPlayer => ({
                     uid: player.username === bggUsername ? (user?.uid as string) : '',
                     name: player.username === bggUsername ? user?.displayName : player.name,
@@ -99,39 +100,50 @@ export class ImportPlaysState {
 
     @Selector([
         ImportPlaysState.importedPlaysById,
-        ImportPlaysState.selectors.selectedBggPlays
+        ImportPlaysState.selectors.selectedBggPlays,
+        ImportPlaysState.selectors.boardGameInfo,
+        UserState.userState
     ])
     static selectedPlaysLogPlay(
         importedPlaysById: Record<string, IImportedPlay> | undefined,
-        selectedBggPlays: string[]
+        selectedBggPlays: string[] | undefined,
+        boardGameInfo: Record<string, IBoardGameInfo> | undefined,
+        user: IUser | null | undefined
     ): ILogPlay[] | undefined {
-        if (!importedPlaysById) {
+        if (!importedPlaysById || !selectedBggPlays) {
             return;
         }
+        console.log(boardGameInfo);
 
-        return selectedBggPlays.map(playId => {
+        return selectedBggPlays.reduce((acc, playId) => {
             const play = importedPlaysById[playId];
-            return {
-                gameId: play.bggId,
-                gameName: play.gameName,
-                categories: [],
-                mechanics: [],
-                yearPublished: 0,
-                publisher: [],
-                designer: '',
-                loggedDate: Timestamp.now(),
-                gameImage: '',
-                scoringType: IScoringType.POINTS,
-                uid: '',
-                players: play.players,
-                playerCount: play.players.length,
-                isDraft: false,
-                outcome: IOutcome.LOSE,
-                notes: '',
-                variantComponent: [],
-                importedBGGId: play.bggPlayId
+            const gameInfo = boardGameInfo?.[play.bggId];
+
+            if (play) {
+                acc.push({
+                    gameId: play.bggId,
+                    gameName: play.gameName,
+                    categories: gameInfo?.categories || [],
+                    mechanics: gameInfo?.mechanics || [],
+                    yearPublished: gameInfo?.yearPublished || 0,
+                    publisher: gameInfo?.publisher || [],
+                    designer: gameInfo?.designer || '',
+                    loggedDate: Timestamp.now(),
+                    gameImage: gameInfo?.image || '',
+                    scoringType: IScoringType.POINTS,
+                    uid: user?.uid || '',
+                    players: play.players || [],
+                    playerCount: play.players ? play.players.length : 0,
+                    isDraft: false,
+                    userOutcome: IOutcome.LOSE,
+                    notes: play.notes,
+                    variantComponents: [],
+                    importedBGGId: play.bggPlayId
+                });
             }
-        });
+
+            return acc;
+        }, [] as ILogPlay[]);
     }
 
     @Action(SetBggUsername)
@@ -179,6 +191,7 @@ export class ImportPlaysState {
     @Action(GetBoardGameInfo)
     async getBoardGameInfo(ctx: StateContext<ImportPlaysStateModel>, { id }: GetBoardGameInfo) {
         const boardGameDetails = await this._boardGameService.getBoardGameDetails(id);
+        console.log('boardGameDetails', id, boardGameDetails);
         if (boardGameDetails && boardGameDetails.length > 0) {
             const detail = boardGameDetails[0];
             const info: IBoardGameInfo = {
@@ -191,11 +204,12 @@ export class ImportPlaysState {
             };
 
             const currentBoardGameInfo = ctx.getState().boardGameInfo;
-            const newBoardGameInfo = new Map(currentBoardGameInfo);
-            newBoardGameInfo.set(id, info);
-
+            // console.log('newBoardGameInfo', currentBoardGameInfo);
             ctx.patchState({
-                boardGameInfo: newBoardGameInfo
+                boardGameInfo: {
+                    ...currentBoardGameInfo,
+                    [id]: info
+                }
             });
         }
     }

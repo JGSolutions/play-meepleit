@@ -6,6 +6,7 @@ export interface IImportedPlay {
     gameName: string;
     bggId: string;
     players: IPlayer[];
+    notes?: string;
 }
 
 export interface IBoardGameInfo {
@@ -57,7 +58,7 @@ export interface ImportPlaysStateModel {
     importedPlays: IBGGPlay[] | undefined;
     selectedBggPlays: string[];
     error: string | null;
-    boardGameInfo: Map<string, IBoardGameInfo>;
+    boardGameInfo: Record<string, IBoardGameInfo>;
 }
 
 export const importPlaysStateDefaults: ImportPlaysStateModel = {
@@ -66,5 +67,5 @@ export const importPlaysStateDefaults: ImportPlaysStateModel = {
     importedPlays: undefined,
     selectedBggPlays: [],
     error: null,
-    boardGameInfo: new Map<string, IBoardGameInfo>(),
+    boardGameInfo: {},
 };

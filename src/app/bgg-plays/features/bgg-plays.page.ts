@@ -50,6 +50,7 @@ export class BggPlaysPage {
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
+    public selectedPlaysLogPlay$ = this.store.select(ImportPlaysState.selectedPlaysLogPlay);
     public gameFilterControl = new FormControl<string>('');
 
     private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
@@ -63,6 +64,10 @@ export class BggPlaysPage {
 
     constructor() {
         this.titleService.setTitle('Import BGG Plays - Meepleit');
+
+        this.selectedPlaysLogPlay$.subscribe((plays) => {
+            console.log(plays);
+        });
     }
 
     public clearGameFilter(): void {
@@ -91,8 +96,9 @@ export class BggPlaysPage {
 
     public onPlaysSelectionChange(playsList: MatSelectionList) {
         const selectedIds = playsList.selectedOptions.selected.map(option => option.value);
-        this.store.dispatch(new GetBoardGameInfo(selectedIds[0])).subscribe(() => {
-            // this.store.dispatch(new SetSelectedBggPlays(selectedIds));
+
+        this.store.dispatch(new GetBoardGameInfo(selectedIds[0].bggId.toString())).subscribe(() => {
+            this.store.dispatch(new SetSelectedBggPlays(selectedIds));
         });
     }
 }
