@@ -121,8 +121,13 @@ export class BggPlaysPage {
 
     protected onImportSelectedPlays() {
         const plays = this._store.selectSnapshot(ImportPlaysState.selectedPlaysLogPlay);
+        const user = this._store.selectSnapshot(UserState.userState);
+
         this._store.dispatch(new ImportSelectedPlays(plays ?? [])).subscribe({
-            next: () => this._snackBar.open('Plays imported successfully!', 'Dismiss', { duration: 3000 }),
+            next: () => {
+                this._store.dispatch(new GetAlreadyImportedBggIds(user?.uid || ''));
+                this._snackBar.open('Plays imported successfully!', 'Dismiss', { duration: 3000 });
+            },
             error: () => this._snackBar.open('Failed to import plays', 'Dismiss', { duration: 5000 })
         });
     }
