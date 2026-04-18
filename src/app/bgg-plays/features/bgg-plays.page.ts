@@ -57,9 +57,9 @@ export class BggPlaysPage {
     public $selectedCount = this._store.selectSignal(ImportPlaysState.selectors.selectedBggPlays);
     public selectedPlaysLogPlay$ = this._store.select(ImportPlaysState.selectedPlaysLogPlay);
     public boardGameInfo$ = this._store.select(ImportPlaysState.selectors.boardGameInfo);
-    private _user$ = this._store.select(UserState.userState);
     public gameFilterControl = new FormControl<string>('');
 
+    private _user$ = this._store.select(UserState.userState);
     private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
 
     public $filteredPlays = computed(() => {
