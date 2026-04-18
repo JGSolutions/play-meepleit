@@ -79,6 +79,13 @@
                         <div class="player-chip">{{ player.name }}</div>
                         }
                     </div>
+
+                    @if (play.disable) {
+                    <div class="disabled-note">
+                        <mat-icon>info_outline</mat-icon>
+                        <span>No found as a player ({{ bggUsernameFromState() }})</span>
+                    </div>
+                    }
                 </div>
 
             </mat-list-option>
