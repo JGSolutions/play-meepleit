@@ -35,6 +35,7 @@ import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { StartDraftSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -549,4 +550,14 @@ export class GameProfilePage implements OnDestroy {
             replaceUrl: true
         });
     }
+
+    protected startDraftSessionPlay() {
+        this._store.dispatch(new StartDraftSessionPlay(
+            this.$gameDetails()?.gameId || '',
+            this.$authUser()!)
+        ).subscribe(() => {
+            this._router.navigate(['/', 'log-play', 'summary']);
+        });
+    }
+
 }
