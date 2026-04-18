@@ -34,11 +34,13 @@ export class ImportPlaysState {
     @Selector([
         ImportPlaysState.selectors.importedPlays,
         ImportPlaysState.selectors.bggUsername,
+        ImportPlaysState.selectors.alreadyImportedBggIds,
         UserState.userState
     ])
     static importedPlaysFromBGG(
         importedPlays: IBGGPlay[] | undefined,
         bggUsername: string | null,
+        alreadyImportedBggIds: number[],
         user: IUser | null | undefined
     ): IImportedPlay[] | undefined {
         if (!importedPlays) {
@@ -60,6 +62,7 @@ export class ImportPlaysState {
                 bggId: bgg.item.objectid,
                 notes: bgg.comments,
                 disable: !userPlayer,
+                alreadyImported: alreadyImportedBggIds.includes(bgg.id),
                 players: players.map((player: IBGGPlayer): IPlayer => ({
                     uid: player.username === bggUsername ? (user?.uid as string) : '',
                     name: player.username === bggUsername ? user?.displayName : player.name,

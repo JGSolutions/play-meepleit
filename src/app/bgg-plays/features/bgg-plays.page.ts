@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
@@ -73,9 +73,9 @@ export class BggPlaysPage {
         this.titleService.setTitle('Import BGG Plays - MeepleIt');
 
         this._user$.pipe(
-            filter(user => !!user)
+            filter(user => !!user),
+            takeUntilDestroyed()
         ).subscribe(user => {
-            console.log('ddkdk' , user)
             this._store.dispatch(new GetAlreadyImportedBggIds(user?.uid || ''));
         });
     }
