@@ -58,6 +58,7 @@ export interface ImportPlaysStateModel {
     isSyncing: boolean;
     importedPlays: IBGGPlay[] | undefined;
     selectedBggPlays: string[];
+    alreadyImportedBggIds: number[];
     error: string | null;
     boardGameInfo: Record<string, IBoardGameInfo>;
 }
@@ -67,6 +68,7 @@ export const importPlaysStateDefaults: ImportPlaysStateModel = {
     isSyncing: false,
     importedPlays: undefined,
     selectedBggPlays: [],
+    alreadyImportedBggIds: [],
     error: null,
     boardGameInfo: {},
 };

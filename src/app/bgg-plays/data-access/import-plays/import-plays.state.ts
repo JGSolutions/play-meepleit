@@ -9,7 +9,8 @@ import {
     ResetImportState,
     ImportBggPlays,
     GetBoardGameInfo,
-    ImportSelectedPlays
+    ImportSelectedPlays,
+    GetAlreadyImportedBggIds
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
 import { BoardGameService } from '../../../shared/services/board-game.service';
@@ -191,6 +192,16 @@ export class ImportPlaysState {
         } catch (error: any) {
             ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to import plays'));
         }
+    }
+
+    @Action(GetAlreadyImportedBggIds)
+    async getAlreadyImportedBggIds(ctx: StateContext<ImportPlaysStateModel>, { uid }: GetAlreadyImportedBggIds) {
+        const plays = await this._importPlaysService.getAlreadyImportedPlays(uid);
+        const alreadyImportedBggIds = plays
+            .map(p => p.importedBGGId)
+            .filter((id): id is number => id !== undefined && id > 0);
+
+        return ctx.patchState({ alreadyImportedBggIds });
     }
 
     @Action(SyncBggPlaysFailure)

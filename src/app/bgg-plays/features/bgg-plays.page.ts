@@ -17,9 +17,11 @@ import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
-import { GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { GetAlreadyImportedBggIds, GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
+import { UserState } from '../../shared/data-access/user/user.state';
+import { filter } from 'rxjs';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -46,15 +48,16 @@ import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.d
 })
 export class BggPlaysPage {
     private titleService = inject(Title);
-    private store = inject(Store);
+    private _store = inject(Store);
     private _snackBar = inject(MatSnackBar);
 
-    public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
-    public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
-    public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
-    public $selectedCount = this.store.selectSignal(ImportPlaysState.selectors.selectedBggPlays);
-    public selectedPlaysLogPlay$ = this.store.select(ImportPlaysState.selectedPlaysLogPlay);
-    public boardGameInfo$ = this.store.select(ImportPlaysState.selectors.boardGameInfo);
+    public isSyncing = this._store.selectSignal(ImportPlaysState.selectors.isSyncing);
+    public bggUsernameFromState = this._store.selectSignal(ImportPlaysState.selectors.bggUsername);
+    public $importedPlays = this._store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
+    public $selectedCount = this._store.selectSignal(ImportPlaysState.selectors.selectedBggPlays);
+    public selectedPlaysLogPlay$ = this._store.select(ImportPlaysState.selectedPlaysLogPlay);
+    public boardGameInfo$ = this._store.select(ImportPlaysState.selectors.boardGameInfo);
+    private _user$ = this._store.select(UserState.userState);
     public gameFilterControl = new FormControl<string>('');
 
     private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
@@ -68,6 +71,13 @@ export class BggPlaysPage {
 
     constructor() {
         this.titleService.setTitle('Import BGG Plays - MeepleIt');
+
+        this._user$.pipe(
+            filter(user => !!user)
+        ).subscribe(user => {
+            console.log('ddkdk' , user)
+            this._store.dispatch(new GetAlreadyImportedBggIds(user?.uid || ''));
+        });
     }
 
     protected clearGameFilter(): void {
@@ -83,7 +93,7 @@ export class BggPlaysPage {
 
         const previous = previousDays(100000);
 
-        this.store.dispatch([
+        this._store.dispatch([
             new SetBggUsername(username),
             new ImportBggPlays(
                 username,
@@ -94,7 +104,7 @@ export class BggPlaysPage {
     }
 
     protected onReset() {
-        this.store.dispatch(new ResetImportState());
+        this._store.dispatch(new ResetImportState());
         this.clearGameFilter();
     }
 
@@ -104,14 +114,14 @@ export class BggPlaysPage {
         const gameIds = selectedOptions.map(option => option.bggId.toString());
         const playIds = selectedOptions.map(option => option.bggPlayId.toString());
 
-        this.store.dispatch(new GetBoardGameInfo(gameIds)).subscribe(() => {
-            this.store.dispatch(new SetSelectedBggPlays(playIds));
+        this._store.dispatch(new GetBoardGameInfo(gameIds)).subscribe(() => {
+            this._store.dispatch(new SetSelectedBggPlays(playIds));
         });
     }
 
     protected onImportSelectedPlays() {
-        const plays = this.store.selectSnapshot(ImportPlaysState.selectedPlaysLogPlay);
-        this.store.dispatch(new ImportSelectedPlays(plays ?? [])).subscribe({
+        const plays = this._store.selectSnapshot(ImportPlaysState.selectedPlaysLogPlay);
+        this._store.dispatch(new ImportSelectedPlays(plays ?? [])).subscribe({
             next: () => this._snackBar.open('Plays imported successfully!', 'Dismiss', { duration: 3000 }),
             error: () => this._snackBar.open('Failed to import plays', 'Dismiss', { duration: 5000 })
         });

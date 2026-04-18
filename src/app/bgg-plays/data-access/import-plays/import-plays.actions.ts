@@ -32,3 +32,8 @@ export class ImportSelectedPlays {
     static readonly type = '[ImportPlays] Import Selected Plays';
     constructor(public plays: ILogPlay[]) {}
 }
+
+export class GetAlreadyImportedBggIds {
+    static readonly type = '[ImportPlays] Get Already Imported Bgg Ids';
+    constructor(public uid: string) {}
+}
