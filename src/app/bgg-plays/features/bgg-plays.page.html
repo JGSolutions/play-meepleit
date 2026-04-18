@@ -1,9 +1,11 @@
-<mat-toolbar appCollapsibleToolbar>
-    <div class="toolbar-content">
-        <span style="display: flex; align-items: center;">
-            <app-logo />
-        </span>
+<mat-toolbar class="scroll-toolbar">
+    <div class="toolbar-bg"
+        appScrollOpacity
+        [threshold]="165">
     </div>
+    <span style="display: flex; align-items: center;">
+        <app-logo />
+    </span>
 </mat-toolbar>
 
 <div class="content fixed-header-content">
@@ -60,12 +62,6 @@
             </span>
         </div>
 
-        @if($selectedCount().length) {
-        <button mat-button
-            (click)="onImportSelectedPlays()">
-            Import Selected
-        </button>
-        }
         <mat-selection-list #playsList
             (selectionChange)="onPlaysSelectionChange(playsList)"
             [compareWith]="comparePlays"
@@ -99,6 +95,16 @@
             </mat-list-option>
             }
         </mat-selection-list>
+
+        @if($selectedCount().length) {
+        <button matFab
+            extended
+            class="import-button"
+            (click)="onImportSelectedPlays()">
+            <mat-icon>import_export</mat-icon>
+            Import Plays
+        </button>
+        }
         } @else {
         <div class="empty-state">
             <mat-icon class="empty-icon">search_off</mat-icon>

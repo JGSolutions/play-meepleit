@@ -13,14 +13,14 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule, MatSelectionList } from '@angular/material/list';
 import { DatePipe } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { Logo } from '../../shared/ui/logo/logo';
-import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
 import { GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
+import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
+import { Logo } from '../../shared/ui/logo/logo';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -38,9 +38,9 @@ import { BggUsername } from '../ui/bgg-username';
         FormsModule,
         ReactiveFormsModule,
         DatePipe,
-        Logo,
-        CollapsibleToolbarDirective,
+        ScrollOpacityDirective,
         BggUsername,
+        Logo,
         MatSnackBarModule
     ],
     templateUrl: './bgg-plays.page.html',
