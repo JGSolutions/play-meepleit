@@ -179,22 +179,12 @@ export class ImportPlaysState {
                     error: null
                 })
             })
-            // catchError((error) => {
-            //     ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to sync plays'));
-            //     return of(null);
-            // })
         );
     }
 
     @Action(ImportSelectedPlays)
     async importSelectedPlays(ctx: StateContext<ImportPlaysStateModel>, { plays }: ImportSelectedPlays) {
-        try {
-            await this._importPlaysService.importPlays(plays);
-            ctx.dispatch(new ResetImportState());
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } catch (error: any) {
-            ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to import plays'));
-        }
+        await this._importPlaysService.importPlays(plays);
     }
 
     @Action(GetAlreadyImportedBggIds)
