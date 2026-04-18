@@ -20,44 +20,51 @@
     } @else if ($importedPlays(); as plays) {
     <div class="results-phase"
         key="results">
-        <header class="results-header">
-            <div class="summary-info">
-                <span class="username">BGG User: {{ bggUsernameFromState() }}</span>
-                <span class="count">{{ plays.length }} plays found</span>
-            </div>
-            <button mat-button
-                (click)="onReset()">
-                <mat-icon>edit</mat-icon>
-                Change User
-            </button>
-        </header>
-
-        <section class="games-filter-section">
-            <mat-form-field appearance="outline"
-                class="game-filter-field">
-                <mat-label>Filter by game</mat-label>
-                <mat-icon matPrefix>sports_esports</mat-icon>
-                <input matInput
-                    [formControl]="gameFilterControl"
-                    placeholder="Search imported games...">
-                @if (gameFilterControl.value) {
-                <button matSuffix
-                    mat-icon-button
-                    aria-label="Clear filter"
-                    (click)="clearGameFilter()">
-                    <mat-icon>close</mat-icon>
+        <div class="sticky-header">
+            <header class="results-header">
+                <div class="summary-info">
+                    <span class="username">BGG User: {{ bggUsernameFromState() }}</span>
+                    <span class="count">{{ plays.length }} plays found</span>
+                </div>
+                <button mat-button
+                    (click)="onReset()">
+                    <mat-icon>edit</mat-icon>
+                    Change User
                 </button>
-                }
-            </mat-form-field>
-        </section>
+            </header>
+
+            <section class="games-filter-section">
+                <mat-form-field appearance="outline"
+                    class="game-filter-field">
+                    <mat-label>Filter by game</mat-label>
+                    <mat-icon matPrefix>sports_esports</mat-icon>
+                    <input matInput
+                        [formControl]="gameFilterControl"
+                        placeholder="Search imported games...">
+                    @if (gameFilterControl.value) {
+                    <button matSuffix
+                        mat-icon-button
+                        aria-label="Clear filter"
+                        (click)="clearGameFilter()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                    }
+                </mat-form-field>
+            </section>
+
+            @if ($filteredPlays(); as filteredPlays) {
+            @if (filteredPlays.length > 0) {
+            <div class="list-selection-header">
+                <span class="selected-count">
+                    {{ $selectedCount().length }} selected
+                </span>
+            </div>
+            }
+            }
+        </div>
 
         @if ($filteredPlays(); as filteredPlays) {
         @if (filteredPlays.length > 0) {
-        <div class="list-selection-header">
-            <span class="selected-count">
-                {{ $selectedCount().length }} selected
-            </span>
-        </div>
 
         <mat-selection-list #playsList
             (selectionChange)="onPlaysSelectionChange(playsList)"
