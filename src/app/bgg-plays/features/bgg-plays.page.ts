@@ -20,7 +20,6 @@ import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
 import { GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
-import { Logo } from '../../shared/ui/logo/logo';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -40,7 +39,6 @@ import { Logo } from '../../shared/ui/logo/logo';
         DatePipe,
         ScrollOpacityDirective,
         BggUsername,
-        Logo,
         MatSnackBarModule
     ],
     templateUrl: './bgg-plays.page.html',
