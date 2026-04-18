@@ -163,9 +163,8 @@ mat-list-option {
     }
 
     p {
-        font-size: 1.1rem;
+        font: var(--mat-sys-title-large);
         color: rgba(255, 255, 255, 0.4);
-        font-weight: 500;
     }
 }
 
@@ -182,12 +181,13 @@ mat-selection-list {
 
 .player-chip {
     font-size: 10px;
-    padding: 0 6px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0px 4px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    background: rgba(99, 200, 180, 0.12);
+    color: #63c8b4;
+    border: 1px solid rgba(99, 200, 180, 0.2);
     display: flex;
     align-items: center;
 }
