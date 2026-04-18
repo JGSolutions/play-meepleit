@@ -19,6 +19,7 @@ import {
     RemovePlayerFromSessionPlay,
     UpdateSoloPlayer,
     FetchHighestScoreForGameByUser,
+    DuplicateSessionPlay,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -241,6 +242,30 @@ export class SessionPlayState {
 
         return ctx.patchState({
             selectedLogPlay: play,
+        });
+    }
+
+    @Action(DuplicateSessionPlay)
+    async duplicateSessionPlay(ctx: StateContext<SessionPlayStateModel>, { id }: DuplicateSessionPlay) {
+        const play = await this._sessionPlayService.getSessionPlayForId(id);
+
+        if (!play) {
+            return;
+        }
+
+        const duplicatePlay: Partial<ILogPlay> = {
+            ...play,
+            loggedDate: Timestamp.now(),
+            isDraft: true,
+        };
+
+        delete duplicatePlay.id;
+
+        const docRef = await this._sessionPlayService.addSessionPlay(duplicatePlay);
+        duplicatePlay.id = docRef.id;
+
+        return ctx.patchState({
+            selectedLogPlay: duplicatePlay,
         });
     }
 
