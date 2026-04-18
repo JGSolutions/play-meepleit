@@ -183,9 +183,14 @@ export class ImportPlaysState {
     }
 
     @Action(ImportSelectedPlays)
-    importSelectedPlays(ctx: StateContext<ImportPlaysStateModel>, { plays }: ImportSelectedPlays) {
-        console.log(plays)
-        // return this._importPlaysService.importPlays(plays);
+    async importSelectedPlays(ctx: StateContext<ImportPlaysStateModel>, { plays }: ImportSelectedPlays) {
+        try {
+            await this._importPlaysService.importPlays(plays);
+            ctx.dispatch(new ResetImportState());
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        } catch (error: any) {
+            ctx.dispatch(new SyncBggPlaysFailure(error.message || 'Failed to import plays'));
+        }
     }
 
     @Action(SyncBggPlaysFailure)

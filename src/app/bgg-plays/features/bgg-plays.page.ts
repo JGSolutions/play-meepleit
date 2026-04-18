@@ -12,6 +12,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule, MatSelectionList } from '@angular/material/list';
 import { DatePipe } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Logo } from '../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible-toolbar.directive';
 import { Store } from '@ngxs/store';
@@ -38,7 +39,8 @@ import { BggUsername } from '../ui/bgg-username';
         DatePipe,
         Logo,
         CollapsibleToolbarDirective,
-        BggUsername
+        BggUsername,
+        MatSnackBarModule
     ],
     templateUrl: './bgg-plays.page.html',
     styleUrl: './bgg-plays.page.scss'
@@ -46,6 +48,7 @@ import { BggUsername } from '../ui/bgg-username';
 export class BggPlaysPage {
     private titleService = inject(Title);
     private store = inject(Store);
+    private _snackBar = inject(MatSnackBar);
 
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
@@ -104,6 +107,9 @@ export class BggPlaysPage {
 
     protected onImportSelectedPlays() {
         const plays = this.store.selectSnapshot(ImportPlaysState.selectedPlaysLogPlay);
-        this.store.dispatch(new ImportSelectedPlays(plays ?? []));
+        this.store.dispatch(new ImportSelectedPlays(plays ?? [])).subscribe({
+            next: () => this._snackBar.open('Plays imported successfully!', 'Dismiss', { duration: 3000 }),
+            error: () => this._snackBar.open('Failed to import plays', 'Dismiss', { duration: 5000 })
+        });
     }
 }
