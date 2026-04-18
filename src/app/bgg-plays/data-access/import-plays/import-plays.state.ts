@@ -122,10 +122,10 @@ export class ImportPlaysState {
         return selectedBggPlays.reduce((acc, playId) => {
             const play = importedPlaysById[playId];
 
-            const gameInfo = boardGameInfo?.[play.bggId];
-
             if (play) {
+                const gameInfo = boardGameInfo?.[play.bggId];
                 const userPlayer = play.players.find((p) => p.uid === user?.uid);
+
                 acc.push({
                     gameId: play.bggId.toString(),
                     gameName: play.gameName,
@@ -143,7 +143,7 @@ export class ImportPlaysState {
                     isDraft: false,
                     userOutcome: userPlayer?.outcome || IOutcome.LOSE,
                     userScore: userPlayer?.score || 0,
-                    notes: play.notes,
+                    notes: play.notes ?? '',
                     variantComponents: [],
                     importedBGGId: play.bggPlayId
                 });
@@ -208,7 +208,10 @@ export class ImportPlaysState {
 
     @Action(GetBoardGameInfo)
     async getBoardGameInfo(ctx: StateContext<ImportPlaysStateModel>, { ids }: GetBoardGameInfo) {
-        for (const id of ids) {
+        const uniqueIds = Array.from(new Set(ids));
+        const results: Record<string, IBoardGameInfo> = {};
+
+        for (const id of uniqueIds) {
             const state = ctx.getState();
             if (!state.boardGameInfo?.[id]) {
                 const boardGameDetails = await this._boardGameService.getBoardGameDetails(id);
@@ -216,7 +219,7 @@ export class ImportPlaysState {
                 if (boardGameDetails && boardGameDetails.length > 0) {
                     const detail = boardGameDetails[0];
 
-                    const info: IBoardGameInfo = {
+                    results[id] = {
                         image: detail.gameImage || '',
                         categories: detail.categories || [],
                         mechanics: detail.mechanics || [],
@@ -224,16 +227,16 @@ export class ImportPlaysState {
                         publisher: detail.publisher || [],
                         designer: detail.designer || '',
                     };
-
-                    return ctx.setState(
-                        patch<ImportPlaysStateModel>({
-                            boardGameInfo: patch({
-                                [id]: info
-                            })
-                        })
-                    );
                 }
             }
+        }
+
+        if (Object.keys(results).length > 0) {
+            ctx.setState(
+                patch<ImportPlaysStateModel>({
+                    boardGameInfo: patch(results)
+                })
+            );
         }
     }
 }

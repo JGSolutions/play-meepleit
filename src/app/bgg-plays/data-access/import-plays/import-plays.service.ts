@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ILogPlay } from '../../../shared/types/plays.types';
 import { IBGGPlay } from './import-plays.types';
+import { sanitizeFirestoreData } from '../../../shared/utils/firestore.utils';
 
 @Injectable()
 export class ImportPlaysService {
@@ -22,7 +23,9 @@ export class ImportPlaysService {
 
         plays.forEach((play) => {
             const docRef = doc(colRef);
-            batch.set(docRef, play);
+            // Firestore doesn't like undefined values, so we sanitize the object using the shared utility
+            const sanitizedPlay = sanitizeFirestoreData(play);
+            batch.set(docRef, sanitizedPlay);
         });
 
         return batch.commit();
