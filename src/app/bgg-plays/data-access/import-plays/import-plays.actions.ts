@@ -1,3 +1,5 @@
+import { ILogPlay } from "../../../shared/types/plays.types";
+
 export class ImportBggPlays {
     static readonly type = '[ImportPlays] ImportBggPlays';
     constructor(public username: string, public startDate: string, public endDate: string) {}
@@ -24,4 +26,9 @@ export class ResetImportState {
 export class GetBoardGameInfo {
     static readonly type = '[ImportPlays] Get Board Game Info';
     constructor(public ids: string[]) {}
+}
+
+export class ImportSelectedPlays {
+    static readonly type = '[ImportPlays] Import Selected Plays';
+    constructor(public plays: ILogPlay[]) {}
 }

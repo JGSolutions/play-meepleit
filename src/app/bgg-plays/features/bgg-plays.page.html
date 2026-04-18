@@ -59,6 +59,13 @@
                 {{ playsList.selectedOptions.selected.length }} selected
             </span>
         </div>
+
+        @if(playsList.selectedOptions.selected.length) {
+        <button mat-button
+            (click)="onImportSelectedPlays()">
+            Import Selected
+        </button>
+        }
         <mat-selection-list #playsList
             (selectionChange)="onPlaysSelectionChange(playsList)"
             [multiple]="true">
@@ -75,7 +82,7 @@
                     </div>
                     <div class="player-chips"
                         style="margin-top: 4px;">
-                        @for (player of play.players; track player.uid) {
+                        @for (player of play.players; track $index) {
                         <div class="player-chip">{{ player.name }}</div>
                         }
                     </div>

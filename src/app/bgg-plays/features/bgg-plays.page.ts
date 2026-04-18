@@ -17,7 +17,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
-import { GetBoardGameInfo, ImportBggPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 
 @Component({
@@ -64,7 +64,7 @@ export class BggPlaysPage {
     });
 
     constructor() {
-        this.titleService.setTitle('Import BGG Plays - Meepleit');
+        this.titleService.setTitle('Import BGG Plays - MeepleIt');
     }
 
     protected clearGameFilter(): void {
@@ -100,5 +100,10 @@ export class BggPlaysPage {
         this.store.dispatch(new GetBoardGameInfo(gameIds)).subscribe(() => {
             this.store.dispatch(new SetSelectedBggPlays(playIds));
         });
+    }
+
+    protected onImportSelectedPlays() {
+        const plays = this.store.selectSnapshot(ImportPlaysState.selectedPlaysLogPlay);
+        this.store.dispatch(new ImportSelectedPlays(plays ?? []));
     }
 }

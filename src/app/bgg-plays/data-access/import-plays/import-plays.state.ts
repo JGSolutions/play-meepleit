@@ -8,7 +8,8 @@ import {
     SetSelectedBggPlays,
     ResetImportState,
     ImportBggPlays,
-    GetBoardGameInfo
+    GetBoardGameInfo,
+    ImportSelectedPlays
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
 import { BoardGameService } from '../../../shared/services/board-game.service';
@@ -179,6 +180,12 @@ export class ImportPlaysState {
             //     return of(null);
             // })
         );
+    }
+
+    @Action(ImportSelectedPlays)
+    importSelectedPlays(ctx: StateContext<ImportPlaysStateModel>, { plays }: ImportSelectedPlays) {
+        console.log(plays)
+        // return this._importPlaysService.importPlays(plays);
     }
 
     @Action(SyncBggPlaysFailure)
