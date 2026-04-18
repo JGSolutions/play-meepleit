@@ -65,18 +65,19 @@
             @for (play of filteredPlays; track play.bggPlayId) {
             <mat-list-option [value]="play"
                 [disabled]="play.disable">
-                <div style="display: flex; flex-direction: column; width: 100%; padding: 12px 0; gap: 6px;">
-                    <div>{{ play.gameName }}</div>
-                    <div class="player-chips">
-                        @for (player of play.players; track player.uid) {
-                        <div class="player-chip">{{ player.name }}</div>
-                        }
-                    </div>
+                <div style="display: flex; flex-direction: column; width: 100%; padding: 12px 0; gap: 4px;">
+                    <div class="game-title">{{ play.gameName }}</div>
                     <div class="play-meta">
                         <span class="play-date">
                             <mat-icon>calendar_today</mat-icon>
                             {{ play.date | date:'mediumDate' }}
                         </span>
+                    </div>
+                    <div class="player-chips"
+                        style="margin-top: 4px;">
+                        @for (player of play.players; track player.uid) {
+                        <div class="player-chip">{{ player.name }}</div>
+                        }
                     </div>
                 </div>
 
