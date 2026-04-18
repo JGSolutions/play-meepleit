@@ -56,11 +56,11 @@
         @if (filteredPlays.length > 0) {
         <div class="list-selection-header">
             <span class="selected-count">
-                {{ playsList.selectedOptions.selected.length }} selected
+                {{ $selectedCount().length }} selected
             </span>
         </div>
 
-        @if(playsList.selectedOptions.selected.length) {
+        @if($selectedCount().length) {
         <button mat-button
             (click)="onImportSelectedPlays()">
             Import Selected
@@ -68,6 +68,7 @@
         }
         <mat-selection-list #playsList
             (selectionChange)="onPlaysSelectionChange(playsList)"
+            [compareWith]="comparePlays"
             [multiple]="true">
             @for (play of filteredPlays; track play.bggPlayId) {
             <mat-list-option [value]="play"

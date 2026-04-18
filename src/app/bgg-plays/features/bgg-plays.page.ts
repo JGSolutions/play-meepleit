@@ -18,6 +18,7 @@ import { CollapsibleToolbarDirective } from '../../shared/directives/collapsible
 import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
+import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
 import { GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 
@@ -53,6 +54,7 @@ export class BggPlaysPage {
     public isSyncing = this.store.selectSignal(ImportPlaysState.selectors.isSyncing);
     public bggUsernameFromState = this.store.selectSignal(ImportPlaysState.selectors.bggUsername);
     public $importedPlays = this.store.selectSignal(ImportPlaysState.importedPlaysFromBGG);
+    public $selectedCount = this.store.selectSignal(ImportPlaysState.selectors.selectedBggPlays);
     public selectedPlaysLogPlay$ = this.store.select(ImportPlaysState.selectedPlaysLogPlay);
     public boardGameInfo$ = this.store.select(ImportPlaysState.selectors.boardGameInfo);
     public gameFilterControl = new FormControl<string>('');
@@ -72,6 +74,10 @@ export class BggPlaysPage {
 
     protected clearGameFilter(): void {
         this.gameFilterControl.setValue('');
+    }
+
+    protected comparePlays(p1: IImportedPlay, p2: IImportedPlay): boolean {
+        return p1 && p2 ? p1.bggPlayId === p2.bggPlayId : p1 === p2;
     }
 
     protected onSyncPlays(username: string) {
