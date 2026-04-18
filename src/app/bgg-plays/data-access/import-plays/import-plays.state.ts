@@ -127,7 +127,7 @@ export class ImportPlaysState {
             if (play) {
                 const userPlayer = play.players.find((p) => p.uid === user?.uid);
                 acc.push({
-                    gameId: play.bggId,
+                    gameId: play.bggId.toString(),
                     gameName: play.gameName,
                     categories: gameInfo?.categories || [],
                     mechanics: gameInfo?.mechanics || [],
