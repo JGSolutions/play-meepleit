@@ -59,7 +59,7 @@ export class PdfUploadPage {
             this.searchedGameResults.set([]);
             return;
         }
-        const results = await this._boardGameService.fullTextSearch(query);
+        const results = await this._boardGameService.fullTextSearch(query, 'both');
         this.searchedGameResults.set(results);
     }
 
