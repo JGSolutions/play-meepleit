@@ -1,14 +1,5 @@
 @use '@angular/material'as mat;
 
-.content {
-    padding: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
-    min-height: calc(100vh - 64px);
-    display: flex;
-    flex-direction: column;
-}
-
 .results-phase,
 .syncing-state {
     animation: fadeIn 0.3s ease-out;
