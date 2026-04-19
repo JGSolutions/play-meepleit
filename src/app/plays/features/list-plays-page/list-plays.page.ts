@@ -20,6 +20,7 @@ import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
 import { MatCardModule } from '@angular/material/card';
+import { Draft } from '../../ui/draft';
 
 @Component({
     selector: 'app-list-plays',
@@ -36,7 +37,8 @@ import { MatCardModule } from '@angular/material/card';
     OverlayTriggerDirective,
     UserMenuComponent,
     AsyncPipe,
-    MatCardModule
+    MatCardModule,
+    Draft
 ],
 })
 export class ListPlaysPage {

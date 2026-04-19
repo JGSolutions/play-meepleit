@@ -28,23 +28,7 @@
 
 <div class="content fixed-header-content">
     @if(hasDraftSessionPlay$ | async) {
-    <div class="draft-session-play-banner" [routerLink]="['/log-play', 'summary']">
-        <div class="draft-session-info">
-            <div class="pulsing-icon-container">
-                <mat-icon>play_arrow</mat-icon>
-            </div>
-            <div class="draft-text">
-                <span class="draft-title">Incomplete Session Play</span>
-                <span class="draft-subtitle">Tap to resume your game</span>
-            </div>
-        </div>
-
-        <button mat-icon-button
-            class="draft-delete-btn"
-            (click)="onRemoveDraftSessionPlay(); $event.stopPropagation()">
-            <mat-icon>delete</mat-icon>
-        </button>
-    </div>
+    <app-draft-session-banner (removeDraft)="onRemoveDraftSessionPlay()"></app-draft-session-banner>
     }
 
     @if($groupedPlays().length) {
