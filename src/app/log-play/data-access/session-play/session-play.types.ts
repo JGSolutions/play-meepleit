@@ -5,6 +5,7 @@ import { ILogPlay } from "../../../shared/types/plays.types";
 export interface SessionPlayStateModel {
     searchedGameResults: any[] | undefined;
     selectedLogPlay: Partial<ILogPlay> | undefined;
+    hasDraftSessionPlay: boolean;
     recentPlays: IRecentPlay[] | undefined;
     personalBestScore: number | null;
 }

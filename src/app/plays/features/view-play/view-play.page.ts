@@ -8,7 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { AddPlayersToSessionPlay, FetchHighestScoreForGameByUser, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, DuplicateSessionPlay, FetchHasDraftSessionPlay, FetchHighestScoreForGameByUser, FetchPlay, RemovePlayerFromSessionPlay, RemoveVariantComponent, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSelectedPlayer, UpdateSoloPlayer } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { ExpansionsChipList } from '../../../shared/ui/expansions-chip-list/expansions-chip-list';
@@ -80,6 +80,7 @@ export class ViewPlayPage implements OnInit {
     protected $getVariantsForGame = this._store.selectSignal(VariantState.getVariantsForGame);
     protected $getGameStatsById = this._store.selectSignal(GameStatsState.getGameStatsById);
     protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
+    protected $hasDraftSessionPlay = this._store.selectSignal(SessionPlayState.selectors.hasDraftSessionPlay);
 
     protected $overviewStats = computed((): IGameStats | undefined => {
         const sessionPlay = this.$sessionPlay();
@@ -150,6 +151,7 @@ export class ViewPlayPage implements OnInit {
                 if (id && gameId) {
                     this._store.dispatch([
                         new FetchPlay(id),
+                        new FetchHasDraftSessionPlay(this.$authUser()?.uid as string),
                         new FetchVariantsForGame([gameId])
                     ]);
                 }
@@ -320,5 +322,12 @@ export class ViewPlayPage implements OnInit {
 
     protected removeSelectedExpansion(evt: string) {
         this._store.dispatch(new RemoveVariantComponent(this.$sessionPlay()?.id || '', evt));
+    }
+
+    protected duplicateSessionPlay() {
+        this._store.dispatch(new DuplicateSessionPlay(this.$sessionPlay()?.id || '')
+        ).subscribe(() => {
+            this._router.navigate(['/', 'log-play', 'summary']);
+        });
     }
 }

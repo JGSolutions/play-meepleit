@@ -251,7 +251,7 @@
     </section>
 </div>
 
-@if ($authUser() !== null) {
+@if ($authUser() !== null && (hasDraftSessionPlay$ | async) === false) {
 <button matFab
     extended
     (click)="startDraftSessionPlay()"

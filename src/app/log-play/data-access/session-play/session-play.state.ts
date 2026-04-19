@@ -20,6 +20,7 @@ import {
     UpdateSoloPlayer,
     FetchHighestScoreForGameByUser,
     DuplicateSessionPlay,
+    FetchHasDraftSessionPlay,
 } from './session-play.actions';
 import { BoardGameService } from '../../../shared/services/board-game.service';
 import { IScoringType } from '../../../shared/types/board-game.types';
@@ -123,6 +124,15 @@ export class SessionPlayState {
 
         return ctx.patchState({
             selectedLogPlay: sessionPlayDraft,
+        });
+    }
+
+    @Action(FetchHasDraftSessionPlay)
+    async fetchHasDraftSessionPlay(ctx: StateContext<SessionPlayStateModel>, { uid }: FetchHasDraftSessionPlay) {
+        const hasDraftSessionPlay = await this._sessionPlayService.fetchSessionPlayDraft(uid);
+
+        return ctx.patchState({
+            hasDraftSessionPlay: hasDraftSessionPlay?.isDraft || false
         });
     }
 

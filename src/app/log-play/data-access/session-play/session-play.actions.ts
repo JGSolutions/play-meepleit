@@ -35,6 +35,13 @@ export class FetchSessionPlayDraft {
     ) {}
 }
 
+export class FetchHasDraftSessionPlay {
+    static readonly type = '[SessionPlay] FetchHasDraftSessionPlay';
+    constructor(
+        public uid: string
+    ) {}
+}
+
 export class FetchHighestScoreForGameByUser {
     static readonly type = '[SessionPlay] FetchHighestScoreForGameByUser';
     constructor(
