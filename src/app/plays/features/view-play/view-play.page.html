@@ -99,3 +99,13 @@
         </div>
     </div>
 </div>
+
+@if (!$hasDraftSessionPlay()) {
+<button matFab
+    extended
+    (click)="duplicateSessionPlay()"
+    class="add-new-button">
+    <mat-icon>play_arrow</mat-icon>
+    Play Session
+</button>
+}

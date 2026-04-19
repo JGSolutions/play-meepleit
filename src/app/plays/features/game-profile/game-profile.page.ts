@@ -35,6 +35,9 @@ import { GameProfileItem } from '../../ui/game-profile-item/game-profile-item';
 import { getNiceMax, getThemeColor, wrapLabel } from '../../../shared/utils/chart.utils';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
+import { FetchHasDraftSessionPlay, StartDraftSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
+import { AsyncPipe } from '@angular/common';
 
 echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, LineChart, TooltipComponent, MarkLineComponent, LegendComponent]);
 @Component({
@@ -53,7 +56,8 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         NgxEchartsDirective,
         Logo,
         GameProfileItem,
-        ScrollOpacityDirective
+        ScrollOpacityDirective,
+        AsyncPipe
     ],
     providers: [
         provideEchartsCore({ echarts })
@@ -83,6 +87,7 @@ export class GameProfilePage implements OnDestroy {
     public $firstPlayed = this._store.selectSignal(GameProfileState.firstPlayed);
     public $gameProfileItems = this._store.selectSignal(GameProfileState.gameProfileItems);
     public $averageScorePerExpansion = this._store.selectSignal(GameProfileState.averageScorePerExpansion);
+    protected hasDraftSessionPlay$ = this._store.select(SessionPlayState.selectors.hasDraftSessionPlay);
 
     public outcome = IOutcome;
     public profile: IProfile;
@@ -500,7 +505,8 @@ export class GameProfilePage implements OnDestroy {
                 this._store.dispatch([
                     new FetchPlaysForGame(this.profile.uid || '', gameId),
                     new FetchAIFeedback(this.profile.uid || '', gameId),
-                    new FetchVariantsForGame([gameId])
+                    new FetchVariantsForGame([gameId]),
+                    new FetchHasDraftSessionPlay(this.profile.uid || '')
                 ]);
             }
         });
@@ -547,6 +553,15 @@ export class GameProfilePage implements OnDestroy {
         this._router.navigate([this._returnUrl], {
             state: { returnUrl: this._navigationState?.previousReturnUrl },
             replaceUrl: true
+        });
+    }
+
+    protected startDraftSessionPlay() {
+        this._store.dispatch(new StartDraftSessionPlay(
+            this.$gameDetails()?.gameId || '',
+            this.$authUser()!)
+        ).subscribe(() => {
+            this._router.navigate(['/', 'log-play', 'summary']);
         });
     }
 }

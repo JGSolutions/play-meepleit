@@ -83,7 +83,7 @@ export const routes: Routes = [
         providers: [
             SessionPlaysService,
             AIFeedbackService,
-            importProvidersFrom(NgxsModule.forFeature([GameProfileState]))
+            importProvidersFrom(NgxsModule.forFeature([GameProfileState, SessionPlayState]))
         ],
         resolve: {
             profile: GameProfileResolver

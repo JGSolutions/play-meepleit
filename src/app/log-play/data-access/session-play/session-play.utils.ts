@@ -7,9 +7,9 @@ export const sessionPlayStateDefaults: IStateSliceDefaults<SessionPlayStateModel
     sliceName: StateSliceName.SESSION_PLAY,
     defaults: {
         searchedGameResults: undefined,
+        hasDraftSessionPlay: false,
         personalBestScore: null,
         selectedLogPlay: {
-            // score: null,
             scoringType: IScoringType.POINTS
         },
         recentPlays: undefined,

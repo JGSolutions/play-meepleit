@@ -94,7 +94,7 @@
         </div>
     </div>
 
-    <!---->
+    <!-- AI Insight -->
     <mat-accordion>
         <mat-expansion-panel [expanded]="false"
             class="ai-feedback-panel">
@@ -251,10 +251,12 @@
     </section>
 </div>
 
-<!-- <a matFab
+@if ($authUser() !== null && (hasDraftSessionPlay$ | async) === false) {
+<button matFab
     extended
-    [routerLink]="['/log-play', 'search']"
+    (click)="startDraftSessionPlay()"
     class="add-new-button">
     <mat-icon>play_arrow</mat-icon>
-    New Play
-</a> -->
+    Play Again
+</button>
+}
