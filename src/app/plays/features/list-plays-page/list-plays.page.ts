@@ -21,11 +21,12 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
 import { MatCardModule } from '@angular/material/card';
 import { Draft } from '../../ui/draft';
-
+import { ImportBgg } from '../../ui/import-bgg';
 @Component({
     selector: 'app-list-plays',
     templateUrl: './list-plays.page.html',
     styleUrls: ['./list-plays.page.scss'],
+    standalone: true,
     imports: [
     MatButtonModule,
     MatToolbarModule,
@@ -38,7 +39,8 @@ import { Draft } from '../../ui/draft';
     UserMenuComponent,
     AsyncPipe,
     MatCardModule,
-    Draft
+    Draft,
+    ImportBgg
 ],
 })
 export class ListPlaysPage {

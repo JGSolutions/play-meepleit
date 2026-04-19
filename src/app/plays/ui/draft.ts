@@ -25,7 +25,8 @@ import { RouterModule } from '@angular/router';
     </div>
     `,
     styleUrls: ['./draft.scss'],
-    imports: [MatIconModule, MatButtonModule, RouterModule]
+    imports: [MatIconModule, MatButtonModule, RouterModule],
+    standalone: true
 })
 export class Draft {
     @Output() removeDraft = new EventEmitter<void>();
