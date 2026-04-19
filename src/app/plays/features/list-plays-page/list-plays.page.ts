@@ -14,7 +14,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
-import { FetchSessionPlayDraft, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchHasDraftSessionPlay, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -44,7 +44,7 @@ export class ListPlaysPage {
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
-    public hasDraftSessionPlay$ = this._store.select(SessionPlayState.hasDraftSessionPlay);
+    public hasDraftSessionPlay$ = this._store.select(SessionPlayState.selectors.hasDraftSessionPlay);
     public $selectedLogPlay = this._store.selectSignal(SessionPlayState.selectors.selectedLogPlay);
     public $authUser = this._store.selectSignal(UserState.userState);
 
@@ -54,7 +54,7 @@ export class ListPlaysPage {
         this._store.dispatch([
             new MigrateStats(this.$authUser()?.uid as string),
             new FetchPlays(this.$authUser()?.uid as string),
-            new FetchSessionPlayDraft(this.$authUser()?.uid as string)
+            new FetchHasDraftSessionPlay(this.$authUser()?.uid as string)
         ]);
     }
 
