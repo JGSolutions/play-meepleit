@@ -28,20 +28,39 @@
 
 <div class="content fixed-header-content">
     @if(hasDraftSessionPlay$ | async) {
-    <div class="draft-session-play-banner">
-        <a matButton
-            [routerLink]="['/log-play', 'summary']">
-            <mat-icon>drafts</mat-icon>
-            Incomplete Session Play
-        </a>
+    <div class="draft-session-play-banner" [routerLink]="['/log-play', 'summary']">
+        <div class="draft-session-info">
+            <div class="pulsing-icon-container">
+                <mat-icon>play_arrow</mat-icon>
+            </div>
+            <div class="draft-text">
+                <span class="draft-title">Incomplete Session Play</span>
+                <span class="draft-subtitle">Tap to resume your game</span>
+            </div>
+        </div>
 
         <button mat-icon-button
-            (click)="onRemoveDraftSessionPlay()">
+            class="draft-delete-btn"
+            (click)="onRemoveDraftSessionPlay(); $event.stopPropagation()">
             <mat-icon>delete</mat-icon>
         </button>
     </div>
     }
-    @if(!$groupedPlays() && $groupedPlays().length === 0) {
+
+    @if($groupedPlays().length) {
+    <mat-card class="bgg-import-card">
+        <div class="bgg-import-content">
+            <h2 class="bgg-import-title">Import your tabletop legacy.</h2>
+            <p class="bgg-import-text">Sync your entire collection and play history from BoardGameGeek. We'll handle the metadata, you handle the strategy.</p>
+            <button mat-flat-button class="bgg-import-button"
+                [routerLink]="['/bgg-plays']">
+                IMPORT FROM BGG
+            </button>
+        </div>
+    </mat-card>
+    }
+
+    @if(!$groupedPlays() || $groupedPlays().length === 0) {
     <section class="empty-state">
         <mat-icon class="empty-icon">history</mat-icon>
         <h2 class="section-title">No Play Logs</h2>
@@ -54,16 +73,6 @@
         </button>
     </section>
     } @else {
-    <mat-card class="bgg-import-card">
-        <div class="bgg-import-content">
-            <h2 class="bgg-import-title">Import your tabletop legacy.</h2>
-            <p class="bgg-import-text">Sync your entire collection and play history from BoardGameGeek. We'll handle the metadata, you handle the strategy.</p>
-            <button mat-flat-button class="bgg-import-button"
-                [routerLink]="['/bgg-plays']">
-                IMPORT FROM BGG
-            </button>
-        </div>
-    </mat-card>
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
