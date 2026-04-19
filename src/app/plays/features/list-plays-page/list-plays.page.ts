@@ -19,6 +19,7 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
     selector: 'app-list-plays',
@@ -34,7 +35,8 @@ import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
     CollapsibleToolbarDirective,
     OverlayTriggerDirective,
     UserMenuComponent,
-    AsyncPipe
+    AsyncPipe,
+    MatCardModule
 ],
 })
 export class ListPlaysPage {

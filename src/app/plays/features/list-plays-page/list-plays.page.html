@@ -54,6 +54,16 @@
         </button>
     </section>
     } @else {
+    <mat-card class="bgg-import-card">
+        <div class="bgg-import-content">
+            <h2 class="bgg-import-title">Import your tabletop legacy.</h2>
+            <p class="bgg-import-text">Sync your entire collection and play history from BoardGameGeek. We'll handle the metadata, you handle the strategy.</p>
+            <button mat-flat-button class="bgg-import-button"
+                [routerLink]="['/bgg-plays']">
+                IMPORT FROM BGG
+            </button>
+        </div>
+    </mat-card>
     <ul>
         @for (play of $groupedPlays(); track play.id) {
         <li>
