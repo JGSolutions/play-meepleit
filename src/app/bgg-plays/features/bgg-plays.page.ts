@@ -22,12 +22,14 @@ import { BggUsername } from '../ui/bgg-username';
 import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
 import { UserState } from '../../shared/data-access/user/user.state';
 import { filter } from 'rxjs';
+import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'app-bgg-plays',
     standalone: true,
     imports: [
         MatToolbarModule,
+        RouterModule,
         MatIconModule,
         MatButtonModule,
         MatFormFieldModule,

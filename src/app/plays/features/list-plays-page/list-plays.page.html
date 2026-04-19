@@ -46,6 +46,12 @@
         <mat-icon class="empty-icon">history</mat-icon>
         <h2 class="section-title">No Play Logs</h2>
         <p class="empty-message">Start playing some games and share your experience.</p>
+        <button mat-stroked-button
+            [routerLink]="['/bgg-plays']"
+            style="margin-top: 16px;">
+            <mat-icon>cloud_download</mat-icon>
+            Import BGG Plays
+        </button>
     </section>
     } @else {
     <ul>
