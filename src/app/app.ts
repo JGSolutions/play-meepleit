@@ -4,7 +4,7 @@ import { Store } from '@ngxs/store';
 import { InitializeAuth } from './shared/data-access/user/user.actions';
 import { SwUpdate } from '@angular/service-worker';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { interval, take } from 'rxjs';
+import { filter, fromEvent, interval, take } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -24,8 +24,19 @@ export class App implements OnInit {
         this._store.dispatch(new InitializeAuth());
 
         if (this._swUpdate.isEnabled) {
+            // ✅ KEEP: periodic check while app is open
             interval(60 * 1000)
                 .pipe(takeUntilDestroyed(this.destroyRef))
+                .subscribe(async () => {
+                    await this._swUpdate.checkForUpdate();
+                });
+
+            // ✅ ADD: check immediately on app reopen/refocus
+            fromEvent(document, 'visibilitychange')
+                .pipe(
+                    filter(() => document.visibilityState === 'visible'),
+                    takeUntilDestroyed(this.destroyRef)
+                )
                 .subscribe(async () => {
                     await this._swUpdate.checkForUpdate();
                 });
@@ -43,7 +54,7 @@ export class App implements OnInit {
                         this._appRef.tick();
 
                         snackBarRef.onAction()
-                            .pipe(take(1)) // guard against double-trigger
+                            .pipe(take(1))
                             .subscribe(async () => {
                                 await this._swUpdate.activateUpdate();
                                 window.location.reload();
