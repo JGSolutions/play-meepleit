@@ -3,6 +3,7 @@ import { Store } from '@ngxs/store';
 import { LoginWithGoogle } from '../../shared/data-access/user/user.actions';
 import { Title } from '@angular/platform-browser';
 import { NgOptimizedImage } from '@angular/common';
+import { APP_VERSION } from '../../../environments/app-version';
 
 @Component({
     selector: 'app-login',
@@ -14,6 +15,7 @@ import { NgOptimizedImage } from '@angular/common';
 export class LoginPage {
     private _store = inject(Store);
     private titleService = inject(Title);
+    protected readonly version = APP_VERSION;
 
     constructor() {
         this.titleService.setTitle(`Meepleit - Board Game Tracker`);

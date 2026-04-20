@@ -10,6 +10,7 @@
     height: 100%;
     display: flex;
     flex-direction: row;
+    position: relative;
 }
 
 .header {
@@ -170,4 +171,14 @@
     .features-title {
         font-size: 1.3rem;
     }
+}
+
+.footer {
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    bottom: 0;
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-outline);
+    letter-spacing: 0.5px;
 }
