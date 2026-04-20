@@ -3,14 +3,14 @@ import { Action, createPropertySelectors, Selector, State, StateContext } from '
 import { patch } from '@ngxs/store/operators';
 import { IBGGPlay, IBGGPlayer, IImportedPlay, ImportPlaysStateModel, importPlaysStateDefaults, IBoardGameInfo } from './import-plays.types';
 import {
-    SyncBggPlaysFailure,
     SetBggUsername,
     SetSelectedBggPlays,
     ResetImportState,
     ImportBggPlays,
     GetBoardGameInfo,
     ImportSelectedPlays,
-    GetAlreadyImportedBggIds
+    GetAlreadyImportedBggIds,
+    ClearSelectedState
 } from './import-plays.actions';
 import { ImportPlaysService } from './import-plays.service';
 import { BoardGameService } from '../../../shared/services/board-game.service';
@@ -197,17 +197,14 @@ export class ImportPlaysState {
         return ctx.patchState({ alreadyImportedBggIds });
     }
 
-    @Action(SyncBggPlaysFailure)
-    syncBggPlaysFailure(ctx: StateContext<ImportPlaysStateModel>, { error }: SyncBggPlaysFailure) {
-        ctx.patchState({
-            isSyncing: false,
-            error
-        });
-    }
-
     @Action(ResetImportState)
     resetImportState(ctx: StateContext<ImportPlaysStateModel>) {
         ctx.setState(importPlaysStateDefaults);
+    }
+
+    @Action(ClearSelectedState)
+    clearSelectedState(ctx: StateContext<ImportPlaysStateModel>) {
+        ctx.patchState({ selectedBggPlays: [] });
     }
 
     @Action(GetBoardGameInfo)

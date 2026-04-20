@@ -26,7 +26,10 @@
         </div>
     </mat-toolbar-row>
     <!-- <mat-toolbar-row>
-        fsddfd
+        <app-search-input [value]="$gameFilterValue()"
+            [live]="true"
+            (searchHandler)="searchHandler($event)"
+            (searchClear)="onReset()"></app-search-input>
     </mat-toolbar-row> -->
 </mat-toolbar>
 

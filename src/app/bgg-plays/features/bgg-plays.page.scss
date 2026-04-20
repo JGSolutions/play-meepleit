@@ -7,12 +7,9 @@
 
 .sticky-header {
     position: sticky;
-    top: 56px;
+    top: 64px;
     z-index: 100;
     background-color: var(--mat-sys-surface);
-    margin: -1rem -1rem 0 -1rem;
-    padding: 1rem 1rem 0.75rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     transition: all 0.3s ease;
 }
 
@@ -52,12 +49,6 @@
     p {
         color: #aaa;
         max-width: 250px;
-    }
-}
-
-.games-filter-section {
-    .game-filter-field {
-        width: 100%;
     }
 }
 
