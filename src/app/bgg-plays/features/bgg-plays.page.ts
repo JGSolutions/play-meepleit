@@ -1,12 +1,12 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
@@ -17,12 +17,13 @@ import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
-import { GetAlreadyImportedBggIds, GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { GetAlreadyImportedBggIds, GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
 import { UserState } from '../../shared/data-access/user/user.state';
 import { filter } from 'rxjs';
 import { RouterModule } from '@angular/router';
+import { SearchInput } from '../../shared/ui/search-input/search-input';
 
 @Component({
     selector: 'app-bgg-plays',
@@ -43,7 +44,8 @@ import { RouterModule } from '@angular/router';
         DatePipe,
         ScrollOpacityDirective,
         BggUsername,
-        MatSnackBarModule
+        MatSnackBarModule,
+        SearchInput
     ],
     templateUrl: './bgg-plays.page.html',
     styleUrl: './bgg-plays.page.scss'
@@ -59,13 +61,12 @@ export class BggPlaysPage {
     public $selectedCount = this._store.selectSignal(ImportPlaysState.selectors.selectedBggPlays);
     public selectedPlaysLogPlay$ = this._store.select(ImportPlaysState.selectedPlaysLogPlay);
     public boardGameInfo$ = this._store.select(ImportPlaysState.selectors.boardGameInfo);
-    public gameFilterControl = new FormControl<string>('');
+    public $gameFilterValue = signal('');
 
     private _user$ = this._store.select(UserState.userState);
-    private $gameFilterValue = toSignal(this.gameFilterControl.valueChanges, { initialValue: '' });
 
     public $filteredPlays = computed(() => {
-        const filterText = this.$gameFilterValue()?.toLowerCase() || '';
+        const filterText = this.$gameFilterValue().toLowerCase();
         const plays = this.$importedPlays();
         if (!filterText || !plays) return plays;
         return plays.filter(p => p.gameName.toLowerCase().includes(filterText));
@@ -80,10 +81,6 @@ export class BggPlaysPage {
         ).subscribe(user => {
             this._store.dispatch(new GetAlreadyImportedBggIds(user?.uid || ''));
         });
-    }
-
-    protected clearGameFilter(): void {
-        this.gameFilterControl.setValue('');
     }
 
     protected comparePlays(p1: IImportedPlay, p2: IImportedPlay): boolean {
@@ -106,8 +103,11 @@ export class BggPlaysPage {
     }
 
     protected onReset() {
-        this._store.dispatch(new ResetImportState());
-        this.clearGameFilter();
+        this.$gameFilterValue.set('');
+    }
+
+    protected searchHandler(query: string): void {
+        this.$gameFilterValue.set(query);
     }
 
     protected onPlaysSelectionChange(playsList: MatSelectionList) {

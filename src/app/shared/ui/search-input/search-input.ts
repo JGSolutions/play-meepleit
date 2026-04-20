@@ -1,7 +1,7 @@
-import { Component, DestroyRef, inject, output } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
-import { filter } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -10,11 +10,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     styleUrls: ['./search-input.scss'],
     imports: [
         MatIcon,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        MatButtonModule
     ]
 })
 export class SearchInput {
     private _destroyRef = inject(DestroyRef);
+
+    public value = input('');
+    public live = input(false);
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
 
@@ -22,12 +26,29 @@ export class SearchInput {
     searchClear = output<void>();
 
     constructor() {
-        this.searchControl.valueChanges.pipe(
-            filter((value) => value === ''),
-            takeUntilDestroyed(this._destroyRef)
-        ).subscribe(() => {
-            this.searchClear.emit();
+        effect(() => {
+            const val = this.value();
+            if (this.searchControl.value !== val) {
+                this.searchControl.setValue(val, { emitEvent: false });
+            }
         });
+
+        this.searchControl.valueChanges.pipe(
+            takeUntilDestroyed(this._destroyRef)
+        ).subscribe((value) => {
+            if (this.live()) {
+                this.searchHandler.emit(value);
+            }
+
+            if (value === '') {
+                this.searchClear.emit();
+            }
+        });
+    }
+
+    protected clearSearch(): void {
+        this.searchControl.setValue('');
+        this.searchHandler.emit('');
     }
 
     protected onSearch(): void {
