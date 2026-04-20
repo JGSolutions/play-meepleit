@@ -17,7 +17,7 @@ import { Store } from '@ngxs/store';
 import { ImportPlaysState } from '../data-access/import-plays/import-plays.state';
 import { formatDate, previousDays } from '../../shared/utils/date.utls';
 import { IImportedPlay } from '../data-access/import-plays/import-plays.types';
-import { ClearSelectedState, GetAlreadyImportedBggIds, GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
+import { ClearSelectedState, GetAlreadyImportedBggIds, GetBoardGameInfo, ImportBggPlays, ImportSelectedPlays, ResetImportState, SetBggUsername, SetSelectedBggPlays } from '../data-access/import-plays/import-plays.actions';
 import { BggUsername } from '../ui/bgg-username';
 import { ScrollOpacityDirective } from '../../shared/directives/scroll-opacity.directive';
 import { UserState } from '../../shared/data-access/user/user.state';
@@ -103,6 +103,7 @@ export class BggPlaysPage {
     }
 
     protected onReset() {
+        this._store.dispatch(new ResetImportState());
         this.$gameFilterValue.set('');
     }
 

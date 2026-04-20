@@ -159,7 +159,7 @@ export class ImportPlaysState {
 
     @Action(SetBggUsername)
     setBggUsername(ctx: StateContext<ImportPlaysStateModel>, { username }: SetBggUsername) {
-        ctx.patchState({ bggUsername: username });
+        ctx.patchState({ bggUsername: username.toLowerCase() });
     }
 
     @Action(SetSelectedBggPlays)
