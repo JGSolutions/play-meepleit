@@ -1,8 +1,14 @@
 <div class="search-inner">
-    <mat-icon>search</mat-icon>
-    <input type="search"
-        class="search-input"
-        (keydown.enter)="onSearch()"
+    <mat-icon class="search-icon">search</mat-icon>
+    <input class="search-input"
         [formControl]="searchControl"
-        placeholder="Search">
+        placeholder="Search imported games...">
+    @if (searchControl.value) {
+    <button mat-icon-button
+        class="clear-button"
+        aria-label="Clear search"
+        (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+    </button>
+    }
 </div>

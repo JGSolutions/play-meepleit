@@ -114,7 +114,7 @@ export class LogGamePage implements OnDestroy {
         });
     }
 
-    protected searchHander(query: string): void {
+    protected searchHandler(query: string): void {
         this._store.dispatch(new SearchGame(query));
     }
 

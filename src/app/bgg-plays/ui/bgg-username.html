@@ -1,0 +1,36 @@
+<div class="input-phase"
+    key="input">
+
+    <div class="bgg-logo-container">
+        <img src="assets/BGG.webp"
+            alt="BGG Logo"
+            class="bgg-logo">
+    </div>
+
+    <div style="text-align: center;">
+        <div style="font: var(--mat-sys-headline-large)">Import Your Plays</div>
+        <div style="text-align: center; width: 100%;font: var(--mat-sys-body-large)">Enter your BoardGameGeek username
+            to import your plays. No login required!</div>
+    </div>
+
+    <div class="input-container">
+        <mat-form-field appearance="outline"
+            class="username-field">
+            <mat-label>BGG Username</mat-label>
+            <input matInput
+                type="text"
+                [(ngModel)]="bggUsername"
+                placeholder="Enter your BGG username"
+                (keyup.enter)="onSync()">
+            <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+
+        <button mat-flat-button
+            color="primary"
+            [disabled]="!bggUsername() || isSyncing()"
+            (click)="onSync()">
+            <mat-icon>import_export</mat-icon>
+            Fetch Plays
+        </button>
+    </div>
+</div>

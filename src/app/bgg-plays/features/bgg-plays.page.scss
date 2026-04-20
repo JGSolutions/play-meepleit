@@ -1,0 +1,204 @@
+@use '@angular/material'as mat;
+
+.results-phase,
+.syncing-state {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 64px;
+    z-index: 100;
+    background-color: var(--mat-sys-surface);
+    transition: all 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Syncing State
+.syncing-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+
+    mat-progress-spinner {
+        margin-bottom: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #fff;
+    }
+
+    p {
+        color: #aaa;
+        max-width: 250px;
+    }
+}
+
+.selected-count {
+    font: var(--mat-sys-title-medium);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+mat-list-option {
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    height: auto !important;
+    min-height: 48px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .game-title {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #fff;
+    }
+
+    .play-meta {
+        display: flex;
+        margin-top: 4px;
+
+        .play-date {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.45);
+
+            mat-icon {
+                font-size: 14px;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+
+    .disabled-note {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: #ffb4a2;
+        padding: 4px 8px;
+        background: rgba(255, 180, 162, 0.1);
+        border-radius: 4px;
+        width: fit-content;
+
+        mat-icon {
+            font-size: 14px;
+            width: 14px;
+            height: 14px;
+        }
+    }
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    text-align: center;
+
+    .empty-icon {
+        font-size: 4rem;
+        width: 4rem;
+        height: 4rem;
+        margin-bottom: 1rem;
+        color: rgba(255, 87, 34, 0.2);
+    }
+
+    p {
+        font: var(--mat-sys-title-large);
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+mat-selection-list {
+    @include mat.list-overrides((list-item-two-line-container-height: auto,
+            list-item-three-line-container-height: auto));
+}
+
+.player-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.player-chip {
+    font-size: 10px;
+    padding: 0px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    background: rgba(99, 200, 180, 0.12);
+    color: #63c8b4;
+    border: 1px solid rgba(99, 200, 180, 0.2);
+    display: flex;
+    align-items: center;
+}
+
+.import-button {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    mat-icon {
+        margin-right: 8px;
+    }
+
+    &:active {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}

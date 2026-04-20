@@ -19,11 +19,14 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 import { AsyncPipe } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
-
+import { MatCardModule } from '@angular/material/card';
+import { Draft } from '../../ui/draft';
+import { ImportBgg } from '../../ui/import-bgg';
 @Component({
     selector: 'app-list-plays',
     templateUrl: './list-plays.page.html',
     styleUrls: ['./list-plays.page.scss'],
+    standalone: true,
     imports: [
     MatButtonModule,
     MatToolbarModule,
@@ -34,7 +37,10 @@ import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
     CollapsibleToolbarDirective,
     OverlayTriggerDirective,
     UserMenuComponent,
-    AsyncPipe
+    AsyncPipe,
+    MatCardModule,
+    Draft,
+    ImportBgg
 ],
 })
 export class ListPlaysPage {

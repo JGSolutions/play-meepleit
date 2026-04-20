@@ -67,7 +67,7 @@
                 </div>
                 <div class="players-section__list">
                     @for (player of $players(); track player.uid) {
-                    <app-player-item [name]="player.name"
+                    <app-player-item [name]="player.name ?? ''"
                         [uid]="player.uid"
                         [hideInput]="($sessionPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"

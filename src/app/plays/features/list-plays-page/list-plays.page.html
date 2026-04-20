@@ -28,24 +28,24 @@
 
 <div class="content fixed-header-content">
     @if(hasDraftSessionPlay$ | async) {
-    <div class="draft-session-play-banner">
-        <a matButton
-            [routerLink]="['/log-play', 'summary']">
-            <mat-icon>drafts</mat-icon>
-            Incomplete Session Play
-        </a>
-
-        <button mat-icon-button
-            (click)="onRemoveDraftSessionPlay()">
-            <mat-icon>delete</mat-icon>
-        </button>
-    </div>
+    <app-draft-session-banner (removeDraft)="onRemoveDraftSessionPlay()"></app-draft-session-banner>
     }
-    @if(!$groupedPlays() && $groupedPlays().length === 0) {
+
+    @if($groupedPlays().length) {
+    <app-import-bgg></app-import-bgg>
+    }
+
+    @if(!$groupedPlays() || $groupedPlays().length === 0) {
     <section class="empty-state">
         <mat-icon class="empty-icon">history</mat-icon>
         <h2 class="section-title">No Play Logs</h2>
         <p class="empty-message">Start playing some games and share your experience.</p>
+        <button mat-stroked-button
+            [routerLink]="['/bgg-plays']"
+            style="margin-top: 16px;">
+            <mat-icon>cloud_download</mat-icon>
+            Import BGG Plays
+        </button>
     </section>
     } @else {
     <ul>
