@@ -4,7 +4,9 @@
         <div class="form-section">
             <h3>1. Select Board Game</h3>
             @if (!selectedGame()) {
-            <app-search-input (searchHandler)="onSearch($event)"
+            <app-search-input [debounceTime]="400"
+                [minLength]="2"
+                (searchHandler)="onSearch($event)"
                 (searchClear)="onSearchClear()"></app-search-input>
 
             <div class="results-list">
