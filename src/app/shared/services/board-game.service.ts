@@ -86,7 +86,11 @@ export class BoardGameService {
         let filterQuery = '';
 
         // filterQuery = `yearPublished > 2000 AND rating > 4 AND rank > 0 AND type:"boardgame"`;
-        filterQuery = `type:"${ type }"`;
+        if (type !== 'both') {
+            filterQuery = `type:"${ type }"`;
+        } else {
+            filterQuery = `(type:"boardgame" OR type:"boardgameexpansion")`;
+        }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { results }: any = await this._clientAlgoliasearch.search({
             requests: [
