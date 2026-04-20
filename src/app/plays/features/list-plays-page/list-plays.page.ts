@@ -14,12 +14,10 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
 import { OverlayTriggerDirective } from '../../../shared/ui/overlay-trigger/overlay-trigger.directive';
 import { SignOut } from '../../../shared/data-access/user/user.actions';
 import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.component';
-import { FetchHasDraftSessionPlay, RemoveSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
+import { FetchHasDraftSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
-import { MatCardModule } from '@angular/material/card';
 import { Draft } from '../../ui/draft';
 import { ImportBgg } from '../../ui/import-bgg';
 @Component({
@@ -38,7 +36,6 @@ import { ImportBgg } from '../../ui/import-bgg';
     OverlayTriggerDirective,
     UserMenuComponent,
     AsyncPipe,
-    MatCardModule,
     Draft,
     ImportBgg
 ],
@@ -46,7 +43,6 @@ import { ImportBgg } from '../../ui/import-bgg';
 export class ListPlaysPage {
     private _store = inject(Store);
     private _titleService = inject(Title);
-    private _snackBar = inject(MatSnackBar);
 
     public $plays = this._store.selectSignal(ListPlaysState.selectors.plays);
     public $groupedPlays = this._store.selectSignal(ListPlaysState.groupedSessionPlays);
@@ -64,25 +60,7 @@ export class ListPlaysPage {
         ]);
     }
 
-    protected onRemoveDraftSessionPlay() {
-        const selectedLogPlay = this.$selectedLogPlay();
-
-        if (!selectedLogPlay?.id) {
-            return;
-        }
-
-        this._store.dispatch(new RemoveSessionPlay(selectedLogPlay.id));
-
-        this._openSnackBar();
-    }
-
     protected onLogout() {
         this._store.dispatch(new SignOut());
-    }
-
-    private _openSnackBar() {
-        this._snackBar.open('Session play has been removed from your drafts', undefined, {
-            duration: 5000
-        });
     }
 }

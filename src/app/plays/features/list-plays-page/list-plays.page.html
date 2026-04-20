@@ -28,7 +28,7 @@
 
 <div class="content fixed-header-content">
     @if(hasDraftSessionPlay$ | async) {
-    <app-draft-session-banner (removeDraft)="onRemoveDraftSessionPlay()"></app-draft-session-banner>
+    <app-draft-session-banner></app-draft-session-banner>
     }
 
     @if($groupedPlays().length) {
