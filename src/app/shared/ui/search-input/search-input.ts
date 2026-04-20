@@ -1,4 +1,6 @@
 import { Component, DestroyRef, effect, inject, input, output } from '@angular/core';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,7 +20,10 @@ export class SearchInput {
     private _destroyRef = inject(DestroyRef);
 
     public value = input('');
-    public live = input(false);
+    public debounceTime = input(0);
+
+    public minLength = input(0);
+
 
     protected searchControl = new FormControl<string>('', { nonNullable: true });
 
@@ -34,9 +39,11 @@ export class SearchInput {
         });
 
         this.searchControl.valueChanges.pipe(
+            debounceTime(this.debounceTime()),
+            distinctUntilChanged(),
             takeUntilDestroyed(this._destroyRef)
         ).subscribe((value) => {
-            if (this.live()) {
+            if (value.length >= this.minLength() || value === '') {
                 this.searchHandler.emit(value);
             }
 
@@ -44,14 +51,12 @@ export class SearchInput {
                 this.searchClear.emit();
             }
         });
+
+
     }
 
     protected clearSearch(): void {
         this.searchControl.setValue('');
         this.searchHandler.emit('');
-    }
-
-    protected onSearch(): void {
-        this.searchHandler.emit(this.searchControl.value);
     }
 }

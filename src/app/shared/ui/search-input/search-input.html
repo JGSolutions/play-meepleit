@@ -1,7 +1,6 @@
 <div class="search-inner">
     <mat-icon class="search-icon">search</mat-icon>
     <input class="search-input"
-        (keydown.enter)="onSearch()"
         [formControl]="searchControl"
         placeholder="Search imported games...">
     @if (searchControl.value) {
