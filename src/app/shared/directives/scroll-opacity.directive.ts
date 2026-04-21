@@ -1,19 +1,30 @@
 import { computed, Directive, input, OnDestroy, signal } from '@angular/core';
 
 /**
- * Directive that applies a scroll-driven opacity to its host element.
+ * Directive that exposes a scroll-driven opacity value as a CSS custom
+ * property (`--scroll-opacity`) on the host element.
  *
  * Usage:
- *   <div appScrollOpacity [threshold]="165"></div>
+ *   <mat-toolbar appScrollOpacity [threshold]="165">...</mat-toolbar>
  *
- * The host element's opacity transitions from 0 (at the top) to 1
- * once the user has scrolled past `threshold` pixels.
+ *   .scroll-toolbar::before {
+ *     content: '';
+ *     position: absolute;
+ *     inset: 0;
+ *     background-color: var(--mat-sys-surface-container);
+ *     opacity: var(--scroll-opacity, 0);
+ *   }
+ *
+ * The property ramps from 0 (at the top of the page) to 1 once the user
+ * has scrolled past `threshold` pixels. Consumers decide which property
+ * to bind it to (background opacity, blur strength, etc.), so the host's
+ * own content is never affected.
  */
 @Directive({
     selector: '[appScrollOpacity]',
     standalone: true,
     host: {
-        '[style.opacity]': 'opacity()',
+        '[style.--scroll-opacity]': 'opacity()',
     },
 })
 export class ScrollOpacityDirective implements OnDestroy {
@@ -27,7 +38,7 @@ export class ScrollOpacityDirective implements OnDestroy {
     );
 
     constructor() {
-        // Use the modern host listener via addEventListener rather than decorator
+        if (typeof window === 'undefined') return;
         window.addEventListener('scroll', this._onScroll, { passive: true });
     }
 
@@ -36,6 +47,7 @@ export class ScrollOpacityDirective implements OnDestroy {
     };
 
     ngOnDestroy(): void {
+        if (typeof window === 'undefined') return;
         window.removeEventListener('scroll', this._onScroll);
     }
 }

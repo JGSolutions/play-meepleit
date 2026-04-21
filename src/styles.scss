@@ -75,6 +75,7 @@ body {
 }
 
 .toolbar-content {
+    position: relative;
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
@@ -93,17 +94,15 @@ body {
     right: 0;
     z-index: 1000;
     background: transparent !important;
-}
 
-.toolbar-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--mat-sys-surface-container);
-    z-index: -1;
-    pointer-events: none;
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: var(--mat-sys-surface-container);
+        opacity: var(--scroll-opacity, 0);
+        pointer-events: none;
+    }
 }
 
 .content {
