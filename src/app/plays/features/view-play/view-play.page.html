@@ -1,10 +1,16 @@
-<mat-toolbar appCollapsibleToolbar>
-    <button mat-icon-button
-        (click)="onBackHandler()">
-        <mat-icon>arrow_back</mat-icon>
-    </button>
+<mat-toolbar class="scroll-toolbar">
+    <div class="toolbar-bg"
+        appScrollOpacity
+        [threshold]="165"></div>
 
-    <span>Session Play</span>
+    <div class="toolbar-content">
+        <button mat-icon-button
+            (click)="onBackHandler()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+
+        <span>Session Play</span>
+    </div>
 </mat-toolbar>
 
 <app-section-hero [gameImage]="$sessionPlay()?.gameImage"

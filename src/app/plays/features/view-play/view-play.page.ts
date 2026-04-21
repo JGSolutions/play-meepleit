@@ -25,7 +25,6 @@ import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-acc
 import { SelectVariantService } from '../../../shared/services/select-variant.service';
 import { IPlayerOutcome, IPlayerScore } from '../../../shared/ui/player-item/player-item.typings';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
-import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
@@ -33,6 +32,7 @@ import { FetchGameStatsForId, UpdateGameStats } from '../../data-access/game-sta
 import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
 import { StatCard } from '../../../profile/ui/stat-card/stat-card';
 import { IGameStats } from '../../data-access/game-stats/game-stats.types';
+import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 
 @Component({
     selector: 'app-view-play',
@@ -51,9 +51,9 @@ import { IGameStats } from '../../data-access/game-stats/game-stats.types';
         FieldButton,
         PlayerItem,
         RouterModule,
-        CollapsibleToolbarDirective,
         SessionNotes,
         StatCard,
+        ScrollOpacityDirective,
         DecimalPipe
     ],
 })
