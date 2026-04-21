@@ -8,9 +8,7 @@
     (click)="itemClick()">
     @if(label()) {
     {{ label() }}
-    }
-
-    @if(!label()) {
+    } @else {
     <div class="button-label">{{ mainLabel() }}</div>
     <div class="button-label"
         style="font: var(--mat-sys-label-medium)">{{ secondaryLabel() }}</div>
