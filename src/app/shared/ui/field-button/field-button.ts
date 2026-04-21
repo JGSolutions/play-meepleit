@@ -1,5 +1,5 @@
-import { Component, input, output } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
 import { Skeleton } from '../skeleton/skeleton';
 
 @Component({
@@ -7,11 +7,13 @@ import { Skeleton } from '../skeleton/skeleton';
     templateUrl: './field-button.html',
     styleUrls: ['./field-button.scss'],
     imports: [
-        MatIconModule,
+        MatIcon,
         Skeleton
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FieldButton {
+    public header = input<string>('Your Session Notes');
     public label = input<string>();
     public mainLabel = input<string>();
     public secondaryLabel = input<string>();

@@ -66,5 +66,38 @@ export class App implements OnInit {
                     }
                 });
         }
+
+        // if (this._swUpdate.isEnabled) {
+        //     interval(60 * 1000)
+        //         .pipe(takeUntilDestroyed(this.destroyRef))
+        //         .subscribe(async () => {
+        //             await this._swUpdate.checkForUpdate();
+        //         });
+
+        //     this._swUpdate.versionUpdates
+        //         .pipe(takeUntilDestroyed(this.destroyRef))
+        //         .subscribe((evt) => {
+        //             if (evt.type === 'VERSION_READY') {
+        //                 const snackBarRef = this._snackBar.open(
+        //                     'A new version is available',
+        //                     'Reload',
+        //                     { duration: 0 }
+        //                 );
+
+        //                 this._appRef.tick();
+
+        //                 snackBarRef.onAction()
+        //                     .pipe(take(1)) // guard against double-trigger
+        //                     .subscribe(async () => {
+        //                         await this._swUpdate.activateUpdate();
+        //                         window.location.reload();
+        //                     });
+        //             }
+
+        //             if (evt.type === 'VERSION_INSTALLATION_FAILED') {
+        //                 console.error('PWA: Update installation failed', evt);
+        //             }
+        //         });
+        // }
     }
 }
