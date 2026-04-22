@@ -30,6 +30,10 @@ export class ListPlaysState {
         userState: IUser | null | undefined,
         profile: IProfile | undefined
     ) {
+        if (plays === undefined) {
+            return undefined;
+        }
+
         if (!plays) {
             return [];
         }

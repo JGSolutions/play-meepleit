@@ -8,6 +8,7 @@ import { RouterModule } from '@angular/router';
 import { FetchPlays } from '../../data-access/list-plays/list-plays.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { ListPlaysState } from '../../data-access/list-plays/list-plays.state';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ListPlayItem } from '../../ui/list-play-item/game-item/list-play-item';
 import { Logo } from '../../../shared/ui/logo/logo';
 import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsible-toolbar.directive';
@@ -35,6 +36,7 @@ import { ImportBgg } from '../../ui/import-bgg';
     OverlayTriggerDirective,
     UserMenuComponent,
     AsyncPipe,
+    MatProgressSpinnerModule,
     Draft,
     ImportBgg
 ],

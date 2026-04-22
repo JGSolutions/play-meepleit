@@ -31,11 +31,15 @@
     <app-draft-session-banner></app-draft-session-banner>
     }
 
-    @if($groupedPlays().length) {
+    @if($groupedPlays()?.length) {
     <app-import-bgg></app-import-bgg>
     }
 
-    @if(!$groupedPlays() || $groupedPlays().length === 0) {
+    @if($groupedPlays() === undefined) {
+    <div class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+    </div>
+    } @else if ($groupedPlays()?.length === 0) {
     <section class="empty-state">
         <mat-icon class="empty-icon">history</mat-icon>
         <h2 class="section-title">No Play Logs</h2>
