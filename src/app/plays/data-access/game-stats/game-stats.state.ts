@@ -64,8 +64,6 @@ export class GameStatsState {
         try {
             await this._sessionPlayService.migrateGameStats(uid);
             await this._sessionPlayService.denormalizeExistingPlays(uid);
-
-            // ctx.dispatch(new FetchAllGameStats(uid));
         } catch (error) {
             console.error('Error migrating stats:', error);
             throw error;

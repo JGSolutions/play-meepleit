@@ -17,7 +17,6 @@ import { UserMenuComponent } from '../../../shared/ui/user-menu/user-menu.compon
 import { FetchHasDraftSessionPlay } from '../../../log-play/data-access/session-play/session-play.actions';
 import { SessionPlayState } from '../../../log-play/data-access/session-play/session-play.state';
 import { AsyncPipe } from '@angular/common';
-import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
 import { Draft } from '../../ui/draft';
 import { ImportBgg } from '../../ui/import-bgg';
 @Component({
@@ -54,7 +53,6 @@ export class ListPlaysPage {
         this._titleService.setTitle('Plays - MeepleIt Stats');
 
         this._store.dispatch([
-            new MigrateStats(this.$authUser()?.uid as string),
             new FetchPlays(this.$authUser()?.uid as string),
             new FetchHasDraftSessionPlay(this.$authUser()?.uid as string)
         ]);
