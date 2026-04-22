@@ -209,71 +209,115 @@ export class GameProfilePage implements OnDestroy {
         };
     });
 
-    protected $chartFactionOption: Signal<EChartsCoreOption> = computed(() => {
+    /** Memoized aggregation: stats per faction derived from play data only. */
+    private $factionStats = computed(() => {
         const data = this.$dataFactions();
 
+        if (!data?.sortedPlays?.length || !data.factions.length) {
+            return null;
+        }
+
+        const stats: Record<string, { avg: number; count: number; wins: number }> = {};
+        const raw: Record<string, { sum: number; count: number; wins: number }> = {};
+
+        for (const play of data.sortedPlays) {
+            if (!play.faction) continue;
+            if (!raw[play.faction]) {
+                raw[play.faction] = { sum: 0, count: 0, wins: 0 };
+            }
+            raw[play.faction].sum += play.score;
+            raw[play.faction].count++;
+            if (play.outcome === this.outcome.WIN) raw[play.faction].wins++;
+        }
+
+        for (const [faction, s] of Object.entries(raw)) {
+            stats[faction] = {
+                avg: Math.round(s.sum / s.count),
+                count: s.count,
+                wins: s.wins
+            };
+        }
+
+        const factions = data.factions.filter(f => !!stats[f]);
+        const ordered = [...factions].sort((a, b) => stats[a].avg - stats[b].avg);
+        const maxScore = Math.max(...ordered.map(f => stats[f].avg), 0);
+
+        return { stats, ordered, maxScore };
+    });
+
+    protected $chartFactionOption: Signal<EChartsCoreOption> = computed(() => {
+        const faction = this.$factionStats();
+
+        if (!faction) {
+            return {};
+        }
+
+        const { stats, ordered, maxScore } = faction;
+        const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
+        const primaryColor = getThemeColor('--mat-sys-tertiary');
+        const onSurfaceColor = getThemeColor('--mat-sys-on-surface');
+
         return {
-            legend: {
-                data: data?.factions,
-                top: '1%',
-                textStyle: {
-                    color: '#ffffff'
-                }
-            },
             grid: {
                 left: '0',
-                right: '0',
-                top: '15%',
+                right: '8%',
+                top: '5%',
                 bottom: '1%',
                 containLabel: true
             },
             xAxis: {
-                type: 'category',
-                data: data?.dates,
-                axisLabel: {
-                    rotate: 45,
-                    fontSize: 10
-                }
-            },
-            yAxis: {
                 type: 'value',
+                min: 0,
+                max: xMax,
                 splitLine: {
                     show: true,
                     lineStyle: {
-                        color: '#424242',
+                        color: onSurfaceColor,
                         width: 1,
                         type: 'solid'
                     }
                 }
             },
-            series: data?.factions.map((factionName) => ({
-                name: factionName,
-                data: data?.dates.map((_, dateIndex) => {
-                    const play = data?.sortedPlays[dateIndex];
-                    return play?.faction === factionName ? data?.scores[dateIndex] : null;
-                }),
-                type: 'line',
-                smooth: true,
-                connectNulls: false,
-                lineStyle: {
-                    width: 3
-                },
-                symbolSize: 8
-            })),
+            yAxis: {
+                type: 'category',
+                data: ordered,
+                axisLabel: {
+                    fontSize: 11,
+                    color: onSurfaceColor,
+                    formatter: (value: string) => wrapLabel(value)
+                }
+            },
+            series: [
+                {
+                    name: 'Avg Score',
+                    type: 'bar',
+                    barWidth: 20,
+                    barMaxWidth: 25,
+                    data: ordered.map(f => ({
+                        value: stats[f].avg,
+                        itemStyle: { color: primaryColor }
+                    })),
+                    label: {
+                        show: true,
+                        position: 'right',
+                        color: onSurfaceColor,
+                        formatter: '{c}'
+                    }
+                }
+            ],
             tooltip: {
                 trigger: 'axis',
+                axisPointer: { type: 'shadow' },
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 formatter: (params: any) => {
-                    const dataIndex = params[0].dataIndex;
-                    const play = data?.sortedPlays[dataIndex];
-                    const score = data?.scores[dataIndex];
-                    const faction = play?.faction;
-
+                    const f = ordered[params[0].dataIndex];
+                    const s = stats[f];
+                    const winRate = Math.round((s.wins / s.count) * 100);
                     return `
-                        ${params[0].name}<br/>
-                        Faction: ${faction}<br/>
-                        Score: ${score}<br/>
-                        Result: ${play?.outcome === this.outcome.WIN ? 'Won' : 'Lost'}
+                        <strong>${f}</strong><br/>
+                        Avg Score: ${s.avg}<br/>
+                        Plays: ${s.count}<br/>
+                        Win Rate: ${winRate}%
                     `;
                 }
             }
