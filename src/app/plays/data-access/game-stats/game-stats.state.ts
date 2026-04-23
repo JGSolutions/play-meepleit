@@ -4,7 +4,7 @@ import { inject, Injectable } from '@angular/core';
 import { SessionPlaysService } from '../../../shared/services/session-plays.service';
 import { GameStatsService } from '../../../shared/services/game-stats.service';
 import { GameStatsStateModel, IGameStats } from './game-stats.types';
-import { FetchAllGameStats, FetchGameStatsForId, MigrateStats, UpdateGameStats } from './game-stats.actions';
+import { FetchAllGameStats, FetchGameStatsForId, MigrateStats } from './game-stats.actions';
 import { gameStatsStateDefaults } from './game-stats.utils';
 
 @State<GameStatsStateModel>({
@@ -66,30 +66,6 @@ export class GameStatsState {
             await this._sessionPlayService.denormalizeExistingPlays(uid);
         } catch (error) {
             console.error('Error migrating stats:', error);
-            throw error;
-        }
-    }
-
-    @Action(UpdateGameStats)
-    async updateGameStats(ctx: StateContext<GameStatsStateModel>, { uid, gameId, stats }: UpdateGameStats) {
-        try {
-            await this._gameStatsService.updateGameStats(uid, gameId, stats);
-
-            const currentState = ctx.getState();
-            const currentStats = currentState.stats[gameId];
-
-            ctx.setState(
-                patch({
-                    stats: patch({
-                        [gameId]: {
-                            ...(currentStats || { id: gameId }),
-                            ...stats
-                        } as IGameStats
-                    })
-                })
-            );
-        } catch (error) {
-            console.error('Error updating game stats:', error);
             throw error;
         }
     }

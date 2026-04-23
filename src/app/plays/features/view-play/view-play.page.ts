@@ -28,10 +28,9 @@ import { VariantState } from '../../../shared/data-access/variants/variant.state
 import { SectionHero } from '../../ui/section-hero/section-hero';
 import { SessionNotes } from '../../../shared/ui/session-notes/session-notes';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
-import { FetchGameStatsForId, UpdateGameStats } from '../../data-access/game-stats/game-stats.actions';
+import { FetchGameStatsForId } from '../../data-access/game-stats/game-stats.actions';
 import { GameStatsState } from '../../data-access/game-stats/game-stats.state';
 import { StatCard } from '../../../profile/ui/stat-card/stat-card';
-import { IGameStats } from '../../data-access/game-stats/game-stats.types';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 
 @Component({
@@ -82,12 +81,19 @@ export class ViewPlayPage implements OnInit {
     protected $personalBestScore = this._store.selectSignal(SessionPlayState.selectors.personalBestScore);
     protected $hasDraftSessionPlay = this._store.selectSignal(SessionPlayState.selectors.hasDraftSessionPlay);
 
-    protected $overviewStats = computed((): IGameStats | undefined => {
+    protected $overviewStats = computed((): { avg: number, totalPlays: number } | undefined => {
         const sessionPlay = this.$sessionPlay();
 
         if (!sessionPlay || !sessionPlay.gameId) return undefined;
 
-        return this.$getGameStatsById()(sessionPlay.gameId);
+        const stats = this.$getGameStatsById()(sessionPlay.gameId);
+
+        if (!stats) return undefined;
+
+        return {
+            avg: stats.totalPlays > 0 ? Math.round(stats.totalScore / stats.totalPlays) : 0,
+            totalPlays: stats.totalPlays
+        };
     });
 
     protected $factionById = computed((): Record<string, IVariant> => {
@@ -267,31 +273,17 @@ export class ViewPlayPage implements OnInit {
         // Skip unnecessary state updates if score hasn't changed
         if (newScore === previousScore) return;
 
-        const stats = this.$getGameStatsById()(gameId);
-
-        // Calculate the score difference between the new input and previous score
-        const scoreDifference = newScore - previousScore;
-        const newTotalScore = (stats?.totalScore ?? 0) + scoreDifference;
-        const totalPlays = stats?.totalPlays ?? 0; // keep the same totalPlays as it is not changing
-        const newAvg = totalPlays > 0 ? newTotalScore / totalPlays : 0;
-
         const isSolo = players.length === 1;
-        const avg = stats?.avg;
 
         const playerUpdateAction = isSolo
             ? new UpdateSoloPlayer(evt.uid, {
                 score: newScore,
-                outcome: avg != null && newScore > avg ? IOutcome.WIN : IOutcome.LOSE
+                outcome: newScore > (this.$personalBestScore() ?? 0) ? IOutcome.WIN : IOutcome.LOSE
             })
             : new UpdateSelectedPlayer(evt.uid, 'score', newScore);
 
         this._store.dispatch([
-            playerUpdateAction,
-            new UpdateGameStats(userId, gameId, {
-                totalPlays,
-                totalScore: newTotalScore,
-                avg: newAvg
-            }),
+            playerUpdateAction
         ]);
     }
 
