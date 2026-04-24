@@ -45,7 +45,7 @@
 
         <div class="col-12 col-md-6">
             <section class="overview-section">
-                <h2 class="section-title">Overview Personal Stats</h2>
+                <h2 class="section-title">Personal Solo Stats</h2>
                 <div class="stats-grid">
                     <app-stat-card [value]="($overviewStats()?.avg | number:'1.0-1') ?? 0"
                         [caption2]="''"
@@ -53,7 +53,7 @@
                     </app-stat-card>
                     <app-stat-card [value]="$personalBestScore() ?? 0"
                         [caption2]="''"
-                        [caption]="'Highest'">
+                        [caption]="'Score to beat'">
                     </app-stat-card>
                     <app-stat-card [value]="$overviewStats()?.totalPlays ?? 0"
                         [caption2]="''"
