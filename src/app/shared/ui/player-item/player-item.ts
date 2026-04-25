@@ -21,6 +21,8 @@ export class PlayerItem {
     public outcome = input<IOutcome>();
     public removable = input(false);
     public menuRole = input(true);
+    public isPersonalBest = input(false);
+    public personalBestScore = input<number | null>(null);
 
     public scoreControl = new FormControl<number | null>(null, [
         Validators.min(0),

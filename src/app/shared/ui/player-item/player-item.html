@@ -13,6 +13,12 @@
         <div class="player-info">
             <span class="name">{{ name() }}</span>
             <span class="faction">{{ faction() }}</span>
+            @if (isPersonalBest()) {
+            <span class="pb-badge">
+                <mat-icon>trending_up</mat-icon>
+                New Personal Best! @if(personalBestScore()) { (prev. {{ personalBestScore() }}) }
+            </span>
+            }
         </div>
     </div>
     <div class="player-trailing">

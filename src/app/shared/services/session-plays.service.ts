@@ -196,6 +196,7 @@ export class SessionPlaysService {
         const refq = query(ref,
             where('gameId', '==', gameId),
             where('uid', '==', uid),
+            where('isDraft', '==', false),
             orderBy('userScore', 'desc'),
             limit(1)
         );

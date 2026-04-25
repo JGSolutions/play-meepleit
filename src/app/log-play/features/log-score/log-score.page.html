@@ -88,6 +88,8 @@
                         [outcome]="player.outcome"
                         [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
                         [removable]="($selectedLogPlay()?.playerCount ?? 0) > 1"
+                        [isPersonalBest]="player.uid === $authUser()?.uid && player.score > ($personalBestScore() ?? 0)"
+                        [personalBestScore]="$personalBestScore()"
                         (scoreChange)="handleScoreChange($event)"
                         (outcomeChange)="toggleOutcome($event)"
                         (roleChange)="handleFactionSelection($event)"
