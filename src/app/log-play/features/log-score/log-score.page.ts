@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, OnDestroy } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
@@ -26,12 +26,11 @@ import { SectionHero } from '../../../plays/ui/section-hero/section-hero';
 import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacity.directive';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertDialog } from '../../../shared/ui/alert-dialog/alert-dialog';
-import { FetchGameStatsForId, UpdateGameStats } from '../../../plays/data-access/game-stats/game-stats.actions';
+import { FetchGameStatsForId } from '../../../plays/data-access/game-stats/game-stats.actions';
 import { UserState } from '../../../shared/data-access/user/user.state';
 import { GameStatsState } from '../../../plays/data-access/game-stats/game-stats.state';
 import { IOutcome } from '../../../shared/types/plays.types';
 import { StatCard } from "../../../profile/ui/stat-card/stat-card";
-import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.types';
 
 @Component({
     selector: 'app-log-score',
@@ -54,7 +53,7 @@ import { IGameStats } from '../../../plays/data-access/game-stats/game-stats.typ
         DecimalPipe
     ],
 })
-export class LogScorePage {
+export class LogScorePage implements OnDestroy {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -116,12 +115,17 @@ export class LogScorePage {
         ) ?? {};
     });
 
-    protected $overviewStats = computed((): IGameStats | undefined => {
+    protected $overviewStats = computed((): {avg: number, totalPlays: number} | undefined => {
         const sessionPlay = this.$selectedLogPlay();
 
         if (!sessionPlay || !sessionPlay.gameId) return undefined;
 
-        return this.$getGameStatsById()(sessionPlay.gameId);
+        const stats = this.$getGameStatsById()(sessionPlay.gameId);
+
+        return {
+            avg: (stats?.totalScore ?? 0) / (stats?.totalPlays ?? 0),
+            totalPlays: stats?.totalPlays ?? 0
+        };
     });
 
     constructor() {
@@ -147,14 +151,16 @@ export class LogScorePage {
         });
     }
 
+    ngOnDestroy(): void {
+        this._store.dispatch(new ResetLogPlayState());
+    }
+
     protected handleScoreChange(evt: IPlayerScore) {
         const players = this.$players() ?? [];
         const isSolo = players.length === 1;
 
         if (isSolo) {
-            const stats = this.$getGameStatsById()?.(this.$selectedLogPlay()?.gameId || '');
-
-            const outcome = (stats?.avg != null && evt.score > stats.avg) ? IOutcome.WIN : IOutcome.LOSE;
+            const outcome = (evt.score > (this.$personalBestScore() ?? 0)) ? IOutcome.WIN : IOutcome.LOSE;
 
             this._store.dispatch(new UpdateSoloPlayer(evt.uid, {
                 score: evt.score,
@@ -182,25 +188,11 @@ export class LogScorePage {
             return;
         }
 
-        const stats = this.$getGameStatsById()?.(sessionPlay.gameId);
-        const newTotalPlays = (stats?.totalPlays ?? 0) + 1;
-        const newTotalScore = (stats?.totalScore ?? 0) + (currentPlayer.score ?? 0);
-        const newAvg = newTotalScore / (newTotalPlays || 1);
-
         this._store.dispatch([
-            new UpdateGameStats(
-                user.uid,
-                sessionPlay.gameId,
-                {
-                    totalPlays: newTotalPlays,
-                    totalScore: newTotalScore,
-                    avg: newAvg
-                }
-            ),
             new SetSessionPlayByProperty(sessionPlay.id, false, 'isDraft')
         ]).subscribe(() => {
             this._router.navigate(['/', 'game-profile', sessionPlay.gameId, user.uid]);
-            this._store.dispatch(new ResetLogPlayState());
+            // this._store.dispatch(new ResetLogPlayState());
         });
     }
 
@@ -347,7 +339,6 @@ export class LogScorePage {
             if (confirmed) {
                 this._store.dispatch(new RemoveSessionPlay(id)).subscribe(() => {
                     this._openSnackBar();
-                    this._store.dispatch(new ResetLogPlayState());
                     this._router.navigate(['/', 'plays']);
                 });
             }

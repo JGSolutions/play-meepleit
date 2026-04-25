@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { collection, doc, Firestore, getDoc, getDocs, setDoc } from '@angular/fire/firestore';
+import { collection, doc, Firestore, getDoc, getDocs } from '@angular/fire/firestore';
 import { IGameStats } from '../../plays/data-access/game-stats/game-stats.types';
 
 @Injectable({
@@ -30,10 +30,5 @@ export class GameStatsService {
             id: snapshot.id,
             ...snapshot.data()
         } as IGameStats;
-    }
-
-    public async updateGameStats(uid: string, gameId: string, stats: Partial<IGameStats>): Promise<void> {
-        const statsRef = doc(this.firestore, `gameStats/${uid}/games/${gameId}`);
-        return setDoc(statsRef, stats, { merge: true });
     }
 }

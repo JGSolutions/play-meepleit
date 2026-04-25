@@ -158,6 +158,27 @@
         font: var(--mat-sys-body-medium);
         color: var(--mat-sys-secondary);
     }
+
+    .pb-badge {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font: var(--mat-sys-label-small);
+        color: var(--mat-sys-tertiary);
+        margin-top: 4px;
+        animation: fadeIn 0.3s ease-out;
+
+        mat-icon {
+            font-size: 14px;
+            width: 14px;
+            height: 14px;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .input {

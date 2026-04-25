@@ -61,6 +61,9 @@
                     </h5>
                     <div class="d-flex flex-wrap"
                         style="gap: 10px;">
+                        @if (!analysis.positives.length) {
+                        <p>No positives found</p>
+                        }
                         @for (pos of analysis.positives; track $index) {
                         <div class="positive-chip">
                             <!-- <mat-icon>check_circle</mat-icon> -->
@@ -79,11 +82,12 @@
                         Room for improvement
                     </h5>
                     <div class="d-flex flex-wrap">
+                        @if (!analysis.negatives.length) {
+                        <p>No negatives found</p>
+                        }
                         @for (neg of analysis.negatives; track $index) {
                         <div class="warning-chip">
-                            <!-- <mat-icon>report_problem</mat-icon> -->
                             <span>{{ neg.text }}</span>
-                            <!-- <span class="severity-badge ms-1 small">{{ neg.severity }}</span> -->
                         </div>
                         }
                     </div>
