@@ -63,7 +63,7 @@ export class GameStatsState {
     async migrateStats(ctx: StateContext<GameStatsStateModel>, { uid }: MigrateStats) {
         try {
             await this._sessionPlayService.migrateGameStats(uid);
-            await this._sessionPlayService.denormalizeExistingPlays(uid);
+            // await this._sessionPlayService.denormalizeExistingPlays(uid);
         } catch (error) {
             console.error('Error migrating stats:', error);
             throw error;
