@@ -66,38 +66,6 @@
             </button>
         </div>
 
-        <!-- Stat cards-->
-        <div class="container-fluid px-0">
-            <div class="row gx-0 gy-2">
-                <div class="col-6 col-md-4 col-lg-2 gx-2">
-                    <app-stat-card [value]="$totalPlaysByFilter()"
-                        [caption2]="''"
-                        [caption]="'Plays'">
-                    </app-stat-card>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-2 gx-2">
-                    <app-stat-card [caption]="'Unique games'"
-                        [value]="$groupedSessionPlays()?.length || 0"
-                        [caption2]="''">
-                    </app-stat-card>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-2 gx-2">
-                    <app-stat-card [caption2]="'%'"
-                        [value]="$winningRate()"
-                        [caption]="'Win rate'">
-                    </app-stat-card>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2 gx-2">
-                    <app-stat-card [value]="$hIndex()"
-                        [caption2]="''"
-                        [caption]="'H-Index'">
-                    </app-stat-card>
-                </div>
-            </div>
-        </div>
-
         <!-- List of games played -->
         <section>
             <h2 class="section-title">Games Played</h2>
@@ -121,6 +89,39 @@
             </ul>
             }
         </section>
+
+        <!-- Stat cards-->
+        <div class="container-fluid px-0">
+            <div class="row gx-0 gy-2">
+                <div class="col-6 col-md-4 col-lg-3 gx-2">
+                    <app-stat-card [value]="$totalPlaysByFilter()"
+                        [caption2]="''"
+                        [caption]="'Plays'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 gx-2">
+                    <app-stat-card [caption]="'Unique games'"
+                        [value]="$groupedSessionPlays()?.length || 0"
+                        [caption2]="''">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-md-4  col-lg-3 gx-2">
+                    <app-stat-card [caption2]="'%'"
+                        [value]="$winningRate()"
+                        [caption]="'Win rate'">
+                    </app-stat-card>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 gx-2">
+                    <app-stat-card [value]="$hIndex()"
+                        [caption2]="''"
+                        [caption]="'H-Index'">
+                    </app-stat-card>
+                </div>
+            </div>
+        </div>
 
         <!-- Radar Charts -->
         <div class="container-fluid px-0">
