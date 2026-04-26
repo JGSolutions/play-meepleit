@@ -75,18 +75,20 @@
                 <p style="font: var(--mat-sys-title-large);margin: 0;">Let's play some games!</p>
             </div>
             } @else {
-            <ul>
-                <li>
-                    @for (session of $groupedSessionPlays(); track session.id) {
-                    <app-game-item [name]="session.game"
-                        [id]="session.id"
-                        [image]="session.gameImage"
-                        (itemClickHandler)="handleItem($event)"
-                        [secondaryLabel]="`${session.played} plays`">
-                    </app-game-item>
+            <div class="container-fluid px-0">
+                <div class="row gx-0 gy-2">
+                    @for (session of $groupedSessionPlays(); track session.id; let i = $index) {
+                    <div class="col-6 col-sm-4 col-md-3 gx-2">
+                        <app-profile-game-image [name]="session.game"
+                            [id]="session.id"
+                            [image]="session.gameImage"
+                            (itemClickHandler)="handleItem($event)"
+                            [secondaryLabel]="`${session.played} plays`"
+                            [priority]="i < 4" />
+                    </div>
                     }
-                </li>
-            </ul>
+                </div>
+            </div>
             }
         </section>
 

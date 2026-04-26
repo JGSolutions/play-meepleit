@@ -1,0 +1,18 @@
+<button class="card-item"
+    (click)="itemClick()">
+    <div class="image-container">
+        @if (image()) {
+        <img [ngSrc]="image()!"
+            fill
+            [priority]="priority()"
+            [alt]="name()">
+        } @else {
+        <div class="placeholder"></div>
+        }
+    </div>
+    <div class="info">
+        <div class="label"
+            [innerHTML]="name()"></div>
+        <div class="secondary-label">{{ secondaryLabel() }}</div>
+    </div>
+</button>
