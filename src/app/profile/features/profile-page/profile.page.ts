@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, Signal, untracked } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatButtonModule } from '@angular/material/button'
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -55,7 +55,8 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
     ],
     providers: [
         provideEchartsCore({ echarts })
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProfilePage {
     private _store = inject(Store);
@@ -90,6 +91,7 @@ export class ProfilePage {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     protected dialogRef!: MatDialogRef<DateFilterDialog, any>;
+    private _lastFetchedGameIds = '';
 
     protected $radarMechanics: Signal<EChartsCoreOption> = computed(() => {
         const mechanicsOverview = this._mechanicsOverview$();
@@ -410,8 +412,13 @@ export class ProfilePage {
                 (this.$sessionPlays() ?? []).map((p) => p.gameId).filter(Boolean)
             )] as string[];
 
-            if (gameIds.length) {
-                this._store.dispatch(new FetchVariantsForGame(gameIds));
+            const gameIdsStr = gameIds.sort().join(',');
+
+            if (gameIds.length && gameIdsStr !== this._lastFetchedGameIds) {
+                this._lastFetchedGameIds = gameIdsStr;
+                untracked(() => {
+                    this._store.dispatch(new FetchVariantsForGame(gameIds));
+                });
             }
         });
     }
