@@ -10,8 +10,7 @@ import { groupBy as _groupBy, map as _map, orderBy as _orderBy, sumBy as _sumBy,
 import { calculateHIndex } from '../../../shared/utils/stats.utils';
 import { VariantState } from '../../../shared/data-access/variants/variant.state';
 import { EVariantSource, EVariantType, IVariant } from '../../../shared/data-access/variants/variant.types';
-import { UserState } from '../../../shared/data-access/user/user.state';
-import { IProfile, IUser } from '../../../shared/data-access/user/user.types';
+
 
 @SelectorOptions({ injectContainerState: false })
 @State<ProfileStateModel>({
@@ -68,26 +67,20 @@ export class ProfileState {
     }
 
     @Selector([
-        ProfileState.selectors.sessionPlays,
-        UserState.userState,
-        UserState.profile
+        ProfileState.selectors.sessionPlays
     ])
     static groupedSessionPlays(
-        sessionPlays: ILogPlay[] | undefined,
-        userState: IUser | null | undefined,
-        profile: IProfile | undefined,
+        sessionPlays: ILogPlay[] | undefined
     ): IGroupedSessionsPlays[] | undefined {
         if (!sessionPlays) {
             return;
         }
 
-        const uid = profile?.uid ?? userState?.uid;
-
         const groupedPlays = _map(_groupBy(sessionPlays, 'gameId'), group => ({
             id: group[0].gameId,
             game: group[0].gameName,
             gameImage: group[0].gameImage,
-            totalWins: _sumBy(group, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0),
+            totalWins: _sumBy(group, e => e.userOutcome === IOutcome.WIN ? 1 : 0),
             played: group.length,
             trackedDate: _orderBy(group, e => e?.loggedDate?.toDate(), ['desc'])[0].loggedDate
         }));
@@ -104,22 +97,17 @@ export class ProfileState {
         return calculateHIndex(groupedPlays.map(group => group.played));
     }
 
-    @Selector([ProfileState.selectors.sessionPlays,
-        UserState.userState,
-        UserState.profile
+    @Selector([
+        ProfileState.selectors.sessionPlays
     ])
     static winningRate(
-        sessionPlays: ILogPlay[] | undefined,
-        userState: IUser | null | undefined,
-        profile: IProfile | undefined,
+        sessionPlays: ILogPlay[] | undefined
     ): number {
         if (!sessionPlays || sessionPlays.length === 0) {
             return 0;
         }
 
-        const uid = profile?.uid ?? userState?.uid;
-
-        return Math.round((_sumBy(sessionPlays, e => e.players?.find(p => p.uid === uid)?.outcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
+        return Math.round((_sumBy(sessionPlays, e => e.userOutcome === IOutcome.WIN ? 1 : 0) / sessionPlays.length) * 10) / 10;
     }
 
     @Selector([
