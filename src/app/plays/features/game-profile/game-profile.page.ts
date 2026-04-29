@@ -425,11 +425,14 @@ export class GameProfilePage implements OnDestroy {
             .sort((a, b) => a.averageScore - b.averageScore);
         const ordered = baseRow ? [baseRow, ...expansions] : expansions;
 
-        const maxScore = Math.max(...ordered.map((d) => d.averageScore), 0);
+        const maxScoreAvg = Math.max(...ordered.map((d) => d.averageScore), 0);
+        const maxScoreHighest = Math.max(...ordered.map((d) => d.highestScore), 0);
+        const maxScore = Math.max(maxScoreAvg, maxScoreHighest);
         const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
         const showBaseMarkLine = !!baseRow && expansions.length > 0;
 
         const primaryColor = getThemeColor('--mat-sys-tertiary');
+        const secondaryColor = getThemeColor('--mat-sys-primary');
         const vv = getThemeColor('--mat-sys-primary');
         // const outlineColor = getThemeColor('--mat-sys-outline');
         // const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
@@ -437,10 +440,17 @@ export class GameProfilePage implements OnDestroy {
         // const onSurfaceVariantColor = getThemeColor('--mat-sys-on-surface-variant');
 
         return {
+            legend: {
+                data: ['Average Score', 'Highest Score'],
+                top: '0%',
+                textStyle: {
+                    color: onSurfaceColor
+                }
+            },
             grid: {
                 left: '0',
                 right: '5%',
-                top: '5%',
+                top: '10%',
                 bottom: '1%',
                 containLabel: true
             },
@@ -468,9 +478,9 @@ export class GameProfilePage implements OnDestroy {
             },
             series: [
                 {
-                    name: 'Average score',
+                    name: 'Average Score',
                     type: 'bar',
-                    barWidth: 20,
+                    barGap: '10%',
                     barMaxWidth: 25,
                     data: ordered.map((d) => ({
                         value: d.averageScore,
@@ -502,6 +512,23 @@ export class GameProfilePage implements OnDestroy {
                             data: [{ xAxis: baseRow!.averageScore }]
                         }
                         : undefined
+                },
+                {
+                    name: 'Highest Score',
+                    type: 'bar',
+                    barMaxWidth: 25,
+                    data: ordered.map((d) => ({
+                        value: d.highestScore,
+                        itemStyle: {
+                            color: secondaryColor
+                        }
+                    })),
+                    label: {
+                        show: true,
+                        position: 'right',
+                        color: onSurfaceColor,
+                        formatter: '{c}'
+                    }
                 }
             ],
             tooltip: {
@@ -523,6 +550,7 @@ export class GameProfilePage implements OnDestroy {
                     return `
                         <strong>${item.name}</strong><br/>
                         Average score: ${item.averageScore}<br/>
+                        Highest score: ${item.highestScore}<br/>
                         Plays: ${item.playCount}${deltaLine}
                     `;
                 }

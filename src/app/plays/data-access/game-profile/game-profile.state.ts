@@ -377,7 +377,7 @@ export class GameProfileState {
     static averageScorePerExpansion(
         plays: ILogPlay[] | undefined,
         getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
-    ): { name: string; averageScore: number; playCount: number }[] {
+    ): { name: string; averageScore: number; highestScore: number; playCount: number }[] {
         if (!plays?.length) return [];
 
         const expansionVariants =
@@ -387,9 +387,10 @@ export class GameProfileState {
                 EVariantSource.EXPANSION
             ) ?? [];
 
-        const byKey: Record<string, { sum: number; count: number }> = {};
+        const byKey: Record<string, { sum: number; count: number; highest: number }> = {};
         let baseSum = 0;
         let baseCount = 0;
+        let baseHighest = -Infinity;
 
         for (const play of plays) {
             const score = play.userScore;
@@ -407,12 +408,14 @@ export class GameProfileState {
             if (onPlay.length === 0) {
                 baseSum += score;
                 baseCount++;
+                if (score > baseHighest) baseHighest = score;
             } else {
                 for (const variant of onPlay) {
                     const key = expansionStatsBucketKey(variant);
-                    if (!byKey[key]) byKey[key] = { sum: 0, count: 0 };
+                    if (!byKey[key]) byKey[key] = { sum: 0, count: 0, highest: -Infinity };
                     byKey[key].sum += score;
                     byKey[key].count++;
+                    if (score > byKey[key].highest) byKey[key].highest = score;
                 }
             }
         }
@@ -421,10 +424,11 @@ export class GameProfileState {
 
         const rows = Object.keys(byKey).map((key) => {
             const variant = expansionVariants.find((v) => expansionStatsBucketKey(v) === key);
-            const { sum, count } = byKey[key];
+            const { sum, count, highest } = byKey[key];
             return {
                 name: variant?.name ?? key,
                 averageScore: Math.round(sum / count),
+                highestScore: highest,
                 playCount: count,
             };
         });
@@ -433,6 +437,7 @@ export class GameProfileState {
             rows.push({
                 name: 'Base Game',
                 averageScore: Math.round(baseSum / baseCount),
+                highestScore: baseHighest,
                 playCount: baseCount,
             });
         }
