@@ -11,7 +11,6 @@ import { StatCard } from '../../ui/stat-card/stat-card';
 import { ProfileState } from '../../data-access/profile/profile.state';
 import { EDateFilter } from '../../data-access/profile/profile.types';
 import { FetchSessionPlays, FetchTotalSessionPlaysCount, SetDateFilter } from '../../data-access/profile/profile.actions';
-import { FetchVariantsForGame } from '../../../shared/data-access/variants/variant.actions';
 import { combineLatest, map, Observable, shareReplay, take, withLatestFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProfileGameImage } from '../../../shared/ui/profile-game-image/profile-game-image';
@@ -81,7 +80,6 @@ export class ProfilePage {
     public $totalPlaysByFilter = this._store.selectSignal(ProfileState.totalPlaysByFilter);
     public $groupedSessionPlays = this._store.selectSignal(ProfileState.groupedSessionPlays);
     public $winningRate = this._store.selectSignal(ProfileState.winningRate);
-    public $expansionPlaysStats = this._store.selectSignal(ProfileState.expansionPlaysStats);
     public $hIndex = this._store.selectSignal(ProfileState.hIndex);
 
     protected userProfile: IProfile;
@@ -249,128 +247,6 @@ export class ProfilePage {
         };
     });
 
-    protected $barExpansionStats: Signal<EChartsCoreOption> = computed(() => {
-        const stats = this.$expansionPlaysStats();
-
-        if (!stats || stats.total === 0) {
-            return {};
-        }
-
-        const expansionCount = stats.count;
-        const baseCount = stats.total - stats.count;
-
-        const expansionPct = (expansionCount / stats.total) * 100;
-        const basePct = (baseCount / stats.total) * 100;
-
-        return {
-            title: {
-                text: 'Expansion Usage',
-                subtext: `${Math.round(expansionPct)}% of plays include expansions`,
-                left: 'left',
-                top: 0,
-                textStyle: {
-                    color: '#fff',
-                    fontSize: 13
-                },
-                subtextStyle: {
-                    color: '#aaa',
-                    fontSize: 10
-                }
-            },
-
-            legend: {
-                data: [
-                    { name: 'Base', itemStyle: { color: 'rgba(255,255,255,0.35)' } },
-                    { name: 'Expansions', itemStyle: { color: '#ff6b6b' } }
-                ],
-                right: 0,
-                top: 2,
-                textStyle: {
-                    color: '#ccc',
-                    fontSize: 10
-                },
-                itemWidth: 10,
-                itemHeight: 10
-            },
-
-            tooltip: {
-                trigger: 'item',
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                formatter: (params: any) => {
-                    const pct = Math.round((params.value / stats.total) * 100);
-                    return `<strong>${params.seriesName}</strong><br/>${params.value} plays (${pct}%)`;
-                }
-            },
-
-            grid: {
-                left: '2%',
-                right: '2%',
-                top: 50,
-                bottom: 0,
-                height: 20,
-                containLabel: false
-            },
-
-            xAxis: {
-                type: 'value',
-                min: 0,
-                max: stats.total,
-                alignTicks: false,
-                axisLabel: { show: false },
-                splitLine: { show: false },
-                axisTick: { show: false },
-                axisLine: { show: false }
-            },
-
-            yAxis: {
-                type: 'category',
-                data: [''],
-                axisTick: { show: false },
-                axisLine: { show: false },
-                axisLabel: { show: false }
-            },
-
-            series: [
-                {
-                    name: 'Base',
-                    type: 'bar',
-                    stack: 'total',
-                    barWidth: 20,
-                    data: [baseCount],
-                    itemStyle: {
-                        color: 'rgba(255,255,255,0.35)',
-                        borderRadius: [4, 0, 0, 4]
-                    },
-                    label: {
-                        show: basePct > 12,
-                        position: 'inside',
-                        color: '#fff',
-                        fontSize: 10,
-                        formatter: () => `Base  ${Math.round(basePct)}%`
-                    }
-                },
-                {
-                    name: 'Expansions',
-                    type: 'bar',
-                    stack: 'total',
-                    barWidth: 20,
-                    data: [expansionCount],
-                    itemStyle: {
-                        color: '#ff6b6b',
-                        borderRadius: [0, 4, 4, 0]
-                    },
-                    label: {
-                        show: expansionPct > 12,
-                        position: 'inside',
-                        color: '#fff',
-                        fontSize: 10,
-                        formatter: () => `Expansions  ${Math.round(expansionPct)}%`
-                    }
-                }
-            ]
-        };
-    });
-
     constructor() {
         this.userProfile = this._route.snapshot.data['profile'];
 
@@ -417,7 +293,7 @@ export class ProfilePage {
             if (gameIds.length && gameIdsStr !== this._lastFetchedGameIds) {
                 this._lastFetchedGameIds = gameIdsStr;
                 untracked(() => {
-                    this._store.dispatch(new FetchVariantsForGame(gameIds));
+                    // this._store.dispatch(new FetchVariantsForGame(gameIds));
                 });
             }
         });
