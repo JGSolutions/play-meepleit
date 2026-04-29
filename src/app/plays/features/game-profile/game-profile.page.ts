@@ -482,12 +482,10 @@ export class GameProfilePage implements OnDestroy {
                     type: 'bar',
                     barGap: '10%',
                     barMaxWidth: 25,
-                    data: ordered.map((d) => ({
-                        value: d.averageScore,
-                        itemStyle: {
-                            color: primaryColor
-                        }
-                    })),
+                    itemStyle: {
+                        color: primaryColor
+                    },
+                    data: ordered.map((d) => d.averageScore),
                     label: {
                         show: true,
                         position: 'right',
@@ -517,12 +515,10 @@ export class GameProfilePage implements OnDestroy {
                     name: 'Highest Score',
                     type: 'bar',
                     barMaxWidth: 25,
-                    data: ordered.map((d) => ({
-                        value: d.highestScore,
-                        itemStyle: {
-                            color: secondaryColor
-                        }
-                    })),
+                    itemStyle: {
+                        color: secondaryColor
+                    },
+                    data: ordered.map((d) => d.highestScore),
                     label: {
                         show: true,
                         position: 'right',
