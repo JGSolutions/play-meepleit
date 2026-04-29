@@ -455,6 +455,16 @@ export class GameProfilePage implements OnDestroy {
                 containLabel: true
             },
             xAxis: {
+                type: 'category',
+                data: ordered.map((d) => d.name),
+                axisLabel: {
+                    fontSize: 12,
+                    color: onSurfaceColor,
+                    formatter: (value: string) => wrapLabel(value),
+                    rotate: 45
+                }
+            },
+            yAxis: {
                 type: 'value',
                 min: 0,
                 max: xMax,
@@ -465,15 +475,6 @@ export class GameProfilePage implements OnDestroy {
                         width: 1,
                         type: 'solid'
                     }
-                }
-            },
-            yAxis: {
-                type: 'category',
-                data: ordered.map((d) => d.name),
-                axisLabel: {
-                    fontSize: 12,
-                    color: onSurfaceColor,
-                    formatter: (value: string) => wrapLabel(value)
                 }
             },
             series: [
@@ -488,7 +489,7 @@ export class GameProfilePage implements OnDestroy {
                     data: ordered.map((d) => d.averageScore),
                     label: {
                         show: true,
-                        position: 'right',
+                        position: 'top',
                         color: onSurfaceColor,
                         formatter: '{c}'
                     },
@@ -507,7 +508,7 @@ export class GameProfilePage implements OnDestroy {
                                 fontSize: 11,
                                 formatter: 'Base avg'
                             },
-                            data: [{ xAxis: baseRow!.averageScore }]
+                            data: [{ yAxis: baseRow!.averageScore }]
                         }
                         : undefined
                 },
@@ -521,7 +522,7 @@ export class GameProfilePage implements OnDestroy {
                     data: ordered.map((d) => d.highestScore),
                     label: {
                         show: true,
-                        position: 'right',
+                        position: 'top',
                         color: onSurfaceColor,
                         formatter: '{c}'
                     }
