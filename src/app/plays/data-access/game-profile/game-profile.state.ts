@@ -372,19 +372,14 @@ export class GameProfileState {
 
     @Selector([
         GameProfileState.selectors.plays,
-        VariantState.getVariantsForGame,
-        UserState.userState,
-        UserState.profile
+        VariantState.getVariantsForGame
     ])
     static averageScorePerExpansion(
         plays: ILogPlay[] | undefined,
-        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined,
-        userState: IUser | null | undefined,
-        profile: IProfile | undefined,
+        getVariantsForGame: (gameId: string, type?: EVariantType, source?: EVariantSource) => IVariant[] | undefined
     ): { name: string; averageScore: number; playCount: number }[] {
         if (!plays?.length) return [];
 
-        const uid = profile?.uid ?? userState?.uid;
         const expansionVariants =
             getVariantsForGame(
                 plays[0].gameId,
@@ -397,8 +392,7 @@ export class GameProfileState {
         let baseCount = 0;
 
         for (const play of plays) {
-            const player = uid ? play.players?.find((p) => p.uid === uid) : null;
-            const score = player?.score;
+            const score = play.userScore;
             if (score == null || typeof score !== 'number') continue;
 
             const onPlay = [
