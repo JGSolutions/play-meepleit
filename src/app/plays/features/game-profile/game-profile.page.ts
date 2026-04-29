@@ -419,23 +419,38 @@ export class GameProfilePage implements OnDestroy {
             return {};
         }
 
-        const baseRow = data.find((d) => d.name === 'Base Game');
-        const expansions = data
-            .filter((d) => d.name !== 'Base Game')
-            .sort((a, b) => a.averageScore - b.averageScore);
+        let baseRow: typeof data[0] | undefined;
+        const expansions: typeof data = [];
+
+        for (const d of data) {
+            if (d.name === 'Base Game') {
+                baseRow = d;
+            } else {
+                expansions.push(d);
+            }
+        }
+        
+        expansions.sort((a, b) => a.averageScore - b.averageScore);
         const ordered = baseRow ? [baseRow, ...expansions] : expansions;
 
-        const maxScoreAvg = Math.max(...ordered.map((d) => d.averageScore), 0);
-        const maxScoreHighest = Math.max(...ordered.map((d) => d.highestScore), 0);
-        const maxScore = Math.max(maxScoreAvg, maxScoreHighest);
+        const names: string[] = [];
+        const avgScores: number[] = [];
+        const highestScores: number[] = [];
+        let maxScore = 0;
+
+        for (const d of ordered) {
+            names.push(d.name);
+            avgScores.push(d.averageScore);
+            highestScores.push(d.highestScore);
+            const localMax = Math.max(d.averageScore, d.highestScore);
+            if (localMax > maxScore) maxScore = localMax;
+        }
+
         const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
 
         const primaryColor = getThemeColor('--mat-sys-tertiary');
         const secondaryColor = getThemeColor('--mat-sys-primary');
-        // const outlineColor = getThemeColor('--mat-sys-outline');
-        // const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
         const onSurfaceColor = getThemeColor('--mat-sys-on-surface');
-        // const onSurfaceVariantColor = getThemeColor('--mat-sys-on-surface-variant');
 
         return {
             legend: {
@@ -454,7 +469,7 @@ export class GameProfilePage implements OnDestroy {
             },
             xAxis: {
                 type: 'category',
-                data: ordered.map((d) => d.name),
+                data: names,
                 axisLabel: {
                     fontSize: 12,
                     color: onSurfaceColor,
@@ -484,7 +499,7 @@ export class GameProfilePage implements OnDestroy {
                     itemStyle: {
                         color: primaryColor
                     },
-                    data: ordered.map((d) => d.averageScore),
+                    data: avgScores,
                     label: {
                         show: true,
                         position: 'top',
@@ -499,7 +514,7 @@ export class GameProfilePage implements OnDestroy {
                     itemStyle: {
                         color: secondaryColor
                     },
-                    data: ordered.map((d) => d.highestScore),
+                    data: highestScores,
                     label: {
                         show: true,
                         position: 'top',

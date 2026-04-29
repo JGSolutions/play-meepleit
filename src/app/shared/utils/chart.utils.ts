@@ -18,8 +18,15 @@ export const getNiceMax = (value: number, splitNumber: number): number => {
     return Math.ceil(value / splitNumber) * splitNumber;
 };
 
+const themeColorCache = new Map<string, string>();
+
 export const getThemeColor = (variableName: string): string => {
     if (typeof window === 'undefined') return '';
+    
+    if (themeColorCache.has(variableName)) {
+        return themeColorCache.get(variableName)!;
+    }
+
     // Create a temporary element to resolve the CSS variable
     const temp = document.createElement('div');
     temp.style.color = `var(${variableName})`;
@@ -27,5 +34,7 @@ export const getThemeColor = (variableName: string): string => {
     document.body.appendChild(temp);
     const resolvedColor = getComputedStyle(temp).color;
     document.body.removeChild(temp);
+    
+    themeColorCache.set(variableName, resolvedColor);
     return resolvedColor;
 };
