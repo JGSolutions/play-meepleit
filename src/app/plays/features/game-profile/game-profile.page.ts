@@ -429,11 +429,9 @@ export class GameProfilePage implements OnDestroy {
         const maxScoreHighest = Math.max(...ordered.map((d) => d.highestScore), 0);
         const maxScore = Math.max(maxScoreAvg, maxScoreHighest);
         const xMax = maxScore > 0 ? getNiceMax(maxScore + Math.max(maxScore * 0.05, 2), 10) : 10;
-        const showBaseMarkLine = !!baseRow && expansions.length > 0;
 
         const primaryColor = getThemeColor('--mat-sys-tertiary');
         const secondaryColor = getThemeColor('--mat-sys-primary');
-        const vv = getThemeColor('--mat-sys-primary');
         // const outlineColor = getThemeColor('--mat-sys-outline');
         // const outlineVariantColor = getThemeColor('--mat-sys-outline-variant');
         const onSurfaceColor = getThemeColor('--mat-sys-on-surface');
@@ -492,25 +490,7 @@ export class GameProfilePage implements OnDestroy {
                         position: 'top',
                         color: onSurfaceColor,
                         formatter: '{c}'
-                    },
-                    markLine: showBaseMarkLine
-                        ? {
-                            silent: true,
-                            symbol: 'none',
-                            lineStyle: {
-                                type: 'dashed',
-                                color: vv,
-                                width: 1
-                            },
-                            label: {
-                                show: true,
-                                color: vv,
-                                fontSize: 11,
-                                formatter: 'Base avg'
-                            },
-                            data: [{ yAxis: baseRow!.averageScore }]
-                        }
-                        : undefined
+                    }
                 },
                 {
                     name: 'Highest Score',
