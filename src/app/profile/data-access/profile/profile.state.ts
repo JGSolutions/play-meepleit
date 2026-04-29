@@ -97,12 +97,8 @@ export class ProfileState {
         return calculateHIndex(groupedPlays.map(group => group.played));
     }
 
-    @Selector([
-        ProfileState.selectors.sessionPlays
-    ])
-    static winningRate(
-        sessionPlays: ILogPlay[] | undefined
-    ): number {
+    @Selector([ProfileState.selectors.sessionPlays])
+    static winningRate(sessionPlays: ILogPlay[] | undefined): number {
         if (!sessionPlays || sessionPlays.length === 0) {
             return 0;
         }
@@ -133,6 +129,7 @@ export class ProfileState {
 
             return play.variantComponents.some(v => expansions[v]);
         }) || [];
+
         const count = expansionPlays.length;
         const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
 
