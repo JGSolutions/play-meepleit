@@ -429,7 +429,7 @@ export class GameProfilePage implements OnDestroy {
                 expansions.push(d);
             }
         }
-        
+
         expansions.sort((a, b) => a.averageScore - b.averageScore);
         const ordered = baseRow ? [baseRow, ...expansions] : expansions;
 
@@ -485,6 +485,7 @@ export class GameProfilePage implements OnDestroy {
                     show: true,
                     lineStyle: {
                         color: onSurfaceColor,
+                        opacity: 0.15,
                         width: 1,
                         type: 'solid'
                     }
@@ -497,7 +498,8 @@ export class GameProfilePage implements OnDestroy {
                     barGap: '10%',
                     barMaxWidth: 25,
                     itemStyle: {
-                        color: primaryColor
+                        color: primaryColor,
+                        borderRadius: [8, 8, 0, 0]
                     },
                     data: avgScores,
                     label: {
@@ -512,7 +514,8 @@ export class GameProfilePage implements OnDestroy {
                     type: 'bar',
                     barMaxWidth: 25,
                     itemStyle: {
-                        color: secondaryColor
+                        color: secondaryColor,
+                        borderRadius: [8, 8, 0, 0]
                     },
                     data: highestScores,
                     label: {
