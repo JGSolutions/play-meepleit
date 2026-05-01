@@ -20,7 +20,6 @@ import { SessionPlayState } from '../../../log-play/data-access/session-play/ses
 import { AsyncPipe } from '@angular/common';
 import { Draft } from '../../ui/draft';
 import { ImportBgg } from '../../ui/import-bgg';
-import { MigrateStats } from '../../data-access/game-stats/game-stats.actions';
 @Component({
     selector: 'app-list-plays',
     templateUrl: './list-plays.page.html',
@@ -58,7 +57,7 @@ export class ListPlaysPage {
         this._store.dispatch([
             new FetchPlays(this.$authUser()?.uid as string),
             new FetchHasDraftSessionPlay(this.$authUser()?.uid as string),
-            new MigrateStats(this.$authUser()?.uid as string)
+            // new MigrateStats(this.$authUser()?.uid as string)
         ]);
     }
 
