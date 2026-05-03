@@ -50,7 +50,14 @@ export const appConfig: ApplicationConfig = {
 
             return firestore;
         }),
-        provideStorage(() => getStorage()),
+        provideStorage(() => {
+            const storage = getStorage();
+            // const isLocal = typeof window !== "undefined" && window.location.hostname === "localhost";
+            // if (!environment.production && typeof window !== "undefined" && isLocal ) {
+            //     connectStorageEmulator(storage, 'localhost', 9200);
+            // }
+            return storage;
+        }),
         provideAuth(() => getAuth()),
         provideServiceWorker('ngsw-worker.js', {
             enabled: !isDevMode(),

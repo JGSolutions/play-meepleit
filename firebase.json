@@ -40,9 +40,15 @@
             "region": "us-east1"
         }
     },
+    "storage": {
+        "rules": "storage.rules"
+    },
     "emulators": {
         "firestore": {
             "port": 4300
+        },
+        "storage": {
+            "port": 9200
         },
         "ui": {
             "enabled": true
