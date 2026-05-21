@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Action, createPropertySelectors, Selector, SelectorOptions, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
-import { SessionPlayStateModel } from './session-play.types';
+import { IRecentPlay, SessionPlayStateModel } from './session-play.types';
 import {
     SearchGame,
     StartDraftSessionPlay,
@@ -111,7 +111,7 @@ export class SessionPlayState {
 
     @Action(SearchGame)
     async searchGame(ctx: StateContext<SessionPlayStateModel>, { query, type = 'boardgame' }: SearchGame) {
-        const searchedGameResults = await this._boardGameService.fullTextSearch(query as string, type);
+        const searchedGameResults = await this._boardGameService.fullTextSearch(query ?? '', type);
 
         return ctx.patchState({
             searchedGameResults,
@@ -154,6 +154,10 @@ export class SessionPlayState {
         const playState = getState().selectedLogPlay;
 
         const gameDetails = await this._boardGameService.getBoardGameDetails(gameId);
+        if (!gameDetails || gameDetails.length === 0) {
+            throw new Error(`Board game details not found for game ID: ${gameId}`);
+        }
+        const game = gameDetails[0];
 
         const currentAuthPlayer = {
             uid: authUser.uid,
@@ -161,19 +165,19 @@ export class SessionPlayState {
             score: 0,
             outcome: IOutcome.WIN,
             variantComponent: '',
-        }
+        };
 
         const selectedLogPlay: Partial<ILogPlay> = {
             gameId,
-            gameName: gameDetails[0].gameName,
-            gameImage: gameDetails[0].gameImage,
-            categories: gameDetails[0].categories,
-            mechanics: gameDetails[0].mechanics,
-            yearPublished: gameDetails[0].yearPublished,
+            gameName: game.gameName,
+            gameImage: game.gameImage,
+            categories: game.categories,
+            mechanics: game.mechanics,
+            yearPublished: game.yearPublished,
             variantComponents: [],
             players: [currentAuthPlayer],
-            designer: gameDetails[0].designer ?? '',
-            publisher: gameDetails[0].publisher ?? '',
+            designer: game.designer ?? '',
+            publisher: game.publisher ?? [],
             loggedDate: Timestamp.now(),
             scoringType: IScoringType.POINTS,
             uid: authUser.uid,
@@ -202,7 +206,9 @@ export class SessionPlayState {
     async fetchedRecentPlayedGames({ setState }: StateContext<SessionPlayStateModel>, { uid, limit }: FetchedRecentPlayedGames) {
         const data = await this._sessionPlayService.fetchRecentPlays(uid, limit);
 
-        const groupedByGame = data.reduce((acc: any[], d: ILogPlay) => {
+        const groupedByGame = data.reduce<IRecentPlay[]>((acc, d: ILogPlay) => {
+            if (!d.gameName) return acc;
+
             const existing = acc.find(item => item.game === d.gameName);
 
             if (existing) {
@@ -211,7 +217,7 @@ export class SessionPlayState {
                 acc.push({
                     game: d.gameName,
                     image: d.gameImage,
-                    loggedDate: d.loggedDate,
+                    loggedDate: d.loggedDate ?? Timestamp.now(),
                     id: d.gameId,
                     count: 1
                 });
@@ -241,9 +247,9 @@ export class SessionPlayState {
 
     @Action(RemoveSessionPlay)
     async removeSessionPlay(ctx: StateContext<SessionPlayStateModel>, { id }: RemoveSessionPlay) {
-        await this._sessionPlayService.removeSessionPlay(id);
+        ctx.patchState(sessionPlayStateDefaults.defaults);
 
-        return ctx.patchState(sessionPlayStateDefaults.defaults);
+        await this._sessionPlayService.removeSessionPlay(id);
     }
 
     @Action(FetchPlay)
@@ -263,13 +269,12 @@ export class SessionPlayState {
             return;
         }
 
+        const { id: _, ...playWithoutId } = play;
         const duplicatePlay: Partial<ILogPlay> = {
-            ...play,
+            ...playWithoutId,
             loggedDate: Timestamp.now(),
             isDraft: true,
         };
-
-        delete duplicatePlay.id;
 
         const docRef = await this._sessionPlayService.addSessionPlay(duplicatePlay);
         duplicatePlay.id = docRef.id;
@@ -286,17 +291,17 @@ export class SessionPlayState {
      */
     @Action(SetSessionPlayByProperty)
     async setSessionPlayByProperty(ctx: StateContext<SessionPlayStateModel>, { id, value, property }: SetSessionPlayByProperty) {
-        await this._sessionPlayService.updateSessionPlay(id, {
-            [property]: value
-        });
-
-        return ctx.setState(
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     [property]: value,
                 }),
             }),
         );
+
+        await this._sessionPlayService.updateSessionPlay(id, {
+            [property]: value
+        });
     }
 
     @Action(SetVariantComponents)
@@ -311,17 +316,17 @@ export class SessionPlayState {
 
         const newVariantComponents = [...current, ...itemsToAdd];
 
-        await this._sessionPlayService.updateSessionPlay(id, {
-            variantComponents: newVariantComponents
-        });
-
-        return ctx.setState(
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     variantComponents: append<string>(itemsToAdd),
                 }),
             }),
         );
+
+        await this._sessionPlayService.updateSessionPlay(id, {
+            variantComponents: newVariantComponents
+        });
     }
 
     @Action(RemoveVariantComponent)
@@ -329,17 +334,17 @@ export class SessionPlayState {
         const current = ctx.getState().selectedLogPlay?.variantComponents ?? [];
         const newVariantComponents = current.filter((item) => item !== value);
 
-        await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-            variantComponents: newVariantComponents
-        });
-
-        return ctx.setState(
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     variantComponents: newVariantComponents,
                 }),
             }),
         );
+
+        await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+            variantComponents: newVariantComponents
+        });
     }
 
     @Action(UpdateSelectedPlayer)
@@ -428,10 +433,13 @@ export class SessionPlayState {
         const playersToAppend: IPlayer[] = [];
 
         for (const { uid: incomingUid, name } of selectedPlayers) {
+            const randomId = typeof globalThis.crypto?.randomUUID === 'function'
+                ? globalThis.crypto.randomUUID()
+                : Math.random().toString(36).substring(2, 15);
             const uid =
                 incomingUid != null && String(incomingUid).trim() !== ''
                     ? incomingUid
-                    : `bot:${globalThis.crypto.randomUUID()}`;
+                    : `bot:${randomId}`;
 
             if (existingUids.has(uid)) continue;
 
@@ -487,14 +495,7 @@ export class SessionPlayState {
             nextPlayers = playersWithOutcomesFromScores(nextPlayers);
         }
 
-        if (sessionPlayId) {
-            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: nextPlayers,
-                playerCount: nextPlayers.length
-            });
-        }
-
-        return ctx.setState(
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     players: nextPlayers,
@@ -502,5 +503,12 @@ export class SessionPlayState {
                 }),
             }),
         );
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: nextPlayers,
+                playerCount: nextPlayers.length
+            });
+        }
     }
 }
