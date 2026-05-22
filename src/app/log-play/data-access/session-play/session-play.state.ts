@@ -433,13 +433,9 @@ export class SessionPlayState {
         const playersToAppend: IPlayer[] = [];
 
         for (const { uid: incomingUid, name } of selectedPlayers) {
-            const randomId = typeof globalThis.crypto?.randomUUID === 'function'
-                ? globalThis.crypto.randomUUID()
-                : Math.random().toString(36).substring(2, 15);
-            const uid =
-                incomingUid != null && String(incomingUid).trim() !== ''
-                    ? incomingUid
-                    : `bot:${randomId}`;
+            const uid = incomingUid?.trim()
+                ? incomingUid
+                : `bot:${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).substring(2, 15)}`;
 
             if (existingUids.has(uid)) continue;
 
@@ -458,15 +454,12 @@ export class SessionPlayState {
             return;
         }
 
-        const nextPlayers = [...currentPlayers, ...playersToAppend];
-        if (sessionPlayId) {
-            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
-                players: nextPlayers,
-                playerCount: nextPlayers.length,
-            });
+        let nextPlayers = [...currentPlayers, ...playersToAppend];
+        if (selectedLogPlay?.scoringType === IScoringType.POINTS) {
+            nextPlayers = playersWithOutcomesFromScores(nextPlayers);
         }
 
-        return ctx.setState(
+        ctx.setState(
             patch<SessionPlayStateModel>({
                 selectedLogPlay: patch({
                     players: nextPlayers,
@@ -474,6 +467,13 @@ export class SessionPlayState {
                 }),
             }),
         );
+
+        if (sessionPlayId) {
+            await this._sessionPlayService.updateSessionPlay(sessionPlayId, {
+                players: nextPlayers,
+                playerCount: nextPlayers.length,
+            });
+        }
     }
 
     @Action(RemovePlayerFromSessionPlay)
