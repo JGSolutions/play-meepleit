@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
 import { Store } from '@ngxs/store';
-import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, ResetLogPlayState, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer, FetchHighestScoreForGameByUser } from '../../data-access/session-play/session-play.actions';
+import { AddPlayersToSessionPlay, RemovePlayerFromSessionPlay, RemoveSessionPlay, SetSessionPlayByProperty, SetVariantComponents, UpdateSoloPlayer, UpdateSelectedPlayer, FetchHighestScoreForGameByUser } from '../../data-access/session-play/session-play.actions';
 import { Router, RouterModule } from '@angular/router';
 import { SessionPlayState } from '../../data-access/session-play/session-play.state';
 import { DatePicker } from '../../../shared/ui/date-picker/date-picker';
@@ -53,7 +53,7 @@ import { StatCard } from "../../../profile/ui/stat-card/stat-card";
         DecimalPipe
     ],
 })
-export class LogScorePage implements OnDestroy {
+export class LogScorePage {
     private _titleService = inject(Title);
     private _store = inject(Store);
     private _router = inject(Router);
@@ -149,10 +149,6 @@ export class LogScorePage implements OnDestroy {
                 ]);
             }
         });
-    }
-
-    ngOnDestroy(): void {
-        this._store.dispatch(new ResetLogPlayState());
     }
 
     protected handleScoreChange(evt: IPlayerScore) {
@@ -301,6 +297,7 @@ export class LogScorePage implements OnDestroy {
             state: {
                 initialValue: {
                     gameId: sessionPlay?.gameId,
+                    sessionPlayId: sessionPlay?.id,
                 },
                 returnUrl: '/log-play/summary',
                 previousReturnUrl: this._navigationState?.returnUrl,

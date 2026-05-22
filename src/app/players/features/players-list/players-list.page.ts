@@ -1,7 +1,7 @@
-import { Component, inject, DestroyRef, Signal, effect, signal, viewChild } from '@angular/core';
+import { Component, inject, Signal, effect, signal, viewChild } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule, MatSelectionList } from '@angular/material/list';
@@ -33,10 +33,8 @@ import { AddPlayersToSessionPlay } from '../../../log-play/data-access/session-p
 })
 export class PlayersListPage {
     private router = inject(Router);
-    private _route = inject(ActivatedRoute);
     private _store = inject(Store);
     private _dialog = inject(MatDialog);
-    private _destroyRef = inject(DestroyRef);
 
     protected dialogRef!: MatDialogRef<FieldInputDialog, IFieldInputDialogResult>;
     private _authUser: Signal<IUser | null | undefined> = this._store.selectSignal(UserState.userState);
@@ -172,7 +170,7 @@ export class PlayersListPage {
         this.dialogRef.afterClosed().subscribe(result => {
             if (result) {
                 this._store.dispatch(new AddPlayer(
-                    this._authUser()?.uid || '', 
+                    this._authUser()?.uid || '',
                     result.value)
                 );
             }
