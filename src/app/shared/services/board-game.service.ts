@@ -2,7 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { algoliasearch, SearchClient } from 'algoliasearch';
 import { collection, Firestore, getDocs, query, where } from '@angular/fire/firestore';
+import { Observable } from 'rxjs';
 import { IBoardGame } from '../data-access/board-game/board-game.types';
+import { IGameBoardDetail } from '../types/board-game.types';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class BoardGameService {
@@ -36,9 +39,9 @@ export class BoardGameService {
         });
     }
 
-    // public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
-    //     return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
-    // }
+    public getExpansionsForGame(id: string): Observable<{results: IGameBoardDetail[]}> {
+        return this._http.get<{results: IGameBoardDetail[]}>(`${environment.cloudServerApi}/basegame-expansion?id=${ id }`);
+    }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
 
