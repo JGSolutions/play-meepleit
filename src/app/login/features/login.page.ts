@@ -18,7 +18,7 @@ export class LoginPage {
     protected readonly version = APP_VERSION;
 
     constructor() {
-        this.titleService.setTitle(`Meepleit - Board Game Tracker`);
+        this.titleService.setTitle(`Board Game Stats - MeepleIt`);
     }
 
     protected onLogin() {
