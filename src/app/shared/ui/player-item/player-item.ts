@@ -10,7 +10,7 @@ import { OverlayTriggerDirective } from '../overlay-trigger/overlay-trigger.dire
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [ReactiveFormsModule, MatIconModule, MatIconButton, OverlayTriggerDirective]
 })
 export class PlayerItem {

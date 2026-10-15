@@ -59,7 +59,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         ScrollOpacityDirective,
         AsyncPipe
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         provideEchartsCore({ echarts })
     ],

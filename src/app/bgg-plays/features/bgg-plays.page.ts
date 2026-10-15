@@ -48,7 +48,7 @@ import { SearchInput } from '../../shared/ui/search-input/search-input';
         SearchInput
     ],
     templateUrl: './bgg-plays.page.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrl: './bgg-plays.page.scss'
 })
 export class BggPlaysPage {

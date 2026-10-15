@@ -35,7 +35,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
             }
         }
     `],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[style.--skeleton-width]': 'width()',
         '[style.--skeleton-height]': 'height()',

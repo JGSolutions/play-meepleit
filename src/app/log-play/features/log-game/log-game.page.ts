@@ -26,7 +26,7 @@ import { IUser } from '../../../shared/data-access/user/user.types';
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
     styleUrls: ['./log-game.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatButtonModule,
         MatToolbarModule,

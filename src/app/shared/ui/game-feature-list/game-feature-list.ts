@@ -8,7 +8,7 @@ import { IVariantItem } from '../game-feature-item/variant-item.types';
     selector: 'app-game-feature-list',
     templateUrl: './game-feature-list.html',
     styleUrls: ['./game-feature-list.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MatIconModule, GameFeatureItem]
 })
 export class GameFeatureList {

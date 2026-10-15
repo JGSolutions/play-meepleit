@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
     templateUrl: './draft.html',
     styleUrls: ['./draft.scss'],
     imports: [MatIconModule, MatButtonModule, RouterModule],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true
 })
 export class Draft {

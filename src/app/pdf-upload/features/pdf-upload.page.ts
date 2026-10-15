@@ -33,7 +33,7 @@ interface ISearchedGame {
         MatSnackBarModule
     ],
     templateUrl: './pdf-upload.page.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./pdf-upload.page.css']
 })
 export class PdfUploadPage {

@@ -11,7 +11,7 @@ import { VariantList } from './variant-list/variant-list';
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
     styleUrls: ['./options-list-sheet.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, VariantList],
 })
 export class OptionsListSheet  {

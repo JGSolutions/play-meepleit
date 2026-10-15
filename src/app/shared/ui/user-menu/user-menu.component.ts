@@ -8,7 +8,7 @@ import { APP_VERSION } from '../../../../environments/app-version';
     selector: 'app-user-menu',
     templateUrl: './user-menu.component.html',
     styleUrls: ['./user-menu.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MatIconModule, RouterModule, MatDividerModule],
 })
 export class UserMenuComponent {

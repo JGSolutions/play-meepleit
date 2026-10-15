@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-expansion-selection',
     templateUrl: './expansion-selection.html',
     styleUrls: ['./expansion-selection.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatIconModule,
         Skeleton,

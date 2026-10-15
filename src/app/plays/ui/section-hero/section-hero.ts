@@ -24,7 +24,7 @@ from '@angular/fire/firestore';
         selector: 'app-section-hero',
         templateUrl: './section-hero.html',
         styleUrl: './section-hero.scss',
-        changeDetection: ChangeDetectionStrategy.Eager,
+        changeDetection: ChangeDetectionStrategy.OnPush,
         imports: [DatePipe]
     }
 

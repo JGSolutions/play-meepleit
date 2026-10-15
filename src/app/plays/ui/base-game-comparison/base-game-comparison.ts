@@ -4,7 +4,7 @@ import { IBaseAndExpansionStats } from '../../data-access/game-profile/game-prof
 @Component({
     selector: 'app-base-game-comparison',
     templateUrl: './base-game-comparison.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./base-game-comparison.scss'],
 })
 export class BaseGameComparison {

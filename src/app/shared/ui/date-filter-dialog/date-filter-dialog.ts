@@ -27,7 +27,7 @@ import { NavYearHeader } from './nav-year-header/nav-year-header';
         FormsModule,
         ReactiveFormsModule,
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         { provide: DateAdapter, useClass: CustomDateAdapter },
         { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },

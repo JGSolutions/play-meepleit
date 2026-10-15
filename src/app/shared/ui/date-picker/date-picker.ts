@@ -16,7 +16,7 @@ import { Skeleton } from '../skeleton/skeleton';
         DatePipe,
         Skeleton
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [provideNativeDateAdapter()],
 })
 export class DatePicker {

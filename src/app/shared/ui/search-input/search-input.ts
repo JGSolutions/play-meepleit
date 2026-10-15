@@ -10,7 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     selector: 'app-search-input',
     templateUrl: './search-input.html',
     styleUrls: ['./search-input.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatIcon,
         ReactiveFormsModule,

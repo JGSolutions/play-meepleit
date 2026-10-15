@@ -22,7 +22,7 @@ import { AddPlayersToSessionPlay } from '../../../log-play/data-access/session-p
     selector: 'app-players-list',
     templateUrl: './players-list.page.html',
     styleUrls: ['./players-list.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatButtonModule,
         MatToolbarModule,

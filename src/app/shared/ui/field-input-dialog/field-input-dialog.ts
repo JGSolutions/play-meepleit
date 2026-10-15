@@ -10,7 +10,7 @@ import { IFieldInputDialogData } from './field-input-dialog.types';
     selector: 'app-field-input-dialog',
     styleUrl: 'field-input-dialog.scss',
     templateUrl: 'field-input-dialog.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatDialogModule,
         MatFormFieldModule,

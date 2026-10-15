@@ -38,7 +38,7 @@ import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacit
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
     providers: [SelectVariantService],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatButtonModule,
         MatToolbarModule,

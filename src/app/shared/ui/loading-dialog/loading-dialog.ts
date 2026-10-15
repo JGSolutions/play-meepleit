@@ -6,7 +6,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     selector: 'app-loading-dialog',
     styleUrl: 'loading-dialog.scss',
     templateUrl: 'loading-dialog.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MatDialogModule, MatProgressBarModule]
 })
 export class LoadingDialog {

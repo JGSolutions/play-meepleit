@@ -37,7 +37,7 @@ import { StatCard } from "../../../profile/ui/stat-card/stat-card";
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
     providers: [SelectVariantService],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatButtonModule,
         MatToolbarModule,

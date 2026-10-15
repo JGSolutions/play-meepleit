@@ -5,7 +5,7 @@ import { letterColors } from './monogram.utils';
     selector: 'app-monogram',
     templateUrl: './monogram.html',
     styleUrls: ['./monogram.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[style.background-color]': '$backgroundColor()'
     }

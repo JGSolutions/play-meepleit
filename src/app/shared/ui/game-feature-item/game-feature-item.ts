@@ -9,7 +9,7 @@ import { IVariantItem } from './variant-item.types';
     selector: 'app-game-feature-item',
     templateUrl: './game-feature-item.html',
     styleUrls: ['./game-feature-item.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatRippleModule,
         NgClass,

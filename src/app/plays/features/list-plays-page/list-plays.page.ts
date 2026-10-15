@@ -25,7 +25,7 @@ import { ImportBgg } from '../../ui/import-bgg';
     templateUrl: './list-plays.page.html',
     styleUrls: ['./list-plays.page.scss'],
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     MatButtonModule,
     MatToolbarModule,

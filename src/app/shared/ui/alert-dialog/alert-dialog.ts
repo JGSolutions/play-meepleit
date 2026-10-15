@@ -7,7 +7,7 @@ import { IAlertDialogData } from './alert-dialog.types';
     selector: 'app-alert-dialog',
     templateUrl: './alert-dialog.html',
     styleUrl: './alert-dialog.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MatDialogModule, MatButtonModule],
 })
 export class AlertDialog {

@@ -10,7 +10,7 @@ import { EVariantSource, EVariantType } from '../../data-access/variants/variant
 @Component({
     selector: 'app-expansions-chip-list',
     templateUrl: './expansions-chip-list.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatChipsModule,
         MatIconModule

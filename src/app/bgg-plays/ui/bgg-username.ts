@@ -16,7 +16,7 @@ import { MatButtonModule } from '@angular/material/button';
         MatButtonModule
     ],
     templateUrl: './bgg-username.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrl: './bgg-username.scss'
 })
 export class BggUsername {

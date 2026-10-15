@@ -7,7 +7,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-list-play-item',
     templateUrl: './list-play-item.html',
     styleUrls: ['./list-play-item.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MonogramComponent,
         DatePipe

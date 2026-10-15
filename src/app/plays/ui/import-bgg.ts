@@ -19,7 +19,7 @@ import { RouterModule } from '@angular/router';
     `,
     styleUrls: ['./import-bgg.scss'],
     imports: [MatCardModule, MatButtonModule, RouterModule],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true
 })
 export class ImportBgg {}

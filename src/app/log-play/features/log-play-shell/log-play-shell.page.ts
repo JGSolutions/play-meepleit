@@ -11,7 +11,7 @@ import { FetchVariantsForGame } from '../../../shared/data-access/variants/varia
 @Component({
     selector: 'app-log-play-shell',
     templateUrl: './log-play-shell.page.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterOutlet],
 })
 export class LogPlayShellPage {

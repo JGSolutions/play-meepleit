@@ -9,7 +9,7 @@ import { VariantList } from './variant-list/variant-list';
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
     imports: [MatDialogModule, MatButtonModule, MatIconModule, VariantList],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./options-list-dialog.scss'],
 })
 export class OptionsListDialog {

@@ -23,7 +23,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
     selector: 'app-log-expansion',
     templateUrl: './log-expansion.page.html',
     styleUrls: ['./log-expansion.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     MatButtonModule,
     MatIconModule,

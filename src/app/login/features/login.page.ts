@@ -10,7 +10,7 @@ import { APP_VERSION } from '../../../environments/app-version';
     templateUrl: './login.page.html',
     styleUrls: ['./login.page.scss'],
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NgOptimizedImage]
 })
 export class LoginPage {

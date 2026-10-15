@@ -5,7 +5,7 @@ import { GameImage } from '../game-image/game-image';
     selector: 'app-game-item',
     templateUrl: './game-item.html',
     styleUrls: ['./game-item.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GameImage
     ]

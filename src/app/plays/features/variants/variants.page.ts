@@ -24,7 +24,7 @@ import { IVariantItem } from '../../../shared/ui/game-feature-item/variant-item.
     selector: 'app-variants',
     templateUrl: './variants.page.html',
     styleUrls: ['./variants.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatButtonModule,
         MatToolbarModule,

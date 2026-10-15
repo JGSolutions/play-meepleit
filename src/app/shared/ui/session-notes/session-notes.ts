@@ -8,7 +8,7 @@ import { MatChipsModule } from '@angular/material/chips';
     standalone: true,
     imports: [MatIconModule, MatChipsModule],
     templateUrl: './session-notes.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./session-notes.scss'],
 })
 export class SessionNotes {
