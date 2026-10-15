@@ -1,4 +1,4 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject, output, ChangeDetectionStrategy } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +10,7 @@ import { EVariantSource, EVariantType } from '../../data-access/variants/variant
 @Component({
     selector: 'app-expansions-chip-list',
     templateUrl: './expansions-chip-list.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatChipsModule,
         MatIconModule

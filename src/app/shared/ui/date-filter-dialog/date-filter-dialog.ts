@@ -1,4 +1,4 @@
-import {Component, Inject, inject} from '@angular/core';
+import {Component, Inject, inject, ChangeDetectionStrategy} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatListModule } from '@angular/material/list';
 import { EDateFilter } from '../../../profile/data-access/profile/profile.types';
@@ -27,6 +27,7 @@ import { NavYearHeader } from './nav-year-header/nav-year-header';
         FormsModule,
         ReactiveFormsModule,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
         { provide: DateAdapter, useClass: CustomDateAdapter },
         { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },

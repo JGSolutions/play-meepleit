@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetModule, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatListModule } from '@angular/material/list';
 import { IEmptyState, IOptionListData, getEmptyState } from './option-list.types';
@@ -11,6 +11,7 @@ import { VariantList } from './variant-list/variant-list';
     selector: 'app-options-list-sheet',
     templateUrl: 'options-list-sheet.html',
     styleUrls: ['./options-list-sheet.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, MatButtonModule, MatBottomSheetModule, MatListModule, VariantList],
 })
 export class OptionsListSheet  {

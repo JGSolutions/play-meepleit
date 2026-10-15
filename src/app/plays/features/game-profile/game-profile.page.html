@@ -28,9 +28,9 @@
     </div>
 </mat-toolbar>
 
-<app-section-hero [gameImage]="$gameDetails()?.gameImage"
+<app-section-hero [gameImage]="$safeNavigationMigration($gameDetails()?.gameImage)"
     [firstPlayed]="$firstPlayed()"
-    [gameName]="$gameDetails()?.gameName"></app-section-hero>
+    [gameName]="$safeNavigationMigration($gameDetails()?.gameName)"></app-section-hero>
 
 <div class="content"
     style="display: flex; flex-direction: column; gap: 36px;">

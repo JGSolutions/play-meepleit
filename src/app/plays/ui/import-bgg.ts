@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
@@ -19,6 +19,7 @@ import { RouterModule } from '@angular/router';
     `,
     styleUrls: ['./import-bgg.scss'],
     imports: [MatCardModule, MatButtonModule, RouterModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class ImportBgg {}

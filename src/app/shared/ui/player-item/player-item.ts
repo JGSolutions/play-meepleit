@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, output } from '@angular/core';
+import { Component, computed, effect, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { IOutcome } from '../../types/plays.types';
@@ -10,6 +10,7 @@ import { OverlayTriggerDirective } from '../overlay-trigger/overlay-trigger.dire
     selector: 'app-player-item',
     templateUrl: './player-item.html',
     styleUrls: ['./player-item.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, MatIconModule, MatIconButton, OverlayTriggerDirective]
 })
 export class PlayerItem {

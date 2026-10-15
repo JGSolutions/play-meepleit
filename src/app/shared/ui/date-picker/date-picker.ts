@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
@@ -16,6 +16,7 @@ import { Skeleton } from '../skeleton/skeleton';
         DatePipe,
         Skeleton
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [provideNativeDateAdapter()],
 })
 export class DatePicker {

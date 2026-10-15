@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -38,6 +38,7 @@ import { ScrollOpacityDirective } from '../../../shared/directives/scroll-opacit
     templateUrl: './view-play.page.html',
     styleUrls: ['./view-play.page.scss'],
     providers: [SelectVariantService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatToolbarModule,

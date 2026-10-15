@@ -1,4 +1,4 @@
-import { Component, inject, effect, DestroyRef, Signal, computed } from '@angular/core';
+import { Component, inject, effect, DestroyRef, Signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -24,6 +24,7 @@ import { IVariantItem } from '../../../shared/ui/game-feature-item/variant-item.
     selector: 'app-variants',
     templateUrl: './variants.page.html',
     styleUrls: ['./variants.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatToolbarModule,

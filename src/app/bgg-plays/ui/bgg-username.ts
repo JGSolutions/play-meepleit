@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -16,6 +16,7 @@ import { MatButtonModule } from '@angular/material/button';
         MatButtonModule
     ],
     templateUrl: './bgg-username.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './bgg-username.scss'
 })
 export class BggUsername {

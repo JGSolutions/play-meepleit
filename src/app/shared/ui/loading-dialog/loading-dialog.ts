@@ -1,4 +1,4 @@
-import {Component, Inject, inject} from '@angular/core';
+import {Component, Inject, inject, ChangeDetectionStrategy} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
@@ -6,6 +6,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     selector: 'app-loading-dialog',
     styleUrl: 'loading-dialog.scss',
     templateUrl: 'loading-dialog.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogModule, MatProgressBarModule]
 })
 export class LoadingDialog {

@@ -10,7 +10,7 @@
     <div class="section-header">
         <h2 class="section-title"
             style="margin: 0; padding: 0;"
-            [innerHTML]="$boardGame()[routeParams()?.gameId!]?.gameName"></h2>
+            [innerHTML]="$safeNavigationMigration($boardGame()[routeParams()?.gameId!]?.gameName)"></h2>
         <button mat-icon-button
             (click)="handleAdd()">
             <mat-icon>add</mat-icon>

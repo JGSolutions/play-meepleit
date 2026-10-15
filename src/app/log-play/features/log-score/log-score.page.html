@@ -31,12 +31,12 @@
             style="gap: 16px;">
             <mat-chip-listbox (change)="toggleScoringType($event)"
                 [selectable]="true"
-                [value]="$selectedLogPlay()?.scoringType">
+                [value]="$safeNavigationMigration($selectedLogPlay()?.scoringType)">
                 <mat-chip-option [value]="scoringType.POINTS">Points</mat-chip-option>
                 <mat-chip-option [value]="scoringType.NO_POINTS">Win/Lose</mat-chip-option>
             </mat-chip-listbox>
 
-            <app-date-picker [date]="$selectedLogPlay()?.loggedDate"
+            <app-date-picker [date]="$safeNavigationMigration($selectedLogPlay()?.loggedDate)"
                 [isLoading]="!($selectedLogPlay()?.loggedDate)"
                 (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
@@ -47,7 +47,7 @@
             <section class="overview-section">
                 <h2 class="section-title">Personal Solo Stats</h2>
                 <div class="stats-grid">
-                    <app-stat-card [value]="($overviewStats()?.avg | number:'1.0-1') ?? 0"
+                    <app-stat-card [value]="($safeNavigationMigration($overviewStats()?.avg) | number:'1.0-1') ?? 0"
                         [caption2]="''"
                         [caption]="'Averaging'">
                     </app-stat-card>
@@ -86,7 +86,7 @@
                         [uid]="player.uid"
                         [hideInput]="($selectedLogPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
-                        [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
+                        [faction]="player.variantComponent ? $safeNavigationMigration($factionById()[player.variantComponent]?.name) : undefined"
                         [removable]="($selectedLogPlay()?.playerCount ?? 0) > 1"
                         [isPersonalBest]="player.uid === $authUser()?.uid && player.score > ($personalBestScore() ?? 0)"
                         [personalBestScore]="$personalBestScore()"

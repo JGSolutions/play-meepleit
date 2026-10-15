@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { LoginWithGoogle } from '../../shared/data-access/user/user.actions';
 import { Title } from '@angular/platform-browser';
@@ -10,6 +10,7 @@ import { APP_VERSION } from '../../../environments/app-version';
     templateUrl: './login.page.html',
     styleUrls: ['./login.page.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgOptimizedImage]
 })
 export class LoginPage {

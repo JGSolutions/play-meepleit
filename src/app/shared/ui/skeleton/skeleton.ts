@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-skeleton',
@@ -35,6 +35,7 @@ import { Component, input } from '@angular/core';
             }
         }
     `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         '[style.--skeleton-width]': 'width()',
         '[style.--skeleton-height]': 'height()',

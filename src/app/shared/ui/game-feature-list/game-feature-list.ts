@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { GameFeatureItem } from '../game-feature-item/game-feature-item';
 import { IVariant } from '../../data-access/variants/variant.types';
@@ -8,6 +8,7 @@ import { IVariantItem } from '../game-feature-item/variant-item.types';
     selector: 'app-game-feature-list',
     templateUrl: './game-feature-list.html',
     styleUrls: ['./game-feature-list.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, GameFeatureItem]
 })
 export class GameFeatureList {

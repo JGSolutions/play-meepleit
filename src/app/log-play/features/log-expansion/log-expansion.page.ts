@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -23,6 +23,7 @@ import { CollapsibleToolbarDirective } from '../../../shared/directives/collapsi
     selector: 'app-log-expansion',
     templateUrl: './log-expansion.page.html',
     styleUrls: ['./log-expansion.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatButtonModule,
     MatIconModule,

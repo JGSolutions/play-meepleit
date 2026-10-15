@@ -5,10 +5,11 @@ import {
 from '@angular/common';
 
 import {
-    Component,
-    effect,
-    input,
-    signal
+  Component,
+  effect,
+  input,
+  signal,
+  ChangeDetectionStrategy
 }
 
 from '@angular/core';
@@ -23,6 +24,7 @@ from '@angular/fire/firestore';
         selector: 'app-section-hero',
         templateUrl: './section-hero.html',
         styleUrl: './section-hero.scss',
+        changeDetection: ChangeDetectionStrategy.Eager,
         imports: [DatePipe]
     }
 

@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
@@ -8,6 +8,7 @@ import { APP_VERSION } from '../../../../environments/app-version';
     selector: 'app-user-menu',
     templateUrl: './user-menu.component.html',
     styleUrls: ['./user-menu.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, RouterModule, MatDividerModule],
 })
 export class UserMenuComponent {

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, input, output } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -10,6 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     selector: 'app-search-input',
     templateUrl: './search-input.html',
     styleUrls: ['./search-input.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatIcon,
         ReactiveFormsModule,

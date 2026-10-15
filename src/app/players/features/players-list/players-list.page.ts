@@ -1,4 +1,4 @@
-import { Component, inject, Signal, effect, signal, viewChild } from '@angular/core';
+import { Component, inject, Signal, effect, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterModule } from '@angular/router';
@@ -22,6 +22,7 @@ import { AddPlayersToSessionPlay } from '../../../log-play/data-access/session-p
     selector: 'app-players-list',
     templateUrl: './players-list.page.html',
     styleUrls: ['./players-list.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatToolbarModule,

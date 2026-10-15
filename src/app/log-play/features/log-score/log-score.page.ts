@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, OnDestroy } from '@angular/core';
+import { Component, computed, effect, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Timestamp } from '@angular/fire/firestore';
 import { DecimalPipe } from '@angular/common';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
@@ -37,6 +37,7 @@ import { StatCard } from "../../../profile/ui/stat-card/stat-card";
     templateUrl: './log-score.page.html',
     styleUrls: ['./log-score.page.scss'],
     providers: [SelectVariantService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatToolbarModule,

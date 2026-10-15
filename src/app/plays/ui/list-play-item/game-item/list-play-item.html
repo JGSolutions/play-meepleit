@@ -10,6 +10,6 @@
         <div class="secondary-label">{{ secondaryLabel() }}</div>
     </div>
     <div class="third-label">
-        {{ playedDate()?.toDate() | date: 'MMM d, yyyy' }}
+        {{ $safeNavigationMigration(playedDate()?.toDate()) | date: 'MMM d, yyyy' }}
     </div>
 </button>

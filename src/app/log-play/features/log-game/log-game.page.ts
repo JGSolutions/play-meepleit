@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -26,6 +26,7 @@ import { IUser } from '../../../shared/data-access/user/user.types';
     selector: 'app-log-game',
     templateUrl: './log-game.page.html',
     styleUrls: ['./log-game.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatButtonModule,
         MatToolbarModule,

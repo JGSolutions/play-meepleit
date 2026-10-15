@@ -11,8 +11,8 @@
     </div>
 </mat-toolbar>
 
-<app-section-hero [gameImage]="$sessionPlay()?.gameImage"
-    [gameName]="$sessionPlay()?.gameName"></app-section-hero>
+<app-section-hero [gameImage]="$safeNavigationMigration($sessionPlay()?.gameImage)"
+    [gameName]="$safeNavigationMigration($sessionPlay()?.gameName)"></app-section-hero>
 
 <div class="content">
     <div class="row g-4">
@@ -20,12 +20,12 @@
             style="gap: 24px;">
             <mat-chip-listbox (change)="toggleScoringType($event)"
                 [selectable]="true"
-                [value]="$sessionPlay()?.scoringType">
+                [value]="$safeNavigationMigration($sessionPlay()?.scoringType)">
                 <mat-chip-option [value]="scoringType.POINTS">Points</mat-chip-option>
                 <mat-chip-option [value]="scoringType.NO_POINTS">Win/Loss</mat-chip-option>
             </mat-chip-listbox>
 
-            <app-date-picker [date]="$sessionPlay()?.loggedDate"
+            <app-date-picker [date]="$safeNavigationMigration($sessionPlay()?.loggedDate)"
                 [isLoading]="!$sessionPlay()?.loggedDate"
                 (handleDateChange)="addDateEvent($event)"></app-date-picker>
 
@@ -36,7 +36,7 @@
             <section class="overview-section">
                 <h2 class="section-title">Personal Solo Stats</h2>
                 <div class="stats-grid">
-                    <app-stat-card [value]="($overviewStats()?.avg | number:'1.0-1') ?? 0"
+                    <app-stat-card [value]="($safeNavigationMigration($overviewStats()?.avg) | number:'1.0-1') ?? 0"
                         [caption2]="''"
                         [caption]="'Averaging'">
                     </app-stat-card>
@@ -75,7 +75,7 @@
                         [uid]="player.uid"
                         [hideInput]="($sessionPlay()?.scoringType ?? scoringType.POINTS) === scoringType.NO_POINTS"
                         [outcome]="player.outcome"
-                        [faction]="player.variantComponent ? $factionById()[player.variantComponent]?.name : undefined"
+                        [faction]="player.variantComponent ? $safeNavigationMigration($factionById()[player.variantComponent]?.name) : undefined"
                         [removable]="($sessionPlay()?.playerCount ?? 0) > 1"
                         [isPersonalBest]="player.uid === $authUser()?.uid && $personalBestScore() !== null && player.score >= $personalBestScore()!"
                         [personalBestScore]="$personalBestScore()"

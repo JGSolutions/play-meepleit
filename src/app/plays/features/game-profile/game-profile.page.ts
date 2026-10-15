@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, OnDestroy, Signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnDestroy, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { injectNavigationState } from '../../../shared/utils/navigation.utils';
 import { NotesPageConfig } from '../../../log-play/features/log-notes/notes.types';
 import { Store } from '@ngxs/store';
@@ -59,6 +59,7 @@ echarts.use([RadarChart, BarChart, ScatterChart, GridComponent, CanvasRenderer, 
         ScrollOpacityDirective,
         AsyncPipe
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
         provideEchartsCore({ echarts })
     ],

@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Skeleton } from '../skeleton/skeleton';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-expansion-selection',
     templateUrl: './expansion-selection.html',
     styleUrls: ['./expansion-selection.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatIconModule,
         Skeleton,

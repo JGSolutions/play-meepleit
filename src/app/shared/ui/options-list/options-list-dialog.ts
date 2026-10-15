@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { IEmptyState, IOptionListData, getEmptyState } from './option-list.types';
@@ -9,6 +9,7 @@ import { VariantList } from './variant-list/variant-list';
     selector: 'app-options-list-dialog',
     templateUrl: 'options-list-dialog.html',
     imports: [MatDialogModule, MatButtonModule, MatIconModule, VariantList],
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./options-list-dialog.scss'],
 })
 export class OptionsListDialog {

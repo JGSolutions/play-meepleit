@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { INotesAnalysis } from '../../types/plays.types';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -8,6 +8,7 @@ import { MatChipsModule } from '@angular/material/chips';
     standalone: true,
     imports: [MatIconModule, MatChipsModule],
     templateUrl: './session-notes.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./session-notes.scss'],
 })
 export class SessionNotes {

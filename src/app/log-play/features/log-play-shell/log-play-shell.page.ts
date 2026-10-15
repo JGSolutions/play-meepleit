@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FetchSessionPlayDraft } from '../../data-access/session-play/session-play.actions';
 import { Store } from '@ngxs/store';
@@ -11,6 +11,7 @@ import { FetchVariantsForGame } from '../../../shared/data-access/variants/varia
 @Component({
     selector: 'app-log-play-shell',
     templateUrl: './log-play-shell.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterOutlet],
 })
 export class LogPlayShellPage {

@@ -1,9 +1,10 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { IBaseAndExpansionStats } from '../../data-access/game-profile/game-profile.types';
 
 @Component({
     selector: 'app-base-game-comparison',
     templateUrl: './base-game-comparison.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./base-game-comparison.scss'],
 })
 export class BaseGameComparison {

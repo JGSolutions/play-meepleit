@@ -1,10 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { letterColors } from './monogram.utils';
 
 @Component({
     selector: 'app-monogram',
     templateUrl: './monogram.html',
     styleUrls: ['./monogram.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         '[style.background-color]': '$backgroundColor()'
     }

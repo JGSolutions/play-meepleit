@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { BoardGameService } from '../../shared/services/board-game.service';
 import { SearchInput } from '../../shared/ui/search-input/search-input';
 import { GameItem } from '../../shared/ui/game-item/game-item';
@@ -33,6 +33,7 @@ interface ISearchedGame {
         MatSnackBarModule
     ],
     templateUrl: './pdf-upload.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./pdf-upload.page.css']
 })
 export class PdfUploadPage {

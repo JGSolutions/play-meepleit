@@ -27,7 +27,7 @@
             } @else {
             <div class="selected-game-chip">
                 <div class="game-info">
-                    <img [src]="selectedGame()?.image"
+                    <img [src]="$safeNavigationMigration(selectedGame()?.image)"
                         alt="{{ selectedGame()?.name }}" />
                     <span>{{ selectedGame()?.name }}</span>
                 </div>

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
@@ -8,6 +8,7 @@ import { RouterModule } from '@angular/router';
     templateUrl: './draft.html',
     styleUrls: ['./draft.scss'],
     imports: [MatIconModule, MatButtonModule, RouterModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class Draft {

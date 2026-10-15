@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
@@ -48,6 +48,7 @@ import { SearchInput } from '../../shared/ui/search-input/search-input';
         SearchInput
     ],
     templateUrl: './bgg-plays.page.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './bgg-plays.page.scss'
 })
 export class BggPlaysPage {

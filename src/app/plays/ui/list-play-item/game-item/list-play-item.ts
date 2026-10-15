@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { MonogramComponent } from '../../../../shared/ui/monogram/monogram';
 import { Timestamp } from '@angular/fire/firestore';
 import { DatePipe } from '@angular/common';
@@ -7,6 +7,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-list-play-item',
     templateUrl: './list-play-item.html',
     styleUrls: ['./list-play-item.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MonogramComponent,
         DatePipe

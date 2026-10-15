@@ -3,7 +3,7 @@
 <button class="date-picker-btn"
     (click)="picker.open()">
     <div class="date-picker-label">
-        {{ date()?.toDate() | date: 'MMM d, y' }}
+        {{ $safeNavigationMigration(date()?.toDate()) | date: 'MMM d, y' }}
     </div>
     <input [matDatepicker]="picker"
         tabindex="-1"
