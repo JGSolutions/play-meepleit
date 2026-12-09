@@ -1,8 +1,10 @@
+import { generatedEnv } from './env.generated';
+
 const firebaseConfig = {
     projectId: 'board-games-315b9',
     appId: '1:190900151328:web:e220b7d7e842357fab0845',
     storageBucket: 'board-games-315b9.appspot.com',
-    apiKey: 'AIzaSyBq6jnkHLS7aOvMFRiiezr5LH0p7BmmUw8',
+    apiKey: generatedEnv.firebaseApiKey,
     authDomain: 'board-games-315b9.firebaseapp.com',
     messagingSenderId: '190900151328',
     measurementId: 'G-ZG46LP55WK',

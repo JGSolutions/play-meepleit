@@ -4,8 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prestart": "node scripts/generate-env.mjs",
     "build": "ng build --configuration production",
+    "prebuild": "node scripts/generate-env.mjs",
     "watch": "ng build --watch --configuration development",
+    "prewatch": "node scripts/generate-env.mjs",
     "deploy": "npm run build && firebase deploy --only hosting",
     "test": "ng test",
     "lint": "ng lint"

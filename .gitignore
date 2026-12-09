@@ -15,7 +15,10 @@
 /yarn.lock
 
 # Environment files
-/.env
+.env
+.env.*
+!.env.example
+/src/environments/env.generated.ts
 
 # Angular CLI and build artefacts
 /.angular-cli.json

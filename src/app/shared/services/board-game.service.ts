@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { IBoardGame } from '../data-access/board-game/board-game.types';
 import { IGameBoardDetail } from '../types/board-game.types';
 import { environment } from '../../../environments/environment';
+import { generatedEnv } from '../../../environments/env.generated';
 
 @Injectable()
 export class BoardGameService {
@@ -15,7 +16,7 @@ export class BoardGameService {
     private _firestorePath = 'bggGames';
 
     constructor() {
-        this._clientAlgoliasearch = algoliasearch("QTF97HZ3FM", "b8025f8610551bbec9654cf0fd33997b");
+        this._clientAlgoliasearch = algoliasearch(generatedEnv.algoliaAppId, generatedEnv.algoliaApiKey);
     }
 
     public async getBoardGameDetails(id: string): Promise<IBoardGame[]> {
